@@ -62,3 +62,10 @@ efficiency is the `FilterNLept=4` efficiency on top of that. This is supported b
 | file 0 (27 Nov) | 0.367 | 0.489 | 0.143 |
 
 No CMS document states it.
+
+## Result (28 Nov 2026, 23:16)
+
+Matan checked all 7 values by hand and confirmed them. For 74314 the McM request 00239 lists two match_efficiency
+entries, 0.151500269022 (older) and 0.150882730885 (last = current); the last one applies (0.1509). Recorded in
+`studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json`; registry v6 now carries
+"matan_hand_check": "VERIFIED BY MATAN 2026-11-28" on these 7 entries (flags and notes only, no value changed).

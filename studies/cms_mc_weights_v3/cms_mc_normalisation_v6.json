@@ -1,8 +1,8 @@
 {
-  "what": "CMS MC normalisation registry, v6 (Nominal-6 additions, 28 Nov 2026). Keyed by CERN Open Data record ID. Every value with matan_hand_check = PENDING awaits Matan's hand check: do NOT build with v6 before a separate commit sets them to VERIFIED BY MATAN.",
+  "what": "CMS MC normalisation registry, v6 (Nominal-6 additions, 28 Nov 2026). Keyed by CERN Open Data record ID. The 7 new/changed values were hand-checked by Matan (VERIFIED BY MATAN 2026-11-28, sources/v10_hand_check_2026-11-28.json).",
   "generated_by": "studies/cms_mc_weights_v3/build_registry_v6.py",
   "previous_version": "studies/cms_mc_weights_v3/cms_mc_normalisation_v5.json (all records carried over; only the new Nominal-6 records are added and 40062 changes value)",
-  "decisions": "studies/cms_mc_weights_v3/sources/v5_decisions_2026-11-03.json (Matan, 3 Nov 2026) for the added records; studies/cms_mc_weights_v3/sources/v4_decisions_2026-10-15.json for the v3 ones; studies/cms_mc_weights_v3/sources/v6_decisions_2026-11-07.json (Matan, 7 Nov 2026: D15, E3); studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json (Matan, 28 Nov 2026)",
+  "decisions": "studies/cms_mc_weights_v3/sources/v5_decisions_2026-11-03.json (Matan, 3 Nov 2026) for the added records; studies/cms_mc_weights_v3/sources/v4_decisions_2026-10-15.json for the v3 ones; studies/cms_mc_weights_v3/sources/v6_decisions_2026-11-07.json (Matan, 7 Nov 2026: D15, E3); studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json (Matan, 28 Nov 2026); studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json (Matan's hand check, 28 Nov 2026)",
   "HOW_TO_READ_cross_section_pb": "cross_section_pb is sigma_eff: the theory production cross section at the stated order, TIMES the decay branching ratio where the decay is a separate generator step, TIMES any generator-level selection factor. k_factor and gen_filt_eff are PINNED TO 1.0 and must NEVER be set from the provenance block -- every ingredient is already inside cross_section_pb, so setting them again applies the correction twice. This is a deliberate semantic difference from PR #35, where the three fields are independent ATLAS metadata values. See studies/cms_mc_weights_v3/DESIGN.md D4.",
   "pileup_weights": "Pileup weights NOT applied (Matan, 15 Oct 2026), to align with ATLAS: upstream PR #35 (aesenc, head fa63544, unmerged as of 15 Oct) computes w = genWeight x sigma x 1000 x k x eps x L / Sigma-w with no pileup weight; upstream master uses RandomRunNumber only for trigger-year assignment. Pileup_nTrueInt remains stored (_mcraw_puntrue) so this can be revisited without re-processing; revisit if ATLAS adds pileup weighting. The CMS L1 prefiring weight stays applied (CMS-specific). See DESIGN.md D11.",
   "target_luminosity_fb": 16.393,
@@ -725,7 +725,7 @@
         "note": "4-lepton-filtered sample (JHUGen FilterNLept=4). The delivery README must state this ESTIMATE.",
         "product_of_factors": 6.223920795278678e-05
       },
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-40062)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -772,7 +772,7 @@
               "location": "generator_parameters[-1].filter_efficiency = 0.1505",
               "url": "https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi/requests/get/HIG-RunIISummer20UL16wmLHEGEN-00294"
             },
-            "verification": "VERIFIED (saved McM request JSON); Matan's hand check PENDING",
+            "verification": "VERIFIED (saved McM request JSON); VERIFIED BY MATAN 2026-11-28",
             "interpretation": "the McM efficiency is the 4-lepton filter efficiency relative to H -> ZZ with >= 1 Z -> ll (INTERPRETATION supported by the file-0 decay mix of 74314, 27 Nov 2026)"
           }
         ],
@@ -781,8 +781,14 @@
         "old_value_v5_pb": 6.22392e-05,
         "new_over_old": 1.4902467494856497,
         "note": "Same JHUGen decay card as 74314 (ZZ2l2any_withtaus_filter4l.input). The filter efficiency now comes from McM.",
-        "matan_hand_check": "PENDING",
-        "product_of_factors": 9.275176549058725e-05
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
+        "product_of_factors": 9.275176549058725e-05,
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "inputs confirmed on the sources: YR4 sigma(gg->ZH) = 0.1227 pb; BR(H->ZZ) = 0.02619; McM HIG-RunIISummer20UL16wmLHEGEN-00294 filter_efficiency, last entry, 0.1505.",
+          "mcm_entry_used": "last (generator_parameters[-1]) = 0.1505"
+        }
       }
     },
     "40095": {
@@ -3973,7 +3979,7 @@
       "added_in": "v6",
       "tier": 7,
       "estimate": false,
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-N1)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -3994,13 +4000,18 @@
                 "total_value_uncertainty": "2.144e-07"
               }
             },
-            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); Matan's hand check PENDING"
+            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); VERIFIED BY MATAN 2026-11-28"
           }
         ],
         "order": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO)",
         "note": "EW ZZjj -> 4l (l = e, mu, tau), no top (`$ t t~`). Generator cuts m_jj > 100 GeV, on-shell Z decay chains, |eta_l| < 3 (ATLAS 700587: no m_jj cut, off-shell incl. low-mass gamma*): CMS/ATLAS = 0.072. No interference sample. Triboson-like region partly overlapping our tribosons (as on the ATLAS side).",
-        "matan_hand_check": "PENDING",
-        "product_of_factors": 0.0009928
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
+        "product_of_factors": 0.0009928,
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "portal total_value on the MiniAOD record 75560 (https://opendata.cern.ch/record/75560): 0.0009928 pb"
+        }
       }
     },
     "72648": {
@@ -4018,7 +4029,7 @@
       "added_in": "v6",
       "tier": 7,
       "estimate": false,
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-N1)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -4039,13 +4050,18 @@
                 "total_value_uncertainty": "2.809e-05"
               }
             },
-            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); Matan's hand check PENDING"
+            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); VERIFIED BY MATAN 2026-11-28"
           }
         ],
         "order": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO)",
         "note": "EW W+W-jj -> l nu l nu, no top. m_jj > 100 GeV, on-shell W (ATLAS 700589: all OS llnunu, no m_jj cut): CMS/ATLAS = 0.46. s-channel H->WW in 1.3 % of the events (overlap with our VBF H->WW) accepted (D-N1).",
-        "matan_hand_check": "PENDING",
-        "product_of_factors": 0.09219
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
+        "product_of_factors": 0.09219,
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "portal total_value on the MiniAOD record 72647 (https://opendata.cern.ch/record/72647): 0.09219 pb"
+        }
       }
     },
     "71636": {
@@ -4063,7 +4079,7 @@
       "added_in": "v6",
       "tier": 7,
       "estimate": false,
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-N1)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -4084,13 +4100,18 @@
                 "total_value_uncertainty": "4.622e-06"
               }
             },
-            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); Matan's hand check PENDING"
+            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); VERIFIED BY MATAN 2026-11-28"
           }
         ],
         "order": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO)",
         "note": "EW W+-W+-jj (contains W+W+ AND W-W-), no top. m_jj > 100 GeV, on-shell W (ATLAS 700590: no m_jj cut): CMS/ATLAS = 0.55. No interference sample.",
-        "matan_hand_check": "PENDING",
-        "product_of_factors": 0.02694
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
+        "product_of_factors": 0.02694,
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "portal total_value on the MiniAOD record 71635 (https://opendata.cern.ch/record/71635): 0.02694 pb"
+        }
       }
     },
     "71640": {
@@ -4108,7 +4129,7 @@
       "added_in": "v6",
       "tier": 7,
       "estimate": false,
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-N2)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -4129,13 +4150,18 @@
                 "total_value_uncertainty": "6.913e-06"
               }
             },
-            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); Matan's hand check PENDING"
+            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); VERIFIED BY MATAN 2026-11-28"
           }
         ],
         "order": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO)",
         "note": "QCD W+-W+-jj, no top. 8 % below ATLAS 700603 (0.02221 pb) (D-N2).",
-        "matan_hand_check": "PENDING",
-        "product_of_factors": 0.02037
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
+        "product_of_factors": 0.02037,
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "portal total_value on the MiniAOD record 71639 (https://opendata.cern.ch/record/71639): 0.02037 pb"
+        }
       }
     },
     "72720": {
@@ -4153,7 +4179,7 @@
       "added_in": "v6",
       "tier": 7,
       "estimate": false,
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-WZ)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -4174,14 +4200,19 @@
                 "total_value_uncertainty": "2.193e-06"
               }
             },
-            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); Matan's hand check PENDING"
+            "verification": "VERIFIED (saved record, read 27-28 Nov 2026); VERIFIED BY MATAN 2026-11-28"
           }
         ],
         "order": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO)",
         "note": "D-WZ: replaces 69771. EW WZjj -> l nu ll (l = e, mu, tau), top excluded ('$ t t~' in the gridpack card; 0 of 5,586 file-0 events with a top). m_jj > 100 GeV, on-shell W/Z, |eta_l| < 3. Portal 0.01370 pb = 0.38 x 69771's 0.03566 (the difference is the top part); vs ATLAS 700588 + 700592 (0.0562 pb): 0.24. McM lists 0.00926 pb (x0.68 of the portal, unexplained). PROPOSAL pending Matan's hand check.",
-        "matan_hand_check": "PENDING",
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
         "product_of_factors": 0.0137,
-        "status": "PROPOSAL pending Matan's hand check (D-WZ)"
+        "status": "VERIFIED BY MATAN 2026-11-28 (was: PROPOSAL pending Matan's hand check (D-WZ))",
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "portal total_value on the MiniAOD record 72719 (https://opendata.cern.ch/record/72719): 0.01370 pb. The WZjj replacement of 69771 (D-WZ); no longer a proposal."
+        }
       }
     },
     "74314": {
@@ -4199,7 +4230,7 @@
       "added_in": "v6",
       "tier": 7,
       "estimate": false,
-      "matan_hand_check": "PENDING",
+      "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
       "decision_2026_11_28": {
         "decided": "Matan, 28 Nov 2026 (v9_decisions_2026-11-28.json) (D-N4, option C of the 27 Nov report)",
         "source_file": "studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json",
@@ -4246,18 +4277,28 @@
               "location": "generator_parameters[-1].match_efficiency = 0.150882730885 (the decision uses 0.1509)",
               "url": "https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi/requests/get/HIG-RunIISummer20UL16wmLHEGEN-00239"
             },
-            "verification": "VERIFIED (saved McM request JSON); Matan's hand check PENDING",
+            "verification": "VERIFIED (saved McM request JSON); VERIFIED BY MATAN 2026-11-28",
             "interpretation": "the McM efficiency is the 4-lepton filter efficiency relative to H -> ZZ with >= 1 Z -> ll (INTERPRETATION supported by the file-0 decay mix of 74314, 27 Nov 2026)"
           }
         ],
         "order": "YR4 production (NNLO QCD + NLO EW) x YR4 BR x generator filter efficiency",
         "note": "Broader than ATLAS 346645 (H->4l only, 0.7612 x 2.745e-4 = 2.089e-4 pb): also Z(->ll) H(->ZZ->ll X), 63 % of the file-0 events. No overlap with our other ZH samples (none has H->ZZ). The portal value 0.7935 pb (MiniAOD 74313) is production only and is NOT used.",
-        "matan_hand_check": "PENDING",
-        "product_of_factors": 0.0005769379960423984
+        "matan_hand_check": "VERIFIED BY MATAN 2026-11-28",
+        "product_of_factors": 0.0005769379960423984,
+        "matan_hand_check_details": {
+          "by": "Matan, 28 Nov 2026, 23:16",
+          "source_file": "studies/cms_mc_weights_v3/sources/v10_hand_check_2026-11-28.json",
+          "checked": "inputs confirmed on the sources: YR4 13 TeV ZH table row 125.00, sigma(ZH) = 0.8839 pb and sigma(gg->ZH) = 0.1227 pb (so sigma(qq->ZH) = 0.7612 pb); YR4 BR table row 125.00, BR(H->ZZ) = 0.02619; McM HIG-RunIISummer20UL16wmLHEGEN-00239 match_efficiency: the request lists two generator_parameters entries, 0.151500269022 (older) and 0.150882730885 (last = current); the last one applies and is used (0.1509).",
+          "mcm_match_efficiency_entries": [
+            0.151500269022,
+            0.150882730885
+          ],
+          "mcm_entry_used": "last (generator_parameters[-1]) = 0.150882730885, rounded 0.1509"
+        }
       }
     }
   },
-  "matan_hand_check_pending": [
+  "matan_hand_check_verified": [
     "40062",
     "71636",
     "71640",
@@ -4265,5 +4306,6 @@
     "72720",
     "74314",
     "75561"
-  ]
+  ],
+  "matan_hand_check_pending": []
 }

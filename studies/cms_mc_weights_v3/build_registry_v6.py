@@ -13,6 +13,9 @@ v6 = v5 + exactly the changes of sources/v9_decisions_2026-11-28.json:
     decision_2026_11_03 history is kept;
   * every new/changed value carries matan_hand_check = "PENDING" (the MC build must not run until a separate commit
     sets VERIFIED BY MATAN);
+  * Matan's hand check of 28 Nov 2026 (sources/v10_hand_check_2026-11-28.json, applied last by apply_hand_check):
+    those 7 entries become "VERIFIED BY MATAN 2026-11-28", with the details in their decision_2026_11_28 blocks;
+    flags and notes only, no value changes;
   * deliberately excluded: 69771 (D-WZ) and the 8 Dalitz records (D-N3); 74314 leaves the excluded list;
   * the YR4 / PDG factors are copied from the v5 entries named in each factor's "taken_from_v5" (exact v5 numbers).
 Every other record is the v5 dict, unchanged (so its values are byte-identical).
@@ -33,6 +36,7 @@ STUDY_DIR = pathlib.Path(__file__).resolve().parent
 REPO = STUDY_DIR.parents[1]
 V5 = STUDY_DIR / "cms_mc_normalisation_v5.json"
 DECISIONS = STUDY_DIR / "sources" / "v9_decisions_2026-11-28.json"
+HAND_CHECK = STUDY_DIR / "sources" / "v10_hand_check_2026-11-28.json"
 OUTPUT = STUDY_DIR / "cms_mc_normalisation_v6.json"
 N6 = REPO / "studies" / "nominal6_additions_20261127"
 WZ_OUTCOME = N6 / "evidence" / "wzjj" / "wzjj_outcome.json"
@@ -202,6 +206,32 @@ def build() -> dict:
     out["full_run_records"] = [r for r, v in recs.items() if v["in_full_run"]]
     out["not_in_full_run_records"] = {r: v5["not_in_full_run_records"][r] for r, v in recs.items() if not v["in_full_run"]}
     out["n_records"] = len(recs)
+    return apply_hand_check(out)
+
+
+def apply_hand_check(out: dict) -> dict:
+    """Matan's hand check (v10): PENDING -> VERIFIED BY MATAN on exactly the PENDING entries; flags and notes only."""
+    hc = json.loads(HAND_CHECK.read_text(encoding="utf-8"))
+    flag, recs = hc["flag"], out["records"]
+    if sorted(hc["records"], key=int) != out["matan_hand_check_pending"]:
+        raise SystemExit(f"STOP: hand check {sorted(hc['records'])} != PENDING {out['matan_hand_check_pending']}")
+    for rid, h in hc["records"].items():
+        rec, block = recs[rid], recs[rid]["decision_2026_11_28"]
+        if abs(rec["cross_section_pb"] / h["value_pb"] - 1) > REL_TOL:
+            raise SystemExit(f"STOP: record {rid}: registry {rec['cross_section_pb']} != hand-checked {h['value_pb']}")
+        rec["matan_hand_check"] = block["matan_hand_check"] = flag
+        block["matan_hand_check_details"] = {"by": hc["decided"], "source_file": "studies/cms_mc_weights_v3/sources/"
+                                             + HAND_CHECK.name, **{k: v for k, v in h.items() if k != "value_pb"}}
+        for f in block["factors"]:
+            if "verification" in f:
+                f["verification"] = f["verification"].replace("Matan's hand check PENDING", flag)
+        if "status" in block:
+            block["status"] = f"{flag} (was: {block['status']})"
+    out["what"] = ("CMS MC normalisation registry, v6 (Nominal-6 additions, 28 Nov 2026). Keyed by CERN Open Data record ID. "
+                   f"The 7 new/changed values were hand-checked by Matan ({flag}, sources/{HAND_CHECK.name}).")
+    out["decisions"] += f"; studies/cms_mc_weights_v3/sources/{HAND_CHECK.name} (Matan's hand check, 28 Nov 2026)"
+    out["matan_hand_check_verified"] = out.pop("matan_hand_check_pending")
+    out["matan_hand_check_pending"] = [r for r, v in recs.items() if v.get("matan_hand_check") == PENDING]
     return out
 
 

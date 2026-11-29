@@ -2,7 +2,8 @@
 
 Run as a script (the Mac has no pytest):  PYTHONPATH=. python studies/cms_mc_weights_v3/tests/test_registry_v6.py
 Offline except test_b_live (the CERN Open Data API; it FAILS if the portal is unreachable).
-v6 must be v5 plus exactly: 6 new records, the 40062 value change, the new exclusions; every new/changed value PENDING.
+v6 must be v5 plus exactly: 6 new records, the 40062 value change, the new exclusions; every new/changed value
+VERIFIED BY MATAN 2026-11-28 (sources/v10_hand_check_2026-11-28.json), with the values of b4164c4 (before the hand check).
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ N74314 = 0.7612 * 0.02619 * (2 * B - B * B) * 0.1509
 N40062 = 0.1227 * 0.02619 * (2 * B - B * B) * 0.1505
 DALITZ = {37276, 37420, 68459, 68559, 69681, 69699, 74652, 74670}
 NEW = set(PORTAL) | {74314}
+HC = "VERIFIED BY MATAN 2026-11-28"
 
 
 def saved(rid):
@@ -41,14 +43,14 @@ def test_a_values_and_factors():
         r = V6["records"][str(rid)]
         assert r["mini_recid"] == mini and r["in_full_run"] is True, rid
         assert abs(r["cross_section_pb"] / sigma - 1) <= 1e-4, rid
-        assert r["matan_hand_check"] == "PENDING" == r["decision_2026_11_28"]["matan_hand_check"], rid
+        assert r["matan_hand_check"] == HC == r["decision_2026_11_28"]["matan_hand_check"], rid
         assert len(r["decision_2026_11_28"]["factors"]) == 1, rid     # no BR applied by hand (decay in the ME)
     for rid, val in ((74314, N74314), (40062, N40062)):
         r = V6["records"][str(rid)]
         d = r["decision_2026_11_28"]
         assert abs(r["cross_section_pb"] / val - 1) <= 1e-9, (rid, r["cross_section_pb"], val)
         assert abs(math.prod(f["value"] for f in d["factors"]) / r["cross_section_pb"] - 1) <= 1e-12, rid
-        assert r["matan_hand_check"] == "PENDING", rid
+        assert r["matan_hand_check"] == HC == d["matan_hand_check"], rid
     for r in V6["records"].values():
         for key in ("decision_2026_11_28",):
             if key in r:
@@ -107,13 +109,38 @@ def test_d_only_the_decided_changes():
             assert r6["decision_2026_11_03"] == r5["decision_2026_11_03"]
         else:
             assert not changed, (rid, changed)
-    assert set(V6["matan_hand_check_pending"]) == {str(r) for r in NEW} | {"40062"}
+    assert set(V6["matan_hand_check_verified"]) == {str(r) for r in NEW} | {"40062"}
+    assert V6["matan_hand_check_pending"] == []
     exc = set(V6["deliberately_excluded_records"]["records"])
     assert exc == (set(V5["deliberately_excluded_records"]["records"]) - {"74314"}) | {str(r) for r in DALITZ} | {"69771"}
     assert not exc & set(V6["records"])
     full_titles = [V6["records"][r]["portal_dataset_title"].split("/")[1] for r in V6["full_run_records"]]
     assert len(full_titles) == len(set(full_titles)) and len(V6["full_run_records"]) == 77
     assert "WLLJJ_WToLNu_EWK" not in " ".join(full_titles)
+
+
+def test_e_hand_check_changed_no_value():
+    """Against b4164c4 (v6 before the hand check): only flag/notes fields differ, never a number."""
+    old = json.loads(subprocess.run(["git", "-C", str(REPO), "show", "b4164c4:studies/cms_mc_weights_v3/cms_mc_normalisation_v6.json"],
+                                    capture_output=True, text=True, check=True).stdout)
+    notes = {"matan_hand_check", "matan_hand_check_details", "verification", "status", "what", "decisions",
+             "matan_hand_check_pending", "matan_hand_check_verified"}
+    diffs = []
+
+    def walk(a, b, path):
+        if isinstance(a, dict) and isinstance(b, dict):
+            for k in set(a) | set(b):
+                walk(a.get(k), b.get(k), path + [k])
+        elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+            for u, v in zip(a, b):
+                walk(u, v, path)
+        elif a != b:
+            diffs.append(path)
+    walk(old, V6, [])
+    assert diffs and all(p[-1] in notes for p in diffs), [p for p in diffs if p[-1] not in notes]
+    hc = json.loads((STUDY / "sources" / "v10_hand_check_2026-11-28.json").read_text())
+    assert set(hc["records"]) == set(old["matan_hand_check_pending"]) == set(V6["matan_hand_check_verified"])
+    assert hc["records"]["74314"]["mcm_match_efficiency_entries"] == [0.151500269022, 0.150882730885]
 
 
 def test_registry_reproducible_and_builder_default():
