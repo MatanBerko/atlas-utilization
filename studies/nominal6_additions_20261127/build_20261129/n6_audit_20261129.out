@@ -1,0 +1,29 @@
+Job 5677826.pbs on wn001 at Sun Nov 29 11:01:09 PM IST 2026
+{
+ "totals": {
+  "jobs_expected": 82,
+  "jobs_ok": 82,
+  "events_read": 5246205,
+  "events_stored": 3739204,
+  "cpu_hours_driver": 7.014479196204079,
+  "max_wall_s": 1535.616004228592,
+  "max_rss_gb": 2.41448974609375,
+  "output_gb": 2.431515409,
+  "n_output_files": 738
+ },
+ "problems": [],
+ "sigma_w_failures": [],
+ "unexpected_sigma_w_failures": [],
+ "expected_sigma_w_failure_missing": [],
+ "verdict": "OK"
+}
+75561: ok 9/9 read 1,149,069 cpu 1.86 h max wall 1536 s rss 2.41 GB sw_fail []
+72648: ok 5/5 read 500,000 cpu 0.28 h max wall 404 s rss 0.99 GB sw_fail []
+71636: ok 22/22 read 1,498,134 cpu 1.14 h max wall 516 s rss 1.66 GB sw_fail []
+71640: ok 22/22 read 463,652 cpu 1.16 h max wall 366 s rss 0.49 GB sw_fail []
+74314: ok 4/4 read 486,281 cpu 0.74 h max wall 961 s rss 1.00 GB sw_fail []
+72720: ok 20/20 read 1,149,069 cpu 1.84 h max wall 939 s rss 1.51 GB sw_fail []
+mcexp_full UNCHANGED records 58 subjobs 1289 files 11601 bytes 31022396495 problems [] missing [] extra []
+fullrun_20261025 UNCHANGED records 13 subjobs 497 files 4473 bytes 57323702070 problems [] missing [] extra []
+verdict UNCHANGED
+Job 5677826.pbs finished at Sun Nov 29 11:01:39 PM IST 2026
