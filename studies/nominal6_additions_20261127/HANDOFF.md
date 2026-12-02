@@ -216,3 +216,45 @@ Nothing was deleted, moved over an existing file, uploaded or sent. Network note
    `shasum -c SHA256SUMS.txt` (158 files). Then Matan uploads it to Maryna's OneDrive next to the 25 Oct data folder,
    and the 14 Nov MC folder is marked superseded.
 4. Still open: QCD multijet; photons / photon–jet overlap removal (P1).
+
+## MC delivery copied to Matan's Mac (2 Dec 2026)
+
+The cluster was read-only. The technical lead had verified the 29 Nov build.
+
+**1. Cluster check** (`work/mcexp_20261103/full/deliver_20261129/`; VERIFIED BY RUNNING):
+- 159 files: the 158 listed in `SHA256SUMS.txt` plus that file itself.
+- `sha256sum -c` gives 158/158 OK.
+- Summed file: `CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root`, 2,032,488 bytes.
+- README lines 11–12 name the 25 Oct data as the data to compare with:
+  `CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_data_bumpnet_*.root`
+  (VERIFIED BY READING).
+
+**2. Copy on the Mac:** `~/Desktop/CMS_MC_delivery_2026-11-29/` (new folder; `rsync -a` from the Mac; VERIFIED BY
+RUNNING).
+- 159 files, 88,804,979 bytes of file content (≈ 88.8 MB).
+- `shasum -a 256 -c SHA256SUMS.txt` gives 158/158 OK.
+
+**3. 25 Oct data on the Mac** (read-only; VERIFIED BY RUNNING).
+- On 17 Nov Matan moved the earlier Desktop folders to `~/Desktop/CMS_delivary/{data,MC}`. So the 25 Oct data folder is
+  `~/Desktop/CMS_delivary/data/`, not `~/Desktop/CMS_data_delivery_2026-10-25/`.
+- Its `SHA256SUMS.txt` gives 5/5 OK.
+- The uncropped data file's sha256 on the Mac is fc9545191df7…dbaf. That is the same as the hash PBS 5677834 recorded
+  right after `start_masses.py` read the file for the 29 Nov start-mass table (`start_masses_20261129.json`
+  `data_root` = that file; `start_masses.py` itself records no hash).
+- Nothing in the 25 Oct folder or the 14 Nov MC folder (`~/Desktop/CMS_delivary/MC/`) was changed.
+
+**4. Change note for Matan's message to Maryna** (numbers from `REPORT_BUILD_20261129.md`):
+
+> The new MC (29 Nov, 77 samples) replaces the 14 Nov MC (71 samples); use it with the same 25 Oct data files.
+> It adds 6 samples from our comparison with the ATLAS "Nominal-6" background list: electroweak VV+2 jets (ZZjj, WWjj,
+> same-sign WWjj, and a WZjj sample without top quarks), QCD same-sign WW+2 jets, and qq→ZH with H→ZZ→4 leptons.
+> The gg→ZH→4-lepton sample (40062) is corrected upward by ×1.49 (its old value was an estimate).
+> Together the new samples are 0.003 % of the MC; they matter only in final states with 3–4 leptons (plus jets) and
+> eμ + 2 jets, where they are at most 1 % of the MC, and change data/MC by at most 0.014 there.
+> The start masses are unchanged; the MC tails reach a bit further in 234 of 331 histograms.
+> The remaining differences from the ATLAS list, and why, are documented in the README.
+
+Committed only this section. Nothing was uploaded or sent.
+
+**Next:** Matan uploads `~/Desktop/CMS_MC_delivery_2026-11-29/` to Maryna's OneDrive "Open_Data_histograms/CMS_delivary"
+as a new subfolder and sends her a short message.
