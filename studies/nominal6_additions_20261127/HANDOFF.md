@@ -258,3 +258,49 @@ Committed only this section. Nothing was uploaded or sent.
 
 **Next:** Matan uploads `~/Desktop/CMS_MC_delivery_2026-11-29/` to Maryna's OneDrive "Open_Data_histograms/CMS_delivary"
 as a new subfolder and sends her a short message.
+
+## BumpNet input folder (2 Dec 2026)
+
+Matan's request: one BumpNet-ready folder for Maryna, made of the cropped data, a cropped summed MC and a table of
+common start masses. It was built on the Mac only. The delivery folders were read-only, and the cluster was not used.
+
+**Decision (Matan, 2 Dec 2026): option B.** The MC is cropped from its first to its last bin with content ≠ 0. This
+is the start-mass table's definition of filled.
+- No MC histogram starts with a negative bin.
+- 26 MC histograms end in negative-weight bins. With the data's "> 0" rule these would have been cut, and the table's
+  MC end masses and integrals would no longer have matched in those 26 histograms (up to 4.7e-5 relative).
+- The data is not re-cropped. For counts, "> 0" and "≠ 0" select the same bins.
+
+**Folder `~/Desktop/CMS_BumpNet_input_2026-12-02/`** (6 files, 1,935,444 bytes; `shasum -c` 5/5 OK):
+
+| file | bytes | what |
+|---|---:|---|
+| 25 Oct cropped data | 379,108 | `cp -p`, sha256 08b0be76…9136 = 25 Oct checksum |
+| `…build2026-11-29_mc_bumpnet_cropped.root` | 1,495,916 | 331 TH1D with exact Sumw2 |
+| `CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_common_start_masses.csv` | 48,109 | the 29 Nov table plus `data_cropped_first_edge_gev` and `mc_cropped_first_edge_gev` |
+| `README.txt` | | |
+| `MANIFEST.md` | | |
+| `SHA256SUMS.txt` | | |
+
+**Script:** `bumpnet_input_20261202/crop_mc_bumpnet.py`, committed f105a00 and run from a clean checkout in env hep.
+
+**Checks** (VERIFIED BY RUNNING; `bumpnet_input_20261202/checks.json`):
+
+| check | result |
+|---|---|
+| a. MC contents and variances | bit-identical, 331/331 |
+| b. removed by cropping | content 0.0 and variance 0.0 (260,697 bins removed, all exactly 0) |
+| 25 Oct cropped data vs uncropped data | the same window, 313/313 |
+| table vs cropped files | 0 mismatches in 331 rows (first and last edges; common start on an edge of both) |
+| c. integrals from the common start | 4.0e-16 against the table's method on the source files; 4.4e-6 against the CSV text, which is printed with 6 significant figures |
+| d. structure | 313 data + 331 MC histograms; 10 GeV bins; no NaN/inf; bin 1 positive everywhere |
+| e. ROOT 6.40.04 read-back | agrees with uproot on 3 examples |
+| f. plots | `example_dilepton.png`, `example_lepton_jets.png` |
+
+In git: the script, README, MANIFEST, SHA256SUMS, the table CSV, `checks.json` and the 2 PNGs. The ROOT files are not
+in git.
+
+**Next:**
+1. The technical lead verifies.
+2. Matan uploads `~/Desktop/CMS_BumpNet_input_2026-12-02/` to Maryna's OneDrive next to the 25 Oct data and 29 Nov MC
+   folders, and emails her.
