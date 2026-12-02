@@ -179,3 +179,40 @@ Decisions: Matan, 28 Nov 2026 ("approve all"), verbatim in `studies/cms_mc_weigh
 5. **README update**, including `DOCUMENTED_EXCEPTIONS.md` (N3 documented, 69771 → 72720, 40062 corrected) and the
    new samples.
 6. **Delivery**, only after Matan's go.
+
+## Build 29 Nov (29 Nov – 2 Dec 2026)
+
+Full write-up: `REPORT_BUILD_20261129.md`. Every number is VERIFIED BY RUNNING unless labelled. All 8 steps of the
+29 Nov prompt are DONE. A rerun must not redo any of them.
+
+| step | result | evidence |
+|---|---|---|
+| 1. hand check | commit 871b2a5: 7 values "VERIFIED BY MATAN 2026-11-28", flags and notes only; tests 8/8 | `sources/v10_hand_check_2026-11-28.json`, `production_20261128/test_registry_v6_handcheck.txt` |
+| 2. status | 82/82 OK; longest wall 7 % of its limit; memory ≤ 42 %; 72720 has 1,149,069 events (measured) | `production_20261128/status_20261129.json` |
+| 3. audit | PBS 5677826: verdict OK 82/82; earlier 1,289 + 497 subjobs UNCHANGED | `build_20261129/production_audit_nominal6_20261129.json`, `unchanged_check_20261129.json` |
+| 4. build | PBS 5677827 (1 h 21 min, 33 GB, exit 0) → `full/build_20261129/`, scratch kept in `full/scratch_20261129/`; registry v6 sha256 ba67941a…; 77/77 samples, none missing or extra | `evidence/build_20261129/build_summary_20261129.json` |
+| 5. checks | rules PBS 5677828, checks PBS 5677833, packaging and start masses PBS 5677834: all pass | `evidence/build_20261129/` |
+| 6. plots | 17 PNGs | `plots_20261129/` |
+| 7. delivery draft | `full/deliver_20261129/`, 158 files, 88.8 MB, SHA256SUMS OK; NOT uploaded | `delivery_20261129/` |
+| 8. report | written | `REPORT_BUILD_20261129.md` |
+
+Headline numbers (14 Nov in brackets):
+- Z peaks: μμ 1.0439 [1.0439], ee 0.9757 [0.9757].
+- Data/MC: e + 1j 1.731 [1.731], μ + 1j 1.604 [1.604], μ + 2j 1.185 [1.185], eμ 0j 1.288 [1.290].
+- The new EW VV+2j samples are ≤ 1 % of the MC, in 3ℓ + 1j, eμ + 2j and 4ℓ only.
+- 40062 ×1.4902.
+- Names: 313 shared, 18 MC-only, unchanged. First filled bins and start masses unchanged.
+- The tail split lies later in 234 of 331 histograms. Because of that, D3 counts 19,198 bins [14,431].
+
+Cluster files: 123,823 at the start, 130,013 at the end (ceiling 140,000).
+
+Nothing was deleted, moved over an existing file, uploaded or sent. Network note: the VPN dropped between 30 Nov and
+2 Dec. The jobs ran on regardless, and the work resumed on 2 Dec.
+
+### What remains
+1. The technical lead verifies the commits on the fork (branch `feature/nominal6-additions-20261128`).
+2. Matan reviews `REPORT_BUILD_20261129.md`, the README in `delivery_20261129/` and `plots_20261129/`.
+3. A separate short copy prompt, as on 15 Nov: copy `full/deliver_20261129/` to Matan's Mac and check
+   `shasum -c SHA256SUMS.txt` (158 files). Then Matan uploads it to Maryna's OneDrive next to the 25 Oct data folder,
+   and the 14 Nov MC folder is marked superseded.
+4. Still open: QCD multijet; photons / photon–jet overlap removal (P1).

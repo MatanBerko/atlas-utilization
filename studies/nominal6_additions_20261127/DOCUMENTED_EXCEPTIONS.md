@@ -120,7 +120,7 @@ available: there is no NLO sample or published total for this phase space.
 **gg→ZH, H→ZZ→4ℓ (CMS 40062): normalisation corrected on 28 Nov 2026 (registry v6).** The 14 Nov delivery used an
 ESTIMATE: 0.1227 pb (YR4) × BR(H→ZZ) 0.02619 × BR(Z→ℓℓ) 0.10099 × ε, with ε = 1 − (1 − 0.10099)² = 0.19178, which
 gives 6.22e-5 pb. From registry v6 it is 0.1227 × 0.02619 × (2B − B²) × 0.1505 = 9.28e-5 pb (×1.49). Here 0.1505 is
-the McM 4-lepton filter efficiency, read the same way as for 74314 (value pending Matan's hand check).
+the McM 4-lepton filter efficiency, read the same way as for 74314 (VERIFIED BY MATAN 2026-11-28).
 
 **Photons not included.** No γ+jets, V+γ or tt̄γ samples are in the CMS set, and the CMS selection does not use
 photons. On the ATLAS side, reconstructed photons are used in the object overlap removal (a jet within ΔR < 0.4 of a
@@ -142,7 +142,7 @@ HT = 100 GeV, so Z→νν with HT < 100 GeV is not covered.
 - H→ee (ATLAS 345876–345878; CMS 69343): BR ≈ 5 × 10⁻⁹.
 - Higgs decays without a prompt lepton: H→bb/cc with Z→νν, H→invisible with a hadronic V, and H→γγ (photons).
 
-## Caveats on the added items (for the README once they are produced)
+## Caveats on the added items (all values VERIFIED BY MATAN 2026-11-28; produced and built 28–29 Nov 2026)
 
 **N1 – electroweak VV+2 jets: 75561 (ZZjj→4ℓ), 72648 (W⁺W⁻jj→ℓνℓν), 71636 (W±W±jj, both charges), 72720 (WZjj→ℓνℓℓ).**
 All four are normalised to the CMS generator (portal) value at LO. The CMS samples are generated with m_jj > 100 GeV

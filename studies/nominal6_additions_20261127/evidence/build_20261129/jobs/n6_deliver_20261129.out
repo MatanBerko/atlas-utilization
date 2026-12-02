@@ -1,0 +1,103 @@
+on wn003 at Tue Dec  1 04:52:53 PM IST 2026
+copied and cmp-identical: 77
+0d23b8c45fd0781e04869ec32246c72fd35a72d9881f34b02998583f096027d3  /storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/deliver_20261129/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root
+commit=070a56996671f00ee483b7f42f910410a8094b73
+{
+ "what": "start masses, final MC vs 25 Oct data (report only)",
+ "data_root": "/storage/agrp/berkom/atlas-utilization/work/fullrun_20261025/deliver/data/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_data_bumpnet_uncropped.root",
+ "mc_root": "/storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/deliver_20261129/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root",
+ "n_mc": 331,
+ "n_data": 313,
+ "n_both": 313,
+ "data_only": [],
+ "n_first_filled_same": 148,
+ "shift_mc_minus_data_gev": {
+  "-170.0": 1,
+  "-120.0": 1,
+  "-50.0": 1,
+  "-40.0": 1,
+  "-30.0": 4,
+  "-20.0": 13,
+  "-10.0": 33,
+  "0.0": 148,
+  "10.0": 76,
+  "20.0": 22,
+  "30.0": 9,
+  "40.0": 2,
+  "50.0": 2
+ },
+ "n_mismatch_by_n_leptons": {
+  "1": {
+   "n_hist": 96,
+   "n_mismatch": 47
+  },
+  "2": {
+   "n_hist": 126,
+   "n_mismatch": 52
+  },
+  "3": {
+   "n_hist": 80,
+   "n_mismatch": 57
+  },
+  "4": {
+   "n_hist": 11,
+   "n_mismatch": 9
+  }
+ },
+ "examples": {
+  "ROI_mass_e0j0_cat_1ex_0mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 90.0,
+   "mc_first_filled_gev": 90.0,
+   "common_start_gev": 90.0,
+   "data_over_mc_own_range": 1.7310058946288964,
+   "data_over_mc_from_common_start": 1.7310058946288964
+  },
+  "ROI_mass_e0m0_cat_1ex_1mx_0jx_0bx_width_10.0": {
+   "data_first_filled_gev": 60.0,
+   "mc_first_filled_gev": 60.0,
+   "common_start_gev": 60.0,
+   "data_over_mc_own_range": 1.2883762436981006,
+   "data_over_mc_from_common_start": 1.2883762436981003
+  },
+  "ROI_mass_m0j0_cat_0ex_1mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 70.0,
+   "mc_first_filled_gev": 90.0,
+   "common_start_gev": 90.0,
+   "data_over_mc_own_range": 1.6039624751930643,
+   "data_over_mc_from_common_start": 1.1905071697342022
+  },
+  "ROI_mass_m0j0j1_cat_0ex_1mx_2jx_0bx_width_10.0": {
+   "data_first_filled_gev": 160.0,
+   "mc_first_filled_gev": 170.0,
+   "common_start_gev": 170.0,
+   "data_over_mc_own_range": 1.184854815144312,
+   "data_over_mc_from_common_start": 1.1059325765857508
+  }
+ }
+}
+commit=bac88d74261db0cfd21c69941cf78820328ae514
+{
+ "what": "per-sample files vs summed file, per histogram (report only)",
+ "summed": "/storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/deliver_20261129/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root",
+ "per_sample_dir": "/storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/deliver_20261129/per_sample",
+ "n_per_sample_files": 77,
+ "n_histograms_summed": 331,
+ "n_histogram_entries_per_sample_total": 21512,
+ "summed_names_missing_from_per_sample": [],
+ "per_sample_names_missing_from_summed": [],
+ "largest_relative_difference": {
+  "value": 6.422324583600205e-16,
+  "histogram": "ROI_mass_m0j0_cat_1ex_1mx_2jx_0bx_width_10.0"
+ },
+ "largest_absolute_difference": {
+  "value": 4.656612873077393e-10,
+  "histogram": "ROI_mass_m0j0_cat_0ex_1mx_1jx_0bx_width_10.0"
+ },
+ "largest_relative_difference_sumw2": {
+  "value": 5.825369713972709e-16,
+  "histogram": "ROI_mass_e0m0_cat_3ex_1mx_0jx_0bx_width_10.0"
+ }
+}
+0d23b8c45fd0781e04869ec32246c72fd35a72d9881f34b02998583f096027d3  /storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/deliver_20261129/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root
+fc9545191df7ceeb6fc7d00c80d7968012b803fd63bdf5d5e8a0677b249bdbaf  /storage/agrp/berkom/atlas-utilization/work/fullrun_20261025/deliver/data/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_data_bumpnet_uncropped.root
+done Tue Dec  1 05:54:05 PM IST 2026

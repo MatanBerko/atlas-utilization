@@ -1,0 +1,624 @@
+CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root
+=======================================================================
+
+CMS 2016 SIMULATION (MC), summed Standard Model: the sum of the 77 samples below,
+normalised to 16.393 fb^-1 (Run2016G+H), RunIISummer20UL16 NanoAODv9 (postVFP).
+Built 29 Nov 2026 (DRAFT, to be verified by the technical lead before hand-over).
+
+THIS MC DELIVERY SUPERSEDES THE 14 NOV 2026 MC DELIVERY
+  (CMS_Run2016GH_MC-summedSM-71samples_16p393invfb_build2026-11-14_mc.root
+  and its per_sample/ folder). Use it with the SAME data delivery of
+  25 Oct 2026, which is unchanged:
+  CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_data_bumpnet_*.root
+
+CONTENTS
+  331 histograms (TH1D with Sumw2), weighted events, in 53 final states.
+  Names in both this file and the data: 313; MC-only: 18; data-only: 0.
+
+WHAT CHANGED SINCE THE 14 NOV DELIVERY (decisions of Matan, 27-28 Nov 2026)
+  Six samples were added (the ATLAS "Nominal-6" correspondence, see
+  DOCUMENTED DIFFERENCES below); all their normalisations were checked by
+  Matan by hand on their sources (VERIFIED BY MATAN 2026-11-28):
+  * 75561 ZZJJTo4L_EWKnotop-madgraph-pythia8: sigma_eff 0.0009928 pb;
+    source: CERN Open Data MiniAOD record 75560 (generator cross section);
+    VERIFIED BY MATAN 2026-11-28; weighted yield 11.8 (2.83e-05 % of the
+    summed MC).
+  * 72648 WWJJToLNuLNu_EWK_noTop-madgraph-pythia8: sigma_eff 0.09219 pb;
+    source: CERN Open Data MiniAOD record 72647 (generator cross section);
+    VERIFIED BY MATAN 2026-11-28; weighted yield 739.8 (0.00178 % of the
+    summed MC).
+  * 71636 WpWpJJ_EWKnotop-madgraph-pythia8: sigma_eff 0.02694 pb; source:
+    CERN Open Data MiniAOD record 71635 (generator cross section); VERIFIED
+    BY MATAN 2026-11-28; weighted yield 226.9 (0.000545 % of the summed MC).
+  * 71640 WpWpJJ_QCDnotop-madgraph-pythia8: sigma_eff 0.02037 pb; source:
+    CERN Open Data MiniAOD record 71639 (generator cross section); VERIFIED
+    BY MATAN 2026-11-28; weighted yield 164.6 (0.000395 % of the summed MC).
+  * 74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8:
+    sigma_eff 0.000576938 pb; source: LHC Higgs WG YR4, 13 TeV; LHC Higgs WG
+    YR4 branching ratios; arithmetic on the v5 factor BR(Z -> ll), l = e,
+    mu, tau; McM request HIG-RunIISummer20UL16wmLHEGEN-00239; VERIFIED BY
+    MATAN 2026-11-28; weighted yield 3.785 (9.09e-06 % of the summed MC).
+  * 72720 WZ2JetsTo3LNu_MJJ-100toInf_TuneCP5_EWKnotop_13TeV_madgraph-
+    pythia8: sigma_eff 0.0137 pb; source: CERN Open Data MiniAOD record
+    72719 (generator cross section); VERIFIED BY MATAN 2026-11-28; weighted
+    yield 145.3 (0.000349 % of the summed MC).
+  * 40062 (gg -> ZH, H -> ZZ -> 4l) is CORRECTED: sigma_eff 9.27518e-05 pb
+    (14 Nov: 6.22392e-05 pb, an ESTIMATE), x1.4902. Its weighted yield
+    goes from 0.5809 to 0.8657.
+  * Everything else is unchanged: the same code (commit 6de9d3e), the same
+    71 samples with the same values and the same production files (checked:
+    unchanged since 14 Nov). The summed weighted MC yield goes from
+    4.1639e+07 to 4.16406e+07 (x1.00004).
+  * Start masses: the peak-removal (start) mass is found on the sum of all
+    samples, so adding samples could move it; it did NOT move in any of the
+    331 histograms: every first filled bin and every common start in the
+    start-mass table is the same as on 14 Nov. What moved is the END of the MC
+    histograms: the outlier tail is split off at the first empty bin above
+    the peak, and the new samples fill some bins that were empty, so in
+    234 of 331 histograms the split lies later (never earlier) and the MC
+    reaches further into the sparse high-mass tail (the last filled MC bin
+    moved in 234 rows of the table; the MC integrals change in 328 rows, by
+    at most 1.1 %). This is also why the yields
+    of the 71 unchanged samples move by up to 1.8e-04 (relative), and
+    why more tail bins appear in SINGLE-EVENT DOMINANCE below.
+
+CHECKS OF THIS BUILD (VERIFIED BY RUNNING; 14 Nov value in brackets)
+  * Registry v6 passed explicitly; exactly the 77 samples marked for the full
+    run were built (none missing, none extra; 69771 and the Higgs Dalitz
+    samples are not in it).
+  * sigma_eff and normalisation equal the registry for all 77 samples
+    (largest relative difference 0.0e+00 and 0.0e+00).
+  * NaN/inf contents or variances, negative variances: 0 [0];
+    500,000-entry cap reached: 0 times [0].
+  * Rule checks R1-R7 pass for 67801, 69715, 67841, 64759, 72648: all pass
+    [14 Nov: all pass for the first four].
+  * Z peak 76-106 GeV, 0 jets, data/MC: mumu 1.0439 [1.0439],
+    ee 0.9757 [0.9757].
+  * Data/MC per final state (integral over each file's own range; 14 Nov;
+    from the common start):
+    μμ, 0 jets                   1.099    1.099    1.099
+    ee, 0 jets                   1.035    1.035    1.035
+    eμ, 0 jets                   1.288    1.290    1.289
+    μμ + 1 jet                   1.044    1.044    1.044
+    ee + 1 jet                   0.932    0.932    0.932
+    eμ + 1 jet                   1.221    1.224    1.302
+    e + 1 jet                    1.731    1.731    1.731
+    μ + 1 jet                    1.604    1.604    1.191
+    e + 2 jets                   1.641    1.641    1.641
+    μ + 2 jets                   1.185    1.185    1.106
+    e + 3 jets                   1.869    1.869    1.929
+    μ + 3 jets                   1.407    1.407    1.307
+    e + jet + b                  1.778    1.778    1.675
+    μ + jet + b                  1.654    1.654    1.433
+    μ + 2 jets + b               1.111    1.111    1.207
+    e + 2 jets + b               1.298    1.298    1.348
+    3ℓ (e + μμ + 1 jet)          0.781    0.786    1.034
+    3ℓ (ee + μ)                  1.685    1.690    1.999
+    3ℓ (e + μμ)                  0.932    0.933    0.842
+    3ℓ (μμμ)                     1.705    1.706    1.729
+    3ℓ (eee)                     1.051    1.052    0.978
+    4ℓ (ee + μμ)                 0.979    0.989    1.083
+    μμ + 2 jets                  1.169    1.169    1.115
+    ee + 2 jets                  1.021    1.021    0.972
+    eμ + 2 jets                  1.299    1.307    1.205
+    3ℓ (ee + μ + 1 jet)          1.182    1.195    1.086
+    3ℓ (μμμ + 1 jet)             2.048    2.062    1.744
+    3ℓ (eee + 1 jet)             1.023    1.034    0.913
+
+COMPARING THESE MC HISTOGRAMS WITH THE CMS DATA HISTOGRAMS (START MASSES)
+  Read this before comparing data and MC.
+  * What peak removal does: in each histogram the masses below the highest
+    10 GeV bin of the spectrum (the rightmost one if several are equally
+    high) are removed, so every histogram starts at its peak; the tail is cut
+    at the first empty bin above it (the upstream ATLAS post-processing
+    functions). This is done SEPARATELY for data and MC: the data are cut at a
+    mass found from the data, the MC at a mass found from the sum of all
+    77 MC samples (weighted). The two cuts can land in different bins.
+  * The ATLAS pipeline works the same way: data and MC are separate pipeline
+    runs and each finds its own peak, so ATLAS data and MC histograms can also
+    start at different masses.
+  * This MC file and the UNCROPPED data file use the same axis: 0-10,000 GeV
+    in 10 GeV bins (1000 bins), so bin i of the data is bin i of the MC
+    (one-to-one; identical axis in all 313 shared histograms). The CROPPED data
+    file (the one for BumpNet) keeps only the data's filled range (its axis
+    runs from the data's first to its last filled bin, on the same 10 GeV
+    grid), so to use it, match bins by their mass edges, not by bin number.
+  * In 165 of the 313 histograms present in both files the first filled
+    bin differs [14 Nov: 165] (MC minus data, in GeV: number of histograms):
+      -170: 1, -120: 1, -50: 1, -40: 1, -30: 4, -20: 13, -10: 33, +0: 148, +10: 76, +20: 22, +30: 9, +40: 2, +50: 2
+    109 of the 165 differ by one bin (10 GeV); in 111 the MC starts
+    later than the data.
+  * RULE: before comparing shapes or computing data/MC, crop BOTH histograms
+    to the common start = the later of the two first filled bins. The common
+    start of every histogram is in the file
+      CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root.start_masses.csv
+    (column common_start_gev), with the data and MC integrals from there.
+  * Worked example, mu + 1 jet (ROI_mass_m0j0_cat_0ex_1mx_1jx_0bx_width_10.0):
+    data start 70 GeV, MC start 90 GeV. data/MC over each file's own range =
+    1.60; from the common start (90 GeV) = 1.19. The low-mass bins hold
+    most of the events, so a one-bin offset changes the ratio a lot.
+  * Compared with the 14 Nov table, the MC first filled bin moved in
+    0 histograms and the common start in 0 (none); only the last filled MC
+    bin moved (later, in 234).
+  * 18 MC histograms have no data counterpart (four-lepton final states
+    not in the data file):
+    mass_e0e1_cat_3ex_1mx_0jx_0bx, mass_e0e1_cat_4ex_0mx_0jx_0bx,
+    mass_e0e1e2_cat_3ex_1mx_0jx_0bx, mass_e0e1e2_cat_4ex_0mx_0jx_0bx,
+    mass_e0e1e2e3_cat_4ex_0mx_0jx_0bx, mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx,
+    mass_e0e1m0_cat_3ex_1mx_0jx_0bx, mass_e0m0_cat_1ex_3mx_0jx_0bx,
+    mass_e0m0_cat_3ex_1mx_0jx_0bx, mass_e0m0m1_cat_1ex_3mx_0jx_0bx,
+    mass_e0m0m1m2_cat_1ex_3mx_0jx_0bx, mass_e0m1_cat_1ex_3mx_0jx_0bx,
+    mass_e1m0_cat_3ex_1mx_0jx_0bx, mass_m0m1_cat_0ex_4mx_0jx_0bx,
+    mass_m0m1_cat_1ex_3mx_0jx_0bx, mass_m0m1m2_cat_0ex_4mx_0jx_0bx,
+    mass_m0m1m2_cat_1ex_3mx_0jx_0bx, mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx
+
+PER-SAMPLE FILES (folder per_sample/)
+  * One file per sample, 77 files, named
+    CMS_Run2016GH_MC-<dataset short>-rec<record>_16p393invfb_build2026-11-29_mc.root,
+    each with a short README (sample, record, dataset, sigma_eff and its
+    source and status, Sigma_w, normalisation, files used and published).
+    Each holds only the histograms its sample fills (21,512 histograms in all).
+  * They come from the same build as the summed file and add up to it: for
+    every one of the 331 histograms, the sum of the per-sample histograms
+    equals the summed histogram to 6.4e-16 (relative; floating-point
+    rounding), bin errors (Sumw2) to 5.8e-16.
+  * Start masses: every per-sample histogram is cut at the SAME peak-removal
+    and split masses as the summed histogram of the same name (found once on
+    the weighted sum of all 77 samples and applied to each sample), so the
+    per-sample files are slices of the summed file. A sample can be empty in
+    the lowest bins, so its own first filled bin can lie later; compare with
+    data only from the common start in the CSV (rule above).
+
+SAMPLES (77; registry studies/cms_mc_weights_v3/cms_mc_normalisation_v6.json)
+  record  dataset (short)                                   process group             sigma_eff [pb]  order / construction / source  |  status
+  35631   DYJetsToLL_M-10to50_amcatnloFXFX                  delivered 13 (25 Oct)            18610  secondary-table: table value, 18610.0 pb  [RazorAnalyzer public cross-section table (SECONDARY source)]  |  decided by Matan 15 Oct (25 Oct delivery)
+  35669   DYJetsToLL_M-50_amcatnloFXFX                      delivered 13 (25 Oct)           5765.4  secondary-table: 3 x 1921.8 pb  [RazorAnalyzer public cross-section table (SECONDARY source)]  |  decided by Matan 15 Oct (25 Oct delivery)
+  37432   GluGluHToMuMu_M125-powheg-pythia8                 Higgs (new)                   0.010571  YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  37446   GluGluHToTauTau_M125-powheg-pythia8               Higgs (new)                    3.04694  YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  37474   GluGluHToWWTo2L2Nu_M-125-powheg-pythia8           Higgs (new)                    1.11145  YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.2137 x 0.10706  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, W boson]  |  VERIFIED BY MATAN
+  37604   GluGluHToZG_ZToLL_M-125-powheg-pythia8            Higgs (new)                 0.00752104  YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.001533 x 0.10099  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]  |  VERIFIED BY MATAN
+  37616   GluGluHToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythi  Higgs (new)                  0.0342475  YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.02619 x 0.0269176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]  |  VERIFIED BY MATAN
+  37728   GluGluHToZZTo4L_M125                              delivered 13 (25 Oct)         0.013335  N3LO QCD + NLO EW: 48.58 pb x 2.745e-4  [LHC Higgs WG twiki CERNYellowReportPageAt13TeV; LHC Higgs WG twiki CERNYellowReportPageBR]  |  decided by Matan 15 Oct (25 Oct delivery)
+  40062   GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8      Higgs (new)                9.27518e-05  LO (JHUGen gg->ZH) normalised to YR4 x BR x McM filter efficiency: 0.1227 x 0.02619 x (2 x 0.10099 - 0.10099^2) x 0.1505  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; arithmetic on the v5 factor BR(Z -> ll), l = e, mu, tau; McM request HIG-RunIISummer20UL16wmLHEGEN-00294]  |  VERIFIED BY MATAN 2026-11-28 CHANGED
+  40095   GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8         Higgs (new)                 0.00264806  YR4 production x YR4 BR (x PDG W/Z BR): 0.1227 x 0.2137 x 0.10099  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]  |  VERIFIED BY MATAN
+  41873   HWminusJ_HToWW_M-125-powheg-jhugen727-pythia8     Higgs (new)                   0.113859  YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.2137  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  41877   HWplusJ_HToWW_M-125-powheg-jhugen727-pythia8      Higgs (new)                   0.179508  YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.2137  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  41914   HZJ_HToWW_M-125-powheg-jhugen727-pythia8          Higgs (new)                   0.162668  YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.2137  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  64635   ST_s-channel_4f_leptonDecays-amcatnlo-pythia8     single top t/s                  3.3767  NLO (Hathor) x BR: 10.32 x 0.3272  [LHC Top WG SingleTopRefXsec (Hathor NLO); PDG live, W boson]  |  VERIFIED BY MATAN
+  64659   ST_t-channel_antitop_4f_InclusiveDecays-powheg-m  single top t/s                   80.95  NLO (Hathor): 80.95 (Hathor NLO, t-channel antitop)  [LHC Top WG SingleTopRefXsec (Hathor NLO)]  |  VERIFIED BY MATAN
+  64759   ST_t-channel_top_4f_InclusiveDecays-powheg-madsp  single top t/s                  136.02  NLO (Hathor): 136.02 (Hathor NLO, t-channel top)  [LHC Top WG SingleTopRefXsec (Hathor NLO)]  |  VERIFIED BY MATAN
+  64839   ST_tW_antitop_5f_NoFullyHadronicDecays            delivered 13 (25 Oct)            19.56  approx. NNLO: 71.7 pb / 2 x (1 - 0.6741^2) (antitop half)  [LHC Top WG twiki SingleTopRefXsec]  |  decided by Matan 15 Oct (25 Oct delivery)
+  64873   ST_tWll_5f-madgraph-pythia8                       VVV, tt̄X, 4t, rare top        0.01105  generator LO: 0.01105 (generator LO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 64872 (generator cross section)]  |  VERIFIED BY MATAN; generator LO only
+  64895   ST_tW_top_5f_NoFullyHadronicDecays                delivered 13 (25 Oct)            19.56  approx. NNLO: 71.7 pb / 2 x (1 - 0.6741^2)  [LHC Top WG twiki SingleTopRefXsec]  |  decided by Matan 15 Oct (25 Oct delivery)
+  67645   ttHTobb_M125-powheg-pythia8                       VVV, tt̄X, 4t, rare top        0.29534  NLO QCD + NLO EW (YR4) x BR: 0.5071 x 0.5824  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  67691   ttHToNonbb_M125-powheg-pythia8                    VVV, tt̄X, 4t, rare top        0.21176  NLO QCD + NLO EW (YR4) x BR: 0.5071 x (1 - 0.5824)  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  67801   TTTo2L2Nu                                         delivered 13 (25 Oct)            89.28  NNLO+NNLL: 833.9 pb x 0.10706, where 0.10706 = (0.1071 + 0.1063 + 0.1138)^2  [LHC Top WG twiki TtbarNNLO; PDG W branching ratios]  |  decided by Matan 15 Oct (25 Oct delivery)
+  67841   TTToHadronic-powheg-pythia8                       tt̄ hadronic                    378.93  NNLO+NNLL x BR: 833.9 x 0.6741^2  [LHC Top WG TtbarNNLO; PDG live, W boson]  |  VERIFIED BY MATAN
+  67993   TTToSemiLeptonic                                  delivered 13 (25 Oct)           367.86  NNLO+NNLL: 833.9 pb x 0.44113, where 0.44113 = 2 x 0.3272 x 0.6741  [LHC Top WG twiki TtbarNNLO; PDG W branching ratios]  |  decided by Matan 15 Oct (25 Oct delivery)
+  68045   TTTT-amcatnlo-pythia8                             VVV, tt̄X, 4t, rare top        0.01197  complete NLO QCD+EW: 11.97 fb (complete NLO QCD+EW)  [arXiv:1711.02116]  |  VERIFIED BY MATAN
+  68073   TTWJetsToLNu                                      delivered 13 (25 Oct)           0.2151  NLO: generator value  [CERN Open Data record 68072 (generator cross section)]  |  decided by Matan 15 Oct (25 Oct delivery)
+  68083   TTWJetsToQQ-amcatnloFXFX-madspin-pythia8          VVV, tt̄X, 4t, rare top         0.4375  NLO (generator): 0.4375 (generator NLO)  [CERN Open Data MiniAOD record 68082 (generator cross section)]  |  VERIFIED BY MATAN
+  68185   TTZToLL_M-1to10-amcatnlo-pythia8                  VVV, tt̄X, 4t, rare top         0.0537  generator NLO: 0.0537 (generator NLO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 68184 (generator cross section)]  |  VERIFIED BY MATAN
+  68187   TTZToLLNuNu_M-10                                  delivered 13 (25 Oct)           0.2439  NLO: generator value  [CERN Open Data record 68186 (generator cross section)]  |  decided by Matan 15 Oct (25 Oct delivery)
+  68206   TTZToQQ-amcatnlo-pythia8                          VVV, tt̄X, 4t, rare top         0.5113  generator NLO: 0.5113 (generator NLO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 68204 (generator cross section)]  |  VERIFIED BY MATAN
+  68325   tZq_ll_4f_ckm_NLO-amcatnlo-pythia8                VVV, tt̄X, 4t, rare top        0.07561  generator NLO: 0.07561 (generator NLO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 68324 (generator cross section)]  |  VERIFIED BY MATAN
+  68571   VBFHToMuMu_M125_withDipoleRecoil-powheg-pythia8   Higgs (new)                0.000822963  YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  68591   VBFHToTauTau_M125-powheg-pythia8                  Higgs (new)                   0.237207  YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  68601   VBFHToWWTo2L2Nu_M125_powheg2_JHUGenV714_pythia8   Higgs (new)                  0.0865272  YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.2137 x 0.10706  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, W boson]  |  VERIFIED BY MATAN
+  68731   VBFHToZG_ZToLL_M-125-powheg-pythia8               Higgs (new)                 0.00058552  YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.001533 x 0.10099  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]  |  VERIFIED BY MATAN
+  68741   VBF_HToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythia8  Higgs (new)                  0.0026662  YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.02619 x 0.0269176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]  |  VERIFIED BY MATAN
+  68847   VBF_HToZZTo4L_M125                                delivered 13 (25 Oct)        0.0010382  NNLO QCD + NLO EW (LHC Higgs WG YR4, mH = 125.00 GeV): 3.782 pb x 2.745e-4  [LHC Higgs WG twiki CERNYellowReportPageAt13TeV; LHC Higgs WG twiki CERNYellowReportPageBR]  |  decided by Matan 15 Oct (25 Oct delivery)
+  69715   WJetsToLNu_0J-amcatnloFXFX-pythia8                W+jets                         49999.6  NLO generator x NNLO/NLO k-factor: 53300 x 61526.7 / (53300 + 8958 + 3330)  [CERN Open Data MiniAOD record 69714 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source)]  |  portal value VERIFIED BY MATAN on the live portal, 14 Nov 2026; 61526.7 VERIFIED BY MATAN (RazorAnalyzer stays SECONDARY)
+  69717   WJetsToLNu_1J-amcatnloFXFX-pythia8                W+jets                          8403.3  NLO generator x NNLO/NLO k-factor: 8958 x 61526.7 / (53300 + 8958 + 3330)  [CERN Open Data MiniAOD record 69716 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source)]  |  portal value VERIFIED BY MATAN on the live portal, 14 Nov 2026; 61526.7 VERIFIED BY MATAN (RazorAnalyzer stays SECONDARY)
+  69719   WJetsToLNu_2J-amcatnloFXFX-pythia8                W+jets                          3123.8  NLO generator x NNLO/NLO k-factor: 3330 x 61526.7 / (53300 + 8958 + 3330)  [CERN Open Data MiniAOD record 69718 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source)]  |  portal value VERIFIED BY MATAN on the live portal, 14 Nov 2026; 61526.7 VERIFIED BY MATAN (RazorAnalyzer stays SECONDARY)
+  70301   WminusH_HToZG_WToAll_M-125-powheg-pythia8         Higgs (new)                0.000816782  YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.001533  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  70383   WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV  Higgs (new)                0.000146254  YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.0002745  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  70451   WminusHToMuMu_M125-powheg-pythia8                 Higgs (new)                0.000115937  YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  70453   WminusHToTauTau_M125-powheg-pythia8               Higgs (new)                  0.0334172  YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  71145   WplusH_HToZG_WToAll_M-125-powheg-pythia8          Higgs (new)                 0.00128772  YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.001533  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  71227   WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7  Higgs (new)                 0.00023058  YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.0002745  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  71295   WplusHToMuMu_M125-powheg-pythia8                  Higgs (new)                0.000182784  YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  71297   WplusHToTauTau_M125-powheg-pythia8                Higgs (new)                  0.0526848  YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  71636   WpWpJJ_EWKnotop-madgraph-pythia8                  EW VV+2j (new 29 Nov)          0.02694  LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.02694 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 71635 (generator cross section)]  |  VERIFIED BY MATAN 2026-11-28 NEW
+  71640   WpWpJJ_QCDnotop-madgraph-pythia8                  EW VV+2j (new 29 Nov)          0.02037  LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.02037 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 71639 (generator cross section)]  |  VERIFIED BY MATAN 2026-11-28 NEW
+  72648   WWJJToLNuLNu_EWK_noTop-madgraph-pythia8           EW VV+2j (new 29 Nov)          0.09219  LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.09219 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 72647 (generator cross section)]  |  VERIFIED BY MATAN 2026-11-28 NEW
+  72658   WWTo1L1Nu2Q_4f-amcatnloFXFX-pythia8               dibosons (new)                  52.362  NNLO x BR: 118.7 x 2 x 0.3272 x 0.6741  [arXiv:1408.5243; PDG live, W boson]  |  VERIFIED BY MATAN
+  72676   WWTo2L2Nu                                         delivered 13 (25 Oct)           12.708  NNLO: 118.7 pb x 0.10706  [arXiv:1408.5243]  |  decided by Matan 15 Oct (25 Oct delivery)
+  72701   WWW_4F-amcatnlo-pythia8                           VVV, tt̄X, 4t, rare top         0.2158  NLO (generator): 0.2158 (generator NLO)  [CERN Open Data MiniAOD record 72699 (generator cross section)]  |  VERIFIED BY MATAN
+  72711   WWZ_4F-amcatnlo-pythia8                           VVV, tt̄X, 4t, rare top         0.1707  NLO (generator): 0.1707 (generator NLO)  [CERN Open Data MiniAOD record 72709 (generator cross section)]  |  VERIFIED BY MATAN
+  72720   WZ2JetsTo3LNu_MJJ-100toInf_TuneCP5_EWKnotop_13Te  EW VV+2j (new 29 Nov)           0.0137  LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.0137 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 72719 (generator cross section)]  |  VERIFIED BY MATAN 2026-11-28 NEW
+  72738   WZTo1L1Nu2Q_4f-amcatnloFXFX-pythia8               dibosons (new)                  10.161  NLO generator x NNLO/NLO k-factor: 9.159 x (51.11 / 46.068)  [CERN Open Data MiniAOD record 72737 (generator cross section); arXiv:1604.08576]  |  VERIFIED BY MATAN
+  72740   WZTo1L3Nu_4f-amcatnloFXFX-pythia8                 dibosons (new)                  3.7888  NLO generator x NNLO/NLO k-factor: 3.415 x (51.11 / 46.068)  [CERN Open Data MiniAOD record 72739 (generator cross section); arXiv:1604.08576]  |  VERIFIED BY MATAN
+  72742   WZTo2Q2L_mllmin4p0-amcatnloFXFX-pythia8           dibosons (new)                  7.1326  NLO generator x NNLO/NLO k-factor: 6.429 x (51.11 / 46.068)  [CERN Open Data MiniAOD record 72741 (generator cross section); arXiv:1604.08576]  |  VERIFIED BY MATAN
+  72752   WZTo3LNu_amcatnloFXFX                             delivered 13 (25 Oct)            5.789  NLO generator x NNLO/NLO k-factor: generator 5.218 pb x (51.11 / 46.068)  [CERN Open Data record 72751 (generator cross section); arXiv:1604.08576]  |  decided by Matan 15 Oct (25 Oct delivery)
+  72761   WZZ-amcatnlo-pythia8                              VVV, tt̄X, 4t, rare top        0.05709  NLO (generator): 0.05709 (generator NLO)  [CERN Open Data MiniAOD record 72759 (generator cross section)]  |  VERIFIED BY MATAN
+  74292   ZH_HToZG_ZToAll_M-125-powheg-pythia8              Higgs (new)                 0.00116692  YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.001533  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  74314   ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV  Higgs (new)                0.000576938  YR4 production (NNLO QCD + NLO EW) x YR4 BR x generator filter efficiency: 0.7612 x 0.02619 x (2 x 0.10099 - 0.10099^2) x 0.1509  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; arithmetic on the v5 factor BR(Z -> ll), l = e, mu, tau; McM request HIG-RunIISummer20UL16wmLHEGEN-00239]  |  VERIFIED BY MATAN 2026-11-28 NEW
+  74682   ZHToMuMu_M125_CP5-powheg-pythia8                  Higgs (new)                0.000165637  YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  74684   ZHToTauTau_M125_CP5-powheg-pythia8_ext1           Higgs (new)                  0.0477425  YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]  |  VERIFIED BY MATAN
+  74894   ZJetsToNuNu_HT-100To200-madgraphMLM-pythia8       Z → νν                          284.53  LO generator x NNLO/LO k-factor (from DY): 266.3 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74893 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  74896   ZJetsToNuNu_HT-1200To2500-madgraphMLM-pythia8     Z → νν                         0.26658  LO generator x NNLO/LO k-factor (from DY): 0.2495 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74895 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  74898   ZJetsToNuNu_HT-200To400-madgraphMLM-pythia8       Z → νν                          78.019  LO generator x NNLO/LO k-factor (from DY): 73.02 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74897 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  74900   ZJetsToNuNu_HT-2500ToInf-madgraphMLM-pythia8      Z → νν                       0.0059985  LO generator x NNLO/LO k-factor (from DY): 0.005614 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74899 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  74902   ZJetsToNuNu_HT-400To600-madgraphMLM-pythia8       Z → νν                          10.593  LO generator x NNLO/LO k-factor (from DY): 9.914 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74901 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  74904   ZJetsToNuNu_HT-600To800-madgraphMLM-pythia8       Z → νν                          2.5739  LO generator x NNLO/LO k-factor (from DY): 2.409 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74903 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  74906   ZJetsToNuNu_HT-800To1200-madgraphMLM-pythia8      Z → νν                          1.1507  LO generator x NNLO/LO k-factor (from DY): 1.077 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74905 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]  |  VERIFIED BY MATAN
+  75561   ZZJJTo4L_EWKnotop-madgraph-pythia8                EW VV+2j (new 29 Nov)        0.0009928  LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.0009928 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 75560 (generator cross section)]  |  VERIFIED BY MATAN 2026-11-28 NEW
+  75567   ZZTo2L2Nu_powheg_pythia8                          dibosons (new)                  1.1349  NLO generator x NNLO/NLO k-factor: 0.9738 x (16.91 / 14.51)  [CERN Open Data MiniAOD record 75566 (generator cross section); arXiv:1405.2219]  |  VERIFIED BY MATAN
+  75573   ZZTo2Q2L_mllmin4p0-amcatnloFXFX-pythia8           dibosons (new)                  4.3108  NLO generator x NNLO/NLO k-factor: 3.699 x (16.91 / 14.51)  [CERN Open Data MiniAOD record 75572 (generator cross section); arXiv:1405.2219]  |  VERIFIED BY MATAN
+  75589   ZZTo4L                                            delivered 13 (25 Oct)            1.544  NLO generator x NNLO/NLO k-factor: generator 1.325 pb x (16.91 / 14.51)  [CERN Open Data record 75588 (generator cross section); arXiv:1405.2219]  |  decided by Matan 15 Oct (25 Oct delivery)
+  75600   ZZZ-amcatnlo-pythia8                              VVV, tt̄X, 4t, rare top        0.01476  NLO (generator): 0.01476 (generator NLO)  [CERN Open Data MiniAOD record 75598 (generator cross section)]  |  VERIFIED BY MATAN
+
+DOCUMENTED DIFFERENCES FROM THE ATLAS BACKGROUND LIST (decided by Matan)
+  (the full text of studies/nominal6_additions_20261127/DOCUMENTED_EXCEPTIONS.md)
+  This text is meant for the README of the CMS MC delivery. It explains, for
+  a reader who has not followed our work, every place where the CMS Monte
+  Carlo (CMS Open Data, 2016 post-VFP, UL16 NanoAODv9) deliberately differs
+  from the ATLAS nominal background list ("Nominal-6", 246 ATLAS DSIDs,
+  ATLAS Open Data release 2024r-pp). All decisions are Matan's. Sources:
+    - studies/cms_mc_weights_v3/sources/v8_decisions_2026-11-27.json (27 Nov
+      2026, items N/C) and v9_decisions_2026-11-28.json (28 Nov 2026: N3 not
+      added, WZjj replacement, normalisations);
+    - v5_decisions_2026-11-03.json, v6_decisions_2026-11-07.json and
+      v7_decisions_2026-11-14.json (earlier items);
+    - the comparison itself,
+      studies/nominal6_correspondence_20261124/REPORT.md.
+
+  ATLAS numbers are DSIDs, and CMS numbers are CERN Open Data NanoAOD record
+  ids. "Prompt lepton" means an electron or muon from a W/Z/H/τ decay. The
+  analysis uses lepton-triggered data only, so a process without a prompt
+  lepton can enter only through a jet faking a lepton.
+
+  The items that *are* added (N1 electroweak VV+2 jets, N2 QCD same-sign WW,
+  N4 qq→ZH H→ZZ 4-lepton filtered) are not exceptions and are not listed
+  here, except for the caveats on them in the last section. The Higgs Dalitz
+  item N3, first chosen for addition, is documented below (decision of 28
+  Nov 2026).
+
+  ATLAS PROCESSES THAT ARE DOCUMENTED, NOT ADDED (DECISIONS OF 27 NOV 2026; N3 OF 28 NOV 2026)
+
+  N3 – Higgs Dalitz H→γ*γ→ℓℓγ (ATLAS 345961, 345834, 345963–345965) – not
+  added (decision of 28 Nov 2026). CMS samples exist for every mode and for
+  ee and μμ separately (ggF 37276/37420, VBF 68459/68559, W±H 69681/69699,
+  ZH 74652/74670), but they contain the full H→ℓℓγ decay including the Z
+  pole. The decay is done by MadSpin with the H–Z–γ coupling on (kHza = 1).
+  About half of the μμ events and a third of the ee events have m_ℓℓ > 50
+  GeV, which is exactly the region of our H→Zγ samples (37604, 68731, 70301,
+  71145, 74292). Avoiding this double count would need a new generator-level
+  m_ℓℓ veto in the production code, and an ee normalisation for the low-mass
+  part that is not published. The gain would be about 100 events before any
+  selection, over all modes. ATLAS avoids the problem by separating the two
+  by amplitude: its Dalitz samples are a Pythia γ* conversion with no Z
+  interference.
+
+  N5 – VBF H→ZZ→ℓℓbb (ATLAS 450576). CMS has no exclusive VBF H→ZZ→ℓℓbb
+  sample. The only candidate, VBF H→ZZ→2ℓ2X (68833), also contains the
+  decays H→ZZ→2ℓ2ν and H→ZZ→4ℓ, which are already in our set as 68741 and
+  68847. Adding it would double count those, so ℓℓbb in VBF is missing from
+  the CMS MC. It is a very small contribution: ATLAS gives 2.0 × 10⁻³ pb.
+
+  N6 – gg→ZH with H→ττ or H→μμ (ATLAS 600686, 345098). No such CMS sample
+  was found. The CMS ZH→ττ (74684) and ZH→μμ (74682) samples are quark-
+  initiated (qq→ZH) only, so the gluon-initiated part is missing. ATLAS
+  gives 7.7 × 10⁻³ pb.
+
+  N7 – Standard-Model three-top production (ATLAS 304014). CMS samples
+  exist: tttJ 67771 and tttW 68067. They are not added because the process
+  is negligible: about 18 events before any selection in 16.4 fb⁻¹, against
+  an estimated ~320 cluster files to process.
+
+  N8 – VH with H→invisible and a leptonic W/Z, and gg→ZH with H→ZZ→4ν (ATLAS
+  346605, 346606, 346607, 345596). CMS has these only with a hadronically
+  decaying W/Z (e.g. 71359, 70515), which gives no prompt lepton. A CMS
+  sample with a leptonic W/Z was not found, so the process is missing.
+
+  N9 – the Z→νν and Z→qq part of tZq (ATLAS 410560). ATLAS 410560 includes
+  every Z decay with a leptonic top, plus Z→ℓℓ with a hadronic top. Our CMS
+  tZq sample (68325, tZq_ll) has Z→ℓℓ only. No CMS sample with Z→νν/qq was
+  found. The difference is the part of tZq in which the only prompt lepton
+  comes from the top.
+
+  N10 – inclusive-decay VBF and VH Higgs samples (ATLAS 346317, 346310,
+  346311, 346312). ATLAS lists these "all decays" samples *on top of* its
+  exclusive-decay Higgs samples, which is a double count inside the ATLAS
+  list. The only near CMS equivalent, VH→non-bb (69389), would double count
+  every VH sample we have (VH→ττ, μμ, WW, ZZ, Zγ), so it is not added.
+  Whether ATLAS intends this double count is an open question to the ATLAS
+  side.
+
+  N11 – V+γ (ATLAS 700398–700404, Sherpa 2.2.11, pT(γ) > 7 GeV). CMS samples
+  exist (69575, 73904, 73900) but are not added. They overlap the photon
+  radiation already present in our W+jets (69715/17/19) and Drell–Yan
+  (35631, 35669) samples. Neither pipeline has a sample-level (generator-
+  level) photon overlap removal that would make the two additive. On the
+  ATLAS side, V+γ is used next to V+jets in the same way, so ATLAS double
+  counts this region.
+
+  N12 – V+γγ, electroweak ℓνγjj and ℓℓγjj, and γγγ (ATLAS 700195–700201,
+  700709, 700710, 700007). Some of these have no CMS sample (V+γγ, γγγ). For
+  the rest (42145, 42137), the CMS portal cross sections look wrong by
+  orders of magnitude (66,680 pb and 145 pb, against ATLAS 1.8 pb and 0.3
+  pb). The same photon overlap as for N11 also applies.
+
+  N13 – hadronic W/Z at high pT and hadronic V+γ (ATLAS 700843, 700849,
+  700855, 700352, 700353, 700507). These have no prompt lepton. They enter
+  lepton-triggered events only through a fake lepton, a region dominated by
+  QCD multijet, which is absent on both sides (see below). The CMS samples
+  (WJetsToQQ 69751/53/55/57, ZJetsToQQ 74912/14/16/18, WGToJJ 69559) would
+  cost about 3,710 cluster files.
+
+  N14 – WZ→qqνν, ZZ→qqνν / bbνν, ZZ→4ν (ATLAS 700491, 700495, 700496,
+  700605). These have no prompt lepton. CMS has only ZZ→2ν2q (75571);
+  WZ→qqνν and ZZ→4ν were not found.
+
+  N15 – the fully hadronic part of tW (ATLAS 601352, 601355: tW with
+  inclusive decays). Our CMS tW samples (64895 top, 64839 antitop) are
+  "NoFullyHadronicDecays" and normalised as such. The difference between
+  them and the ATLAS inclusive samples is the fully hadronic decay, which
+  has no prompt lepton. The CMS inclusive tW samples (64881, 64825) would
+  double count our samples, so they are not added.
+
+  CMS SAMPLES KEPT ALTHOUGH ATLAS HAS NO EXACT COUNTERPART (DECISION OF 27 NOV 2026)
+
+  C1 – t-channel single top with hadronic top decays. Our CMS t-channel
+  samples (64759 top, 64659 antitop; 4-flavour POWHEG+MadSpin) contain every
+  top decay. The ATLAS ones (410658, 410659) contain the leptonic top decay
+  only. The CMS set therefore also contains hadronic-top t-channel events,
+  which reach lepton final states only through fake leptons. The
+  normalisation follows ATLAS's source: 136.02 / 80.95 pb (Hathor NLO,
+  decision D5).
+
+  C2 – tribosons with hadronic decays. Our CMS tribosons (72701 WWW, 72711
+  WWZ, 72761 WZZ, 75600 ZZZ) contain every W/Z decay. The ATLAS ones
+  (364242–364249, 364336–364339, Sherpa) are lepton-filtered. The CMS set
+  therefore also contains triboson events with fewer prompt leptons.
+
+  C3 – ggF and VBF H→ZZ→2ℓ2ν (CMS 37616, 68741). ATLAS has no exclusive
+  sample for this decay in its nominal list. The CMS samples are kept.
+
+  C4 – VH with H→WW and all W/Z decays (CMS 41873, 41877, 41914, 40095).
+  ATLAS splits this process into other slices (341456, 341458, 341460,
+  345325, 345433, 345445, 346524). The CMS samples cover the same physics
+  with inclusive decays (40095, gg→ZH, has Z→ℓℓ only) and are kept.
+
+  EARLIER EXCEPTIONS (DECIDED 31 OCT – 14 NOV 2026, ALREADY IN THE DELIVERED README)
+
+  E1 – diboson normalisation. CMS normalises its dibosons to NNLO: WZ and ZZ
+  as generator × NNLO/NLO k-factor (arXiv:1604.08576, arXiv:1405.2219), and
+  WW as 118.7 pb × BR (arXiv:1408.5243). These totals include the loop-
+  induced gg→VV. ATLAS uses its Sherpa generator values with kFactor 1 and
+  has no separate gg→VV samples. CMS / ATLAS for the same process is
+  0.92–1.24:
+    - WZ→ℓνqq 0.92;
+    - WZ→ℓννν 1.22;
+    - WW→ℓνqq 1.09;
+    - WZ→3ℓν 1.24;
+    - ZZ→4ℓ 1.19;
+    - WW→2ℓ2ν 1.05.
+
+  E2 – electroweak V+2 jets not included (CMS 35999, 35987, 35993; ATLAS
+  700358–700364). The CMS EW Z+2j and W+2j samples were dropped because they
+  double count with the diboson samples.
+
+  E3 – tt̄Z without the ATLAS k-factor. ATLAS applies kFactor 1.11
+  (tt̄Z→νν/qq, 410156/410157) and 1.12 (tt̄+ℓℓ, 410218–410220). CMS keeps
+  the generator NLO values (k = 1) for 68185, 68187 and 68206. The
+  difference is about 11 %, on a background below 0.1 % of the total.
+
+  tWℓℓ at LO only (CMS 64873). It is normalised to the generator LO value,
+  0.01105 pb. This is the only value available: there is no NLO sample or
+  published total for this phase space.
+
+  gg→ZH, H→ZZ→4ℓ (CMS 40062): normalisation corrected on 28 Nov 2026
+  (registry v6). The 14 Nov delivery used an ESTIMATE: 0.1227 pb (YR4) ×
+  BR(H→ZZ) 0.02619 × BR(Z→ℓℓ) 0.10099 × ε, with ε = 1 − (1 − 0.10099)² =
+  0.19178, which gives 6.22e-5 pb. From registry v6 it is 0.1227 × 0.02619 ×
+  (2B − B²) × 0.1505 = 9.28e-5 pb (×1.49). Here 0.1505 is the McM 4-lepton
+  filter efficiency, read the same way as for 74314 (VERIFIED BY MATAN
+  2026-11-28).
+
+  Photons not included. No γ+jets, V+γ or tt̄γ samples are in the CMS set,
+  and the CMS selection does not use photons. On the ATLAS side,
+  reconstructed photons are used in the object overlap removal (a jet within
+  ΔR < 0.4 of a photon is removed); the CMS selection has no such step. This
+  pipeline difference is open (item P1).
+
+  QCD multijet absent on both sides. Not in the CMS MC (decision of 14 Nov
+  2026). ATLAS lists Pythia8 dijet slices JZ0–JZ12 (364700–364712) and
+  expects them to contribute essentially nothing after its lepton selection.
+  A one-file CMS probe (ESTIMATE) found QCD negligible in two-lepton final
+  states. In single-lepton + jets final states, however, it was at the scale
+  of the data excess over the MC.
+
+  D11 – Z→νν+jets only for HT > 100 GeV (CMS 74894–74906). The HT-binned LO
+  ZJetsToNuNu samples start at HT = 100 GeV, so Z→νν with HT < 100 GeV is
+  not covered.
+
+  D13 – Higgs decays and modes not included. The following are not included:
+    - tH (tHq, tHW; ATLAS 346188, 346414, 346486, 346511). The CMS samples
+      65649/65721 are generated at a non-SM coupling point and would need
+      per-event reweighting (UNVERIFIED).
+    - Higgs decays to eτ/μτ as named in ATLAS (345124, 345125, 346194,
+      346195, 345213–345216, 345218, 345219). Whether these are lepton-
+      flavour-violating or a ττ subset is unknown from the metadata.
+    - H→ee (ATLAS 345876–345878; CMS 69343): BR ≈ 5 × 10⁻⁹.
+    - Higgs decays without a prompt lepton: H→bb/cc with Z→νν, H→invisible
+      with a hadronic V, and H→γγ (photons).
+
+  CAVEATS ON THE ADDED ITEMS (ALL VALUES VERIFIED BY MATAN 2026-11-28; PRODUCED AND BUILT 28–29 NOV 2026)
+
+  N1 – electroweak VV+2 jets: 75561 (ZZjj→4ℓ), 72648 (W⁺W⁻jj→ℓνℓν), 71636
+  (W±W±jj, both charges), 72720 (WZjj→ℓνℓℓ). All four are normalised to the
+  CMS generator (portal) value at LO. The CMS samples are generated with
+  m_jj > 100 GeV and on-shell W/Z decays (|η_ℓ| < 3 except 72648). The ATLAS
+  Sherpa samples (700587–700590) have no m_jj cut and are off-shell,
+  including low-mass γ*→ℓℓ. So CMS / ATLAS is ≈ 0.07–0.63 per channel:
+    - ZZjj 0.07;
+    - WZjj 0.24;
+    - W⁺W⁻jj 0.46;
+    - W±W±jj 0.55.
+
+  The difference is phase space, not normalisation.
+
+  There is no separate EW–QCD interference sample (ATLAS's 700591–700594 are
+  about 6 % of its EW VV+2j total). Triboson-like diagrams (V→jj) are inside
+  the EW samples on both sides, which is a partial overlap with the triboson
+  samples; the m_jj > 100 GeV cut removes most of that region on the CMS
+  side.
+
+  The Higgs boson is part of the electroweak model on both sides. In file 0
+  of 72648, 1.3 % of the events contain a Higgs boson (s-channel H→WW), a
+  tiny overlap with our VBF H→WW sample, accepted.
+
+  WZjj: 72720 replaces 69771. The first CMS WZjj sample, 69771
+  (WLLJJ_WToLNu_EWK), was generated without a top-quark exclusion: 62 % of
+  its file-0 events contain a top quark, which would double count our tZq
+  sample 68325. It is not used. Its replacement, 72720
+  (WZ2JetsTo3LNu_MJJ-100toInf_EWKnotop), is top-excluded: $ t t~ in its
+  gridpack process card, and 0 of 5,586 file-0 events contain a top quark.
+  It has W→ℓν, Z→ℓℓ (ℓ = e, μ, τ) and the same generator cuts as the other
+  EW samples.
+
+  The inclusive-polarisation sample 72728 was also checked. It has no top
+  exclusion in its card, and 1.6 % of its events contain a top quark.
+
+  N2 – QCD W±W±jj (71640). Normalised to the portal value, 0.02037 pb. This
+  is 8 % below ATLAS 700603 (0.02221 pb).
+
+  N4 – qq→ZH, H→ZZ, 4-lepton filtered (74314). This sample is broader than
+  ATLAS 346645, which holds H→4ℓ only. Its 4-lepton filter also keeps events
+  where the associated Z decays to leptons and H→ZZ→ℓℓX: 63 % of the file-0
+  events. It is normalised as σ(qq→ZH) × BR(H→ZZ) × (2B − B²) × 0.1509, with
+  B = BR(Z→ℓℓ). Here 0.1509 is the McM filter efficiency, read as the
+  4-lepton filter efficiency (an INTERPRETATION supported by the file-0
+  decay mix). None of our other ZH samples has H→ZZ, so there is no overlap
+  with them. 40062 (gg→ZH, same decay card) uses the same construction from
+  28 Nov.
+
+LO-ONLY AND SECONDARY SOURCES
+  * 64873 (ST_tWll): generator LO value 0.01105 pb, the only value
+    available (no NLO sample or published total for this phase space).
+  * The 6 new samples: CMS generator (portal) values at LO for the five
+    VV+2 jets samples; 74314 from YR4 x BR x the McM filter efficiency.
+  * Secondary source RazorAnalyzer data/xSections.dat (a CMS analysis group's
+    public table, not a primary theory source): DY M-10to50 18,610 pb and
+    M-50 3 x 1921.8 pb; the W+jets NNLO total 61,526.7 pb used for the W+jets
+    k-factor; the Z -> nunu NNLO/LO k-factor 5765.4 / 5396 (from DY).
+  * W+jets (69715, 69717, 69719): the portal generator values (MiniAOD 69714
+    5.330e+04 pb, 69716 8.958e+03 pb, 69718 3.330e+03 pb) are VERIFIED BY
+    MATAN on the live portal (14 Nov 2026); the NNLO total 61,526.7 pb is
+    VERIFIED BY MATAN; its source RazorAnalyzer stays a SECONDARY source.
+  * No value in this delivery is an ESTIMATE any more (40062 was the last).
+
+FILES LISTED BY CERN BUT NOT PUBLISHED (cannot be processed)
+  * 69717 W+jets 1 jet: 30 of 117 files published -> this piece's MC
+    luminosity is about 0.08 x the data luminosity (ESTIMATE).
+  * 72761 WZZ: 6 of 9 files published.
+  Normalisation is still correct (Sigma_w over the files used); the effect is
+  fewer MC events, i.e. larger single-event weights. 69717 is nevertheless the
+  largest single sample in the sum (40 % of the summed weighted yield,
+  from 30 of 117 files), and its few heavy events give isolated spikes,
+  e.g. in e-mu 0 jets at high mass (data/MC there 1.29 overall).
+  The 6 new samples: every listed file is published and was processed.
+
+SINGLE-EVENT DOMINANCE (decision D3)
+  Bins where ONE MC event can carry more than 50 % of the bin's MC content
+  (upper bound on the single-event weight, per sample and bin):
+  19,198 bins in 331 of 331 histograms [14 Nov: 14,431 in 331 of 331].
+  Samples causing most of them: 35669 (3,736), 69719 (2,898), 72752 (2,166), 67801 (2,076), 67993 (1,037), 72720 (763).
+  W+jets 1 jet (69717): 112 bins in 33 histograms;
+  WZZ (72761): 107 bins in 75 histograms.
+  The 6 new samples: 75561 253 bins in 115 histograms, 72648 755 bins in 136 histograms, 71636 399 bins in 119 histograms, 71640 89 bins in 55 histograms, 72720 763 bins in 180 histograms.
+  The increase over 14 Nov comes from the 5 new VV+2j samples (2,259 bins: few
+  generated events with large weights in the multi-lepton tails) and from the
+  longer MC tails (see WHAT CHANGED: the split mass lies later in 234
+  histograms, so more sparse tail bins are kept). The worst 20 bins are all
+  35631 (as on 14 Nov); no new sample is among them.
+  The bound is an upper bound (it uses the sample's largest |genWeight|), so
+  the true count is lower. Most flagged bins are in the far tails, where the
+  MC content is small; 3,593 of them have a summed MC content <= 0
+  (negative generator weights). Such bins can show isolated spikes; treat
+  them with care.
+
+MISSING FROM THE MC (important when comparing data with MC)
+  * QCD multijet: NOT included (Matan, 14 Nov 2026; the question to Maryna is
+    open; it may follow as a separate component). Where it matters: the
+    single-lepton + jets final states, where data/MC is still 1.1-1.9
+    with this MC (e or mu + 1-3 jets, own or common range). A one-file probe
+    (ESTIMATE) puts QCD (jets faking a lepton) at the scale of that excess;
+    it is negligible in two-lepton final states.
+  * Photon processes (gamma + jets, V gamma, tt gamma).
+  * BSM signals (none is part of the SM background).
+  * The other items of DOCUMENTED DIFFERENCES above (e.g. Higgs Dalitz N3,
+    electroweak single V + 2 jets E2, tH and the further Higgs extras D13).
+  * 5-flavour t-channel single top: the 4-flavour samples are used (D4, as ATLAS).
+
+MC WEIGHTS
+  Each event: genWeight x L1PreFiringWeight_Nom x sigma_eff[pb] x 1000 x
+  16.393 / Sigma_w. sigma_eff already contains every factor (k_factor =
+  gen_filt_eff = 1.0 in the registry). Sigma_w = sum of genWeight over all
+  files of the sample that pass the per-file check |sum genWeight -
+  Runs.genEventSumw| / genEventSumw <= 1e-6 (a failing file is excluded).
+  Excluded by that check: 75589 (ZZTo4L): 1 file(s).
+  L = 16.393 fb^-1 (Run2016G 7.653 + Run2016H 8.740, golden JSON).
+  No pileup reweighting (as ATLAS; Pileup_nTrueInt is stored).
+  Histograms are TH1D with Sumw2 (bin errors = sqrt(sum w^2)). Negative bin
+  contents can occur (negative generator weights of the NLO samples).
+
+OBJECT SELECTION (identical for data and MC; unchanged since the 25 Oct delivery)
+  Muons:     pT > 25 GeV, |eta| < 2.4, CMS Loose ID (Muon_looseId),
+             isolation pfRelIso04_all < 0.15
+  Electrons: pT > 25 GeV, |eta| < 2.5, cut-based ID >= 2 (Loose or tighter,
+             Fall17 V2: 0 fail, 1 veto, 2 loose, 3 medium, 4 tight)
+  Jets:      pT > 30 GeV, |eta| < 2.5, tight jet ID, removed within dR < 0.4
+             of a selected lepton
+  b-jets:    DeepJet Jet_btagDeepFlavB > 0.2489 (UL2016 postVFP medium WP)
+  e-mu overlap removal: every selected electron within dR < 0.12 of a
+             selected muon is removed, before trigger matching and before the
+             final state is decided.
+
+TRIGGERS AND OFFLINE THRESHOLDS (trigger-object match dR < 0.1)
+  DoubleMuon     HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ OR ..._TkMu8_..._DZ;
+                 >= 2 matched muons, leading > 17 GeV
+  SingleMuon     HLT_IsoMu24 (matching); >= 1 matched muon > 24 GeV
+  DoubleEG       HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_DZ; 2 matched
+                 electrons, BOTH offline > 30 GeV
+  MuonEG         HLT_Mu23_TrkIsoVVL_Ele12_..._DZ OR HLT_Mu8_TrkIsoVVL_Ele23_..._DZ;
+                 >= 1 selected muon, electron leg 12 / 23 GeV by path
+  SingleElectron HLT_Ele27_WPTight_Gsf; matched electron, online >= 27,
+                 offline > 32 GeV
+  MC: no de-duplication; an MC event is kept if ANY of the five dataset
+  acceptances above holds (the same functions as the data; the data use the
+  priority DoubleMuon > SingleMuon > DoubleEG > MuonEG > SingleElectron).
+
+FINAL STATES AND POST-PROCESSING (as the 25 Oct and 14 Nov deliveries)
+  * Multiplicity rule of upstream #40 (5fbf1ef): at most 4 objects per final
+    state; light jets fill the free slots; masses use the kept leading jets.
+    (So there is no 3-lepton + 2-jet or 4-lepton + jets final state.)
+  * >= 100 raw MC events per final state, applied once over all samples.
+  * Same-flavour dilepton masses below 110 GeV are removed (Z-peak cut);
+    masses above 10,000 GeV are removed.
+  * Peak removal: entries below the rightmost highest peak are removed and the
+    outlier tail is split off at the first empty bin (upstream
+    post-processing). MC: on the WEIGHTED distribution of ALL samples combined
+    (--peak-on weighted --peak-scope combined), so the cut masses depend on the
+    set of samples (see START MASSES).
+  * Fixed binning: 0-10,000 GeV in 10 GeV bins (1000 bins), uncropped.
+  Names: ROI_mass_<combination>_cat_<n>ex_<n>mx_<n>jx_<n>bx_width_10.0
+
+OPEN ITEMS (for the analysis team)
+  * QCD multijet (see MISSING); photons / photon-jet overlap removal (P1).
+  Decided (Matan, 14 Nov 2026): the binning is delivered as is (same axis;
+  start masses differ in 165 of 313 histograms); compare data and MC
+  only from the common start (see "COMPARING ... (START MASSES)" above).
+
+PRODUCTION
+  Produced 28 Nov 2026 (the 6 new samples), 3-9 Nov 2026 (58 samples) and
+  25-26 Oct 2026 (13 samples), all reused unchanged, on the Weizmann WIPP
+  cluster from the code at commit 6de9d3e605900a628bae372bdba4ea3308e9750f (github.com/MatanBerko/atlas-utilization);
+  built 29 Nov 2026 with registry v6 (decisions:
+  studies/cms_mc_weights_v3/sources/v9_decisions_2026-11-28.json and the hand
+  check v10_hand_check_2026-11-28.json).
+  Files: this README, the ROOT file, CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc.root.start_masses.csv,
+  per_sample/ (77 ROOT files + 77 READMEs), MANIFEST.md (sources of every
+  value) and SHA256SUMS.txt (checksums of every file in the package).
