@@ -1,0 +1,7 @@
+{
+ "_aligned_bin_edges": "(im_array: numpy.ndarray, bin_width: float) -> numpy.ndarray",
+ "_dilepton_flavor": "(signature: str) -> bool",
+ "_find_rightmost_highest_peak": "(im_array: numpy.ndarray, bin_width: float, logger: logging.Logger, weights: Optional[numpy.ndarray] = None) -> Optional[float]",
+ "_apply_z_peak_cut": "(arr: numpy.ndarray, signature: str, z_peak_cutoff: float, logger: logging.Logger) -> numpy.ndarray",
+ "_split_by_first_empty_bin": "(im_array: numpy.ndarray, bin_width: float, logger: logging.Logger) -> Tuple[numpy.ndarray, numpy.ndarray]"
+}

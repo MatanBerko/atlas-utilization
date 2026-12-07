@@ -1,0 +1,294 @@
+{
+ "per_job": {
+  "job_1": {
+   "shards_read": [
+    "im_batch_1.sqlite",
+    "im_batch_10.sqlite",
+    "im_batch_11.sqlite",
+    "im_batch_12.sqlite",
+    "im_batch_13.sqlite",
+    "im_batch_14.sqlite",
+    "im_batch_15.sqlite",
+    "im_batch_16.sqlite",
+    "im_batch_17.sqlite",
+    "im_batch_18.sqlite",
+    "im_batch_19.sqlite"
+   ],
+   "n_shards_read": 11,
+   "outputs": [
+    "processed_batch_1.sqlite"
+   ]
+  },
+  "job_2": {
+   "shards_read": [
+    "im_batch_2.sqlite",
+    "im_batch_20.sqlite"
+   ],
+   "n_shards_read": 2,
+   "outputs": [
+    "processed_batch_2.sqlite"
+   ]
+  },
+  "job_3": {
+   "shards_read": [
+    "im_batch_3.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_3.sqlite"
+   ]
+  },
+  "job_4": {
+   "shards_read": [
+    "im_batch_4.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_4.sqlite"
+   ]
+  },
+  "job_5": {
+   "shards_read": [
+    "im_batch_5.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_5.sqlite"
+   ]
+  },
+  "job_6": {
+   "shards_read": [
+    "im_batch_6.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_6.sqlite"
+   ]
+  },
+  "job_7": {
+   "shards_read": [
+    "im_batch_7.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_7.sqlite"
+   ]
+  },
+  "job_8": {
+   "shards_read": [
+    "im_batch_8.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_8.sqlite"
+   ]
+  },
+  "job_9": {
+   "shards_read": [
+    "im_batch_9.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_9.sqlite"
+   ]
+  },
+  "job_10": {
+   "shards_read": [
+    "im_batch_10.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_10.sqlite"
+   ]
+  },
+  "job_11": {
+   "shards_read": [
+    "im_batch_11.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_11.sqlite"
+   ]
+  },
+  "job_12": {
+   "shards_read": [
+    "im_batch_12.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_12.sqlite"
+   ]
+  },
+  "job_13": {
+   "shards_read": [
+    "im_batch_13.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_13.sqlite"
+   ]
+  },
+  "job_14": {
+   "shards_read": [
+    "im_batch_14.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_14.sqlite"
+   ]
+  },
+  "job_15": {
+   "shards_read": [
+    "im_batch_15.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_15.sqlite"
+   ]
+  },
+  "job_16": {
+   "shards_read": [
+    "im_batch_16.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_16.sqlite"
+   ]
+  },
+  "job_17": {
+   "shards_read": [
+    "im_batch_17.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_17.sqlite"
+   ]
+  },
+  "job_18": {
+   "shards_read": [
+    "im_batch_18.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_18.sqlite"
+   ]
+  },
+  "job_19": {
+   "shards_read": [
+    "im_batch_19.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_19.sqlite"
+   ]
+  },
+  "job_20": {
+   "shards_read": [
+    "im_batch_20.sqlite"
+   ],
+   "n_shards_read": 1,
+   "outputs": [
+    "processed_batch_20.sqlite"
+   ]
+  },
+  "single_job": {
+   "shards_read": [
+    "im_batch_1.sqlite",
+    "im_batch_2.sqlite",
+    "im_batch_3.sqlite",
+    "im_batch_4.sqlite",
+    "im_batch_5.sqlite",
+    "im_batch_6.sqlite",
+    "im_batch_7.sqlite",
+    "im_batch_8.sqlite",
+    "im_batch_9.sqlite",
+    "im_batch_10.sqlite",
+    "im_batch_11.sqlite",
+    "im_batch_12.sqlite",
+    "im_batch_13.sqlite",
+    "im_batch_14.sqlite",
+    "im_batch_15.sqlite",
+    "im_batch_16.sqlite",
+    "im_batch_17.sqlite",
+    "im_batch_18.sqlite",
+    "im_batch_19.sqlite",
+    "im_batch_20.sqlite"
+   ],
+   "n_shards_read": 20,
+   "outputs": [
+    "processed_batch_1.sqlite"
+   ]
+  }
+ },
+ "summary": {
+  "jobs_reading_more_than_one_shard": {
+   "job_1": [
+    "im_batch_1.sqlite",
+    "im_batch_10.sqlite",
+    "im_batch_11.sqlite",
+    "im_batch_12.sqlite",
+    "im_batch_13.sqlite",
+    "im_batch_14.sqlite",
+    "im_batch_15.sqlite",
+    "im_batch_16.sqlite",
+    "im_batch_17.sqlite",
+    "im_batch_18.sqlite",
+    "im_batch_19.sqlite"
+   ],
+   "job_2": [
+    "im_batch_2.sqlite",
+    "im_batch_20.sqlite"
+   ]
+  },
+  "times_each_shard_is_read_by_the_20_jobs": {
+   "im_batch_1.sqlite": 1,
+   "im_batch_2.sqlite": 1,
+   "im_batch_3.sqlite": 1,
+   "im_batch_4.sqlite": 1,
+   "im_batch_5.sqlite": 1,
+   "im_batch_6.sqlite": 1,
+   "im_batch_7.sqlite": 1,
+   "im_batch_8.sqlite": 1,
+   "im_batch_9.sqlite": 1,
+   "im_batch_10.sqlite": 2,
+   "im_batch_11.sqlite": 2,
+   "im_batch_12.sqlite": 2,
+   "im_batch_13.sqlite": 2,
+   "im_batch_14.sqlite": 2,
+   "im_batch_15.sqlite": 2,
+   "im_batch_16.sqlite": 2,
+   "im_batch_17.sqlite": 2,
+   "im_batch_18.sqlite": 2,
+   "im_batch_19.sqlite": 2,
+   "im_batch_20.sqlite": 2
+  },
+  "single_job": {
+   "shards_read": [
+    "im_batch_1.sqlite",
+    "im_batch_2.sqlite",
+    "im_batch_3.sqlite",
+    "im_batch_4.sqlite",
+    "im_batch_5.sqlite",
+    "im_batch_6.sqlite",
+    "im_batch_7.sqlite",
+    "im_batch_8.sqlite",
+    "im_batch_9.sqlite",
+    "im_batch_10.sqlite",
+    "im_batch_11.sqlite",
+    "im_batch_12.sqlite",
+    "im_batch_13.sqlite",
+    "im_batch_14.sqlite",
+    "im_batch_15.sqlite",
+    "im_batch_16.sqlite",
+    "im_batch_17.sqlite",
+    "im_batch_18.sqlite",
+    "im_batch_19.sqlite",
+    "im_batch_20.sqlite"
+   ],
+   "n_shards_read": 20,
+   "outputs": [
+    "processed_batch_1.sqlite"
+   ]
+  }
+ }
+}
