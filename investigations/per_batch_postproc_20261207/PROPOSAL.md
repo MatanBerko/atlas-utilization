@@ -133,7 +133,7 @@ This is the same effect as the config.yaml comment that exclude_outliers "doesn'
 - With no batch index, post-processing reads all 20 shards and writes exactly one file, `processed_batch_1.sqlite`; the "1" is parsed from the first file name.
 - If `im_batch_1.sqlite` were missing, the file would be named `processed_batch_10.sqlite`. That is harmless. VERIFIED BY READING.
 - **MC single-job histograms are not bit-identical from one run to the next.** Differences are up to 2.7e-15 relative in 284 bin values. The signatures of a key are gathered in a Python `set`, whose order changes per process, so the weighted sums are added in a different order. With `PYTHONHASHSEED=0` two runs are bit-identical. Data histograms (integer counts) are always identical.
-- The single job queries every signature in every shard file, 20 times more queries than needed. On the stress set at 10 events this made the run very slow (§5 has timings).
+- The single job queries every signature in every shard file, 20 times more queries than needed. On the stress set at 10 events (VERIFIED BY RUNNING, synthetic, Mac): the unmodified single job took 5,588 s (93 min, 0.72 GB peak memory); the O1 prototype scan over the same 20 shards took 280 s (0.71 GB); the 20 per-batch jobs run in parallel took 1,461.7 s in total. Cluster timings are UNVERIFIED.
 - With 20 histogram jobs and one processed file, only job 20 does any work (`files_per_batch = 0`). This is correct, but not parallel.
 - The single job writes each FS_IM key as one SQLite row. SQLite's default maximum value size is 1,000,000,000 bytes (about 125 million masses), which is presumably the "blob too big" on full data. UNVERIFIED for actual ATLAS sizes.
 
