@@ -30,9 +30,16 @@ class PostProcessingHandler(StateHandler):
 
         start = datetime.now()
 
+        from services.pipelines.post_processing_pipeline import (
+            post_processing_cuts_path,
+            process_im_arrays,
+        )
+
         config_dict = {
             "input_dir": pp.input_dir,
             "output_dir": pp.output_dir,
+            # Batch jobs apply the global cuts written by post_processing_scan.
+            "cuts_path": post_processing_cuts_path(pp.output_dir),
             "peak_detection_bin_width_gev": pp.peak_detection_bin_width_gev,
             "z_peak_cutoff": pp.z_peak_cutoff,
             "max_mass_cutoff": pp.max_mass_cutoff,
@@ -48,8 +55,6 @@ class PostProcessingHandler(StateHandler):
         file_list = None
         if context.im_files:
             file_list = [Path(f).name for f in context.im_files if f.endswith(".npy") or f.endswith(".sqlite")]
-
-        from services.pipelines.post_processing_pipeline import process_im_arrays
 
         self.logger.info(
             f"Running post-processing: input={pp.input_dir}  output={pp.output_dir}"

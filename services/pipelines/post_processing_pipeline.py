@@ -193,6 +193,9 @@ def _select_batch_shard(sqlite_files: List[str], batch_idx: int) -> str:
 
 
 def _process_im_sqlite(config: Dict, sqlite_files: List[str], logger: logging.Logger) -> List[str]:
+    if config.get("batch_job_index") is not None:
+        return _apply_scanned_cuts(config, sqlite_files, logger)
+
     input_dir = config["input_dir"]
     output_dir = config["output_dir"]
     bin_width = config["peak_detection_bin_width_gev"]
@@ -211,8 +214,6 @@ def _process_im_sqlite(config: Dict, sqlite_files: List[str], logger: logging.Lo
         )
 
     batch_idx = config.get("batch_job_index")
-    if batch_idx is not None:
-        sqlite_files = [_select_batch_shard(sqlite_files, batch_idx)]
     if batch_idx is None:
         # Fall back to parsing from shard names like im_batch_3.sqlite
         for f in sqlite_files:
@@ -424,6 +425,133 @@ def scan_post_processing_cuts(config: Dict) -> str:
     os.replace(tmp_path, cuts_path)
     logger.info(f"Wrote cut values for {len(cuts)} FS_IM keys to {cuts_path}")
     return cuts_path
+
+
+def _load_cuts(config: Dict, shard: str, shard_entries: int) -> Dict:
+    """
+    Read the scan's cuts file and check it was made for this run and config.
+
+    Raises instead of falling back to per-batch cuts.
+    """
+    cuts_path = config.get("cuts_path") or post_processing_cuts_path(config["output_dir"])
+    if not os.path.exists(cuts_path):
+        raise FileNotFoundError(
+            f"Batch post-processing needs {cuts_path}. Run the post_processing_scan task "
+            "once, after all mass-calculation batches, before the batch jobs."
+        )
+    with open(cuts_path) as fh:
+        doc = json.load(fh)
+    if doc.get("format_version") != CUTS_FORMAT_VERSION:
+        raise ValueError(
+            f"{cuts_path} has format version {doc.get('format_version')}, "
+            f"expected {CUTS_FORMAT_VERSION}; rerun post_processing_scan"
+        )
+    expected = _cuts_config_values(config)
+    if doc.get("config") != expected:
+        raise ValueError(
+            f"{cuts_path} was made with {doc.get('config')}, but this job uses {expected}; "
+            "rerun post_processing_scan with the same config"
+        )
+    if doc["shards"].get(shard) != shard_entries:
+        raise ValueError(
+            f"{shard} has {shard_entries} entries but the scan in {cuts_path} saw "
+            f"{doc['shards'].get(shard)}; rerun post_processing_scan"
+        )
+    return doc
+
+
+def _apply_scanned_cuts(config: Dict, sqlite_files: List[str], logger: logging.Logger) -> List[str]:
+    """
+    Batch post-processing: this job's shard only, with the global cuts from
+    the scan. Final states on the scan's prune list are skipped, and the peak
+    and split masses are taken from the cuts file instead of recomputed. The
+    shard is opened read-only; nothing is pruned or deleted.
+    """
+    input_dir = config["input_dir"]
+    output_dir = config["output_dir"]
+    z_peak_cutoff = config["z_peak_cutoff"]
+    max_mass_cutoff = config["max_mass_cutoff"]
+    batch_idx = int(config["batch_job_index"])
+
+    shard = _select_batch_shard(sqlite_files, batch_idx)
+    db_path = os.path.join(input_dir, shard)
+    entries = signature_entry_counts(db_path)
+    doc = _load_cuts(config, shard, sum(entries.values()))
+    removed = set(doc["removed_final_states"])
+    cuts = doc["cuts"]
+
+    fs_im_groups = defaultdict(list)
+    for sig in entries:
+        fs_im_key = _fs_im_key(sig)
+        if fs_im_key.endswith(MC_WEIGHT_SUFFIX) or final_state_of_signature(sig) in removed:
+            continue
+        fs_im_groups[fs_im_key].append(sig)
+
+    shard_name = f"processed_batch_{batch_idx}.sqlite"
+    shard_path = os.path.join(output_dir, shard_name)
+    if os.path.exists(shard_path):
+        os.remove(shard_path)
+    logger.info(
+        f"Applying scanned cuts to {len(fs_im_groups)} FS_IM keys of {shard} into {shard_name}"
+    )
+
+    writer = SqliteArrayShardWriter(shard_path)
+    written = 0
+    try:
+        for n_done, fs_im_key in enumerate(sorted(fs_im_groups), start=1):
+            key_cuts = cuts.get(fs_im_key)
+            if key_cuts is None:
+                continue  # the single job writes nothing for this key
+            chunks, weight_chunks = [], []
+            for sig in sorted(fs_im_groups[fs_im_key]):
+                chunks.extend(iter_arrays_for_signature_readonly(db_path, sig))
+                if key_cuts["weighted"]:
+                    weight_chunks.extend(
+                        iter_arrays_for_signature_readonly(db_path, sig + MC_WEIGHT_SUFFIX)
+                    )
+            arr = np.concatenate(chunks)
+            warr = np.concatenate(weight_chunks) if key_cuts["weighted"] else None
+            if warr is not None and len(warr) != len(arr):
+                raise ValueError(
+                    f"{shard} {fs_im_key}: {len(warr)} MC weights for {len(arr)} masses, "
+                    "but the scan found them aligned"
+                )
+
+            keep = _z_peak_mask(arr, fs_im_key, z_peak_cutoff, logger)
+            if max_mass_cutoff > 0:
+                keep &= arr <= max_mass_cutoff
+            if key_cuts["peak_mass"] is not None:
+                keep &= arr >= key_cuts["peak_mass"]
+            arr = arr[keep]
+            if warr is not None:
+                warr = warr[keep]
+            if len(arr) == 0:
+                continue
+
+            if key_cuts["split_mass"] is None:
+                main_mask = np.ones(len(arr), dtype=bool)
+            else:
+                main_mask = arr < key_cuts["split_mass"]
+            if main_mask.any():
+                writer.append_array(f"{fs_im_key}_main", arr[main_mask])
+                written += 1
+                if warr is not None:
+                    writer.append_array(f"{fs_im_key}_main{MC_WEIGHT_SUFFIX}", warr[main_mask])
+            if not main_mask.all():
+                writer.append_array(f"{fs_im_key}_outliers", arr[~main_mask])
+                written += 1
+                if warr is not None:
+                    writer.append_array(f"{fs_im_key}_outliers{MC_WEIGHT_SUFFIX}", warr[~main_mask])
+
+            if n_done % 1000 == 0:
+                writer.commit()
+                logger.info(f"Post-processing progress: {n_done}/{len(fs_im_groups)} keys committed")
+        writer.commit()
+    finally:
+        writer.close()
+
+    logger.info(f"Post-processing complete. Created {written} processed array chunks in {shard_name}.")
+    return [shard_name]
 
 
 def _iter_aligned_chunks(
