@@ -255,8 +255,14 @@ def main():
         if config.batch_job_index is not None:
             executor.save_batch_stats(run_dir, config.batch_job_index, final_context)
 
-        # Generate plots only for single-job runs (batch plots are deferred to merge)
-        if config.batch_job_index is None:
+        # Generate plots only for single-job runs (batch plots are deferred to merge).
+        # A scan-only job produces no outputs to plot.
+        tasks = config.tasks
+        scan_only = tasks.do_post_processing_scan and not (
+            tasks.do_parsing or tasks.do_mass_calculating
+            or tasks.do_post_processing or tasks.do_histogram_creation
+        )
+        if config.batch_job_index is None and not scan_only:
             executor.generate_plots_from_output(run_dir)
 
         if final_context.is_successful:
