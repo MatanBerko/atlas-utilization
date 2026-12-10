@@ -3,8 +3,8 @@
 # Submit DATA pipeline (parse_mc: false)
 #
 # Job chain:
-#   batch array (parsing+mass_calculating) → postproc (single job) →
-#   histogram array → merge
+#   batch array (parsing+mass_calculating) → postproc scan (single job) →
+#   postproc array → histogram array → merge
 # ===========================================================================
 
 set -e
@@ -76,10 +76,39 @@ EOF
 done
 echo "All batch jobs: ${BATCH_JOB_IDS}"
 
-# Stage 2: post-processing — per batch (avoids blob-too-big on full data)
+# Stage 2a: post-processing scan — one read-only job over all batches; writes
+# the global prune list and cut values (post_processing_cuts.json)
+SCAN_JOB_ID=$(qsub -W depend=afterok:"${BATCH_JOB_IDS}" <<EOF
+#!/bin/bash
+#PBS -q ${QUEUE}
+#PBS -N atlas_data_pp_scan
+#PBS -o ${LOG_DIR}/
+#PBS -e ${LOG_DIR}/
+#PBS -l select=1:ncpus=4:mem=64gb
+#PBS -l io=5
+#PBS -l walltime=${POSTPROC_WALLTIME}
+
+cd ${PIPELINE_DIR}
+
+export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
+source \${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
+lsetup "views LCG_107 x86_64-el9-gcc14-opt"
+source ${PIPELINE_DIR}/atlasenv/bin/activate
+
+python -u main.py --config "${CONFIG}" \
+    --tasks post_processing_scan \
+    --run-dir "${RUN_DIR}" \
+    > "${LOG_DIR}/postproc_scan.out" \
+    2> "${LOG_DIR}/postproc_scan.err"
+EOF
+)
+echo "Submitted postproc scan: ${SCAN_JOB_ID}"
+
+# Stage 2b: post-processing — per batch (avoids blob-too-big on full data),
+# each job applies the scanned cuts to its own shard
 POSTPROC_JOB_IDS=""
 for i in $(seq 1 $NUM_JOBS); do
-    JOB_ID=$(qsub -W depend=afterok:"${BATCH_JOB_IDS}" <<EOF
+    JOB_ID=$(qsub -W depend=afterok:"${SCAN_JOB_ID}" <<EOF
 #!/bin/bash
 #PBS -q ${QUEUE}
 #PBS -N atlas_data_pp_${i}
