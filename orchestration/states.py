@@ -28,6 +28,7 @@ class PipelineState(Enum):
     MASS_CALCULATION = auto()
     
     # Post-processing phase
+    POST_PROCESSING_SCAN = auto()
     POST_PROCESSING = auto()
     
     # Histogram creation phase
@@ -52,6 +53,7 @@ VALID_TRANSITIONS = {
         PipelineState.FETCHING_METADATA,
         PipelineState.PARSING,
         PipelineState.MASS_CALCULATION,
+        PipelineState.POST_PROCESSING_SCAN,
         PipelineState.POST_PROCESSING,
         PipelineState.HISTOGRAM_CREATION,
         PipelineState.FAILED,
@@ -70,6 +72,13 @@ VALID_TRANSITIONS = {
         PipelineState.FAILED,
     },
     PipelineState.MASS_CALCULATION: {
+        PipelineState.POST_PROCESSING_SCAN,
+        PipelineState.POST_PROCESSING,
+        PipelineState.HISTOGRAM_CREATION,
+        PipelineState.COMPLETED,
+        PipelineState.FAILED,
+    },
+    PipelineState.POST_PROCESSING_SCAN: {
         PipelineState.POST_PROCESSING,
         PipelineState.HISTOGRAM_CREATION,
         PipelineState.COMPLETED,

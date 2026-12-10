@@ -7,26 +7,41 @@ Processes IM arrays to:
 3. Find the rightmost highest bin (peak)
 4. Remove data before the peak
 5. Split arrays by the first empty bin into main + outliers
+
+Distributed runs: the post_processing_scan task reads every mass-calculation
+shard once and writes the global prune list and per-key cut values (steps
+3-5 on the whole data) to the cuts file; each batch job then applies them to
+its own shard, so 20 batches give the same arrays as one job.
 """
+import json
 import logging
 import sys
 import os
 import re
-from typing import Dict, List, Optional, Tuple
+from collections import defaultdict
+from typing import Dict, Iterable, Iterator, List, Optional, Tuple
 import numpy as np
 
 from services.pipelines.im_pipeline import MC_WEIGHT_SUFFIX
 from services.storage.sqlite_shards import (
     SqliteArrayShardWriter,
+    final_state_of_signature,
+    final_states_below_min_events,
     iter_arrays_for_signature,
+    iter_arrays_for_signature_readonly,
     list_signatures,
     prune_final_states_below_min_events,
+    signature_entry_counts,
 )
 
 
 
 # Mass-calculation shard written by batch job <n>
 _IM_SHARD_PATTERN = re.compile(r'^im_batch_(\d+)\.sqlite$')
+
+# Written by the scan, read by every batch post-processing job
+CUTS_FILENAME = "post_processing_cuts.json"
+CUTS_FORMAT_VERSION = 1
 
 # Signature layout: <prefix>_FS_<final_state>_IM_<letter><rank>...
 _IM_PART_PATTERN = re.compile(r'_IM_([a-z0-9]+)(?:_main|_outliers)?$')
@@ -319,6 +334,220 @@ def _process_im_sqlite(config: Dict, sqlite_files: List[str], logger: logging.Lo
 
     logger.info(f"Post-processing complete. Created {written} processed array chunks in {shard_name}.")
     return [shard_name]
+
+
+def post_processing_cuts_path(output_dir: str) -> str:
+    """The cuts file sits in the run directory, next to im_arrays_processed/."""
+    return os.path.join(os.path.dirname(os.path.normpath(output_dir)), CUTS_FILENAME)
+
+
+def _cuts_config_values(config: Dict) -> Dict:
+    """Config values the cut values depend on; scan and batch jobs must agree."""
+    return {
+        "min_events_per_fs": int(config.get("min_events_per_fs", 0)),
+        "peak_detection_bin_width_gev": float(config["peak_detection_bin_width_gev"]),
+        "z_peak_cutoff": float(config["z_peak_cutoff"]),
+        "max_mass_cutoff": float(config["max_mass_cutoff"]),
+    }
+
+
+def _fs_im_key(signature: str) -> str:
+    """FS_IM key of a signature: everything from "_FS_" onward."""
+    m = re.search(r'(_FS_.+)', signature)
+    return m.group(1) if m else signature
+
+
+def scan_post_processing_cuts(config: Dict) -> str:
+    """
+    Read-only pass over every mass-calculation shard, run once after all
+    mass-calculation batches and before the batch post-processing jobs.
+
+    Computes what the single job computes on the whole data: the global list
+    of final states below min_events_per_fs (nothing is deleted) and, per
+    FS_IM key, the peak and split masses. Keys are streamed chunk by chunk,
+    never loaded whole. Writes the cuts file and returns its path.
+    """
+    logger = _init_logging()
+    input_dir = config["input_dir"]
+    values = _cuts_config_values(config)
+    cuts_path = config.get("cuts_path") or post_processing_cuts_path(config["output_dir"])
+
+    sqlite_files = sorted(f for f in os.listdir(input_dir) if f.endswith(".sqlite"))
+    shards = sorted(
+        (f for f in sqlite_files if _IM_SHARD_PATTERN.match(f)),
+        key=lambda f: int(_IM_SHARD_PATTERN.match(f).group(1)),
+    )
+    unexpected = [f for f in sqlite_files if f not in shards]
+    if unexpected:
+        raise ValueError(
+            f"{input_dir} holds SQLite files that are not im_batch_<n>.sqlite shards: {unexpected}"
+        )
+    if not shards:
+        raise ValueError(f"No im_batch_<n>.sqlite shards in {input_dir}")
+    db_paths = [os.path.join(input_dir, f) for f in shards]
+
+    removed = final_states_below_min_events(db_paths, values["min_events_per_fs"])
+    removed_set = set(removed)
+    entries_by_path = {path: signature_entry_counts(path) for path in db_paths}
+    sources_by_key = defaultdict(list)
+    for path, entries in entries_by_path.items():
+        for sig in entries:
+            fs_im_key = _fs_im_key(sig)
+            if fs_im_key.endswith(MC_WEIGHT_SUFFIX) or final_state_of_signature(sig) in removed_set:
+                continue
+            sources_by_key[fs_im_key].append((path, sig))
+    logger.info(
+        f"Scanning {len(sources_by_key)} FS_IM keys in {len(shards)} shard(s); "
+        f"{len(removed)} final states below the global {values['min_events_per_fs']}-event threshold"
+    )
+
+    cuts = {}
+    for n_done, fs_im_key in enumerate(sorted(sources_by_key), start=1):
+        key_cuts = _scan_key_cuts(fs_im_key, sources_by_key[fs_im_key], entries_by_path, values, logger)
+        if key_cuts is not None:
+            cuts[fs_im_key] = key_cuts
+        if n_done % 1000 == 0:
+            logger.info(f"Scan progress: {n_done}/{len(sources_by_key)} keys")
+
+    doc = {
+        "format_version": CUTS_FORMAT_VERSION,
+        "config": values,
+        "shards": {
+            f: sum(entries_by_path[path].values()) for f, path in zip(shards, db_paths)
+        },
+        "removed_final_states": removed,
+        "cuts": cuts,
+    }
+    tmp_path = f"{cuts_path}.tmp"
+    with open(tmp_path, "w") as fh:
+        json.dump(doc, fh, indent=1)
+    os.replace(tmp_path, cuts_path)
+    logger.info(f"Wrote cut values for {len(cuts)} FS_IM keys to {cuts_path}")
+    return cuts_path
+
+
+def _iter_aligned_chunks(
+    mass_chunks: Iterable[np.ndarray], weight_chunks: Iterable[np.ndarray]
+) -> Iterator[Tuple[np.ndarray, np.ndarray]]:
+    """Pair two chunk streams of equal total length into equal-length pieces."""
+    weight_iter = iter(weight_chunks)
+    pending = np.zeros(0)
+    for masses in mass_chunks:
+        while len(pending) < len(masses):
+            nxt = next(weight_iter, None)
+            if nxt is None:
+                raise ValueError("fewer MC weights than masses in a signature")
+            pending = np.concatenate([pending, nxt])
+        yield masses, pending[:len(masses)]
+        pending = pending[len(masses):]
+    if len(pending) or next(weight_iter, None) is not None:
+        raise ValueError("more MC weights than masses in a signature")
+
+
+def _scan_key_cuts(
+    fs_im_key: str,
+    sources: List[Tuple[str, str]],
+    entries_by_path: Dict[str, Dict[str, int]],
+    values: Dict,
+    logger: logging.Logger,
+) -> Optional[Dict]:
+    """
+    Peak and split mass of one FS_IM key over all shards, streamed.
+
+    Reproduces _find_rightmost_highest_peak and _main_array_mask on the
+    concatenated key: the edges come from _aligned_bin_edges on the global
+    min/max, and histograms of the chunks on the same edges add up to the
+    histogram of the whole array. Returns None when the single job would
+    write nothing for this key.
+    """
+    bin_width = values["peak_detection_bin_width_gev"]
+    z_peak_cutoff = values["z_peak_cutoff"]
+    max_mass_cutoff = values["max_mass_cutoff"]
+
+    n_masses = sum(entries_by_path[path].get(sig, 0) for path, sig in sources)
+    n_weights = sum(entries_by_path[path].get(sig + MC_WEIGHT_SUFFIX, 0) for path, sig in sources)
+    if n_masses == 0:
+        return None
+    weighted = n_weights > 0 and n_weights == n_masses
+    if n_weights and not weighted:
+        logger.warning(
+            f"{fs_im_key}: {n_weights} MC weights for {n_masses} masses; "
+            "alignment lost, writing it unweighted"
+        )
+
+    def cut_chunks(with_weights: bool):
+        """The key's chunks after the Z-peak and max-mass cuts, one row at a time."""
+        for path, sig in sources:
+            masses = iter_arrays_for_signature_readonly(path, sig)
+            if with_weights:
+                pairs = _iter_aligned_chunks(
+                    masses, iter_arrays_for_signature_readonly(path, sig + MC_WEIGHT_SUFFIX)
+                )
+            else:
+                pairs = ((arr, None) for arr in masses)
+            for arr, warr in pairs:
+                keep = _z_peak_mask(arr, fs_im_key, z_peak_cutoff, logger)
+                if max_mass_cutoff > 0:
+                    keep &= arr <= max_mass_cutoff
+                if keep.any():
+                    yield arr[keep], (warr[keep] if warr is not None else None)
+
+    # Pass 1: global min/max fix the bin edges.
+    lowest_mass, highest_mass = np.inf, -np.inf
+    for arr, _ in cut_chunks(False):
+        lowest_mass = min(lowest_mass, arr.min())
+        highest_mass = max(highest_mass, arr.max())
+    if lowest_mass > highest_mass:
+        return None
+    edges = _aligned_bin_edges(np.array([lowest_mass, highest_mass]), bin_width)
+    n_bins = len(edges) - 1
+
+    # Pass 2: counts (and weighted counts) per bin, plus the smallest mass at
+    # or above each edge, which gives the minimum of the post-peak array.
+    counts = np.zeros(n_bins, dtype=np.int64)
+    weighted_counts = np.zeros(n_bins) if weighted else None
+    bin_minimum = np.full(len(edges), np.inf)
+    for arr, warr in cut_chunks(weighted):
+        if n_bins > 0:
+            counts += np.histogram(arr, bins=edges)[0]
+            if weighted:
+                weighted_counts += np.histogram(arr, bins=edges, weights=warr)[0]
+        idx = np.searchsorted(edges, arr, side="right") - 1
+        inside = idx >= 0
+        np.minimum.at(bin_minimum, idx[inside], arr[inside])
+
+    peak_counts = weighted_counts if weighted else counts
+    peak_idx = None
+    if n_bins > 0:
+        peak_idx = int(np.flatnonzero(peak_counts == np.max(peak_counts))[-1])
+    peak_mass = float(edges[peak_idx]) if peak_idx is not None else None
+
+    # The split works on the masses >= peak_mass, binned from their own minimum.
+    post_minimum = lowest_mass if peak_idx is None else bin_minimum[peak_idx:].min()
+    if not np.isfinite(post_minimum):
+        return None
+    split_edges = _aligned_bin_edges(np.array([post_minimum, highest_mass]), bin_width)
+    start = int(np.searchsorted(edges, split_edges[0]))
+    if np.array_equal(edges[start:], split_edges):
+        # Same edges as pass 2 from bin `start` on: reuse its counts.
+        split_counts = counts[start:].copy()
+        if peak_idx is not None and start < peak_idx:
+            split_counts[:peak_idx - start] = 0
+    else:
+        # Pass 3 (only when the two grids do not line up exactly).
+        split_counts = np.zeros(len(split_edges) - 1, dtype=np.int64)
+        if len(split_counts):
+            for arr, _ in cut_chunks(False):
+                if peak_mass is not None:
+                    arr = arr[arr >= peak_mass]
+                split_counts += np.histogram(arr, bins=split_edges)[0]
+
+    split_mass = None
+    empty = np.flatnonzero(split_counts == 0)
+    # Same rule as _main_array_mask: no split when bin 0 or 1 is the first empty one.
+    if len(empty) and empty[0] > 1:
+        split_mass = float(split_edges[empty[0]])
+    return {"peak_mass": peak_mass, "split_mass": split_mass, "weighted": weighted}
 
 
 def _process_single_array(

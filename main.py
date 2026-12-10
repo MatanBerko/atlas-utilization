@@ -105,7 +105,8 @@ def parse_args():
     batch_group.add_argument(
         "--tasks", type=str, default=None,
         help="Comma-separated list of tasks to run, overriding config. "
-             "Valid: parsing, mass_calculating, post_processing, histogram_creation. "
+             "Valid: parsing, mass_calculating, post_processing_scan, post_processing, "
+             "histogram_creation. "
              "Example: --tasks mass_calculating,post_processing"
     )
 
@@ -192,7 +193,10 @@ def main():
             logger.info(f"parse_mc override from CLI: {args.parse_mc}")
         # Override task toggles from CLI (--tasks flag)
         if args.tasks:
-            valid_tasks = {"parsing", "mass_calculating", "post_processing", "histogram_creation"}
+            valid_tasks = {
+                "parsing", "mass_calculating", "post_processing_scan",
+                "post_processing", "histogram_creation",
+            }
             requested = {t.strip() for t in args.tasks.split(",")}
             unknown = requested - valid_tasks
             if unknown:

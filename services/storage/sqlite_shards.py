@@ -13,8 +13,13 @@ import re
 import sqlite3
 import zlib
 from typing import Dict, Iterator, List, Optional
+from urllib.parse import quote
 
 import numpy as np
+
+# <prefix>_FS_<final_state>_IM_<combination>[_mcw]; ``_mcw`` rows are the
+# per-event MC weights of a combination.
+FS_IM_SIGNATURE_PATTERN = re.compile(r"(_FS_[0-9a-z_]+)_IM_([0-9a-z]+)(_mcw)?$")
 
 
 class SqliteArrayShardWriter:
@@ -156,32 +161,82 @@ def get_total_entries(db_path: str, table_name: str = "array_chunks") -> int:
     return int(row[0] if row else 0)
 
 
-def prune_final_states_below_min_events(
-    db_path: str | list[str],
-    min_events: int,
+def connect_readonly(db_path: str) -> sqlite3.Connection:
+    """Open a shard for reading only; nothing is ever written to it.
+
+    A WAL shard normally needs its ``-shm`` side file. When that cannot be
+    created (read-only directory) the shard is opened as immutable instead,
+    which is only safe when no unmerged ``-wal`` file exists.
+    """
+    uri = "file:" + quote(os.path.abspath(db_path))
+    conn = sqlite3.connect(f"{uri}?mode=ro", uri=True)
+    try:
+        conn.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchall()
+        return conn
+    except sqlite3.OperationalError:
+        conn.close()
+        wal_path = f"{db_path}-wal"
+        if os.path.exists(wal_path) and os.path.getsize(wal_path) > 0:
+            raise
+        return sqlite3.connect(f"{uri}?mode=ro&immutable=1", uri=True)
+
+
+def signature_entry_counts(db_path: str, table_name: str = "array_chunks") -> Dict[str, int]:
+    """Return {signature: total entries} from the row metadata, read-only."""
+    conn = connect_readonly(db_path)
+    try:
+        rows = conn.execute(
+            f"SELECT signature, COALESCE(SUM(n_entries), 0) FROM {table_name} GROUP BY signature"
+        ).fetchall()
+    finally:
+        conn.close()
+    return {signature: int(entries) for signature, entries in rows}
+
+
+def iter_arrays_for_signature_readonly(
+    db_path: str,
+    signature: str,
     table_name: str = "array_chunks",
-) -> list[str]:
-    """Remove final states whose global event population is below a threshold.
+) -> Iterator[np.ndarray]:
+    """Yield the chunks of one signature one row at a time, read-only."""
+    conn = connect_readonly(db_path)
+    try:
+        cursor = conn.execute(
+            f"SELECT payload FROM {table_name} WHERE signature = ? ORDER BY id",
+            (signature,),
+        )
+        for (payload,) in cursor:
+            yield _deserialize_array(payload)
+    finally:
+        conn.close()
+
+
+def final_state_of_signature(signature: str) -> Optional[str]:
+    """``_FS_<final_state>`` of a signature, or None if it has no FS/IM part."""
+    match = FS_IM_SIGNATURE_PATTERN.search(signature)
+    return match.group(1) if match else None
+
+
+def _count_final_state_populations(
+    db_paths: list[str], table_name: str
+) -> tuple[dict[str, int], dict[tuple[str, str], list[str]]]:
+    """Global event population per final state, read-only.
 
     Chunk/file prefixes are ignored. New shards provide pre-combination-cut event
     counts directly. For legacy shards, the largest global entry count among a
     final state's invariant-mass combinations is used as its contribution. This
     uses the uncompressed SQLite metadata and does not reread ROOT payloads.
+    Also returns the signatures of every final state per shard.
     """
-    db_paths = [db_path] if isinstance(db_path, str) else list(db_path)
-    db_paths = [path for path in db_paths if os.path.exists(path)]
-    if min_events <= 1 or not db_paths:
-        return []
-
     # ``_mcw`` rows are the per-event MC weights of a combination; they are
     # removed with their final state but never counted as events.
-    pattern = re.compile(r"(_FS_[0-9a-z_]+)_IM_([0-9a-z]+)(_mcw)?$")
     legacy_totals_by_channel: dict[tuple[str, str], int] = {}
     explicit_populations: dict[str, int] = {}
     signatures_by_db_and_fs: dict[tuple[str, str], list[str]] = {}
     for path in db_paths:
         counted_final_states: set[str] = set()
-        with sqlite3.connect(path) as conn:
+        conn = connect_readonly(path)
+        try:
             rows = conn.execute(
                 f"""
                 SELECT signature, COALESCE(SUM(n_entries), 0)
@@ -209,8 +264,10 @@ def prune_final_states_below_min_events(
                     explicit_populations[normalized] = (
                         explicit_populations.get(normalized, 0) + int(count)
                     )
+        finally:
+            conn.close()
         for signature, entries in rows:
-            match = pattern.search(signature)
+            match = FS_IM_SIGNATURE_PATTERN.search(signature)
             if not match:
                 continue
             final_state, combination, is_weight = match.groups()
@@ -229,7 +286,43 @@ def prune_final_states_below_min_events(
     populations = dict(explicit_populations)
     for final_state, count in legacy_populations.items():
         populations[final_state] = populations.get(final_state, 0) + count
+    return populations, signatures_by_db_and_fs
 
+
+def final_states_below_min_events(
+    db_path: str | list[str],
+    min_events: int,
+    table_name: str = "array_chunks",
+) -> list[str]:
+    """Final states whose global event population is below a threshold.
+
+    Same counting as ``prune_final_states_below_min_events``, but read-only:
+    nothing is deleted.
+    """
+    db_paths = [db_path] if isinstance(db_path, str) else list(db_path)
+    db_paths = [path for path in db_paths if os.path.exists(path)]
+    if min_events <= 1 or not db_paths:
+        return []
+    populations, _ = _count_final_state_populations(db_paths, table_name)
+    return sorted(fs for fs, count in populations.items() if count < min_events)
+
+
+def prune_final_states_below_min_events(
+    db_path: str | list[str],
+    min_events: int,
+    table_name: str = "array_chunks",
+) -> list[str]:
+    """Remove final states whose global event population is below a threshold.
+
+    The counting is ``_count_final_state_populations``; the rows of every
+    final state below ``min_events`` are then deleted from the shards.
+    """
+    db_paths = [db_path] if isinstance(db_path, str) else list(db_path)
+    db_paths = [path for path in db_paths if os.path.exists(path)]
+    if min_events <= 1 or not db_paths:
+        return []
+
+    populations, signatures_by_db_and_fs = _count_final_state_populations(db_paths, table_name)
     removed = [fs for fs, count in populations.items() if count < min_events]
     for path in db_paths:
         with sqlite3.connect(path) as conn:

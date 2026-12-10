@@ -78,6 +78,16 @@ class StateHandler(ABC):
                 return PipelineState.COMPLETED
         
         elif current == PipelineState.MASS_CALCULATION:
+            if tasks.do_post_processing_scan:
+                return PipelineState.POST_PROCESSING_SCAN
+            elif tasks.do_post_processing:
+                return PipelineState.POST_PROCESSING
+            elif tasks.do_histogram_creation:
+                return PipelineState.HISTOGRAM_CREATION
+            else:
+                return PipelineState.COMPLETED
+        
+        elif current == PipelineState.POST_PROCESSING_SCAN:
             if tasks.do_post_processing:
                 return PipelineState.POST_PROCESSING
             elif tasks.do_histogram_creation:

@@ -16,6 +16,7 @@ class TaskConfig:
     do_mass_calculating: bool = False
     do_post_processing: bool = False
     do_histogram_creation: bool = False
+    do_post_processing_scan: bool = False
     
     def any_enabled(self) -> bool:
         """Check if any task is enabled."""
@@ -23,7 +24,8 @@ class TaskConfig:
             self.do_parsing,
             self.do_mass_calculating,
             self.do_post_processing,
-            self.do_histogram_creation
+            self.do_histogram_creation,
+            self.do_post_processing_scan,
         ])
 
 
@@ -333,6 +335,9 @@ class PipelineConfig:
         
         if self.tasks.do_post_processing and not self.post_processing_config:
             raise ValueError("post_processing_config required when do_post_processing=True")
+
+        if self.tasks.do_post_processing_scan and not self.post_processing_config:
+            raise ValueError("post_processing_config required when do_post_processing_scan=True")
         
         if self.tasks.do_histogram_creation and not self.histogram_creation_config:
             raise ValueError("histogram_creation_config required when do_histogram_creation=True")
@@ -368,6 +373,7 @@ class PipelineConfig:
             do_mass_calculating=tasks_dict.get("do_mass_calculating", False),
             do_post_processing=tasks_dict.get("do_post_processing", False),
             do_histogram_creation=tasks_dict.get("do_histogram_creation", False),
+            do_post_processing_scan=tasks_dict.get("do_post_processing_scan", False),
         )
         
         # Resolve this once because parsing must use the same allow-list as
@@ -414,7 +420,7 @@ class PipelineConfig:
         
         # Parse mass calculation config if enabled
         mass_calculation_config = None
-        if tasks.do_mass_calculating or tasks.do_post_processing:
+        if tasks.do_mass_calculating or tasks.do_post_processing or tasks.do_post_processing_scan:
             mass_calculation_config = MassCalculationConfig(
                 input_dir=mass_dict["input_dir"],
                 output_dir=mass_dict["output_dir"],
@@ -435,7 +441,7 @@ class PipelineConfig:
         
         # Parse post-processing config if enabled
         post_processing_config = None
-        if tasks.do_post_processing:
+        if tasks.do_post_processing or tasks.do_post_processing_scan:
             post_dict = config_dict.get("post_processing_task_config", {})
             post_processing_config = PostProcessingConfig(
                 input_dir=post_dict["input_dir"],

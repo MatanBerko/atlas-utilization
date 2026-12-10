@@ -31,6 +31,7 @@ from orchestration.handlers import (
     ParsingHandler,
     MassCalculationHandler,
     PostProcessingHandler,
+    PostProcessingScanHandler,
     HistogramCreationHandler,
 )
 from services.metadata.fetcher import MetadataFetcher
@@ -797,6 +798,8 @@ class PipelineExecutor:
             initial_state = PipelineState.FETCHING_METADATA
         elif tasks.do_mass_calculating:
             initial_state = PipelineState.MASS_CALCULATION
+        elif tasks.do_post_processing_scan:
+            initial_state = PipelineState.POST_PROCESSING_SCAN
         elif tasks.do_post_processing:
             initial_state = PipelineState.POST_PROCESSING
         elif tasks.do_histogram_creation:
@@ -856,6 +859,8 @@ class PipelineExecutor:
         # These handlers have no external service dependencies.
         if self.config.tasks.do_mass_calculating:
             handlers[PipelineState.MASS_CALCULATION] = MassCalculationHandler()
+        if self.config.tasks.do_post_processing_scan:
+            handlers[PipelineState.POST_PROCESSING_SCAN] = PostProcessingScanHandler()
         if self.config.tasks.do_post_processing:
             handlers[PipelineState.POST_PROCESSING] = PostProcessingHandler()
         if self.config.tasks.do_histogram_creation:
