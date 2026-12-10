@@ -25,6 +25,9 @@ from services.storage.sqlite_shards import (
 
 
 
+# Mass-calculation shard written by batch job <n>
+_IM_SHARD_PATTERN = re.compile(r'^im_batch_(\d+)\.sqlite$')
+
 # Signature layout: <prefix>_FS_<final_state>_IM_<letter><rank>...
 _IM_PART_PATTERN = re.compile(r'_IM_([a-z0-9]+)(?:_main|_outliers)?$')
 _IM_PARTICLE_PATTERN = re.compile(r'([emjgtb])(\d+)')
@@ -156,6 +159,24 @@ def process_im_arrays(config: Dict, file_list: Optional[List[str]] = None) -> Li
     return processed_files
 
 
+def _select_batch_shard(sqlite_files: List[str], batch_idx: int) -> str:
+    """The one shard im_batch_<batch_idx>.sqlite of a batch job (exact name match).
+
+    Raises ValueError when there is no such shard or more than one.
+    """
+    matches = []
+    for filename in sqlite_files:
+        m = _IM_SHARD_PATTERN.match(os.path.basename(filename))
+        if m and int(m.group(1)) == int(batch_idx):
+            matches.append(filename)
+    if len(matches) != 1:
+        raise ValueError(
+            f"Batch {batch_idx}: expected exactly one im_batch_{batch_idx}.sqlite "
+            f"among {len(sqlite_files)} shard file(s), found {matches}"
+        )
+    return matches[0]
+
+
 def _process_im_sqlite(config: Dict, sqlite_files: List[str], logger: logging.Logger) -> List[str]:
     input_dir = config["input_dir"]
     output_dir = config["output_dir"]
@@ -176,7 +197,7 @@ def _process_im_sqlite(config: Dict, sqlite_files: List[str], logger: logging.Lo
 
     batch_idx = config.get("batch_job_index")
     if batch_idx is not None:
-        sqlite_files = [f for f in sqlite_files if f"batch_{batch_idx}" in f]
+        sqlite_files = [_select_batch_shard(sqlite_files, batch_idx)]
     if batch_idx is None:
         # Fall back to parsing from shard names like im_batch_3.sqlite
         for f in sqlite_files:
