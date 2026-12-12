@@ -1,0 +1,51 @@
+# Excerpt (verbatim, line numbers from the files) of the UFO model named in extramodels.dat:
+# https://cms-project-generators.web.cern.ch/cms-project-generators/LQbmu/NLO_LQ_S3/LQ_S3_NLO.tar.gz (downloaded 12 Dec 2026)
+# --- NLO_LQ_S3.log lines 1-9
+# This file was automatically created by FeynRules 2.3.29
+# Mathematica version: 8.0 for Mac OS X x86 (64-bit) (October 5, 2011)
+# Date: Sun 3 Dec 2017 09:35:38
+
+
+# 
+# This is the logfile for the model LQ_S3
+
+# Authors: I. Dorsner, D. A. Faroughy, A. Greljo
+# --- particles.py lines 420-432
+S3m43 = Particle(pdg_code = 9000007,
+                 name = 'S3m43',
+                 antiname = 'S3m43*',
+                 spin = 1,
+                 color = 3,
+                 mass = Param.MS3,
+                 width = Param.WS343,
+                 texname = 'S3m43',
+                 antitexname = 'S3m43*',
+                 charge = -4/3,
+                 GhostNumber = 0,
+                 LeptonNumber = 1,
+                 Y = 0)
+# --- vertices.py lines 953-964
+
+V_158 = Vertex(name = 'V_158',
+               particles = [ P.mu__minus__, P.b, P.S3m43__star__ ],
+               color = [ 'Identity(2,3)' ],
+               lorentz = [ L.FFS4 ],
+               couplings = {(0,0):C.GC_122})
+
+V_159 = Vertex(name = 'V_159',
+               particles = [ P.mu__plus__, P.b__tilde__, P.S3m43 ],
+               color = [ 'Identity(2,3)' ],
+               lorentz = [ L.FFS3 ],
+               couplings = {(0,0):C.GC_122})
+# --- couplings.py lines 116-118
+GC_122 = Coupling(name = 'GC_122',
+                  value = '-(complex(0,1)*yLL3x2*cmath.sqrt(2))',
+                  order = {'NP':1})
+# --- lorentz.py lines 87-93
+FFS3 = Lorentz(name = 'FFS3',
+               spins = [ 2, 2, 1 ],
+               structure = 'ProjM(2,1)')
+
+FFS4 = Lorentz(name = 'FFS4',
+               spins = [ 2, 2, 1 ],
+               structure = 'ProjP(2,1)')

@@ -1,0 +1,443 @@
+{
+    "results": {
+        "_id": "EXO-RunIISummer20UL16wmLHEGEN-02149",
+        "_rev": "27-0d14114296518f752df8356db8806411",
+        "total_events": 50000,
+        "config_id": [
+            "0a8a82996e1fe20b4735d715200873b1"
+        ],
+        "events_per_lumi": 0,
+        "cmssw_release": "CMSSW_10_6_30_patch1",
+        "mcdb_id": 0,
+        "transient_output_modules": [
+            []
+        ],
+        "fragment_tag": "",
+        "sequences": [
+            {
+                "eventcontent": [
+                    "RAWSIM",
+                    "LHE"
+                ],
+                "runsScenarioForMC": "",
+                "donotDropOnInput": "",
+                "extra": "",
+                "inputEventContent": "",
+                "runsAndWeightsForMC": "",
+                "dropDescendant": false,
+                "pileup": "",
+                "hltProcess": "",
+                "index": -1,
+                "customise": "",
+                "custom_conditions": "",
+                "datatier": [
+                    "GEN",
+                    "LHE"
+                ],
+                "processName": "",
+                "inputCommands": "",
+                "particle_table": "",
+                "conditions": "106X_mcRun2_asymptotic_v13",
+                "harvesting": "",
+                "triggerResultsProcess": "",
+                "slhc": "",
+                "beamspot": "Realistic25ns13TeV2016Collision",
+                "restoreRNDSeeds": "",
+                "filtername": "",
+                "repacked": "",
+                "customise_commands": "",
+                "step": [
+                    "LHE",
+                    "GEN"
+                ],
+                "gflash": "",
+                "magField": "",
+                "himix": false,
+                "scenario": "",
+                "geometry": "DB:Extended",
+                "datamix": "",
+                "inline_custom": false,
+                "era": "Run2_2016",
+                "outputCommand": "",
+                "nThreads": "1",
+                "procModifiers": "",
+                "nStreams": 0
+            }
+        ],
+        "block_black_list": [],
+        "block_white_list": [],
+        "interested_pwg": [
+            "EXO"
+        ],
+        "process_string": "",
+        "ppd_tags": [],
+        "analysis_id": [],
+        "generator_parameters": [
+            {
+                "submission_details": {
+                    "submission_date": "2022-06-20-05-13",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                },
+                "match_efficiency_error": 0,
+                "match_efficiency": 1,
+                "filter_efficiency": 1,
+                "negative_weights_fraction": -1,
+                "version": 0,
+                "cross_section": 1,
+                "filter_efficiency_error": 0
+            }
+        ],
+        "cadi_line": "",
+        "flown_with": "",
+        "priority": 85020,
+        "version": 0,
+        "generators": [
+            "madgraph"
+        ],
+        "memory": 1900,
+        "type": "LHE",
+        "completed_events": -1,
+        "status": "done",
+        "keep_output": [
+            false
+        ],
+        "energy": 13.0,
+        "tags": [
+            "20220331_dmorse_LQToBMu_pair_and_single_ultralegacy"
+        ],
+        "fragment": "import FWCore.ParameterSet.Config as cms\n\nexternalLHEProducer = cms.EDProducer(\"ExternalLHEProducer\",\n    args = cms.vstring('/cvmfs/cms.cern.ch/phys_generator/gridpacks/2017/13TeV/madgraph/V5_2.6.5/LQToBMu/LQToBMu_madgraph_LO_pair-M700_slc7_amd64_gcc700_CMSSW_10_6_19_tarball.tar.xz'),\n    nEvents = cms.untracked.uint32(5000),\n    numberOfParameters = cms.uint32(1),\n    outputFile = cms.string('cmsgrid_final.lhe'),\n    generateConcurrently = cms.untracked.bool(True),\n    scriptName = cms.FileInPath('GeneratorInterface/LHEInterface/data/run_generic_tarball_cvmfs.sh')\n)\nimport FWCore.ParameterSet.Config as cms\n\nfrom Configuration.Generator.Pythia8CommonSettings_cfi import *\nfrom Configuration.Generator.MCTunes2017.PythiaCP2Settings_cfi import *\nfrom Configuration.Generator.PSweightsPythia.PythiaPSweightsSettings_cfi import *\n\ngenerator = cms.EDFilter(\"Pythia8ConcurrentHadronizerFilter\",\n    maxEventsToPrint = cms.untracked.int32(1),\n    pythiaPylistVerbosity = cms.untracked.int32(1),\n    \n    pythiaHepMCVerbosity = cms.untracked.bool(False),\n    comEnergy = cms.double(13000.),\n    PythiaParameters = cms.PSet(\n        pythia8CommonSettingsBlock,\n        pythia8CP2SettingsBlock,\n        pythia8PSweightsSettingsBlock,\n        parameterSets = cms.vstring('pythia8CommonSettings',\n                                    'pythia8CP2Settings',\n                                    'pythia8PSweightsSettings'\n                                    )\n    )\n)\n\n# Link to generator fragment:\n# genFragments/Hadronizer/13TeV/Hadronizer_TuneCP2_13TeV_generic_LHE_pythia8_cff.py\n",
+        "time_event": [
+            1.4630558396430133
+        ],
+        "pwg": "EXO",
+        "member_of_chain": [
+            "EXO-chain_RunIISummer20UL16wmLHEGEN_flowRunIISummer20UL16SIM_flowRunIISummer20UL16DIGIPremix_flowRunIISummer20UL16HLT_flowRunIISummer20UL16RECO_flowRunIISummer20UL16MiniAODv2_flowRunIISummer20UL16NanoAODv9-01498"
+        ],
+        "approval": "submit",
+        "name_of_fragment": "",
+        "pileup_dataset_name": "",
+        "pilot": false,
+        "input_dataset": "",
+        "reqmgr_name": [
+            {
+                "content": {},
+                "name": "pdmvserv_task_EXO-RunIISummer20UL16wmLHEGEN-02149__v1_T_220713_160444_8996"
+            },
+            {
+                "content": {
+                    "pdmv_type": "StepChain",
+                    "pdmv_prep_id": "task_EXO-RunIISummer20UL16wmLHEGEN-02149",
+                    "pdmv_dataset_statuses": {
+                        "/LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8/RunIISummer20UL16RECO-106X_mcRun2_asymptotic_v13-v2/AODSIM": {
+                            "pdmv_evts_in_DAS": 50000,
+                            "pdmv_status_in_DAS": "VALID",
+                            "pdmv_open_evts_in_DAS": 0
+                        },
+                        "/LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v2/MINIAODSIM": {
+                            "pdmv_evts_in_DAS": 50000,
+                            "pdmv_status_in_DAS": "VALID",
+                            "pdmv_open_evts_in_DAS": 0
+                        }
+                    },
+                    "pdmv_evts_in_DAS": 50000,
+                    "pdmv_dataset_list": [
+                        "/LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8/RunIISummer20UL16RECO-106X_mcRun2_asymptotic_v13-v2/AODSIM",
+                        "/LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v2/MINIAODSIM"
+                    ],
+                    "pdmv_submission_date": "220713",
+                    "pdmv_status_in_DAS": "VALID",
+                    "pdmv_present_priority": 85020,
+                    "pdmv_status_from_reqmngr": "normal-archived",
+                    "pdmv_dataset_name": "/LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8/RunIISummer20UL16RECO-106X_mcRun2_asymptotic_v13-v2/AODSIM",
+                    "pdmv_monitor_time": "Fri Dec 09 09:23:31 2022",
+                    "pdmv_status_history_from_reqmngr": [
+                        "new",
+                        "assignment-approved",
+                        "assigned",
+                        "staging",
+                        "staged",
+                        "acquired",
+                        "running-open",
+                        "running-closed",
+                        "completed",
+                        "closed-out",
+                        "announced",
+                        "normal-archived"
+                    ],
+                    "pdmv_submission_time": "141737",
+                    "pdmv_open_evts_in_DAS": 0
+                },
+                "name": "cmsunified_task_EXO-RunIISummer20UL16wmLHEGEN-02149__v1_T_220713_161737_7614"
+            }
+        ],
+        "prepid": "EXO-RunIISummer20UL16wmLHEGEN-02149",
+        "extension": 0,
+        "size_event": [
+            131.3896
+        ],
+        "notes": "Request EXO-RunIISummer20UL16wmLHEGEN-02149 is pronounced dead at 2022-08-15 00:16:46 as last status of pdmvserv_task_EXO-RunIISummer20UL16wmLHEGEN-02149__v1_T_220713_160444_8996 is rejected-archived at 2022-07-15 23:00:07. Request was rejected or aborted. Threshold is 30 days.",
+        "validation": {
+            "content": "all",
+            "valid": false,
+            "results": {
+                "1": [
+                    {
+                        "peak_value_rss": 330.152,
+                        "total_events": 10000,
+                        "estimated_events_per_lumi": 32318.784,
+                        "cpu_efficiency": 0.9987354274266508,
+                        "expected_events": 10000,
+                        "cpu_name": "Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz ()",
+                        "time_per_event": 0.8911226362972072,
+                        "size_per_event": 127.188992,
+                        "filter_efficiency": 1
+                    }
+                ],
+                "8": [
+                    {
+                        "peak_value_rss": 621.477,
+                        "total_events": 10000,
+                        "estimated_events_per_lumi": 94259.52,
+                        "cpu_efficiency": 0.9515125789757236,
+                        "expected_events": 10000,
+                        "cpu_name": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz ()",
+                        "time_per_event": 0.30553942986342386,
+                        "size_per_event": 126.993408,
+                        "filter_efficiency": 1
+                    }
+                ],
+                "2": [
+                    {
+                        "peak_value_rss": 469.34,
+                        "total_events": 10000,
+                        "estimated_events_per_lumi": 37978.56,
+                        "cpu_efficiency": 0.990430382481698,
+                        "expected_events": 10000,
+                        "cpu_name": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz ()",
+                        "time_per_event": 0.758322590429969,
+                        "size_per_event": 126.91046399999999,
+                        "filter_efficiency": 1
+                    }
+                ],
+                "4": [
+                    {
+                        "peak_value_rss": 591.43,
+                        "total_events": 10000,
+                        "estimated_events_per_lumi": 76232.448,
+                        "cpu_efficiency": 0.9637546664695353,
+                        "expected_events": 10000,
+                        "cpu_name": "Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz ()",
+                        "time_per_event": 0.3777918820080394,
+                        "size_per_event": 126.920704,
+                        "filter_efficiency": 1
+                    }
+                ]
+            }
+        },
+        "output_dataset": [],
+        "member_of_campaign": "RunIISummer20UL16wmLHEGEN",
+        "dataset_name": "LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8",
+        "history": [
+            {
+                "action": "created",
+                "updater": {
+                    "submission_date": "2022-06-20-05-13",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "created",
+                "updater": {
+                    "submission_date": "2022-06-20-05-13",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "update",
+                "step": "generator_parameters[0].cross_section, generator_parameters[0].filter_efficiency, generator_parameters[0].filter_efficiency_error, generator_parameters[0].match_efficiency, generator_parameters[0].match_efficiency_error",
+                "updater": {
+                    "submission_date": "2022-06-20-05-13",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "approve",
+                "step": "validation",
+                "updater": {
+                    "submission_date": "2022-06-20-05-34",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "validation",
+                "step": "failed",
+                "updater": {
+                    "submission_date": "2022-06-20-22-01",
+                    "author_email": "",
+                    "author_username": "automatic",
+                    "author_name": ""
+                }
+            },
+            {
+                "action": "approve",
+                "step": "validation",
+                "updater": {
+                    "submission_date": "2022-06-22-04-52",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "validation",
+                "step": "succeeded",
+                "updater": {
+                    "submission_date": "2022-06-22-14-59",
+                    "author_email": "",
+                    "author_username": "automatic",
+                    "author_name": ""
+                }
+            },
+            {
+                "action": "approve",
+                "step": "define",
+                "updater": {
+                    "submission_date": "2022-06-23-06-00",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "set status",
+                "step": "defined",
+                "updater": {
+                    "submission_date": "2022-06-23-06-00",
+                    "author_email": "youngwan.kim@cern.ch",
+                    "author_username": "youngwan",
+                    "author_name": "Youngwan Kim"
+                }
+            },
+            {
+                "action": "approve",
+                "step": "approve",
+                "updater": {
+                    "submission_date": "2022-07-12-16-50",
+                    "author_email": "meng.lu@cern.ch",
+                    "author_username": "melu",
+                    "author_name": "Meng Lu"
+                }
+            },
+            {
+                "action": "set status",
+                "step": "approved",
+                "updater": {
+                    "submission_date": "2022-07-12-16-50",
+                    "author_email": "meng.lu@cern.ch",
+                    "author_username": "melu",
+                    "author_name": "Meng Lu"
+                }
+            },
+            {
+                "action": "join chain",
+                "step": "EXO-chain_RunIISummer20UL16wmLHEGEN_flowRunIISummer20UL16SIM_flowRunIISummer20UL16DIGIPremix_flowRunIISummer20UL16HLT_flowRunIISummer20UL16RECO_flowRunIISummer20UL16MiniAODv2_flowRunIISummer20UL16NanoAODv9-01498",
+                "updater": {
+                    "submission_date": "2022-07-13-15-51",
+                    "author_email": "heng.yang@cern.ch",
+                    "author_username": "heyang",
+                    "author_name": "Heng Yang"
+                }
+            },
+            {
+                "action": "priority",
+                "step": 85000,
+                "updater": {
+                    "submission_date": "2022-07-13-15-51",
+                    "author_email": "heng.yang@cern.ch",
+                    "author_username": "heyang",
+                    "author_name": "Heng Yang"
+                }
+            },
+            {
+                "action": "approve",
+                "step": "submit",
+                "updater": {
+                    "submission_date": "2022-07-13-16-01",
+                    "author_email": "heng.yang@cern.ch",
+                    "author_username": "heyang",
+                    "author_name": "Heng Yang"
+                }
+            },
+            {
+                "action": "inject",
+                "step": "Task_RunIISummer20UL16wmLHEGEN-01558",
+                "updater": {
+                    "submission_date": "2022-07-13-16-04",
+                    "author_email": "",
+                    "author_username": "automatic",
+                    "author_name": ""
+                }
+            },
+            {
+                "action": "set status",
+                "step": "submitted",
+                "updater": {
+                    "submission_date": "2022-07-13-16-04",
+                    "author_email": "",
+                    "author_username": "automatic",
+                    "author_name": ""
+                }
+            },
+            {
+                "action": "update",
+                "step": "notes, tags",
+                "updater": {
+                    "submission_date": "2022-08-15-00-16",
+                    "author_email": "pdmv.service@cern.ch",
+                    "author_username": "pdmvserv",
+                    "author_name": "PdmV Service"
+                }
+            },
+            {
+                "action": "update",
+                "step": "tags",
+                "updater": {
+                    "submission_date": "2022-12-03-12-19",
+                    "author_email": "pdmv.service@cern.ch",
+                    "author_username": "pdmvserv",
+                    "author_name": "PdmV Service"
+                }
+            },
+            {
+                "action": "wm priority",
+                "step": 85020,
+                "updater": {
+                    "submission_date": "2022-12-03-22-18",
+                    "author_email": "pdmv.service@cern.ch",
+                    "author_username": "pdmvserv",
+                    "author_name": "PdmV Service"
+                }
+            },
+            {
+                "action": "set status",
+                "step": "done",
+                "updater": {
+                    "author_email": "pdmv.service@cern.ch",
+                    "submission_date": "2022-12-07-12-45",
+                    "author_username": "pdmvserv",
+                    "author_name": "PdmV Service"
+                }
+            }
+        ]
+    }
+}

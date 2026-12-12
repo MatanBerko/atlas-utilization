@@ -1,0 +1,9 @@
+Where each file in this folder came from (downloaded 12 Dec 2026, unchanged):
+- nnllfast-lq-1.1_grid_NNPDF31.txt = file nnllfast-lq-1.1/grid_NNPDF31 from
+  https://www.uni-muenster.de/Physik.TP/~akule_01/nnllfast/lib/exe/fetch.php?media=nnllfast-lq-1.1.tar.bz2
+  (linked from https://www.uni-muenster.de/Physik.TP/en/research/kulesza/leptoquarks.html ; NNLL-fast-LQ v1.1,
+  Borschensky, Fuks, Kulesza, Schwartlaender, PRD 101 (2020) 115017, arXiv:2002.08971, and JHEP 02 (2022) 157, arXiv:2108.11404).
+  Columns: see the header line in the file. Cross sections in pb, PDF columns are relative (fractions).
+- UFO_NLO_LQ_S3_excerpt.txt = verbatim lines of the UFO model used by the samples (see file header for URL).
+- ../mcm/*.json = public McM request records (https://cms-pdmv-prod.web.cern.ch/mcm/public/restapi/requests/get/<prepid>).
+- ../cards/<sample>/ = generator files linked on each CERN Open Data NANOAODSIM record (LHE GEN step).
