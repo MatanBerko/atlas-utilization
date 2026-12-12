@@ -1,0 +1,2 @@
+#!/bin/bash
+exec /Library/Developer/CommandLineTools/usr/bin/clang -arch x86_64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk "$@"

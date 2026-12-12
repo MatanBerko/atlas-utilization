@@ -1,0 +1,9 @@
+#!/bin/bash
+# wrapper for 2018-era MadGraph Fortran with gfortran 16 on macOS 27:
+#  -std=legacy -fallow-argument-mismatch: accept old-style calls that gfortran 16 rejects by default
+#  -nodefaultrpaths + one rpath per lib dir: the macOS 27 loader rejects duplicate LC_RPATH entries
+#  -lstdc++ -> -lc++: macOS has only libc++ (the C++ runtime LHAPDF was built against)
+A=(); for a in "$@"; do [ "$a" = -lstdc++ ] && a=-lc++; A+=("$a"); done; set -- "${A[@]}"
+F="-std=legacy -fallow-argument-mismatch"
+for a in "$@"; do case "$a" in -c|-E|-S|-M|-MM) exec ~/Research/mg5_lqcheck/env27/bin/x86_64-apple-darwin13.4.0-gfortran $F "$@";; esac; done
+exec ~/Research/mg5_lqcheck/env27/bin/x86_64-apple-darwin13.4.0-gfortran $F -nodefaultrpaths -Wl,-rpath,~/Research/mg5_lqcheck/env27/lib -Wl,-rpath,~/Research/mg5_lqcheck/envlha/lib "$@"

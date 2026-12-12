@@ -1,0 +1,8 @@
+# --- added 12 Dec 2026 for the LQ cross-section check (Intel/Rosetta toolchain)
+fortran_compiler = ~/Research/mg5_lqcheck/shim/gfortran
+cpp_compiler = ~/Research/mg5_lqcheck/shim/g++
+lhapdf = ~/Research/mg5_lqcheck/envlha/bin/lhapdf-config
+run_mode = 2
+nb_core = 8
+automatic_html_opening = False
+auto_update = 0

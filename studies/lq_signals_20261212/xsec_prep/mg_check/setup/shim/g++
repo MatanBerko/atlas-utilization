@@ -1,0 +1,3 @@
+#!/bin/bash
+# wrapper: Apple clang (current, matches the macOS SDK) building Intel code; LHAPDF 6.5 needs C++17
+exec /Library/Developer/CommandLineTools/usr/bin/clang++ -arch x86_64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I~/Research/mg5_lqcheck/envlha/include "$@" -std=c++17
