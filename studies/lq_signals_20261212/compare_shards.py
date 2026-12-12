@@ -27,7 +27,7 @@ def main() -> int:
     res, ok = {}, True
     for prod in sorted(runs.glob(f"record*/job_0/{SHARD}")):
         rec = prod.parts[-3]
-        a = rows(audit / rec / SHARD)
+        a = rows(audit / rec / "job_0" / SHARD)
         b = rows(prod)
         same = a == b
         ok &= same
