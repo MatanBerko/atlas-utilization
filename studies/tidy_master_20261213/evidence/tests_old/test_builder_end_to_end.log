@@ -1,0 +1,44 @@
+==========================================================================
+build_mc_delivery.py -- end-to-end on a synthetic MC job
+==========================================================================
+[37728] GluGluHToZZTo4L_M125: sigma_eff=0.013335 pb, Sigma-w=1.158132e+05 over 1 file(s) (1 excluded), norm=1.887527e-03
+[37728] 2 name(s) collected
+[37728] 2 histogram(s) after post-processing
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_8c0o5pfn/out/smoke_record37728_mc.root -- 2 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_8c0o5pfn/out/smoke_summedSM_mc.root -- 2 TH1D histogram(s), all read-back assertions passed
+
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_8c0o5pfn/out/smoke_build_report.json
+PASS  Sigma-w check includes exactly one file and excludes the skimmed one  -- included=1, excluded=1
+PASS  sample Sigma-w is the surviving file's Runs total alone  -- 1.15813237e+05 vs 1.15813237e+05
+PASS  the excluded file is reported with a reason mentioning a pre-skim  -- EXCLUDED: sum(genWeight) disagrees with Runs.genEventSumw (p
+PASS  normalisation factor equals sigma_eff*1000*L/Sigma-w  -- 1.887527373e-03 vs 1.887527373e-03
+PASS  the builder wrote exactly one _mcw sibling per mass signature  -- 1 uncapped signature(s)
+PASS  w_event == genWeight * L1prefire * norm, entry by entry (uncapped)  -- 400 entries, max rel diff 0
+PASS  negative genWeights survive into the weights with their sign  -- 44 negative of 400
+PASS  a capped signature's weights carry the true_size/kept scale factor  -- scale=3.0, 150 entries
+PASS  the build reports the cap incidence it applied  -- scaled=1
+PASS  the >=100-entries rule removed the 20-entry final state  -- removed=['_FS_0e_2m_9j_0b']
+PASS  no orphan sibling rows survived the prune
+PASS  per-sample output written  -- ['/var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_8c0o5pfn/out/smoke_record37728_mc.root']
+PASS  summed-SM output written  -- ['/var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_8c0o5pfn/out/smoke_summedSM_mc.root']
+PASS  every read-back assertion passed
+PASS  delivered histogram is TH1D  -- TH1D
+PASS  delivered histogram errors are sqrt(sum w^2) (non-trivial)
+PASS  delivered histogram names carry the data-side ROI_/width shape  -- ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0
+[37728] GluGluHToZZTo4L_M125: sigma_eff=0.013335 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=1.887527e-03
+[37728] 0 name(s) collected
+[37728] 0 histogram(s) after post-processing
+
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_ele27_dd10p30w/out/smoke_build_report.json
+PASS  entries accepted ONLY by the Ele27 candidate are dropped by the event union  -- dropped=400, kept=0
+PASS  an unknown record is a HARD ERROR  -- STOP: record 99999 is not in cms_mc_normalisation_v3.json. An unknown 
+PASS  registry marks 35671 in_full_run = false and 37728 true
+PASS  an in_full_run = true record (37728) is accepted and built  -- ['37728']
+PASS  an in_full_run = false record (35671) is REFUSED, naming the record and the reason  -- STOP: record 35671 (DYJetsToLL_M-50_madgraphMLM) has in_full_run = False in cms_mc_normali
+PASS  the refused build wrote no output and no scratch copy
+PASS  a missing genWeight sibling is a HARD ERROR (no unweighted fallback)  -- /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_e2e_nosib_ep1sct87
+
+==========================================================================
+24 pass, 0 fail, 24 checks total
+==========================================================================
+wrote /Users/matan/Research/atlas-utilization/studies/cms_mc_weights_v3/evidence/builder_end_to_end.json

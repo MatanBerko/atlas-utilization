@@ -1,0 +1,27 @@
+
+--- L1. muons: Loose ID, isolation < 0.15 kept ---
+[PASS] MUON_ID_BRANCH is Muon_looseId
+[PASS] MUON_ISO_MAX is still 0.15
+[PASS] NEEDED_BRANCHES reads Muon_looseId and not Muon_mediumId
+[PASS] the driver's BASE_OBJECT_BRANCHES reads Muon_looseId and not Muon_mediumId
+[PASS] select_muons selects on looseId and pfRelIso04_all < 0.15
+[PASS] apply_iso=False drops only the isolation cut
+[PASS] select_muons carries a looseId field, not mediumId
+[PASS] select_muons works on events without Muon_mediumId
+
+--- L2. electrons: cutBased >= 2 (Loose) ---
+[PASS] ELECTRON_CUTBASED_MIN is 2 (Loose)
+[PASS] select_electrons keeps cutBased 2, 3, 4 and drops 0 (fail) and 1 (veto)
+[PASS] Electron_cutBased is still read
+
+--- L3. driver diagnostics mask uses the same constants ---
+[PASS] the driver's diagnostics mask reads selection.ELECTRON_CUTBASED_MIN
+[PASS] no Muon_mediumId left in the driver's code (comments aside)
+[PASS] diagnostics mask selects the same number of electrons per event
+
+--- L4. jets unchanged ---
+[PASS] BTAG_DEEPFLAVB_MEDIUM_WP is still 0.2489
+[PASS] JET_PT_MIN_GEV 30 and JET_ETA_MAX 2.5 unchanged
+[PASS] tight jet ID (bit 2) still required: jetId 0,1 dropped; 2,6 kept
+
+17/17 checks passed

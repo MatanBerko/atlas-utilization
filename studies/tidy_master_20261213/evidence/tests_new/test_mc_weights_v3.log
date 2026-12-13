@@ -1,0 +1,67 @@
+==========================================================================
+CMS MC weighting v3 -- self-checks (DESIGN.md Tests)
+==========================================================================
+
+-- 1. alignment property tests --
+PASS  alignment property: 200 random mask chains preserve pairing  -- 0 broken; stages exercised={'group': 200, 'combo': 200, 'nan': 200, 'cap': 199, 'z': 200, 'peak': 200, 'split': 200}
+PASS  length mismatch is a hard error (no unweighted fallback)  -- IM m0m1: 2 masses but 1 weights -- alignment lost. This builder never 
+PASS  event union excludes an Ele27-only event  -- bitmask=48, four-bit mask=15
+PASS  event union includes a DoubleMuon event
+PASS  event union includes an event accepted by both
+PASS  event union includes a SingleElectron-only event (bit 6)
+
+-- 2. orphan-sibling regression --
+PASS  prune removes the below-threshold final state  -- removed=['_FS_0e_2m_5j_1b']
+PASS  prune leaves ZERO orphan sibling rows  -- orphans=[]
+PASS  prune keeps every row of the surviving final state  -- 7 of 14 signatures kept
+PASS  prune fix is data-neutral: same final state removed  -- removed=['_FS_0e_2m_5j_1b']
+PASS  prune fix is data-neutral: every data signature was classified by the old regex too  -- 2 of 2
+PASS  prune fix is data-neutral: survivors are exactly the big final state's signatures  -- after=['job_FS_0e_2m_1j_0b_IM_m0m1']
+PASS  v3 builder's mass-signature regex matches a plain data signature
+PASS  v3 builder's mass-signature regex REJECTS every sibling
+
+-- 3. Sumw2 read-back --
+PASS  Sumw2 read-back: classname is TH1D
+PASS  Sumw2 read-back: len(fSumw2) == n_bins + 2  -- 1002 vs 1002
+PASS  Sumw2 read-back: sum of contents equals sum of weights  -- 9.0 vs 9.0
+PASS  Sumw2 read-back: sum of w^2 matches
+PASS  a negative weight lowers its bin's content  -- bin 11 content=-1.0
+PASS  a negative weight still RAISES its bin's error  -- bin 11 error=1.0
+PASS  a TH1D without Sumw2 FAILS the read-back assertion  -- /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/tmp0g7uvb8v/bad.root:
+PASS  negative-bin inventory separates a FILLED cancelling bin from the never-filled gap  -- n_filled_bins_eq_zero=1, n_filled_bins_le_zero=1
+PASS  negative-bin inventory spans first..last FILLED bin  -- 12..30
+PASS  negative-bin inventory counts every bin <= 0 in the filled range  -- 17 of 19 bins (2 populated)
+PASS  negative-bin inventory counts the never-filled gap bins  -- got 16
+PASS  negative-bin inventory: no bin is strictly negative here
+
+-- 4. registry closure --
+PASS  registry has the 12 v2 records plus 37728, 35631, 68847  -- 15 records
+PASS  registry pins k_factor and gen_filt_eff to 1.0 everywhere  -- offenders=[]
+PASS  registry leaves sum_of_weights null everywhere (measured at build)
+PASS  registry carries a portal dataset title for every record
+PASS  registry header forbids setting k from provenance
+PASS  registry target luminosity is 16.393 fb^-1
+PASS  37728 sigma_eff == reference sigma x BR(H->4l incl. tau)  -- 0.013335 vs 48.58 x 0.0002745 = 0.01333521
+PASS  37728 carries its k-factor in provenance only, marked DO NOT APPLY
+PASS  normalisation_factor closes: sigma_eff*1000*k*eps*L/Sigma-w  -- 1.887527373e-03 vs 1.887527373e-03
+PASS  a registry record with k_factor != 1.0 is refused  -- record 37728: k_factor=1.683 gen_filt_eff=1.0. Both must be 
+PASS  committed registry matches build_registry.py output  -- OK: /Users/matan/Research/atlas-utilization/studies/cms_mc_weights_v3/cms_mc_normalisation
+
+-- 5. campaign guard --
+PASS  campaign guard ACCEPTS a UL16 postVFP title
+PASS  campaign guard REJECTS an APV/preVFP title  -- STOP: record 67801 is an APV/preVFP sample (['APV', 'preVFP'] in its p
+PASS  campaign guard REJECTS a non-UL16-NanoAODv9 title  -- STOP: record 99999's portal title does not identify it as Ru
+PASS  every committed registry record passes the campaign guard  -- failures=[]
+
+-- 6. v3 mirrors vs the shared data-side functions --
+PASS  weighted fill with unit weights == the data-side fixed-grid fill  -- max diff 0
+PASS  with unit weights, sum w^2 == the counts
+PASS  find_peak_mass(weights=None) == the shared _find_rightmost_highest_peak
+PASS  main_split_mask reproduces the shared _split_by_first_empty_bin  -- 400 main / 0 outliers vs 400 / 0
+PASS  z_peak_keep_mask reproduces the shared _apply_z_peak_cut (dilepton)  -- 397 kept vs 397
+PASS  z_peak_keep_mask keeps everything for a non-dilepton channel  -- 400 of 400
+
+==========================================================================
+47 pass, 0 fail, 47 checks total
+==========================================================================
+wrote /Users/matan/Research/atlas-utilization/studies/cms_mc_weights_v3/evidence/selfchecks_v3.json

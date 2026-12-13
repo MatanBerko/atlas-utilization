@@ -1,0 +1,133 @@
+electron-datasets task: Step C self-checks (C1-C8)
+========================================================================
+
+--- C1. multi-digit final-state labels and the one-digit parser ---
+[PASS] 12 light jets -> label '0e_2m_12j_0b'
+[PASS] bumpnet name keeps the two-digit count
+[PASS] full ROI name round-trips the two-digit count
+[PASS] counts recovered from the label
+[PASS] CURRENT behaviour: the one-digit parser reads '1' of '12j', fails to map letter '2', and silently treats the Jets requirement as satisfied
+[PASS] CURRENT behaviour: the skip means even a 4-jet requirement is treated as satisfied by the unparsed '12j' field
+[PASS] the correct answer for that requirement is also True (12 >= 4), so the skip changes nothing
+[PASS] the combination set is still 186
+[PASS] no combination needs more than 4 of any type, so a true count >= 10 satisfies every requirement anyway and the skip returns the same answer
+[PASS] a one-digit count is still parsed correctly (3j does not satisfy 4 jets)
+
+--- C2. electron-muon overlap removal (D3) ---
+[PASS] the approved radius is 0.12 (was 0.05)
+[PASS] dR = 0.11 electron is removed
+[PASS] dR = 0.13 electron is kept
+[PASS] dR = 0.06 electron is NOW REMOVED (the old 0.05 radius kept it)
+[PASS] dR exactly 0.12 is kept -- the comparison is strict '<'
+[PASS] phi wrap-around (+3.13 vs -3.13, dphi = 0.0232) is handled: removed
+[PASS] no muon in the event -> nothing removed
+[PASS] only the overlapping one of two electrons is removed
+[PASS] the kept electron in the mixed event is the non-overlapping one
+[PASS] wrapped dPhi gives dR ~ 0.02319, not ~ 6.26
+[PASS] muons are never removed (the function returns no muon collection and leaves its input untouched)
+[PASS] with the option OFF nothing is removed
+[PASS] passing the old radius 0.05 explicitly keeps the dR 0.06 and 0.11 electrons (only the wrap case and the dR = 0 one are removed)
+[PASS] the old radius removes strictly fewer electrons than the new one
+[PASS] the explicit dR formula agrees with vector's deltaR on 200 random pairs
+
+--- C3. trigger-object guard (D6) ---
+[PASS] an electron sitting exactly on an id-13 object does NOT match it
+[PASS] a muon sitting exactly on an id-11 object does NOT match it
+[PASS] the electron matches the id-11 object (index 1)
+[PASS] the muon matches the id-13 object (index 0)
+[PASS] guard-violation counter is 0 for electron/id11
+[PASS] guard-violation counter is 0 for muon/id13
+[PASS] guard-violation counter is 0 for electron/wrong-id-only
+[PASS] guard-violation counter is 0 for muon/wrong-id-only
+[PASS] guard counter handles an event with zero trigger objects
+[PASS] assert_trigobj_bit_meanings accepts the real branch titles
+[PASS] assert_trigobj_bit_meanings STOPS when bit 16's meaning differs
+
+--- C4. de-duplication order (D2) ---
+[PASS] the new order constant is [DoubleMuon, SingleMuon, DoubleEG, MuonEG]
+[PASS] the generic VETO_ORDER is untouched and is a DIFFERENT order
+[PASS] DoubleMuon acceptance matches the recipe for all 13 synthetic events
+[PASS] SingleMuon acceptance matches the recipe for all 13 synthetic events
+[PASS] DoubleEG acceptance matches the recipe for all 13 synthetic events
+[PASS] MuonEG acceptance matches the recipe for all 13 synthetic events
+[PASS] event 0 accepted by nothing is attributed to no dataset
+[PASS] event 1 accepted by ['DoubleMuon'] is attributed to DoubleMuon
+[PASS] event 2 accepted by ['SingleMuon'] is attributed to SingleMuon
+[PASS] event 3 accepted by ['DoubleEG'] is attributed to DoubleEG
+[PASS] event 4 accepted by ['MuonEG'] is attributed to MuonEG
+[PASS] event 5 accepted by ['DoubleMuon', 'SingleMuon'] is attributed to DoubleMuon
+[PASS] event 6 accepted by ['DoubleEG', 'DoubleMuon'] is attributed to DoubleMuon
+[PASS] event 7 accepted by ['DoubleEG', 'SingleMuon'] is attributed to SingleMuon
+[PASS] event 8 accepted by ['MuonEG', 'SingleMuon'] is attributed to SingleMuon
+[PASS] event 9 accepted by ['DoubleEG', 'MuonEG'] is attributed to DoubleEG
+[PASS] event 10 accepted by ['DoubleMuon', 'MuonEG'] is attributed to DoubleMuon
+[PASS] event 11 accepted by ['DoubleEG', 'DoubleMuon', 'MuonEG', 'SingleMuon'] is attributed to DoubleMuon
+[PASS] event 12 accepted by ['DoubleEG', 'MuonEG', 'SingleMuon'] is attributed to SingleMuon
+[PASS] DoubleMuon's own exclusive set equals 'attributed to DoubleMuon'
+[PASS] SingleMuon's own exclusive set equals 'attributed to SingleMuon'
+[PASS] DoubleEG's own exclusive set equals 'attributed to DoubleEG'
+[PASS] MuonEG's own exclusive set equals 'attributed to MuonEG'
+[PASS] every accepted event is in exactly one exclusive set
+[PASS] no event accepted by nothing lands in any exclusive set
+
+--- C5. DoubleEG offline-pT modes at the 25/30 GeV boundaries (D4) ---
+[PASS] mode=leading_only both well above 30: accepted=True
+[PASS] mode=both         both well above 30: accepted=True
+[PASS] mode=leading_only leading 30.5, subleading 25.5: accepted=True
+[PASS] mode=both         leading 30.5, subleading 25.5: accepted=False
+[PASS] mode=leading_only leading exactly 30.0 (strict >): accepted=False
+[PASS] mode=both         leading exactly 30.0 (strict >): accepted=False
+[PASS] mode=leading_only leading 30.01, subleading exactly 30.0: accepted=True
+[PASS] mode=both         leading 30.01, subleading exactly 30.0: accepted=False
+[PASS] mode=leading_only both just above 30: accepted=True
+[PASS] mode=both         both just above 30: accepted=True
+[PASS] mode=leading_only both just below 30: accepted=False
+[PASS] mode=both         both just below 30: accepted=False
+[PASS] mode=leading_only both just above the 25 GeV object cut: accepted=False
+[PASS] mode=both         both just above the 25 GeV object cut: accepted=False
+[PASS] mode=leading_only only one electron (needs 2 matched): accepted=False
+[PASS] mode=both         only one electron (needs 2 matched): accepted=False
+[PASS] online leading TrigObj_pt 22.9 < 23 -> rejected
+[PASS] online leading TrigObj_pt exactly 23.0 -> accepted (>=), second leg only ~12
+[PASS] only one of two electrons matched -> rejected (needs 2 matched)
+[PASS] path not fired -> rejected
+[PASS] 'leading_only' accepts a superset of 'both' (60 random pT pairs)
+[PASS] an unknown threshold mode raises
+
+--- C6. MuonEG swapped legs (D5) ---
+[PASS] matched electron with TrigObj_pt 15: ACCEPTED when Mu23_Ele12 fired
+[PASS] matched electron with TrigObj_pt 15: REJECTED when only Mu8_Ele23 fired
+[PASS] matched electron with TrigObj_pt 25: accepted when only Mu8_Ele23 fired
+[PASS] TrigObj_pt exactly 12.0 with Mu23_Ele12 fired: accepted (>=)
+[PASS] TrigObj_pt 11.9 with Mu23_Ele12 fired: rejected
+[PASS] TrigObj_pt exactly 23.0 with only Mu8_Ele23 fired: accepted (>=)
+[PASS] no selected muon -> rejected
+[PASS] no matched electron -> rejected
+[PASS] neither path fired -> rejected
+[PASS] both paths fired, TrigObj_pt 15 -> accepted via the Mu23_Ele12 branch
+
+--- C7. histogram names vs UPSTREAM's own naming code ---
+      final states under test: built-in list (pilot list not supplied)
+      upstream master = 0f4c61417ae28cb80b8eebe63998fd417a49bafc
+      upstream's own ROI f-string = f"ROI_{hist_name_base}_width_{bin_width}"
+[PASS] all 63 names (every pilot final state x 7 combinations) match upstream string-for-string
+[PASS] every name ends with upstream's own _width_10.0 suffix
+[PASS] our final-state label format equals upstream's own group_by_final_state output wherever #40's slot-aware cap leaves the label as it is (['1e_1m_0j_0b', '0e_0m_0j_0b', '0e_1m_3j_0b', '2e_0m_1j_1b'])
+[PASS] upstream's own grouping applies #40's slot-aware cap to the other three (0e_2m_4j_1b -> 0e_2m_1j_1b, 2e_0m_3j_2b -> 2e_0m_0j_2b, 4e_0m_4j_4b -> 4e_0m_0j_4b)
+[PASS] DOCUMENTED DIVERGENCE at 5 light jets: upstream's own grouping caps the label with #40's slot-aware rule (2 muons + 1 b-jet leave one jet slot: 1j) while ours keeps 5j -- the group's decision
+[PASS] DOCUMENTED DIVERGENCE at 12 light jets too: upstream's own grouping caps the label at 1j (#40; the whole count is read, as since PR #34) while ours keeps 12j -- the group's decision
+[PASS] the NAMING code itself agrees on both labels (it is the grouping, not the naming, that differs)
+
+--- C8. old invocations keep their old behaviour ---
+[PASS] delivery per-histogram minimum defaults to 100 with no new flags
+[PASS] --no-hist-min-entries gives the upstream floor of 1
+[PASS] the legacy width suffix is still the default
+[PASS] the upstream width suffix is opt-in
+[PASS] trigobj_best_match_pt returns exactly the pre-change values on 300 random events, for every muon bit the muon production uses
+[PASS] matched_acceptance_mask is unchanged for DoubleMuon and SingleMuon
+[PASS] the SingleMuon matched-mode trigger set is still HLT_IsoMu24 alone
+[PASS] matched4's own SingleMuon trigger set is the same one
+[PASS] the new options default to: overlap removal ON, debug dump OFF
+[PASS] the approved DoubleEG threshold mode default is 'both' (7 Oct 2026)
+========================================================================
+110 checks, 0 failure(s)

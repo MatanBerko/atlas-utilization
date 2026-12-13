@@ -1,0 +1,69 @@
+20 Oct 2026 decisions: b-tag 0.2489 + SingleElectron (T = 32 GeV)
+========================================================================
+
+--- B1. b-tag working point ---
+[PASS] BTAG_DEEPFLAVB_MEDIUM_WP is 0.2489 (official CMS DeepJet medium, UL2016 postVFP)
+[PASS] select_and_split_jets tags exactly the jets with score > 0.2489 (0.2489 itself is light: the cut is strict '>')
+[PASS] every jet is either b or light (none lost)
+[PASS] jets with 0.2489 < score <= 0.2598 are now b-tagged (they were light at 0.2598)
+[PASS] select_and_split_jets reads the constant (a different value moves the cut)
+
+--- S1. SingleElectron acceptance (T = 32 GeV) ---
+[PASS] constants: Ele27 path, bit 2, online >= 27, offline > 32
+[PASS] offline pT 31.9 (just below 32) -> rejected
+[PASS] offline pT exactly 32.0 -> rejected (the cut is strict '>', as in the study)
+[PASS] offline pT 32.1 (just above 32) -> accepted
+[PASS] unmatched electron (no trigger object at all) -> rejected
+[PASS] unmatched electron (bit-2 object at dR ~ 0.5) -> rejected
+[PASS] matched online TrigObj_pt 26.9 (< 27) -> rejected
+[PASS] matched online TrigObj_pt exactly 27.0 -> accepted (>=)
+[PASS] trigger object with the wrong bit (16 = 2e, not 2) -> rejected
+[PASS] id guard: an id-13 object with bit 2 on top of the electron -> rejected
+[PASS] trigger not fired -> rejected, even with a perfect match
+[PASS] electron within dR 0.05 < 0.12 of a muon is removed first -> rejected
+[PASS] same electron with the muon at dR 0.20 is kept -> accepted
+[PASS] the SAME electron must pass both: A (offline 40, online 25) + B (offline 30, online 30) -> rejected
+[PASS] best match per electron is the highest online pT (25 and 33 near A) -> accepted
+[PASS] identical to the study's Step D formula on 3000 random events (429 accepted)
+[PASS] trigger-guard violations on the random events: 0
+[PASS] assert_trigobj_bit_meanings_se accepts a title with '2 = 1e (WPTight)'
+[PASS] assert_trigobj_bit_meanings_se STOPS when bit 2's meaning differs
+
+--- P1. priority order / de-duplication (five datasets) ---
+[PASS] the delivery order is DoubleMuon > SingleMuon > DoubleEG > MuonEG > SingleElectron
+[PASS] DoubleMuon acceptance matches the recipe for all 96 synthetic events
+[PASS] SingleMuon acceptance matches the recipe for all 96 synthetic events
+[PASS] DoubleEG acceptance matches the recipe for all 96 synthetic events
+[PASS] MuonEG acceptance matches the recipe for all 96 synthetic events
+[PASS] SingleElectron acceptance matches the recipe for all 96 synthetic events
+[PASS] SingleElectron last: every accepted event is pooled exactly once
+[PASS] SingleElectron first: every accepted event is pooled exactly once
+[PASS] the union of pooled events is identical for the two orders
+[PASS] the combined histogram is identical for the two orders (93 entries)
+[PASS] SingleElectron LAST receives only events no other dataset accepts
+[PASS] SingleElectron FIRST receives every event it accepts (inclusive)
+[PASS] the per-dataset assignment DOES change between the orders
+[PASS] attribute_to_exclusive_dataset(order_5) agrees with the SingleElectron-last pooling
+[PASS] DoubleMuon's exclusive set is unchanged by adding SingleElectron last
+[PASS] SingleMuon's exclusive set is unchanged by adding SingleElectron last
+[PASS] DoubleEG's exclusive set is unchanged by adding SingleElectron last
+[PASS] MuonEG's exclusive set is unchanged by adding SingleElectron last
+
+--- P2. data builder priority-order guard ---
+[PASS] five datasets in delivery order are accepted
+[PASS] the four-dataset default is accepted
+[PASS] a subset in order is accepted (DoubleMuon,DoubleEG,SingleElectron)
+[PASS] SingleElectron first is REFUSED
+[PASS] a swapped pair is REFUSED
+[PASS] an unknown dataset is REFUSED
+[PASS] a duplicate is REFUSED
+
+--- M4. --population matched4 unchanged ---
+[PASS] DELIVERY_VETO_ORDER_4 is still the four datasets
+[PASS] matched4 still uses the four-dataset order and trigger sets
+[PASS] matched5's first four trigger sets are matched4's
+[PASS] the matched4 title assertion does not require the SingleElectron bit
+[PASS] evaluate_five_acceptances' first four acceptances equal matched4's
+[PASS] attribute_to_exclusive_dataset's default order is still the four datasets
+========================================================================
+55 checks, 0 failure(s)

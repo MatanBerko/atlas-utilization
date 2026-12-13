@@ -1,0 +1,58 @@
+==========================================================================
+build_mc_delivery.py --peak-scope
+==========================================================================
+[64839] ST_tW_antitop_5f_NoFullyHadronicDecays: sigma_eff=19.56 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=2.768657e+00
+[64895] ST_tW_top_5f_NoFullyHadronicDecays: sigma_eff=19.56 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=2.768657e+00
+[72752] WZTo3LNu_amcatnloFXFX: sigma_eff=5.789 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=8.194148e-01
+[64839] 1 name(s) collected
+[64895] 1 name(s) collected
+[72752] 1 name(s) collected
+[64839] 1 histogram(s) after post-processing
+[64895] 1 histogram(s) after post-processing
+[72752] 1 histogram(s) after post-processing
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_combined/t_record64839_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_combined/t_record64895_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_combined/t_record72752_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_combined/t_summedSM_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_combined/t_build_report.json
+[64839] ST_tW_antitop_5f_NoFullyHadronicDecays: sigma_eff=19.56 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=2.768657e+00
+[64895] ST_tW_top_5f_NoFullyHadronicDecays: sigma_eff=19.56 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=2.768657e+00
+[72752] WZTo3LNu_amcatnloFXFX: sigma_eff=5.789 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=8.194148e-01
+[64839] 1 histogram(s) after post-processing
+[64895] 1 histogram(s) after post-processing
+[72752] 1 histogram(s) after post-processing
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_per-sample/t_record64839_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_per-sample/t_record64895_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_per-sample/t_record72752_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_per-sample/t_summedSM_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/multi/out_per-sample/t_build_report.json
+PASS  combined build: every sample has the histogram  -- ['64839', '64895', '72752']
+PASS  CLOSURE: sum of per-sample == summed SM bin by bin (contents and sumw2)  -- max relative difference 0.000e+00
+PASS  ONE CUT: every sample's peak mass == the combined peak mass  -- {'64839': 260.0, '64895': 260.0, '72752': 260.0} vs 260.0
+PASS  ONE CUT: every sample's split mass == the combined split mass  -- {'64839': 900.0, '64895': 900.0, '72752': 900.0} vs 900.0
+PASS  ONE CUT: no sample has content below the combined peak  -- {'64839': 260.0, '64895': 260.0, '72752': 260.0}
+PASS  ONE CUT: the summed SM starts exactly at the combined peak  -- 260.0 vs 260.0
+PASS  ONE CUT: no sample has content at or above the combined split  -- split 900.0
+PASS  the combined peak is the rightmost-highest weighted bin of the concatenated spectrum  -- 260.0 vs 260.0
+PASS  CONTROL: --peak-scope per-sample cuts the samples at different peaks  -- {'64839': 110.0, '64895': 260.0, '72752': 700.0}
+[64839] ST_tW_antitop_5f_NoFullyHadronicDecays: sigma_eff=19.56 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=2.768657e+00
+[64839] 1 name(s) collected
+[64839] 1 histogram(s) after post-processing
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/one/out_combined/t_record64839_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/one/out_combined/t_summedSM_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/one/out_combined/t_build_report.json
+[64839] ST_tW_antitop_5f_NoFullyHadronicDecays: sigma_eff=19.56 pb, Sigma-w=1.158132e+05 over 1 file(s) (0 excluded), norm=2.768657e+00
+[64839] 1 histogram(s) after post-processing
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/one/out_per-sample/t_record64839_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/one/out_per-sample/t_summedSM_mc.root -- 1 TH1D histogram(s), all read-back assertions passed
+
+wrote /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/mc_peakscope_lnzx7aan/one/out_per-sample/t_build_report.json
+PASS  ONE SAMPLE: combined == per-sample, ROOT contents and variances bit-identical
+PASS  ONE SAMPLE: identical peak masses and entry counts in the report
+PASS  ONE SAMPLE (property): postprocess with the combined cuts of a single sample == per-sample, 600 random spectra  -- 0 mismatches
+==========================================================================
+12 pass, 0 fail, 12 checks total
+wrote /Users/matan/Research/atlas-utilization/studies/cms_mc_weights_v3/peakfix/evidence/peak_scope_tests.json

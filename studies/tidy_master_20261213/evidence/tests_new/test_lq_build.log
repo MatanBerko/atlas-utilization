@@ -1,0 +1,30 @@
+PASS  cross-check vs build_mc_delivery.py (main part, / norm)  -- {"90001": [2.199236070443971e-16, true], "90002": [8.759213101833592e-16, true]}
+PASS  [90001] same names in both versions  -- ['ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0', 'ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0']
+PASS  [90001] TH1D
+PASS  [90001] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: nopeakcut == standard where standard is filled
+PASS  [90001] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: standard starts at its peak bin  -- 1370.0 vs 1370.0
+PASS  [90001] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: Z cut in nopeakcut (first filled >= 110)  -- 150.0
+PASS  [90001] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: 10 TeV cap (12 TeV entry gone, 9 TeV kept)
+PASS  [90001] ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0: nopeakcut == standard where standard is filled
+PASS  [90001] ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0: standard starts at its peak bin  -- 690.0 vs 690.0
+PASS  [90001] normalisation factor is 1.0
+PASS  [90001] no final state pruned at min_events_per_fs 1
+PASS  [90001] mass_m0m1_cat_0ex_2mx_0jx_0bx: standard entries = main + tail
+PASS  [90001] mass_m0m1_cat_0ex_2mx_0jx_1bx: standard entries = main + tail
+PASS  [90002] same names in both versions  -- ['ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0', 'ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0']
+PASS  [90002] TH1D
+PASS  [90002] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: nopeakcut == standard where standard is filled
+PASS  [90002] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: standard starts at its peak bin  -- 2050.0 vs 2050.0
+PASS  [90002] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: Z cut in nopeakcut (first filled >= 110)  -- 180.0
+PASS  [90002] ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0: 10 TeV cap (12 TeV entry gone, 9 TeV kept)
+PASS  [90002] ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0: nopeakcut == standard where standard is filled
+PASS  [90002] ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0: standard starts at its peak bin  -- 1520.0 vs 1520.0
+PASS  [90002] normalisation factor is 1.0
+PASS  [90002] no final state pruned at min_events_per_fs 1
+PASS  [90002] mass_m0m1_cat_0ex_2mx_0jx_0bx: standard entries = main + tail
+PASS  [90002] mass_m0m1_cat_0ex_2mx_0jx_1bx: standard entries = main + tail
+PASS  a tail exists somewhere, so the merge is exercised  -- [0, 215]
+PASS  nopeakcut sum = sum(genW * L1PF) after Z and 10 TeV cuts  -- 7183.780543508738 vs 7183.7805435087375
+PASS  nopeakcut variance = sum((genW * L1PF)^2)
+
+28/28 checks pass  (work dir /var/folders/wl/wp92xp_j2kv42ff6z7hrkz_40000gn/T/lq_test_89iqf72x)

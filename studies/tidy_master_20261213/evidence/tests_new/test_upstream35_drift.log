@@ -1,0 +1,13 @@
+[PASS] 13 full-run records in the registry -- 13
+[PASS] builder normalisation_factor unchanged (65 values) -- ca5e601bdd148dda62c7cc615f8e2d5a492c84dd0c9535a09df9b93db8a3abbc
+[PASS] upstream compute_normalization unchanged (65 values) -- ca5e601bdd148dda62c7cc615f8e2d5a492c84dd0c9535a09df9b93db8a3abbc
+[PASS] builder find_peak_mass unchanged (400 spectra) -- 5e69d153287a469a5ec9e63ff2f8e835142ab094a294e498126447f833869873
+[PASS] upstream _find_rightmost_highest_peak unchanged (400 spectra) -- 5e69d153287a469a5ec9e63ff2f8e835142ab094a294e498126447f833869873
+[PASS] literal norm_35631_sw1e9 -- got 0.30507373, expected 0.30507373
+[PASS] literal norm_67801_sw2.5e9 -- got 0.000585426816, expected 0.000585426816
+[PASS] literal peak_empty -- got None, expected None
+[PASS] literal peak_tie_rightmost -- got 210.0, expected 210.0
+[PASS] literal peak_weighted_moves -- got 90.0, expected 90.0
+[PASS] literal peak_negative_weights -- got 10.0, expected 10.0
+[PASS] k != 1 is still refused (CMS guard kept)
+ALL CHECKS PASSED

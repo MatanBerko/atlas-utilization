@@ -1,0 +1,28 @@
+MC side of the 20 Oct 2026 decisions: SingleElectron flag and five-flag union
+========================================================================
+
+--- F1. MC driver: SingleElectron acceptance bit ---
+[PASS] bit 6 = 64 is the SingleElectron acceptance; bits 0-5 unchanged
+[PASS] the delivery union is bits 0-3 and 6 (= 79)
+[PASS] bit 6 is set exactly for the events whose recipe includes SingleElectron
+[PASS] bit value 1 (DoubleMuon) unchanged: equals the data acceptance
+[PASS] bit value 2 (SingleMuon) unchanged: equals the data acceptance
+[PASS] bit value 4 (DoubleEG) unchanged: equals the data acceptance
+[PASS] bit value 8 (MuonEG) unchanged: equals the data acceptance
+[PASS] bit 6 equals singleelectron_acceptance on 3000 random events (429 set)
+[PASS] bit 6 implies bit 4 (the T = 32 rule is a subset of the candidate)
+[PASS] bit 4 has events bit 6 does not (offline pT <= 32, or a different electron) -- so the two are really different conditions
+[PASS] the store rule keeps exactly the events the old rule kept
+
+--- F2. MC builder: five-flag event union ---
+[PASS] event union: DoubleMuon only -> kept
+[PASS] event union: MuonEG only -> kept
+[PASS] event union: SingleElectron (bit 6, with bits 4 and 5) -> kept
+[PASS] event union: Ele27 candidate only (bit 4, offline <= 32) -> dropped
+[PASS] event union: Ele27 fired only (bit 5) -> dropped
+[PASS] event union: nothing -> dropped
+[PASS] the builder REFUSES per-file outputs made before bit 6 existed
+[PASS] the builder accepts per-file outputs that carry bit 6
+[PASS] metadata without mc_diagnostics (test fixtures) is still accepted
+========================================================================
+20 checks, 0 failure(s)

@@ -1,0 +1,28 @@
+==========================================================================
+width-suffix task: self-checks
+==========================================================================
+
+--- 1. Our suffix vs upstream's f-string, for several bin widths ---
+[PASS] bin width 10.0 -> ROI_mass_m0m1_cat_0ex_2mx_5jx_1bx_width_10.0
+[PASS] bin width 5.0 -> ROI_mass_m0m1_cat_0ex_2mx_5jx_1bx_width_5.0
+[PASS] bin width 2.5 -> ROI_mass_m0m1_cat_0ex_2mx_5jx_1bx_width_2.5
+[PASS] the configured bin width is the float 10.0, as upstream holds it
+[PASS] with no bin width given, the configured one is used and gives _width_10.0
+[PASS] the suffix is derived from the bin width, not hard-coded
+[PASS] an integer-valued width still formats as upstream formats it (20.0)
+
+--- 2. Full name for a sample signature equals upstream's ---
+[PASS] 0e_2m_5j_1b + m0m1 -> ROI_mass_m0m1_cat_0ex_2mx_5jx_1bx_width_10.0
+[PASS] 0e_1m_11j_0b + j0j1j2j3 -> ROI_mass_j0j1j2j3_cat_0ex_1mx_11jx_0bx_width_10.0
+[PASS] 1e_1m_12j_4b + e0m0b0 -> ROI_mass_e0m0b0_cat_1ex_1mx_12jx_4bx_width_10.0
+[PASS] 0e_2m_0j_0b + m0m1 -> ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0
+[PASS] the worked example is exactly ROI_mass_m0m1_cat_0ex_2mx_5jx_1bx_width_10.0
+
+--- 3. The default (pre-existing) suffix is unchanged ---
+[PASS] default suffix is still _width_10
+[PASS] default full key is still the pre-existing one
+[PASS] explicitly asking for the legacy form gives the same
+[PASS] the two forms differ only by the trailing '.0'
+
+==========================================================================
+ALL CHECKS PASSED

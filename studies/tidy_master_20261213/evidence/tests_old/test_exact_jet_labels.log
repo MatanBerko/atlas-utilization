@@ -1,0 +1,115 @@
+==========================================================================
+exact-jet-labels task (B1-B4): self-checks
+==========================================================================
+
+--- 1. B1: exact light-jet labels ---
+[PASS] 3 light jets -> label 0e_2m_3j_1b -- got labels ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+[PASS] 4 light jets -> label 0e_2m_4j_1b -- got labels ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+[PASS] 5 light jets -> label 0e_2m_5j_1b -- got labels ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+[PASS] 6 light jets -> label 0e_2m_6j_1b -- got labels ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+[PASS] 11 light jets -> label 0e_2m_11j_1b -- got labels ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+[PASS] exactly 5 distinct labels (one per multiplicity, none merged) -- got 5: ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+[PASS] capped grouping merges 3j, 4j, 5j, 6j and 11j into 1j (5 events under one 1j label: 2 muons + 1 b-jet leave one jet slot) -- capped grouping = {'0e_2m_1j_1b': 5}
+[PASS] capped grouping no longer leaves 11j as its own label (two-digit quirk fixed upstream) -- capped grouping = {'0e_2m_1j_1b': 5}
+[PASS] capped grouping produces 1 label where the exact one produces 5 -- capped labels = ['0e_2m_1j_1b']
+[PASS] upstream name format (configured types only, e m j b): 0e_2m_11j_1b
+[PASS] upstream name format (configured types only, e m j b): 0e_2m_3j_1b
+[PASS] upstream name format (configured types only, e m j b): 0e_2m_4j_1b
+[PASS] upstream name format (configured types only, e m j b): 0e_2m_5j_1b
+[PASS] upstream name format (configured types only, e m j b): 0e_2m_6j_1b
+[PASS] two-digit counts render as two digits (11j, not 1j or 4j) -- got ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b']
+
+--- 2. B1: event conservation vs the old capped grouping ---
+[PASS] new grouping total events == input events (28) -- got 28
+[PASS] old grouping total events == input events (28) -- got 28
+[PASS] EVENT CONSERVATION: new total == old total -- new=28 old=28
+[PASS] every input event belongs to exactly one new label (masks partition) -- counts per event = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[PASS] every old label is reproduced by folding the new labels -- folded=['0e_1m_0j_0b', '0e_2m_0j_0b', '0e_2m_1j_1b', '0e_4m_0j_2b', '1e_1m_0j_4b'] old=['0e_1m_0j_0b', '0e_2m_0j_0b', '0e_2m_1j_1b', '0e_4m_0j_2b', '1e_1m_0j_4b']
+[PASS] old 0e_1m_0j_0b (1 events) == sum of new labels ['0e_1m_0j_0b'] -- got 1
+[PASS] old 0e_2m_0j_0b (7 events) == sum of new labels ['0e_2m_0j_0b'] -- got 7
+[PASS] old 0e_2m_1j_1b (15 events) == sum of new labels ['0e_2m_11j_1b', '0e_2m_3j_1b', '0e_2m_4j_1b', '0e_2m_5j_1b', '0e_2m_6j_1b'] -- got 15
+[PASS] old 0e_4m_0j_2b (2 events) == sum of new labels ['0e_5m_7j_2b'] -- got 2
+[PASS] old 1e_1m_0j_4b (3 events) == sum of new labels ['1e_1m_12j_6b'] -- got 3
+[PASS] final state the cap leaves unchanged: 0e_1m_0j_0b (1 events) -- old had 1
+[PASS] final state the cap leaves unchanged: 0e_2m_0j_0b (7 events) -- old had 7
+
+--- 2b. B1: the shared capping after upstream PRs #34 and #40 ---
+[PASS] CURRENT: 1 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 2 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 3 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 4 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 5 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 6 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 7 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 8 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 9 light jets with 2 muons + 1 b-jet IS capped to 1j (one free slot; #34 gave min(n, 4)j) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 10 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 11 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 12 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 13 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 14 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 20 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 24 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 40 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 44 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 50 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 99 light jets with 2 muons + 1 b-jet IS capped to 1j (multi-digit count read whole, as since #34) -- got 0e_2m_1j_1b
+[PASS] CURRENT: 0e_1m_5j_0b -> 0e_1m_3j_0b (#40 slot-aware cap) -- got 0e_1m_3j_0b
+[PASS] CURRENT: 0e_1m_100j_0b -> 0e_1m_3j_0b (#40 slot-aware cap) -- got 0e_1m_3j_0b
+[PASS] CURRENT: 2e_0m_5j_1b -> 2e_0m_1j_1b (#40 slot-aware cap) -- got 2e_0m_1j_1b
+[PASS] CURRENT: 2e_0m_3j_2b -> 2e_0m_0j_2b (#40 slot-aware cap) -- got 2e_0m_0j_2b
+[PASS] CURRENT: 1e_1m_2j_0b -> 1e_1m_2j_0b (#40 slot-aware cap) -- got 1e_1m_2j_0b
+[PASS] CURRENT: 0e_0m_7j_0b -> 0e_0m_4j_0b (#40 slot-aware cap) -- got 0e_0m_4j_0b
+[PASS] CURRENT: 0e_5m_2j_0b -> 0e_4m_0j_0b (#40 slot-aware cap) -- got 0e_4m_0j_0b
+[PASS] NEW: 5 light jets -> exact label 5j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+[PASS] NEW: 9 light jets -> exact label 9j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+[PASS] NEW: 10 light jets -> exact label 10j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+[PASS] NEW: 14 light jets -> exact label 14j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+[PASS] NEW: 20 light jets -> exact label 20j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+[PASS] NEW: 50 light jets -> exact label 50j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+[PASS] NEW: 99 light jets -> exact label 99j, no capping, no mangling -- got ['0e_2m_10j_1b', '0e_2m_14j_1b', '0e_2m_20j_1b', '0e_2m_50j_1b', '0e_2m_5j_1b', '0e_2m_99j_1b', '0e_2m_9j_1b']
+
+--- 3. B1: multi-digit parsing of final-state labels ---
+[PASS] the delivery path uses exactly 186 combinations -- got 186
+[PASS] largest (start+count) requirement over all 186 combinations is 4 -- got 4
+[PASS] shared parser returns True for 11 jets vs a 4-jet requirement (correct answer, reached by skipping the check)
+[PASS] shared single-digit parser agrees with a correct multi-digit parse for all 2250 labels x 186 combinations -- 0 disagreements, first: []
+[PASS] any two-digit count (>=10) exceeds the largest requirement (4), so skipping the check and doing it correctly both give True
+[PASS] GUARD: max requirement <= 9, so single-digit parsing stays safe; if this ever fails, the shared parser must be replaced study-locally -- max requirement is 4
+
+--- 4. B2: Z-peak cut 115 -> 110 GeV ---
+[PASS] study constant Z_PEAK_CUTOFF is now 110.0 -- got 110.0
+[PASS] 110 lands exactly on a 10 GeV bin edge
+[PASS] 115 did NOT land on a 10 GeV bin edge (the reason for the change)
+[PASS] dilepton: values in [110, 115) are now KEPT where 115 removed them -- got [110.0, 112.5, 114.999]
+[PASS] dilepton: nothing below 110 is kept -- min kept = 110.0
+[PASS] dilepton: the 110 cut keeps a strict superset of what 115 kept
+[PASS] dilepton: 115 kept 2 values, 110 keeps 5 -- got (2, 5)
+[PASS] non-dilepton untouched by either cutoff: one muon + one jet (no same-flavour pair) -- 110 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0], 115 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0]
+[PASS] non-dilepton untouched by either cutoff: one electron + one muon (different flavours) -- 110 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0], 115 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0]
+[PASS] non-dilepton untouched by either cutoff: two light jets (no leptons at all) -- 110 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0], 115 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0]
+[PASS] non-dilepton untouched by either cutoff: two b-jets -- 110 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0], 115 -> [80.0, 105.0, 109.999, 110.0, 112.5, 114.999, 115.0, 200.0]
+[PASS] same-flavour dielectron is cut too, at 110 -- got [110.0, 112.5, 114.999, 115.0, 200.0]
+[PASS] dilepton detection still works with a two-digit jet count in the label
+
+--- 5. B3: outlier split aligned to the fixed 10 GeV grid ---
+[PASS] test array is as described (42 values) -- got 42
+[PASS] OLD and NEW outlier split give DIFFERENT results on this array -- old main=41 new main=36
+       OLD: n_main=41 n_outliers=1 last kept=154.0
+       NEW: n_main=36 n_outliers=6 last kept=138.0
+[PASS] NEW grid starts at 100.0 (a multiple of 10), not at the data minimum 103.0 -- first edge = 100.0
+[PASS] NEW grid bins are exactly 10 GeV wide
+[PASS] NEW split mass is 140.0 GeV -- got 140.0
+[PASS] NEW split mass lands EXACTLY on a 10 GeV bin edge -- got 140.0
+[PASS] NEW keeps the 36 main-block values and calls the rest outliers (5 secondary + 1 far) = 6 -- got main=36 out=6
+[PASS] OLD grid bins were NOT 10 GeV wide -- old width = 9.9756 GeV
+[PASS] OLD split mass was NOT on a 10 GeV bin edge -- got 162.8537
+[PASS] OLD missed the 139-149 GeV gap entirely and kept the secondary cluster in the main array (41 values, 1 outlier) -- got main=41 out=1
+       OLD split mass = 162.8537 GeV (off-grid), old bin width = 9.9756 GeV
+       NEW split mass = 140.0 GeV (on-grid), new bin width = 10.0 GeV
+[PASS] empty array returns two empty arrays without crashing
+[PASS] single-value array keeps its one value, no outliers -- got main=[123.0] out=[]
+[PASS] 50 identical values keep all 50, no outliers, no crash -- got main=50 out=0
+
+==========================================================================
+ALL CHECKS PASSED
