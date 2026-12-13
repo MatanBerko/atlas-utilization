@@ -1,0 +1,27 @@
+Job 5786736.pbs WHAT=lq SIDE=old on wn015 at Sun Dec 13 07:05:31 PM IST 2026
+/dev/sda2       2.0T  242G  1.7T  13% /
+proof_data.py: OK
+proof_mc.py: OK
+compare_proof.py: OK
+wrote /storage/agrp/berkom/atlas-utilization/work/tidy_proof_20261213/old/lq/CMS_2016GH_LQToBMu_M-1000_pair_signal_standard_2026-12-12.root -- 161 TH1D histogram(s), all read-back assertions passed
+wrote /storage/agrp/berkom/atlas-utilization/work/tidy_proof_20261213/old/lq/CMS_2016GH_LQToBMu_M-1000_pair_signal_nopeakcut_2026-12-12.root -- 161 TH1D histogram(s), all read-back assertions passed
+wrote /storage/agrp/berkom/atlas-utilization/work/tidy_proof_20261213/old/lq/CMS_2016GH_LQToBMu_M-1000_pair_signal_build_report.json
+total 36
+drwx------  2 berkom watlas 4096 Dec 13 19:06 .
+drwx------ 10 berkom watlas 4096 Dec 13 19:06 ..
+lrwxrwxrwx  1 berkom watlas  134 Dec 13 19:06 CMS_2016GH_LQToBMu_M-1000_pair_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/tidy_proof_20261213/old/lq/CMS_2016GH_LQToBMu_M-1000_pair_signal_nopeakcut_2026-12-12.root
+lrwxrwxrwx  1 berkom watlas  133 Dec 13 19:06 CMS_2016GH_LQToBMu_M-1300_pair_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/build/CMS_2016GH_LQToBMu_M-1300_pair_signal_nopeakcut_2026-12-12.root
+lrwxrwxrwx  1 berkom watlas  133 Dec 13 19:06 CMS_2016GH_LQToBMu_M-1500_pair_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/build/CMS_2016GH_LQToBMu_M-1500_pair_signal_nopeakcut_2026-12-12.root
+lrwxrwxrwx  1 berkom watlas  135 Dec 13 19:06 CMS_2016GH_LQToBMu_M-1600_single_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/build/CMS_2016GH_LQToBMu_M-1600_single_signal_nopeakcut_2026-12-12.root
+lrwxrwxrwx  1 berkom watlas  135 Dec 13 19:06 CMS_2016GH_LQToBMu_M-2000_single_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/build/CMS_2016GH_LQToBMu_M-2000_single_signal_nopeakcut_2026-12-12.root
+lrwxrwxrwx  1 berkom watlas  132 Dec 13 19:06 CMS_2016GH_LQToBMu_M-500_pair_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/build/CMS_2016GH_LQToBMu_M-500_pair_signal_nopeakcut_2026-12-12.root
+lrwxrwxrwx  1 berkom watlas  132 Dec 13 19:06 CMS_2016GH_LQToBMu_M-700_pair_signal_nopeakcut_2026-12-12.root -> /storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/build/CMS_2016GH_LQToBMu_M-700_pair_signal_nopeakcut_2026-12-12.root
+LQToBMu_M-500_pair       scale=0.126782  sigmaxBR=0.51467 pb  hists=174  max rel diff c=0.0e+00 v=0.0e+00  yield=7805.47 (files 7805.44)  m0b0 frac 0.907345 == 12 Dec 0.907345
+LQToBMu_M-700_pair       scale=0.125892  sigmaxBR=0.064736 pb  hists=168  max rel diff c=0.0e+00 v=0.0e+00  yield=981.478 (files 981.478)  m0b0 frac 0.905072 == 12 Dec 0.905072
+LQToBMu_M-1000_pair      scale=0.123232  sigmaxBR=0.005441 pb  hists=161  max rel diff c=0.0e+00 v=0.0e+00  yield=82.582 (files 82.5822)  m0b0 frac 0.893443 == 12 Dec 0.893443
+LQToBMu_M-1300_pair      scale=0.116088  sigmaxBR=0.00066729 pb  hists=175  max rel diff c=0.0e+00 v=0.0e+00  yield=10.108 (files 10.1081)  m0b0 frac 0.880268 == 12 Dec 0.880268
+LQToBMu_M-1500_pair      scale=0.10668   sigmaxBR=0.00018348 pb  hists=159  max rel diff c=0.0e+00 v=0.0e+00  yield=2.77572 (files 2.77571)  m0b0 frac 0.866928 == 12 Dec 0.866928
+LQToBMu_M-1600_single    scale=0.16393   sigmaxBR=0.000163292 pb  hists=186  max rel diff c=0.0e+00 v=0.0e+00  yield=2.48509 (files 2.48509)  m0b0 frac 0.772843 == 12 Dec 0.772843
+LQToBMu_M-2000_single    scale=0.16393   sigmaxBR=2.709e-05 pb  hists=186  max rel diff c=0.0e+00 v=0.0e+00  yield=0.411313 (files 0.411313)  m0b0 frac 0.746372 == 12 Dec 0.746372
+ALL CHECKS PASS; table /storage/agrp/berkom/atlas-utilization/work/tidy_proof_20261213/old/lq_norm/CMS_2016GH_LQToBMu_signals_normalised_table_2026-12-13.csv; report /storage/agrp/berkom/atlas-utilization/work/tidy_proof_20261213/old/lq_norm_report.json
+Job WHAT=lq SIDE=old finished at Sun Dec 13 07:16:27 PM IST 2026

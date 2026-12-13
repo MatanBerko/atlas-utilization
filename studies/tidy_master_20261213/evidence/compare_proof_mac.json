@@ -1,0 +1,117 @@
+{
+ "bumpnet_cut_mc_OLD_vs_2Dec": {
+  "a": "/private/tmp/claude-501/tidyproof/old_bumpnet_cut/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "b": "/Users/matan/Desktop/CMS_BumpNet_input_2026-12-02/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_mc_bumpnet_cropped.root",
+  "n_histograms_a": 331,
+  "n_histograms_b": 331,
+  "n_bins_compared": 70965,
+  "sum_contents_a": 98145811.09990455,
+  "n_bad": 0,
+  "bad": [],
+  "identical": true
+ },
+ "bumpnet_cut_table_OLD_vs_2Dec": {
+  "a": "/private/tmp/claude-501/tidyproof/old_bumpnet_cut/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+  "b": "/Users/matan/Desktop/CMS_BumpNet_input_2026-12-02/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_common_start_masses.csv",
+  "csv": "CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+  "identical": true
+ },
+ "bumpnet_kept_mc_OLD_vs_12Dec": {
+  "a": "/private/tmp/claude-501/tidyproof/old_bumpnet_kept/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "b": "/Users/matan/Desktop/CMS_delivery_tails_2026-12-12/BumpNet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "n_histograms_a": 331,
+  "n_histograms_b": 331,
+  "n_bins_compared": 143688,
+  "sum_contents_a": 98146520.2319689,
+  "n_bad": 0,
+  "bad": [],
+  "identical": true
+ },
+ "bumpnet_kept_table_OLD_vs_12Dec": {
+  "a": "/private/tmp/claude-501/tidyproof/old_bumpnet_kept/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+  "b": "/Users/matan/Desktop/CMS_delivery_tails_2026-12-12/BumpNet/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+  "csv": "CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+  "identical": true
+ },
+ "lq_norm_OLD_vs_13Dec": {
+  "a": "/private/tmp/claude-501/tidyproof/old_lq_norm",
+  "b": "/Users/matan/Desktop/CMS_LQ_signals_normalised_2026-12-13",
+  "n_files_a": 8,
+  "n_files_b": 8,
+  "same_file_names": true,
+  "files": {
+   "CMS_2016GH_LQToBMu_M-1000_pair_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 161,
+    "n_histograms_b": 161,
+    "n_bins_compared": 161322,
+    "sum_contents_a": 848.5654926625808,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_M-1300_pair_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 175,
+    "n_histograms_b": 175,
+    "n_bins_compared": 175350,
+    "sum_contents_a": 104.04629784058464,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_M-1500_pair_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 159,
+    "n_histograms_b": 159,
+    "n_bins_compared": 159318,
+    "sum_contents_a": 28.53977449246419,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_M-1600_single_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 186,
+    "n_histograms_b": 186,
+    "n_bins_compared": 186372,
+    "sum_contents_a": 23.099220446821498,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_M-2000_single_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 186,
+    "n_histograms_b": 186,
+    "n_bins_compared": 186372,
+    "sum_contents_a": 3.8752622099310954,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_M-500_pair_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 174,
+    "n_histograms_b": 174,
+    "n_bins_compared": 174348,
+    "sum_contents_a": 79625.76694870106,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_M-700_pair_signal_nopeakcut_normalised_2026-12-13.root": {
+    "n_histograms_a": 168,
+    "n_histograms_b": 168,
+    "n_bins_compared": 168336,
+    "sum_contents_a": 10090.644528269115,
+    "n_bad": 0,
+    "bad": [],
+    "identical": true
+   },
+   "CMS_2016GH_LQToBMu_signals_normalised_table_2026-12-13.csv": {
+    "csv": "CMS_2016GH_LQToBMu_signals_normalised_table_2026-12-13.csv",
+    "identical": true
+   }
+  },
+  "n_histograms": 1209,
+  "n_bins_compared": 1211418,
+  "n_files_not_identical": 0,
+  "identical": true
+ },
+ "all_identical": true
+}
