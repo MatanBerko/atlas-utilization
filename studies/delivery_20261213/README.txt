@@ -10,10 +10,12 @@ FOLDERS
 - LQ_signals/  7 leptoquark samples (LQ -> b mu), "nopeakcut" version, normalised to sigma x BR x 16.393 fb^-1.
                Pair production at NLO+NNLL, single production at LO. See LQ_signals/README.txt.
 
-WHAT CHANGED SINCE THE 7 DEC DELIVERY
+WHAT CHANGED SINCE THE PREVIOUS DELIVERY (folder CMS_delivary_7_Dec)
 Only one thing: the high-mass tails are now kept (exclude_outliers = false). The sparse entries above the first
 empty bin used to be cut off; now they stay in the same histogram. Everything else is unchanged. Details and checks
 are in README_tails.txt (data, MC, BumpNet) and LQ_signals/README.txt (signals).
+The LQ signals replace the unnormalised files of 12 Dec (folder CMS_LQ_signals_2026_12_12): these are the
+"nopeakcut" versions, now normalised to sigma x BR x 16.393 fb^-1.
 
 BINNING
 All histograms use the same 10 GeV bins starting at 0 GeV. The uncropped data, the MC and the LQ files all cover
