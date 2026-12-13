@@ -1,0 +1,12 @@
+set param_card mass MS3 1500
+set param_card decay 9000005 2.686
+set param_card decay 9000006 2.686
+set param_card decay 9000007 2.686
+set param_card mass mb 0.0
+set run_card fixed_ren_scale True
+set run_card fixed_fac_scale True
+set run_card scale 1500
+set run_card dsqrt_q2fact1 1500
+set run_card dsqrt_q2fact2 1500
+set run_card pdlabel 'lhapdf'
+set run_card lhaid 315200

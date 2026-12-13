@@ -1,0 +1,14 @@
+launch LQToBMu_madgraph_LO_single-M2000 -n run_a_cardwidth
+set param_card mass MS3 2000
+set param_card decay 9000005 39.789
+set param_card decay 9000006 39.789
+set param_card decay 9000007 39.789
+set param_card mass mb 0.0
+set run_card fixed_ren_scale True
+set run_card fixed_fac_scale True
+set run_card scale 2000
+set run_card dsqrt_q2fact1 2000
+set run_card dsqrt_q2fact2 2000
+set run_card pdlabel 'lhapdf'
+set run_card lhaid 315200
+done

@@ -1,0 +1,11 @@
+single-M1600 run_a_cardwidth: N=5000  median m=1597  |m-M|<50: 0.790  m<M-200: 0.046  m<M-500: 0.000  m>M+200: 0.007
+single-M1600 run_b_2body: N=5000  median m=1578  |m-M|<50: 0.539  m<M-200: 0.224  m<M-500: 0.146  m>M+200: 0.008
+single-M1600 run_c_auto: N=5000  median m=1515  |m-M|<50: 0.361  m<M-200: 0.418  m<M-500: 0.341  m>M+200: 0.012
+single-M1600 run_d_2body_bw7p5: N=5000  median m=1588  |m-M|<50: 0.622  m<M-200: 0.090  m<M-500: 0.000  m>M+200: 0.007
+single-M2000 run_a_cardwidth: N=5000  median m=1994  |m-M|<50: 0.732  m<M-200: 0.065  m<M-500: 0.013  m>M+200: 0.008
+single-M2000 run_b_2body: N=5000  median m=1960  |m-M|<50: 0.428  m<M-200: 0.297  m<M-500: 0.216  m>M+200: 0.012
+single-M2000 run_c_auto: N=5000  median m=573  |m-M|<50: 0.125  m<M-200: 0.760  m<M-500: 0.718  m>M+200: 0.008
+single-M2000 run_d_2body_bw7p5: N=5000  median m=1984  |m-M|<50: 0.555  m<M-200: 0.124  m<M-500: 0.022  m>M+200: 0.014
+pair-M1000 run_a_cardwidth: N=10000  median m=1000  |m-M|<50: 1.000  m<M-200: 0.000  m<M-500: 0.000  m>M+200: 0.000
+pair-M1000 run_b_2body_bmu: N=10000  median m=1000  |m-M|<50: 0.999  m<M-200: 0.000  m<M-500: 0.000  m>M+200: 0.000
+pair-M1000 run_c_auto: N=10000  median m=999  |m-M|<50: 0.825  m<M-200: 0.021  m<M-500: 0.000  m>M+200: 0.009

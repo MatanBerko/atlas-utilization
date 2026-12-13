@@ -1,0 +1,45 @@
+{
+  "record_id": 42425,
+  "file_index": 0,
+  "file_url": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/LQToBMu_M-700_pair_TuneCP2_13TeV-madgraph-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/70000/059CA5A5-4A32-4141-8981-2EB0A5BDB8B1.root",
+  "all_events": {
+    "n_events": 50000,
+    "sum_genweight": 8429.591940164566,
+    "sum_genweight_x_l1prefire": 8050.432887362258,
+    "genweight_min": 0.1647080034017563,
+    "genweight_max": 0.17218199372291565,
+    "n_genweight_negative": 0,
+    "l1prefire_min": 0.1745619773864746,
+    "l1prefire_max": 1.0,
+    "cross_section_branches": {},
+    "top_level_objects": [
+      "Events",
+      "LuminosityBlocks",
+      "MetaData",
+      "ParameterSets",
+      "Runs",
+      "tag"
+    ]
+  },
+  "triggered_events": 49111,
+  "selected_five_flag_union": {
+    "n_events": 48431,
+    "sum_genweight": 8165.086782857776,
+    "sum_genweight_x_l1prefire": 7796.193790207613
+  },
+  "driver_metadata": {
+    "n_read": 50000,
+    "n_stored_in_delivery_union": 48431,
+    "mc_sigma_w_self_check": {
+      "file_sum_genweight": 8429.591940164566,
+      "runs_gen_event_sumw": 8429.59194385,
+      "relative_difference": 4.372019958011862e-10,
+      "tolerance": 1e-06,
+      "passes": true,
+      "n_events_read": 50000,
+      "runs_gen_event_count": 50000,
+      "event_count_matches": true
+    },
+    "git_commit": "f228095fc3e5aba7684e5a7fb231bc99fd6434fe"
+  }
+}
