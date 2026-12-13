@@ -1,0 +1,104 @@
+Job 5779249.pbs on wn022 at Sun Dec 13 01:06:06 AM IST 2026
+tails_build_data.py: OK
+tails_build_mc.py: OK
+compare_old_new.py: OK
+{
+ "all_pass": true,
+ "data": {
+  "a_names": true,
+  "b_below_split_identical": true,
+  "c_tails": null,
+  "d_finite": true
+ },
+ "data_tails": {
+  "n_with_tail": 311,
+  "total_tail_added": 19383.0
+ },
+ "mc_summed_tails": {
+  "n_with_tail": 331,
+  "total_tail_added": 709.1320643807595
+ },
+ "mc_per_process_added_names": 6,
+ "sum": {
+  "max_rel_diff_contents": 0.0,
+  "max_rel_diff_variances": 0.0,
+  "names_in_per_process_not_in_summed": [],
+  "note": "relative to the largest |bin| of each summed histogram",
+  "pass": true
+ }
+}
+commit=070a56996671f00ee483b7f42f910410a8094b73
+{
+ "what": "start masses, final MC vs 25 Oct data (report only)",
+ "data_root": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet.root",
+ "mc_root": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_summedSM_mc.root",
+ "n_mc": 331,
+ "n_data": 313,
+ "n_both": 313,
+ "data_only": [],
+ "n_first_filled_same": 148,
+ "shift_mc_minus_data_gev": {
+  "-170.0": 1,
+  "-120.0": 1,
+  "-50.0": 1,
+  "-40.0": 1,
+  "-30.0": 4,
+  "-20.0": 13,
+  "-10.0": 33,
+  "0.0": 148,
+  "10.0": 76,
+  "20.0": 22,
+  "30.0": 9,
+  "40.0": 2,
+  "50.0": 2
+ },
+ "n_mismatch_by_n_leptons": {
+  "1": {
+   "n_hist": 96,
+   "n_mismatch": 47
+  },
+  "2": {
+   "n_hist": 126,
+   "n_mismatch": 52
+  },
+  "3": {
+   "n_hist": 80,
+   "n_mismatch": 57
+  },
+  "4": {
+   "n_hist": 11,
+   "n_mismatch": 9
+  }
+ },
+ "examples": {
+  "ROI_mass_e0j0_cat_1ex_0mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 90.0,
+   "mc_first_filled_gev": 90.0,
+   "common_start_gev": 90.0,
+   "data_over_mc_own_range": 1.731013978003086,
+   "data_over_mc_from_common_start": 1.731013978003086
+  },
+  "ROI_mass_e0m0_cat_1ex_1mx_0jx_0bx_width_10.0": {
+   "data_first_filled_gev": 60.0,
+   "mc_first_filled_gev": 60.0,
+   "common_start_gev": 60.0,
+   "data_over_mc_own_range": 1.2887483026882882,
+   "data_over_mc_from_common_start": 1.288748302688288
+  },
+  "ROI_mass_m0j0_cat_0ex_1mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 70.0,
+   "mc_first_filled_gev": 90.0,
+   "common_start_gev": 90.0,
+   "data_over_mc_own_range": 1.603965560908276,
+   "data_over_mc_from_common_start": 1.1905104373654158
+  },
+  "ROI_mass_m0j0j1_cat_0ex_1mx_2jx_0bx_width_10.0": {
+   "data_first_filled_gev": 160.0,
+   "mc_first_filled_gev": 170.0,
+   "common_start_gev": 170.0,
+   "data_over_mc_own_range": 1.1848749332492854,
+   "data_over_mc_from_common_start": 1.105952918009484
+  }
+ }
+}
+checks rc=0 at Sun Dec 13 03:07:03 AM IST 2026

@@ -1,0 +1,2370 @@
+{
+ "what": "tails rebuild (exclude_outliers = false) of the 29 Nov 2026 MC build",
+ "mc_code_pin": "6de9d3e605900a628bae372bdba4ea3308e9750f",
+ "inputs_scratch": "/storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/scratch_20261129",
+ "old_build": "/storage/agrp/berkom/atlas-utilization/work/mcexp_20261103/full/build_20261129",
+ "options": {
+  "peak_on": "weighted",
+  "peak_scope": "combined",
+  "min_events_basis": "raw",
+  "output_mode": "both",
+  "min_events_per_fs": 100,
+  "multiplicity_rule": "upstream40"
+ },
+ "reproduction_proof": {
+  "n_files_compared": 78,
+  "n_differences": 0,
+  "differences": {},
+  "combined_cuts_equal_29nov_report": true,
+  "combined_cuts_mismatch": [],
+  "pass": true
+ },
+ "n_histograms": {
+  "old_summed": 331,
+  "new_summed": 331,
+  "per_record_old": {
+   "35631": 248,
+   "35669": 314,
+   "37432": 154,
+   "37446": 272,
+   "37474": 279,
+   "37604": 276,
+   "37616": 257,
+   "37728": 318,
+   "40062": 331,
+   "40095": 331,
+   "41873": 312,
+   "41877": 321,
+   "41914": 331,
+   "64635": 272,
+   "64659": 283,
+   "64759": 294,
+   "64839": 316,
+   "64873": 331,
+   "64895": 304,
+   "67645": 297,
+   "67691": 331,
+   "67801": 331,
+   "67841": 253,
+   "67993": 308,
+   "68045": 331,
+   "68073": 331,
+   "68083": 276,
+   "68185": 324,
+   "68187": 331,
+   "68206": 301,
+   "68325": 331,
+   "68571": 202,
+   "68591": 263,
+   "68601": 299,
+   "68731": 282,
+   "68741": 279,
+   "68847": 327,
+   "69715": 196,
+   "69717": 223,
+   "69719": 291,
+   "70301": 312,
+   "70383": 329,
+   "70451": 235,
+   "70453": 320,
+   "71145": 319,
+   "71227": 331,
+   "71295": 252,
+   "71297": 305,
+   "71636": 326,
+   "71640": 300,
+   "72648": 305,
+   "72658": 264,
+   "72676": 303,
+   "72701": 328,
+   "72711": 331,
+   "72720": 331,
+   "72738": 244,
+   "72740": 179,
+   "72742": 316,
+   "72752": 331,
+   "72761": 331,
+   "74292": 322,
+   "74314": 331,
+   "74682": 282,
+   "74684": 330,
+   "74894": 67,
+   "74896": 55,
+   "74898": 118,
+   "74900": 57,
+   "74902": 156,
+   "74904": 110,
+   "74906": 109,
+   "75561": 331,
+   "75567": 314,
+   "75573": 325,
+   "75589": 331,
+   "75600": 331
+  },
+  "per_record_new": {
+   "35631": 248,
+   "35669": 314,
+   "37432": 154,
+   "37446": 272,
+   "37474": 279,
+   "37604": 276,
+   "37616": 257,
+   "37728": 318,
+   "40062": 331,
+   "40095": 331,
+   "41873": 312,
+   "41877": 321,
+   "41914": 331,
+   "64635": 272,
+   "64659": 283,
+   "64759": 294,
+   "64839": 316,
+   "64873": 331,
+   "64895": 304,
+   "67645": 297,
+   "67691": 331,
+   "67801": 331,
+   "67841": 253,
+   "67993": 308,
+   "68045": 331,
+   "68073": 331,
+   "68083": 276,
+   "68185": 324,
+   "68187": 331,
+   "68206": 301,
+   "68325": 331,
+   "68571": 202,
+   "68591": 263,
+   "68601": 299,
+   "68731": 282,
+   "68741": 279,
+   "68847": 327,
+   "69715": 196,
+   "69717": 223,
+   "69719": 291,
+   "70301": 312,
+   "70383": 329,
+   "70451": 235,
+   "70453": 320,
+   "71145": 319,
+   "71227": 331,
+   "71295": 252,
+   "71297": 305,
+   "71636": 326,
+   "71640": 300,
+   "72648": 307,
+   "72658": 264,
+   "72676": 303,
+   "72701": 328,
+   "72711": 331,
+   "72720": 331,
+   "72738": 244,
+   "72740": 179,
+   "72742": 316,
+   "72752": 331,
+   "72761": 331,
+   "74292": 322,
+   "74314": 331,
+   "74682": 282,
+   "74684": 330,
+   "74894": 67,
+   "74896": 55,
+   "74898": 118,
+   "74900": 60,
+   "74902": 156,
+   "74904": 110,
+   "74906": 110,
+   "75561": 331,
+   "75567": 314,
+   "75573": 325,
+   "75589": 331,
+   "75600": 331
+  }
+ },
+ "outputs": {
+  "fullrun_record35631_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record35631_mc.root",
+   "n_histograms": 248,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 441.85700280973106,
+     "sum_w2": 10305.945671668993
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": -0.13197556754451512,
+     "sum_w2": 133.80640484004346
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 260.8480849431169,
+     "sum_w2": 5227.12740257144
+    }
+   }
+  },
+  "fullrun_record35669_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record35669_mc.root",
+   "n_histograms": 314,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2606.8540754674877,
+     "sum_w2": 14430.41084957847
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 135.92981966091014,
+     "sum_w2": 619.554729795217
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2295.392046965128,
+     "sum_w2": 12098.501038066954
+    }
+   }
+  },
+  "fullrun_record37432_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record37432_mc.root",
+   "n_histograms": 154,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.00691396503775372,
+     "sum_w2": 2.390356849945795e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.010870066394887933,
+     "sum_w2": 3.6962589353286254e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.03942911709224351,
+     "sum_w2": 1.3342812331061643e-05
+    }
+   }
+  },
+  "fullrun_record37446_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record37446_mc.root",
+   "n_histograms": 272,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1.200011496721357,
+     "sum_w2": 0.0092415380350533
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.15351721565026544,
+     "sum_w2": 0.0011786444638404614
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1.7931381328197709,
+     "sum_w2": 0.013704037305501036
+    }
+   }
+  },
+  "fullrun_record37474_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record37474_mc.root",
+   "n_histograms": 279,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.7061881969811712,
+     "sum_w2": 0.004455075546691327
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.088608799801782,
+     "sum_w2": 0.0005608777234197094
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.6925357180678937,
+     "sum_w2": 0.004333269350981358
+    }
+   }
+  },
+  "fullrun_record37604_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record37604_mc.root",
+   "n_histograms": 276,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0028426195197880427,
+     "sum_w2": 1.6162636202666661e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.005077833668516263,
+     "sum_w2": 2.865242889324568e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.002817215308277271,
+     "sum_w2": 1.587729684751129e-06
+    }
+   }
+  },
+  "fullrun_record37616_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record37616_mc.root",
+   "n_histograms": 257,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.01794602836800092,
+     "sum_w2": 2.0130777090300486e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.001111505177113929,
+     "sum_w2": 1.2354437587510668e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.019016714882246585,
+     "sum_w2": 2.1276785564797624e-05
+    }
+   }
+  },
+  "fullrun_record37728_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record37728_mc.root",
+   "n_histograms": 318,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.007529204662938436,
+     "sum_w2": 1.622098169376902e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.001712199628623864,
+     "sum_w2": 3.667145576700449e-07
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.01313138250231341,
+     "sum_w2": 2.7895264443329754e-06
+    }
+   }
+  },
+  "fullrun_record40062_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record40062_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0004827871625211188,
+     "sum_w2": 7.185876198471824e-10
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0001275498076011649,
+     "sum_w2": 1.8935952504771985e-10
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0006309311467639154,
+     "sum_w2": 9.37609499661398e-10
+    }
+   }
+  },
+  "fullrun_record40095_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record40095_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.002302467249037895,
+     "sum_w2": 2.04452064404595e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0019730357779282203,
+     "sum_w2": 1.745022081164289e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.025318355541596116,
+     "sum_w2": 2.2427759104287905e-07
+    }
+   }
+  },
+  "fullrun_record41873_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record41873_mc.root",
+   "n_histograms": 312,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.05816500573719322,
+     "sum_w2": 3.845435740265716e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.014517110990016934,
+     "sum_w2": 9.580830656572593e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.30205004002050884,
+     "sum_w2": 0.00019992063735696551
+    }
+   }
+  },
+  "fullrun_record41877_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record41877_mc.root",
+   "n_histograms": 321,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0774441664271523,
+     "sum_w2": 8.469116857717372e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.025380496699985898,
+     "sum_w2": 2.6872787174453085e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.4209442394403021,
+     "sum_w2": 0.0004497861521560174
+    }
+   }
+  },
+  "fullrun_record41914_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record41914_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.42129463734272976,
+     "sum_w2": 0.00027885083666624716
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.13874759492664085,
+     "sum_w2": 9.052515685388804e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.7380023637974333,
+     "sum_w2": 0.00046330881783132073
+    }
+   }
+  },
+  "fullrun_record64635_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record64635_mc.root",
+   "n_histograms": 272,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1174.164629161118,
+     "sum_w2": 27.549695416059542
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 33.26518746888815,
+     "sum_w2": 0.692048869497617
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 639.7583882348957,
+     "sum_w2": 14.062960007248297
+    }
+   }
+  },
+  "fullrun_record64659_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record64659_mc.root",
+   "n_histograms": 283,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 3300.0074441613237,
+     "sum_w2": 172.20040080231615
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 225.10649018481806,
+     "sum_w2": 12.043935031141553
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 3428.7236265144797,
+     "sum_w2": 184.56823802216755
+    }
+   }
+  },
+  "fullrun_record64759_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record64759_mc.root",
+   "n_histograms": 294,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5581.319170979412,
+     "sum_w2": 239.12414410985656
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 332.2865133847748,
+     "sum_w2": 14.570945498225912
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5504.985000021615,
+     "sum_w2": 242.07183572349777
+    }
+   }
+  },
+  "fullrun_record64839_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record64839_mc.root",
+   "n_histograms": 316,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1018.3566506426213,
+     "sum_w2": 87.47309486264729
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 439.67124283193044,
+     "sum_w2": 37.584718228400334
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 4971.085798202593,
+     "sum_w2": 425.8704563543086
+    }
+   }
+  },
+  "fullrun_record64873_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record64873_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.11251958465263948,
+     "sum_w2": 6.192596435843987e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.48299407308141074,
+     "sum_w2": 0.0002649957204664477
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 3.3779406332144086,
+     "sum_w2": 0.0018504479867589557
+    }
+   }
+  },
+  "fullrun_record64895_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record64895_mc.root",
+   "n_histograms": 304,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1026.5499328058122,
+     "sum_w2": 95.70517947842836
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 438.112450298015,
+     "sum_w2": 40.64549908536087
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 4946.774389582228,
+     "sum_w2": 459.5579371573938
+    }
+   }
+  },
+  "fullrun_record67645_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record67645_mc.root",
+   "n_histograms": 297,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5.527777778819178,
+     "sum_w2": 0.005444535971505843
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 126.64616989055556,
+     "sum_w2": 0.12648178468853544
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 118.0484773962421,
+     "sum_w2": 0.11740468526020142
+    }
+   }
+  },
+  "fullrun_record67691_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record67691_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.1243732378139506,
+     "sum_w2": 0.003327859649731926
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 22.16460269982018,
+     "sum_w2": 0.03510262488423572
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 117.25132489664117,
+     "sum_w2": 0.18546437208098104
+    }
+   }
+  },
+  "fullrun_record67801_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record67801_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 29718.0758171182,
+     "sum_w2": 993.6892363973491
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 3907.5952501278057,
+     "sum_w2": 129.5244409671556
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 46420.7085681163,
+     "sum_w2": 1543.497705626006
+    }
+   }
+  },
+  "fullrun_record67841_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record67841_mc.root",
+   "n_histograms": 253,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 8.80815427447008,
+     "sum_w2": 0.505964731759138
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 23.482794953443275,
+     "sum_w2": 1.3446438771299745
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 205.95314790534923,
+     "sum_w2": 11.796675460585051
+    }
+   }
+  },
+  "fullrun_record67993_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record67993_mc.root",
+   "n_histograms": 308,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 20336.063672459117,
+     "sum_w2": 840.429780915884
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 25824.57204353767,
+     "sum_w2": 1066.0469846032604
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 255415.92170341403,
+     "sum_w2": 10564.273380894216
+    }
+   }
+  },
+  "fullrun_record68045_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68045_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.009773739285875228,
+     "sum_w2": 1.653192354541158e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 8.499242430826975,
+     "sum_w2": 0.0018288340163964496
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 7.270286493234852,
+     "sum_w2": 0.0015420793705714442
+    }
+   }
+  },
+  "fullrun_record68073_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68073_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 9.0652091864033,
+     "sum_w2": 0.02492545825207741
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 22.225306973069618,
+     "sum_w2": 0.08320386930435485
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 164.87655769081076,
+     "sum_w2": 0.5815164795495638
+    }
+   }
+  },
+  "fullrun_record68083_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68083_mc.root",
+   "n_histograms": 276,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 4.313549894302429,
+     "sum_w2": 0.26217171255978894
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 28.526436060824782,
+     "sum_w2": 2.2624944556112285
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 183.34061919793032,
+     "sum_w2": 13.698768731196655
+    }
+   }
+  },
+  "fullrun_record68185_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68185_mc.root",
+   "n_histograms": 324,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.857705548495545,
+     "sum_w2": 0.021349269891555833
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.7210339187110253,
+     "sum_w2": 0.025482479049815817
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 23.869026961892708,
+     "sum_w2": 0.2166328127455018
+    }
+   }
+  },
+  "fullrun_record68187_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68187_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 11.616432443721878,
+     "sum_w2": 0.025886523308649337
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 14.810625714690953,
+     "sum_w2": 0.040534401834068895
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 119.97852327520218,
+     "sum_w2": 0.3230807064855261
+    }
+   }
+  },
+  "fullrun_record68206_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68206_mc.root",
+   "n_histograms": 301,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5.227234057005287,
+     "sum_w2": 0.025584128912499317
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 71.18177476564729,
+     "sum_w2": 0.437893624814638
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 224.64289890066092,
+     "sum_w2": 1.3763156722801195
+    }
+   }
+  },
+  "fullrun_record68325_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68325_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.822634776906006,
+     "sum_w2": 0.009948741345030637
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1.7380042528880069,
+     "sum_w2": 0.007330593442847925
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 18.25121997638382,
+     "sum_w2": 0.07274368878655331
+    }
+   }
+  },
+  "fullrun_record68571_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68571_mc.root",
+   "n_histograms": 202,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.002249358889235703,
+     "sum_w2": 3.119887273813152e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 7.966343974530682e-05,
+     "sum_w2": 1.0610671371549135e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0019791868385214363,
+     "sum_w2": 2.7319450889766894e-08
+    }
+   }
+  },
+  "fullrun_record68591_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68591_mc.root",
+   "n_histograms": 263,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.27867318053106316,
+     "sum_w2": 0.0007039774160908111
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.020233928303830258,
+     "sum_w2": 5.1203219126211944e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.43571027660721956,
+     "sum_w2": 0.0010798168404130546
+    }
+   }
+  },
+  "fullrun_record68601_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68601_mc.root",
+   "n_histograms": 299,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.1746380112058158,
+     "sum_w2": 6.671149290182898e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.011309534820135421,
+     "sum_w2": 4.2782860254675975e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.17117454891661718,
+     "sum_w2": 6.590733301847402e-05
+    }
+   }
+  },
+  "fullrun_record68731_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68731_mc.root",
+   "n_histograms": 282,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0006979558234894866,
+     "sum_w2": 6.090638299369327e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0012921097628518213,
+     "sum_w2": 1.1138408037922534e-07
+    },
+    "ROI_mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0015263387682166898,
+     "sum_w2": 1.2972343558553338e-07
+    }
+   }
+  },
+  "fullrun_record68741_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68741_mc.root",
+   "n_histograms": 279,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.004644484089924109,
+     "sum_w2": 3.935287765081333e-07
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 8.338538855493591e-05,
+     "sum_w2": 6.953123024457636e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0043219700575048686,
+     "sum_w2": 3.577175642112177e-07
+    }
+   }
+  },
+  "fullrun_record68847_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record68847_mc.root",
+   "n_histograms": 327,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0015409600596960377,
+     "sum_w2": 5.082319184034157e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0001127175570014429,
+     "sum_w2": 3.272848981783613e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0024523637378769947,
+     "sum_w2": 8.264156721840276e-08
+    }
+   }
+  },
+  "fullrun_record69715_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record69715_mc.root",
+   "n_histograms": 196,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2045.2767457107043,
+     "sum_w2": 16188.633954533874
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 18.971634348490884,
+     "sum_w2": 271.9083840648074
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 736.0393203730541,
+     "sum_w2": 4990.825859733477
+    }
+   }
+  },
+  "fullrun_record69717_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record69717_mc.root",
+   "n_histograms": 223,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 931.0904264308431,
+     "sum_w2": 10194.746560743228
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 6.544411487712102,
+     "sum_w2": 111.29459106189574
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 523.237644347076,
+     "sum_w2": 6014.720318161431
+    }
+   }
+  },
+  "fullrun_record69719_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record69719_mc.root",
+   "n_histograms": 291,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 6082.569275860225,
+     "sum_w2": 27530.783258129464
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 312.9097732849911,
+     "sum_w2": 1491.7544894367243
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5468.589039020323,
+     "sum_w2": 25603.58444098545
+    }
+   }
+  },
+  "fullrun_record70301_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record70301_mc.root",
+   "n_histograms": 312,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.003592693171891476,
+     "sum_w2": 3.361145013279684e-07
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0005173229389263427,
+     "sum_w2": 4.460679348752086e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0025581404637757704,
+     "sum_w2": 2.182247760096798e-07
+    }
+   }
+  },
+  "fullrun_record70383_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record70383_mc.root",
+   "n_histograms": 329,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 7.616929080626124e-05,
+     "sum_w2": 1.2769255937527624e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5.119069406802359e-05,
+     "sum_w2": 6.551496192068721e-10
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0004871519996915098,
+     "sum_w2": 6.569811804767004e-09
+    }
+   }
+  },
+  "fullrun_record70451_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record70451_mc.root",
+   "n_histograms": 235,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5.251413739831998e-05,
+     "sum_w2": 3.447757850087421e-10
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 9.584797027886707e-06,
+     "sum_w2": 5.21876579962993e-11
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0005023156770551328,
+     "sum_w2": 3.2410811766481992e-09
+    }
+   }
+  },
+  "fullrun_record70453_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record70453_mc.root",
+   "n_histograms": 320,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.03124628836368859,
+     "sum_w2": 9.545102124804179e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.007637526114485918,
+     "sum_w2": 2.161922477114277e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.09924263701822987,
+     "sum_w2": 2.8434335296370983e-05
+    }
+   }
+  },
+  "fullrun_record71145_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record71145_mc.root",
+   "n_histograms": 319,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.005731152213105092,
+     "sum_w2": 8.861014188696782e-07
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.00040904287941010125,
+     "sum_w2": 5.578488380714399e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.004415458277686768,
+     "sum_w2": 5.937088564537521e-07
+    }
+   }
+  },
+  "fullrun_record71227_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record71227_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0002368933785266585,
+     "sum_w2": 3.4823921555521627e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5.337608202856804e-05,
+     "sum_w2": 7.122961449704614e-10
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0005650966031258222,
+     "sum_w2": 7.439275412679709e-09
+    }
+   }
+  },
+  "fullrun_record71295_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record71295_mc.root",
+   "n_histograms": 252,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.00012378119901585206,
+     "sum_w2": 1.2773723809050683e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.0870312916689158e-05,
+     "sum_w2": 2.1778624306020392e-10
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0008732028780900358,
+     "sum_w2": 8.85329784799817e-09
+    }
+   }
+  },
+  "fullrun_record71297_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record71297_mc.root",
+   "n_histograms": 305,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.05133370395449666,
+     "sum_w2": 2.3948381735812175e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.00903153106138952,
+     "sum_w2": 3.921784797034387e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.1524846083617414,
+     "sum_w2": 6.874778515583523e-05
+    }
+   }
+  },
+  "fullrun_record71636_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record71636_mc.root",
+   "n_histograms": 326,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.08046857303251699,
+     "sum_w2": 2.2053596601544585e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.011565407383977062,
+     "sum_w2": 3.2130997519031517e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.19202731213664118,
+     "sum_w2": 5.3430233563024e-05
+    }
+   }
+  },
+  "fullrun_record71640_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record71640_mc.root",
+   "n_histograms": 300,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.040223161450604804,
+     "sum_w2": 2.7587936873274183e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.018812988177742473,
+     "sum_w2": 1.3135708078878732e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.3509390808677713,
+     "sum_w2": 0.00024381766805623253
+    }
+   }
+  },
+  "fullrun_record72648_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72648_mc.root",
+   "n_histograms": 307,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.6974324276760067,
+     "sum_w2": 0.002018740722233573
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.07909310669314004,
+     "sum_w2": 0.00022508747072730014
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1.263133632939894,
+     "sum_w2": 0.003638644282405398
+    }
+   }
+  },
+  "fullrun_record72658_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72658_mc.root",
+   "n_histograms": 264,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 24.786361931298988,
+     "sum_w2": 3.152698988167604
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 5.001191540491375,
+     "sum_w2": 0.5041589613206925
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 85.73158214875396,
+     "sum_w2": 10.485982990382409
+    }
+   }
+  },
+  "fullrun_record72676_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72676_mc.root",
+   "n_histograms": 303,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 6.7531846294159115,
+     "sum_w2": 0.4758432833674527
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.41870454683955033,
+     "sum_w2": 0.029289852018339148
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 8.430410229915134,
+     "sum_w2": 0.5930799288335806
+    }
+   }
+  },
+  "fullrun_record72701_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72701_mc.root",
+   "n_histograms": 328,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.17857130056060336,
+     "sum_w2": 0.00017879115597071364
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.10563517754463647,
+     "sum_w2": 0.00010790621992864968
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1.723173447067645,
+     "sum_w2": 0.0016897579577653647
+    }
+   }
+  },
+  "fullrun_record72711_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72711_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.49387326282124744,
+     "sum_w2": 0.00036282825488212164
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.565751585156922,
+     "sum_w2": 0.00039856572850366573
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.7749296828183376,
+     "sum_w2": 0.0019456326233734246
+    }
+   }
+  },
+  "fullrun_record72720_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72720_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.04978991682692305,
+     "sum_w2": 9.115153263252866e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.025923038170507628,
+     "sum_w2": 4.80286128144239e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.25311827759145067,
+     "sum_w2": 4.6293043629725204e-05
+    }
+   }
+  },
+  "fullrun_record72738_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72738_mc.root",
+   "n_histograms": 244,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 9.893405565976876,
+     "sum_w2": 1.4600292089726241
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.1174155034736053,
+     "sum_w2": 0.23918276948323164
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 25.93320880632747,
+     "sum_w2": 3.575572895077213
+    }
+   }
+  },
+  "fullrun_record72740_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72740_mc.root",
+   "n_histograms": 179,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.5735457802616384,
+     "sum_w2": 0.12363584927695942
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.08633981552356397,
+     "sum_w2": 0.007454563744643058
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.5677923338461888,
+     "sum_w2": 0.3255086765502304
+    }
+   }
+  },
+  "fullrun_record72742_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72742_mc.root",
+   "n_histograms": 316,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.1461211114765755,
+     "sum_w2": 0.059552955340056474
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.8288303084052748,
+     "sum_w2": 0.01769772489097261
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 14.318288487848282,
+     "sum_w2": 0.3319727484066819
+    }
+   }
+  },
+  "fullrun_record72752_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72752_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 2.5789721799251843,
+     "sum_w2": 0.05564081867491051
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.2789683207272196,
+     "sum_w2": 0.006280664685941073
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 4.6104403601652795,
+     "sum_w2": 0.09946225794857834
+    }
+   }
+  },
+  "fullrun_record72761_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record72761_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.25157558316661316,
+     "sum_w2": 6.669915987076117e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.37249086042403123,
+     "sum_w2": 9.552383250453605e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 1.0122611852502639,
+     "sum_w2": 0.0002603741623404973
+    }
+   }
+  },
+  "fullrun_record74292_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74292_mc.root",
+   "n_histograms": 322,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0017223205410402886,
+     "sum_w2": 2.1191394889916478e-07
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.00035979864107565685,
+     "sum_w2": 4.319064907663022e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0027498416766738036,
+     "sum_w2": 3.322821662283865e-07
+    }
+   }
+  },
+  "fullrun_record74314_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74314_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.003504375205644083,
+     "sum_w2": 7.429532888795724e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0008214059849022824,
+     "sum_w2": 1.6528911652874758e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0048129336156969614,
+     "sum_w2": 9.837962358870714e-08
+    }
+   }
+  },
+  "fullrun_record74682_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74682_mc.root",
+   "n_histograms": 282,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.00290076158853297,
+     "sum_w2": 1.7447148205903874e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0004661991559858452,
+     "sum_w2": 2.754976622773981e-09
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.002835897094155599,
+     "sum_w2": 1.603925379082864e-08
+    }
+   }
+  },
+  "fullrun_record74684_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74684_mc.root",
+   "n_histograms": 330,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.19629503841337295,
+     "sum_w2": 7.084154268410047e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0654591386153148,
+     "sum_w2": 2.1840874915679298e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.2727577193814779,
+     "sum_w2": 9.290139245237347e-05
+    }
+   }
+  },
+  "fullrun_record74894_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74894_mc.root",
+   "n_histograms": 67,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_1ex_0mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.654155852732715,
+     "sum_w2": 0.42791987966446554
+    },
+    "ROI_mass_e0b0_cat_1ex_0mx_0jx_1bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 7.739822921787023,
+     "sum_w2": 5.002494694814047
+    },
+    "ROI_mass_e0b0_cat_1ex_0mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.654155852732715,
+     "sum_w2": 0.42791987966446554
+    }
+   }
+  },
+  "fullrun_record74896_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74896_mc.root",
+   "n_histograms": 55,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_e0b0_cat_1ex_0mx_1jx_1bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.07560044529405151,
+     "sum_w2": 0.0028577136643294374
+    },
+    "ROI_mass_e0b0_cat_1ex_0mx_2jx_1bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.10118940431364554,
+     "sum_w2": 0.003439045882130307
+    },
+    "ROI_mass_e0b1_cat_1ex_0mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.034934156857382985,
+     "sum_w2": 0.0012203953153362387
+    }
+   }
+  },
+  "fullrun_record74898_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74898_mc.root",
+   "n_histograms": 118,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.18743728627030662,
+     "sum_w2": 0.035132736284376874
+    },
+    "ROI_mass_b0b1_cat_1ex_0mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.1781903222564562,
+     "sum_w2": 0.03175179094585971
+    },
+    "ROI_mass_b0b1_cat_1ex_0mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.18579194086533293,
+     "sum_w2": 0.03451864529050737
+    }
+   }
+  },
+  "fullrun_record74900_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74900_mc.root",
+   "n_histograms": 60,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0016523520084332653,
+     "sum_w2": 1.3733282652623816e-06
+    },
+    "ROI_mass_e0b0_cat_1ex_0mx_0jx_1bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0008812689148057934,
+     "sum_w2": 7.766349002029808e-07
+    },
+    "ROI_mass_e0b0_cat_1ex_0mx_1jx_1bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0017032885488171192,
+     "sum_w2": 1.4535704640777487e-06
+    }
+   }
+  },
+  "fullrun_record74902_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74902_mc.root",
+   "n_histograms": 156,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0814839406861889,
+     "sum_w2": 0.002215913390183964
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.05564932605632293,
+     "sum_w2": 0.001548711616625933
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.056202059813851374,
+     "sum_w2": 0.0015793895553929006
+    }
+   }
+  },
+  "fullrun_record74904_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74904_mc.root",
+   "n_histograms": 110,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.021848607365799574,
+     "sum_w2": 0.0004773616438248714
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.04401075426940143,
+     "sum_w2": 0.0009684759903846054
+    },
+    "ROI_mass_b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.1483091987560125,
+     "sum_w2": 0.0031630718961095593
+    }
+   }
+  },
+  "fullrun_record74906_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record74906_mc.root",
+   "n_histograms": 110,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.02957584250038121,
+     "sum_w2": 0.0008747304596073554
+    },
+    "ROI_mass_b0b1_cat_1ex_0mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.02915248608190816,
+     "sum_w2": 0.0008498674447558489
+    },
+    "ROI_mass_b0b1_cat_1ex_0mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.02977651949486977,
+     "sum_w2": 0.0008866411132283596
+    }
+   }
+  },
+  "fullrun_record75561_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record75561_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0011039333702406655,
+     "sum_w2": 1.4089857666698405e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0009573276447802228,
+     "sum_w2": 1.2907533559006819e-08
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.0119666408792323,
+     "sum_w2": 1.5795099101201617e-07
+    }
+   }
+  },
+  "fullrun_record75567_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record75567_mc.root",
+   "n_histograms": 314,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.5415026226629092,
+     "sum_w2": 0.0006383452361172742
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.021574858447640278,
+     "sum_w2": 2.451690986466259e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.48888842956372974,
+     "sum_w2": 0.0005735149478624638
+    }
+   }
+  },
+  "fullrun_record75573_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record75573_mc.root",
+   "n_histograms": 325,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 26.88586402861333,
+     "sum_w2": 0.32265190072042266
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 4.354668245320035,
+     "sum_w2": 0.057362975694940296
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 22.276485202299554,
+     "sum_w2": 0.32797725669540856
+    }
+   }
+  },
+  "fullrun_record75589_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record75589_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.5296285283344724,
+     "sum_w2": 0.0002853515196430924
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.03733236480762538,
+     "sum_w2": 1.9073698286148947e-05
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.5407606735680329,
+     "sum_w2": 0.00027411060795832235
+    }
+   }
+  },
+  "fullrun_record75600_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_record75600_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.04304251362519689,
+     "sum_w2": 2.797012786558532e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.050415719966362925,
+     "sum_w2": 3.3332273600145764e-06
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 0.1355444854936944,
+     "sum_w2": 8.804533017950902e-06
+    }
+   }
+  },
+  "fullrun_summedSM_mc.root": {
+   "path": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/mc_build/fullrun_summedSM_mc.root",
+   "n_histograms": 331,
+   "all_readback_assertions_passed": true,
+   "checked_sample": {
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 74394.74602523055,
+     "sum_w2": 81113.28298600033
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 32012.28549854853,
+     "sum_w2": 3934.6582561199843
+    },
+    "ROI_mass_b0b1_cat_0ex_1mx_1jx_2bx_width_10.0": {
+     "classname": "TH1D",
+     "n_bins": 1000,
+     "len_fSumw2": 1002,
+     "sum_w": 331976.85030337365,
+     "sum_w2": 67412.8058011746
+    }
+   }
+  }
+ }
+}

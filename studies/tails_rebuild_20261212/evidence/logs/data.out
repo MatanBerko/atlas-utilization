@@ -1,0 +1,177 @@
+Job 5779247.pbs on wn003 at Sat Dec 12 11:08:27 PM IST 2026
+/dev/sda2       2.0T  197G  1.7T  11% /
+tails_build_data.py: OK
+tails_build_mc.py: OK
+compare_old_new.py: OK
+tails rebuild (data): exclude_outliers = false; builder args: ['--runs-dir', '/storage/agrp/berkom/atlas-utilization/work/fullrun_20261025/data/runs', '--datasets', 'DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron', '--out-dir', '/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build', '--out-prefix', 'fullrun']
+=== 5-dataset delivery, version=rare4 ===
+priority order (highest first): ['DoubleMuon', 'SingleMuon', 'DoubleEG', 'MuonEG', 'SingleElectron']
+width suffix: _width_10.0
+per-histogram minimum entries: 1
+filled-bin cut: NONE
+events per final state: >= 100 (applied once, combined)
+multiplicity rule: upstream40
+DoubleMuon   inclusive: 57 shards
+SingleMuon   exclusive: 152 shards
+DoubleEG     exclusive: 133 shards
+MuonEG       exclusive: 48 shards
+SingleElectron exclusive: 151 shards
+total shards pooled: 541
+
+=== Funnel (the shared post-processing chain) ===
+distinct raw signatures across all 541 shards: 531360
+multiplicity rule upstream40: 270 exact label(s) -> 55 final state(s); 68050 signatures after regrouping
+stage_b(>=100 events per final state)=313 stage_c(post-processed)=313 stage_d(>30 bins, informational)=288
+
+delivered histograms: 313
+  of which >=25 filled bins (BumpNet's own cut, informational): 301
+
+=== Writing ROOT files ===
+wrote /storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet.root (313 histograms, uncropped)
+wrote /storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root (313 histograms, cropped <- BumpNet uses this one)
+
+wrote /storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/README.txt
+{
+  "what": "combined four-dataset matched BumpNet delivery (electron-datasets task B3)",
+  "version": "rare4",
+  "priority_order_highest_first": [
+    "DoubleMuon",
+    "SingleMuon",
+    "DoubleEG",
+    "MuonEG",
+    "SingleElectron"
+  ],
+  "pooling": {
+    "DoubleMuon": {
+      "shards": 57,
+      "contribution": "inclusive"
+    },
+    "SingleMuon": {
+      "shards": 152,
+      "contribution": "exclusive"
+    },
+    "DoubleEG": {
+      "shards": 133,
+      "contribution": "exclusive"
+    },
+    "MuonEG": {
+      "shards": 48,
+      "contribution": "exclusive"
+    },
+    "SingleElectron": {
+      "shards": 151,
+      "contribution": "exclusive"
+    }
+  },
+  "per_dataset_event_counts": {
+    "DoubleMuon": {
+      "contribution": "inclusive",
+      "n_events_pooled_rare4": 9627969,
+      "n_own_accepted": 9629231,
+      "n_own_exclusive": 9629231,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleMuon": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 155900821,
+      "n_own_accepted": 165419655,
+      "n_own_exclusive": 155904913,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "DoubleEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 6157959,
+      "n_own_accepted": 6159445,
+      "n_own_exclusive": 6158747,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "MuonEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 19547,
+      "n_own_accepted": 188633,
+      "n_own_exclusive": 19658,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleElectron": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 96293946,
+      "n_own_accepted": 102022396,
+      "n_own_exclusive": 96296146,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    }
+  },
+  "n_shards_total": 541,
+  "n_distinct_raw_signatures": 531360,
+  "min_events_per_final_state": 100,
+  "min_events_per_final_state_applied": "once, on the combined shards of all files",
+  "per_histogram_min_entries": 1,
+  "per_histogram_min_entries_source": "upstream: no minimum, a histogram is written whenever it has >=1 entry",
+  "filled_bin_cut": "NONE (applied on the BumpNet side during smoothing)",
+  "width_suffix": "_width_10.0",
+  "width_suffix_matches_upstream": true,
+  "legacy_gt_label_conversion_applied": false,
+  "funnel": {
+    "b_after_min_events_per_fs": 313,
+    "c_after_postprocessing": 313,
+    "d_gt30bins_informational": 288
+  },
+  "n_delivered_histograms": 313,
+  "n_distinct_final_state_categories_delivered": 49,
+  "informational_bin_counts": {
+    "n_with_ge_25_filled_bins": 301,
+    "n_with_gt_25_filled_bins": 298,
+    "n_with_gt_30_filled_bins": 291
+  },
+  "n_excluded_at_histogram_step": 0,
+  "n_excluded_at_postprocessing_step": 0,
+  "output_files": {
+    "fullrun_bumpnet.root": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet.root",
+    "fullrun_bumpnet_cropped.root": "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root"
+  },
+  "file_for_bumpnet": "fullrun_bumpnet_cropped.root",
+  "multiplicity_rule": "upstream40"
+}
+
+All mandatory build-time checks PASSED (per-histogram TH1F verification already run inside write_root_file/write_cropped_root_file via verify_written_th1f).
+tails driver: {'n_calls': 313, 'n_calls_with_tail': 311, 'n_tail_entries_kept': 19383, 'n_main_entries': 137641202}
+Job 5779247.pbs finished at Sat Dec 12 11:10:38 PM IST 2026

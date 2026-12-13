@@ -1,0 +1,19 @@
+{
+ "change": "exclude_outliers = false (main + tail in one histogram)",
+ "data_code_pin": "75b399e2dfdacc50affd4e2c78bc865b12f000cc",
+ "repo": "/storage/agrp/berkom/atlas-utilization/checkouts/fullrun_20261025/repo_75b399e",
+ "builder_args": [
+  "--runs-dir",
+  "/storage/agrp/berkom/atlas-utilization/work/fullrun_20261025/data/runs",
+  "--datasets",
+  "DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron",
+  "--out-dir",
+  "/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build",
+  "--out-prefix",
+  "fullrun"
+ ],
+ "n_calls": 313,
+ "n_calls_with_tail": 311,
+ "n_tail_entries_kept": 19383,
+ "n_main_entries": 137641202
+}
