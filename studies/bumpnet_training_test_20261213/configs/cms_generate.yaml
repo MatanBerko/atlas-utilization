@@ -1,0 +1,38 @@
+# CMS test, step 2 (CPU): analytic function shapes + generation of ~1% of the standard training size.
+# function and generate blocks copied from BumpNet configs/analysis.yaml. Changed (and why):
+#   - paths -> our work folder
+#   - function.number_of_samples 980 -> 141 (= about half the accepted CMS MC shapes), so that, as in
+#     decision D1 / arXiv:2501.05603 sec. 2, ~1/3 of the training shapes are analytic functions and ~2/3
+#     smoothed simulation (generate.py gives every input shape the same number of copies, so the mix is
+#     set by the shape counts; the default 980 would give ~78% functions with our ~280 MC shapes)
+#   - generate.pool 40 -> 8 (our CPU job has 8 cores)
+#   - generate.percent_with_signal 1.0 -> 0.5: the value the group's workflow uses for training
+#     (configs/snakemake.yaml: train_percent_with_signal: 0.5)
+#   - sizes on the command line: train 15,000 (1% of analysis.yaml's 1,500,000; 0.5% of the workflow's
+#     3,000,000) and validation 1,500 (10% of train, as in the workflow)
+# Signals (D2): unchanged framework standard, Gaussian, 1 bin wide (injected and hypothesis), Z in [3, 10].
+tasks: {do_function: true, do_generate: true}
+function:
+  smooth_dir: /storage/agrp/berkom/bumpnet/work/cms/smoothed
+  output_dir: /storage/agrp/berkom/bumpnet/work/cms/functions
+  background_functions: [exponential, linear, one_over_x, one_over_x_squared, one_over_x_cubed, one_over_x_to_4th,
+                         one_over_x_to_nth, parabola_half, ln_negative, cos_quarter, cosh_half]
+  seed: 42
+  rescale_minimum: 1
+  number_of_samples: 141   # 281 accepted CMS MC shapes / 2; function.py rounds up to 13 per function = 143
+generate:
+  output_dir: /storage/agrp/berkom/bumpnet/work/cms/generated/train/percent_with_signal_0.5
+  input_paths: ["/storage/agrp/berkom/bumpnet/work/cms/smoothed", "/storage/agrp/berkom/bumpnet/work/cms/functions"]
+  injected_signal: {function: gaussian, width: 1.0}
+  hypothesis_signal: {function: gaussian, width: 1.0}
+  seed: 1
+  pool: 8
+  percent_with_signal: 0.5
+  inject_at_bin_center: false
+  edge: [0, 1]
+  z_range: [3, 10]
+  number_of_samples: 15000
+  optimization_tolerance: 0.0001
+  amplitude_augmentation: {enabled: false, range: [0.5, 2.0], min_background: 0.5, max_bin_content: null}
+  shape_combination: {enabled: false, fraction: 0.5, weight_range: [0.0, 0.6], max_length_ratio: 2.0,
+                      min_range_fraction: 0.7, min_background: 1.0, min_first_last_drop: 10, max_attempts: 20}

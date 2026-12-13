@@ -1,0 +1,21 @@
+# CMS test, step 1: smoothing of the 13 Dec summed CMS MC (BumpNet folder, cropped, tails kept)
+# with the framework DEFAULTS: raw_cuts and smooth block copied unchanged from BumpNet configs/analysis.yaml
+# (the blacklist names are ATLAS-only and match none of our histograms). Only paths changed.
+tasks: {do_smooth: true}
+evaluation_edge: [0.2, 1.0]
+raw_cuts:
+  min_num_bins: 25
+  min_total_events: 100
+  min_num_events: 1.0
+  min_first_last_drop: 10
+  skipped_bins: 0.0
+  blacklist: [mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even, mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd,
+              mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even, mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd,
+              mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even, mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd]
+smooth:
+  input_path: /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+  output_dir: /storage/agrp/berkom/bumpnet/work/cms/smoothed
+  min_background: 1
+  smooth_method: ''
+  verbose: false
+  plotting: {residuals: false, zlr: true, fail_reason: true, entire_range: false}

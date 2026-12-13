@@ -1,0 +1,60 @@
+# Our copy of BumpNet configs/ci_pipeline.yaml (the built-in mini-example).
+# Physics/ML settings are IDENTICAL to ci_pipeline.yaml. Only changed:
+#   - all paths are absolute and point to our work folder (/storage/agrp/berkom/bumpnet/work/ci)
+#   - generate.pool 40 -> 4 (our CPU jobs have 4 cores)
+#   - train.device 'cpu' -> 'cuda' (the training runs as a 1-GPU job)
+tasks: {do_smooth: false, do_function: false, do_split: false, do_generate: false, do_merge: false, do_train: false, do_predict: false, do_plot: false}
+evaluation_edge: [0.2, 1.0]
+raw_cuts: {min_num_bins: 1, min_total_events: 1, min_num_events: 0, skipped_bins: 0}
+smooth:
+  name: MC_bkg_smoothed
+  input_path: /storage/agrp/berkom/bumpnet/BumpNet-main/input/ci/rebinned_NOSYS.root
+  output_dir: /storage/agrp/berkom/bumpnet/work/ci/MC_bkg_smoothed
+  smooth_method: ''
+  verbose: false
+function:
+  output_dir: /storage/agrp/berkom/bumpnet/work/ci/function_bkg
+  background_functions: [exponential]
+  seed: 42
+  rescale_minimum: 0
+  number_of_samples: 100
+generate:
+  output_dir: /storage/agrp/berkom/bumpnet/work/ci/generated/train/percent_with_signal_1.0
+  input_paths: ["/storage/agrp/berkom/bumpnet/work/ci/function_bkg"]
+  injected_signal: {function: gaussian, width: 1.0}
+  hypothesis_signal: {function: gaussian, width: 1.0}
+  seed: 1
+  pool: 4
+  percent_with_signal: 1.0
+  edge: [0, 1]
+  z_range: [3, 10]
+  number_of_samples: 100.0
+  optimization_tolerance: 0.0001
+  amplitude_augmentation: {enabled: false, range: [0.5, 2.0], min_background: 0.5, max_bin_content: null}
+train:
+  name: Znet3_func
+  cuda_visible_devices: '0'
+  output_dir: /storage/agrp/berkom/bumpnet/work/ci/model_func
+  train_dir: /storage/agrp/berkom/bumpnet/work/ci/generated/train/percent_with_signal_1.0
+  val_dir: /storage/agrp/berkom/bumpnet/work/ci/generated/val/percent_with_signal_1.0
+  resume_from_checkpoint: null
+  seed: 42
+  batch_size: 100
+  num_epochs: 1
+  min_delta: 1.0e-06
+  rel_mse: false
+  z_loss_wt: 1
+  b_loss_wt: 0.0001
+  b_loss_type: mse_err
+  learning_rate: 0.001
+  lr_scheduler: {CosineAnnealingLR: {T_max: -1, eta_min: 1.0e-06, last_epoch: -1, verbose: true}}
+  num_workers: 1
+  csv_logger: {name: BumpNet}
+  device: 'cuda'
+predict:
+  checkpoint_path: /storage/agrp/berkom/bumpnet/work/ci/model_func/Znet3_func/best_model.ckpt
+  seed: 42
+  batch_size: 100
+  num_workers: 4
+  input_dirs: ["/storage/agrp/berkom/bumpnet/work/ci/generated/test/percent_with_signal_1.0", "/storage/agrp/berkom/bumpnet/work/ci/generated/test/percent_with_signal_0.0"]
+  output_dirs: ["/storage/agrp/berkom/bumpnet/work/ci/prediction_sig_42", "/storage/agrp/berkom/bumpnet/work/ci/prediction_bkg_42"]
