@@ -1,0 +1,15 @@
+Job 5795398.pbs on wn018 at Mon Dec 14 07:52:10 PM IST 2026
+nopeakcut_build_mc.py: OK
+checks_nopeakcut.py: OK
+pbs_nopeakcut_mc.sh: OK
+pbs_checks_local.sh: OK
+copied at Mon Dec 14 07:54:06 PM IST 2026
+check 1 {'n_ref': 78, 'n_control': 78, 'files_same_set': True, 'bad': [], 'n_histograms': 21849, 'n_bins': 21892698, 'sha_identical': 0, 'pass': True}
+check 2 {'bad': 0, 'ref_nonzero_below_start': 0, 'n_histograms': 21849, 'n_bins_above': 21578009, 'n_bins_below': 314689, 'pass': True}
+check 3 {'names_equal': True, 'n_histograms': 331, 'n_bit_exact': 331, 'max_abs_diff': 0.0, 'max_diff_over_histogram_total': 0.0, 'pass': True}
+check 5 {'n': 331, 'n_zero': 25, 'min': 0.0, 'median': 0.34680112386922046, 'mean': 0.34900952214641706, 'p90': 0.5763030057176332, 'max': 1.2555210331019917, 'bins': {'0': 25, '(0,1%)': 0, '[1%,10%)': 6, '[10%,50%)': 244, '[50%,100%)': 55, '[100%,1000%)': 1, '>=1000%': 0}}
+check 6 {'nan_or_inf': [], 'negative_variance': [], 'total_neg_bins_nopeak': 60235, 'total_neg_bins_13dec': 58050, 'pass': True} {'nopeak': 4790, '13dec': 4768}
+all_pass True plots ['overlay_mass_e0b0_cat_2ex_1mx_0jx_1bx.png', 'overlay_mass_m0m1_cat_0ex_2mx_0jx_0bx.png', 'overlay_mass_e0m0_cat_1ex_1mx_0jx_0bx.png', 'overlay_mass_m0j0_cat_0ex_1mx_1jx_0bx.png', 'overlay_mass_e0j0j1_cat_1ex_0mx_2jx_0bx.png', 'overlay_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx.png']
+checks done at Mon Dec 14 07:55:37 PM IST 2026, rc=0
+INPUTS UNCHANGED
+Job 5795398.pbs finished at Mon Dec 14 07:56:44 PM IST 2026, rc=0
