@@ -134,4 +134,6 @@ Wall time: 50 parallel jobs of 60,000 histograms each are ~1.5 CPU-h each, about
 - `figures/`: the 6 smoothing examples
 - `accepted_names.txt`, `rejected_names_reasons.txt`: smoothing result per histogram
 
+Follow-up 14 Dec (GPU timing test, test sets, projection for the full training): `GPU_TIMING_20261214.md`.
+
 Not in git (stay on the cluster): the BumpNet code, the add-on tarball, the CMS input copies and all generated data (`/storage/agrp/berkom/bumpnet/work/`).

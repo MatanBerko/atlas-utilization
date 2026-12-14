@@ -1,0 +1,62 @@
+# Task C, 14 Dec: train ONE BumpNet network on the 13 Dec 1% CMS sample (14,840 train + 1,696 validation
+# histograms, read-only) and predict on the two 14 Dec test sets. One GPU job: scripts/job_gpu_train_20261214.sh.
+# The train and predict blocks are copied from BumpNet configs/analysis.yaml, i.e. the settings the full run
+# would use (model Znet3, Anscombe input transform, batch size 1028, AdamW lr 1e-3, CosineAnnealingLR down to
+# 1e-6, early stopping on val/loss with patience 50 and min_delta 1e-6, z-loss only (b_loss_wt 0), 4 loader
+# workers, CSV logger). Changed (and why):
+#   - all paths -> our folders (outputs in the NEW folder work/cms_20261214/gpu_train)
+#   - num_epochs 500 -> limited so that the job ends within ~40 min. THE ONLY TRAINING SETTING LIMITED.
+#     The job sets it in a run copy of this file: 3 epochs first, then (after measuring the time per epoch)
+#     the largest number that fits, resuming from last.ckpt (BumpNet's own resume mechanism).
+#   - lr_scheduler.CosineAnnealingLR.T_max -1 -> 500: in BumpNet -1 means "use num_epochs". Writing the full
+#     run's value explicitly keeps the learning-rate schedule of these first epochs identical to the full
+#     500-epoch run; with -1, limiting the epochs would also make the learning rate fall faster.
+#   - cuda_visible_devices '0' -> filled in by the job from the GPU PBS assigned (train.py overwrites
+#     CUDA_VISIBLE_DEVICES with this value; '0' could point to another job's GPU on a multi-GPU node).
+# raw_cuts: copied from analysis.yaml without the ATLAS blacklist (predict.py merges raw_cuts into its config;
+# the cuts act only on ROOT input, not on our generated .npy test sets).
+tasks: {do_train: true, do_predict: true}
+raw_cuts:
+  min_num_bins: 25
+  min_total_events: 100
+  min_num_events: 1.0
+  min_first_last_drop: 10
+  skipped_bins: 0.0
+train:
+  name: BumpNetModel
+  cuda_visible_devices: '0'
+  output_dir: /storage/agrp/berkom/bumpnet/work/cms_20261214/gpu_train/model
+  train_dir: /storage/agrp/berkom/bumpnet/work/cms/generated/train/percent_with_signal_0.5
+  val_dir: /storage/agrp/berkom/bumpnet/work/cms/generated/val/percent_with_signal_0.5
+  resume_from_checkpoint: null
+  seed: 42
+  anscombe: true
+  batch_size: 1028
+  num_epochs: 500
+  early_stopping: true
+  patience: 50
+  min_delta: 1.0e-06
+  rel_mse: false
+  z_loss_wt: 1
+  b_loss_wt: 0
+  b_loss_type: mse_err
+  learning_rate: 0.001
+  lr_scheduler:
+    CosineAnnealingLR:
+      T_max: 500
+      eta_min: 1.0e-06
+      last_epoch: -1
+      verbose: true
+  num_workers: 4
+  csv_logger:
+    name: BumpNet
+  device: 'cuda'
+predict:
+  checkpoint_path: /storage/agrp/berkom/bumpnet/work/cms_20261214/gpu_train/model/BumpNetModel/best_model.ckpt
+  seed: 42
+  batch_size: 5000
+  num_workers: 4
+  input_dirs: ["/storage/agrp/berkom/bumpnet/work/cms_20261214/testsets/percent_with_signal_1.0",
+               "/storage/agrp/berkom/bumpnet/work/cms_20261214/testsets/percent_with_signal_0.0"]
+  output_dirs: ["/storage/agrp/berkom/bumpnet/work/cms_20261214/gpu_train/prediction/percent_with_signal_1.0",
+                "/storage/agrp/berkom/bumpnet/work/cms_20261214/gpu_train/prediction/percent_with_signal_0.0"]
