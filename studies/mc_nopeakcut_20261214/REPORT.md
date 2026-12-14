@@ -4,7 +4,8 @@
 background. This means the CMS background MC exactly as delivered in `CMS_delivary_13_Dec/MC/`, but without the
 left-side peak removal. Everything else stays identical. MC only.
 
-**Result:** done; checks 1–7 all pass. Delivery: `~/Desktop/CMS_delivary_14_Dec/` (81 files, 89 MB, not uploaded).
+**Result:** done; checks 1–7 all pass. Delivery: `~/Desktop/CMS_delivary_14_Dec/` (90 files, 94 MB, not uploaded),
+with the LQ signals copied in on 14 Dec (see Delivery).
 Every number below is **VERIFIED BY RUNNING** unless marked otherwise.
 
 ## How it was built
@@ -92,7 +93,18 @@ This is the 13 Dec behaviour, not a change.
 `~/Desktop/CMS_delivary_14_Dec/`, as Matan specified on 14 Dec:
 - `README.md` at the top level;
 - `MC_nopeakcut/`, holding `README.txt`, the summed file and `per_sample/` (77 files);
-- `SHA256SUMS.txt` at the top level: 80 entries, 80/80 OK.
+- `LQ_signals/`: added later on 14 Dec at Matan's request. It is an identical copy of
+  `CMS_delivary_13_Dec/LQ_signals/` (9 files: 7 ROOT, the table CSV and the README). The signals are already nopeakcut
+  and σ×BR×L-normalised, and they are included so signal and background are in one place. Each file was copied with
+  `cp -p` and checked with `cmp`. The 9/9 SHA-256 match the 13 Dec SHA256SUMS entries, and `CMS_delivary_13_Dec`
+  still verifies 95/95 OK afterwards. VERIFIED BY RUNNING
+- `SHA256SUMS.txt` at the top level, regenerated after the LQ copy: 89 entries, 89/89 OK. VERIFIED BY RUNNING
+  - The LQ lines equal the 13 Dec lines.
+  - The MC_nopeakcut lines are unchanged from the first version.
+  - The folder holds 90 files: the 89 listed plus SHA256SUMS.txt, 94 MB. Finder later added two hidden `.DS_Store`
+    files, which are not listed and were left alone.
+- The top-level `README.md` was rewritten (Matan approved the replacement) to describe both folders. It adds the line
+  that both folders apply the same 110 GeV Z cut on same-flavour lepton pairs.
 
 The 78 ROOT SHA-256 values equal the cluster's. File names are the 13 Dec names with `_nopeakcut2026-12-14` before
 `_mc.root`, and the per-sample names map 1:1 onto `CMS_delivary_13_Dec/MC/per_sample`. Copies of the READMEs and
