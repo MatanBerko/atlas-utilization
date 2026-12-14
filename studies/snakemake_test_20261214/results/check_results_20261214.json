@@ -1,0 +1,245 @@
+{
+ "A_smoothing": {
+  "accepted": 282,
+  "rejected": 49,
+  "total": 331,
+  "accepted_13dec": 281,
+  "rejected_13dec": 50,
+  "same_accepted_names_as_13dec": false,
+  "smoothed_shapes_bit_identical_to_13dec": 108,
+  "compared": 281,
+  "max_relative_difference_to_13dec": Infinity,
+  "rejected_reasons_same_as_13dec": false,
+  "cpu_hours_sum_over_histograms": 6.524916666666668
+ },
+ "B_functions": {
+  "n": 143,
+  "n_13dec": 143,
+  "same_names": false,
+  "bit_identical_to_13dec": false
+ },
+ "C_sets": {
+  "train (snakemake)": {
+   "n": 17000,
+   "with_signal": 0.5022,
+   "mc_share": 0.6635,
+   "files": 9
+  },
+  "train (13 Dec script)": {
+   "n": 14840,
+   "with_signal": 0.4981,
+   "mc_share": 0.6627,
+   "files": 8
+  },
+  "val (snakemake)": {
+   "n": 1700,
+   "with_signal": 0.5106,
+   "mc_share": 0.6635,
+   "files": 9
+  },
+  "val (13 Dec script)": {
+   "n": 1696,
+   "with_signal": 0.4782,
+   "mc_share": 0.6627,
+   "files": 8
+  },
+  "test mc 1.0 (snakemake)": {
+   "n": 1410,
+   "with_signal": 1.0,
+   "mc_share": 1.0,
+   "files": 9
+  },
+  "test mc 0.0 (snakemake)": {
+   "n": 1410,
+   "with_signal": 0.0,
+   "mc_share": 1.0,
+   "files": 9
+  },
+  "test functions 1.0 (snakemake)": {
+   "n": 1430,
+   "with_signal": 1.0,
+   "mc_share": 0.0,
+   "files": 9
+  },
+  "test functions 0.0 (snakemake)": {
+   "n": 1430,
+   "with_signal": 0.0,
+   "mc_share": 0.0,
+   "files": 9
+  },
+  "test mixed 1.0 (14 Dec script)": {
+   "n": 1696,
+   "with_signal": 1.0,
+   "mc_share": 0.6627,
+   "files": 8
+  },
+  "test mixed 0.0 (14 Dec script)": {
+   "n": 1696,
+   "with_signal": 0.0,
+   "mc_share": 0.6627,
+   "files": 8
+  }
+ },
+ "C_generation_jobs": {
+  "generated/train/percent_with_signal_0.5/seed_10919057": 1700,
+  "generated/train/percent_with_signal_0.5/seed_207942293": 1700,
+  "generated/train/percent_with_signal_0.5/seed_320662096": 1700,
+  "generated/train/percent_with_signal_0.5/seed_395579033": 1700,
+  "generated/train/percent_with_signal_0.5/seed_447342177": 1700,
+  "generated/train/percent_with_signal_0.5/seed_786714830": 1700,
+  "generated/train/percent_with_signal_0.5/seed_862051897": 1700,
+  "generated/train/percent_with_signal_0.5/seed_880655899": 1700,
+  "generated/train/percent_with_signal_0.5/seed_886058739": 1700,
+  "generated/train/percent_with_signal_0.5/seed_918197806": 1700,
+  "generated/val/percent_with_signal_0.5/seed_209011755": 1700,
+  "generated/test/functions/percent_with_signal_0.0/seed_290228749": 1430,
+  "generated/test/functions/percent_with_signal_1.0/seed_290228749": 1430,
+  "generated/test/mc/percent_with_signal_0.0/seed_290228749": 1410,
+  "generated/test/mc/percent_with_signal_1.0/seed_290228749": 1410
+ },
+ "D_training": {
+  "metrics_file": [
+   "/storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/BumpNetModel_152430741/BumpNet/version_0/metrics.csv"
+  ],
+  "snakemake": {
+   "epochs_run": 500,
+   "best_epoch": 456,
+   "best_val_loss": 0.2615,
+   "last_val_loss": 0.2619,
+   "train_loss_at_best": 0.2293
+  },
+  "14dec": {
+   "epochs_run": 494,
+   "best_epoch": 444,
+   "best_val_loss": 0.2814,
+   "last_val_loss": 0.2823,
+   "train_loss_at_best": 0.2449
+  },
+  "model_folder_entries": 189,
+  "empty_folders": 175
+ },
+ "E_indicative": {
+  "label": "INDICATIVE ONLY: one network trained on a 1% sample, tested on sets made from the same shapes",
+  "workflow test mc 1.0": {
+   "n": 1410,
+   "delta_median": -0.039,
+   "delta_16_84": [
+    -0.57,
+    0.427
+   ],
+   "half_width_16_84": 0.498,
+   "delta_std": 0.564,
+   "delta_2p5_97p5": [
+    -1.313,
+    1.012
+   ],
+   "true_max_z_median": 6.09,
+   "pred_max_z_median": 6.08
+  },
+  "workflow test mc 0.0": {
+   "n": 1410,
+   "pred_max_z_gt5": 0.00142,
+   "n_pred_max_z_gt5": 2,
+   "true_max_z_gt5": 0.0,
+   "pred_max_z_median": 2.19,
+   "true_max_z_median": 2.26
+  },
+  "workflow test functions 1.0": {
+   "n": 1430,
+   "delta_median": -0.101,
+   "delta_16_84": [
+    -0.668,
+    0.43
+   ],
+   "half_width_16_84": 0.549,
+   "delta_std": 0.924,
+   "delta_2p5_97p5": [
+    -2.087,
+    1.063
+   ],
+   "true_max_z_median": 5.99,
+   "pred_max_z_median": 5.9
+  },
+  "workflow test functions 0.0": {
+   "n": 1430,
+   "pred_max_z_gt5": 0.0014,
+   "n_pred_max_z_gt5": 2,
+   "true_max_z_gt5": 0.0,
+   "pred_max_z_median": 2.36,
+   "true_max_z_median": 2.47
+  },
+  "workflow test pooled mc+functions 1.0": {
+   "n": 2840,
+   "delta_median": -0.072,
+   "delta_16_84": [
+    -0.613,
+    0.428
+   ],
+   "half_width_16_84": 0.521,
+   "delta_std": 0.769,
+   "delta_2p5_97p5": [
+    -1.57,
+    1.037
+   ],
+   "true_max_z_median": 6.05,
+   "pred_max_z_median": 5.97
+  },
+  "14 Dec test set 1.0, Snakemake-trained network": {
+   "n": 1696,
+   "delta_median": -0.07,
+   "delta_16_84": [
+    -0.596,
+    0.423
+   ],
+   "half_width_16_84": 0.509,
+   "delta_std": 0.81,
+   "delta_2p5_97p5": [
+    -1.456,
+    1.128
+   ],
+   "true_max_z_median": 6.17,
+   "pred_max_z_median": 6.14
+  },
+  "14 Dec test set 1.0, 14 Dec network (reference)": {
+   "n": 1696,
+   "delta_median": -0.094,
+   "delta_16_84": [
+    -0.677,
+    0.427
+   ],
+   "half_width_16_84": 0.552,
+   "delta_std": 0.805,
+   "delta_2p5_97p5": [
+    -1.519,
+    1.177
+   ],
+   "true_max_z_median": 6.17,
+   "pred_max_z_median": 6.13
+  },
+  "workflow test pooled mc+functions 0.0": {
+   "n": 2840,
+   "pred_max_z_gt5": 0.00141,
+   "n_pred_max_z_gt5": 4,
+   "true_max_z_gt5": 0.0,
+   "pred_max_z_median": 2.27,
+   "true_max_z_median": 2.37
+  },
+  "14 Dec test set 0.0, Snakemake-trained network": {
+   "n": 1696,
+   "pred_max_z_gt5": 0.00059,
+   "n_pred_max_z_gt5": 1,
+   "true_max_z_gt5": 0.0,
+   "pred_max_z_median": 2.22,
+   "true_max_z_median": 2.33
+  },
+  "14 Dec test set 0.0, 14 Dec network (reference)": {
+   "n": 1696,
+   "pred_max_z_gt5": 0.00059,
+   "n_pred_max_z_gt5": 1,
+   "true_max_z_gt5": 0.0,
+   "pred_max_z_median": 2.19,
+   "true_max_z_median": 2.33
+  },
+  "merged_equals_single_network_prediction": true
+ }
+}

@@ -1,0 +1,176 @@
+# ONE config file for the whole BumpNet chain run by Snakemake on WIPP (test at 1% size, 14 Dec 2026).
+# Part 1 is read by Snakemake (--configfile), part 2 by every BumpNet script (each rule passes this same file as
+# --config, via the key bn_config). Snakemake ignores part 2; the BumpNet scripts ignore part 1.
+#
+# Part 1 = the keys of BumpNet configs/snakemake.yaml that analysis.smk uses, with our values:
+#   - directory: the output folder of this run (all data, models and predictions go below it)
+#   - n_parallel 50 -> 10 and train_size 3,000,000 -> 15,000: the 1% test. Each generation job makes
+#     train_size/n_parallel = 1,500 histograms; validation = n_parallel/10 = 1 job of 1,500; each test set
+#     (MC-only and functions-only, with and without signal) = 1 job of 1,500. generate.py makes a whole number of copies
+#     of every input shape, so the counts it really produces differ a little (see REPORT.md).
+#   - n_BN 5 -> 1: ONE network (ensemble size 1)
+#   - train_percent_with_signal 0.5: as in the group's snakemake.yaml (50% of training/validation histograms with a signal)
+#   - container: not used (we do not run Snakemake with containers); the key must exist because analysis.smk reads it
+#   - bn_code, bn_config, smooth_driver: new keys read by our copy workflow/analysis_wipp.smk (see its header)
+#
+# Part 2 = BumpNet configs/analysis.yaml (blocks used by analysis.smk), copied UNCHANGED except:
+#   - function.number_of_samples 980 -> 141: decision D1 (~1/3 analytic functions, ~2/3 smoothed CMS MC; 13 Dec REPORT 4b)
+#   - generate.pool 40 -> 8 (8 worker processes per generation step)
+#   - train.lr_scheduler.CosineAnnealingLR.T_max -1 -> 500 (as in the 14 Dec config; identical to -1 when num_epochs is 500)
+#   - generate.percent_with_signal and generate.number_of_samples: overridden by the workflow on the command line anyway
+#   - all paths: the workflow passes every input/output path on the command line, so the paths here are placeholders
+#     pointing into this run's folder
+#   - train.cuda_visible_devices: the GPU job replaces it in a run copy of this file with the GPU PBS assigned
+# Everything else (raw_cuts and smoothing defaults, Gaussian 1-bin signals with Z 3-10, the full-run training settings:
+# Znet3, Anscombe, batch 1028, AdamW lr 1e-3, 500 epochs with early stopping patience 50, z-loss only) is the framework's.
+
+# ================= Part 1: Snakemake workflow settings =================
+bn_code: /storage/agrp/berkom/bumpnet/BumpNet-main
+bn_config: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/ours/configs/cms_snakemake_1pct.yaml
+smooth_driver: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/ours/scripts/smooth_snakemake.py
+container: ''
+directory: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run
+n_parallel: 10
+n_BN: 1
+train_size: 15000
+train_percent_with_signal: 0.5
+split_shapes: false
+morph_systematics: false
+amplitude_augmentation: false
+shape_combination: false
+sys:
+- NOSYS
+mode_smoothing:
+- accepted
+
+# ================= Part 2: BumpNet settings (copy of configs/analysis.yaml, see header) =================
+evaluation_edge: [0.2, 1.0]
+raw_cuts:
+  min_num_bins: 25
+  min_total_events: 100
+  min_num_events: 1.0
+  min_first_last_drop: 10
+  skipped_bins: 0.0
+  blacklist: [mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even, mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd, mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even,
+    mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd, mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even, mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd]
+smooth:
+  input_path: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/rebinned/NOSYS/rebinned.root
+  output_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/smoothed/NOSYS
+  min_background: 1
+  smooth_method: ''
+  verbose: false
+  plotting: {residuals: false, zlr: true, fail_reason: true, entire_range: false}
+function:
+  smooth_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/smoothed/NOSYS
+  output_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/functions
+  background_functions: [exponential, linear, one_over_x, one_over_x_squared, one_over_x_cubed, one_over_x_to_4th, one_over_x_to_nth,
+    parabola_half, ln_negative, cos_quarter, cosh_half]
+  seed: 42
+  rescale_minimum: 1
+  number_of_samples: 141
+generate:
+  output_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/generated/train/percent_with_signal_0.5/seed_X
+  input_paths: [/storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/smoothed/NOSYS, /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/functions]
+  injected_signal: {function: gaussian, width: 1.0}
+  hypothesis_signal: {function: gaussian, width: 1.0}
+  seed: 1
+  pool: 8
+  percent_with_signal: 0.5
+  inject_at_bin_center: false
+  edge: [0, 1]
+  z_range: [3, 10]
+  number_of_samples: 1500
+  optimization_tolerance: 0.0001
+  amplitude_augmentation:
+    enabled: false
+    range: [0.5, 2.0]
+    min_background: 0.5
+    max_bin_content: null
+  shape_combination:
+    enabled: false
+    fraction: 0.5
+    weight_range: [0.0, 0.6]
+    max_length_ratio: 2.0
+    min_range_fraction: 0.7
+    min_background: 1.0
+    min_first_last_drop: 10
+    max_attempts: 20
+merge:
+  input_paths: [/storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/generated/train/percent_with_signal_0.5/seed_X]
+  seed: 42
+  output_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/merged/train/percent_with_signal_0.5
+  shuffle: false
+train:
+  name: BumpNetModel
+  cuda_visible_devices: '0'
+  output_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run
+  train_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/merged/train/percent_with_signal_0.5
+  val_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/merged/val/percent_with_signal_0.5
+  resume_from_checkpoint: null
+  seed: 42
+  anscombe: true
+  batch_size: 1028
+  num_epochs: 500
+  early_stopping: true
+  patience: 50
+  min_delta: 1.0e-06
+  rel_mse: false
+  z_loss_wt: 1
+  b_loss_wt: 0
+  b_loss_type: mse_err
+  learning_rate: 0.001
+  lr_scheduler:
+    CosineAnnealingLR: {T_max: 500, eta_min: 1.0e-06, last_epoch: -1, verbose: true}
+  num_workers: 4
+  csv_logger: {name: BumpNet}
+  device: cuda
+predict:
+  checkpoint_path: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/BumpNetModel_SEED/best_model.ckpt
+  seed: 42
+  batch_size: 5000
+  num_workers: 4
+  input_dirs: [/storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/merged/test/mc/percent_with_signal_1.0]
+  output_dirs: [/storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/prediction_SEED/test/mc/percent_with_signal_1.0]
+mergeBNoutput:
+  input_dirs: [/storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/prediction_SEED/test/mc/percent_with_signal_1.0]
+  output_dir: /storage/agrp/berkom/bumpnet/work/snakemake_test_20261214/run/prediction/test/mc/percent_with_signal_1.0
+  files: [pred_z, pred_b]
+  quality_check: {enabled: false, threshold: 0.9, max_fraction: 0.1}
+validateMergingBN:
+  predictions: [set by the workflow]
+  input_dir_B: set by the workflow
+  input_dir_S: set by the workflow
+  predictions_B: set by the workflow
+  predictions_S: set by the workflow
+  predictions_merge_B: set by the workflow
+  predictions_merge_S: set by the workflow
+  output_dir: set by the workflow
+  format: png
+plot:
+  datasets:
+  - {output_dir: set by the workflow, bkg_input_dir: set by the workflow, bkg_prediction_dir: set by the workflow}
+  what_to_plot: [all, examples, roc_curve, z_distributions, deltaz_distributions, deltaz_vs_zLR, z_extremum, zmax_distributions,
+    deltazmax_distributions, deltazmax_vs_zLRmax, false_discovery_rate_table, zmax_bin_distributions, correlation_stat_false_discoveries,
+    z_pred_corrCoeff]
+  conditions:
+    z_fit_range: [-5, 5]
+    n_examples: 100
+    signal_examples_condition: abs(perf_sig.z_pred_max[i] - perf_sig.z_lr_max[i]) > 3
+    background_examples_condition: abs(perf_bkg.z_pred_max[i] - perf_bkg.z_lr_max[i]) > 3
+    deltaz_lim: [-5, 5]
+    deltazmax_lim: [-5, 5]
+    interpolate: false
+    outliers_zmax_threshold: 5
+    corrCoeff_threshold: 0.9
+    outliers_in_std_units: false
+  format: png
+  seed: 10
+  max_rows: 10000
+  verbose: true
+  shuffle: true
+  atlas_label: Simulation Internal
+  lumi_label: 140
+  show: false
+  show_corrCoeff: true
+  plot_std_dist: false
+  plot_kde: false
