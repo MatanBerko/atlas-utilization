@@ -1,0 +1,62 @@
+rseed test start 2026-12-14 23:25:36 host wn045 job 5796313
+bn_env: host=wn045 scratch=/var/tmp/pbs.5796313.pbs/bn_5796313.pbs python=Python 3.13.11
+Matplotlib is building the font cache; this may take a moment.
+> Successfully loaded 331 histograms from /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+--only: 10 of 331 histograms selected; not found: []
+R seed per histogram: ON; workers: 10
+mu_hat = 3.5428873860667207e-11
+data at the point: 1.0133241883369213
+bkg at the point: 1.1506686070786247
+z0 is exactly 0
+> accepted 10, rejected 0; wall 38 s; CPU per histogram: median 26.9 s, mean 33.7 s, max 67 s, total 0.09 h
+> Successfully loaded 331 histograms from /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+--only: 10 of 331 histograms selected; not found: []
+R seed per histogram: ON; workers: 3
+mu_hat = 3.5428873860667207e-11
+data at the point: 1.0133241883369213
+bkg at the point: 1.1506686070786247
+z0 is exactly 0
+> accepted 10, rejected 0; wall 37 s; CPU per histogram: median 30.3 s, mean 32.2 s, max 57 s, total 0.09 h
+> Successfully loaded 331 histograms from /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+--only: 10 of 331 histograms selected; not found: []
+R seed per histogram: OFF (13 Dec behaviour); workers: 10
+> accepted 10, rejected 0; wall 36 s; CPU per histogram: median 27.9 s, mean 33.1 s, max 59 s, total 0.09 h
+> Successfully loaded 331 histograms from /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+--only: 10 of 331 histograms selected; not found: []
+R seed per histogram: OFF (13 Dec behaviour); workers: 10
+> accepted 10, rejected 0; wall 40 s; CPU per histogram: median 28.7 s, mean 34.9 s, max 72 s, total 0.10 h
+4 smoothing runs took 254 s
+seeded A (10 workers) vs seeded B (3 workers): accepted 10 / 10; shapes identical 10 of 10; all .npy files bit-identical: True
+   same  GPR        mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0  
+   same  GPR        mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  
+   same  GPR        mass_e0b0b1_cat_1ex_1mx_0jx_2bx_width_10.0  
+   same  GPR        mass_e0j0_cat_2ex_0mx_1jx_0bx_width_10.0  
+   same  GPR        mass_e0j1b0_cat_1ex_0mx_2jx_1bx_width_10.0  
+   same  GPR        mass_e0m0_cat_1ex_1mx_0jx_2bx_width_10.0  
+   same  GPR        mass_m0b0_cat_0ex_1mx_0jx_2bx_width_10.0  
+   same  GPR        mass_m0b0_cat_0ex_1mx_1jx_2bx_width_10.0  
+   same  GPR        mass_m0b1_cat_0ex_1mx_0jx_2bx_width_10.0  
+   same  GPR        mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0  
+unseeded C vs unseeded D (control): accepted 10 / 10; shapes identical 2 of 10; all .npy files bit-identical: False
+   same  GPR        mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0  
+   DIFF  GPR        mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 134, 'max_rel_diff': 0.0062674866750245676}
+   DIFF  GPR        mass_e0b0b1_cat_1ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 109, 'max_rel_diff': 0.0005384324303207934}
+   DIFF  GPR        mass_e0j0_cat_2ex_0mx_1jx_0bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': [146, 147]}
+   DIFF  GPR        mass_e0j1b0_cat_1ex_0mx_2jx_1bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 206, 'max_rel_diff': 0.01238287569981063}
+   DIFF  GPR        mass_e0m0_cat_1ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 73, 'max_rel_diff': 0.0039479252243774625}
+   DIFF  GPR        mass_m0b0_cat_0ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 106, 'max_rel_diff': 0.007953408405908453}
+   same  GPR        mass_m0b0_cat_0ex_1mx_1jx_2bx_width_10.0  
+   DIFF  GPR        mass_m0b1_cat_0ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 64, 'max_rel_diff': 0.008754953014082174}
+   DIFF  GPR        mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 81, 'max_rel_diff': 0.00649735723558454}
+seeded A vs unseeded C (information): accepted 10 / 10; shapes identical 2 of 10; all .npy files bit-identical: False
+   same  GPR        mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0  
+   DIFF  GPR        mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 134, 'max_rel_diff': 0.006513764291276202}
+   DIFF  GPR        mass_e0b0b1_cat_1ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 109, 'max_rel_diff': 0.0007755131531828723}
+   DIFF  GPR        mass_e0j0_cat_2ex_0mx_1jx_0bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': [147, 146]}
+   DIFF  GPR        mass_e0j1b0_cat_1ex_0mx_2jx_1bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 206, 'max_rel_diff': 0.011888818882136134}
+   DIFF  GPR        mass_e0m0_cat_1ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 73, 'max_rel_diff': 0.000875281642095733}
+   DIFF  GPR        mass_m0b0_cat_0ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 106, 'max_rel_diff': 0.024134338356077988}
+   same  GPR        mass_m0b0_cat_0ex_1mx_1jx_2bx_width_10.0  
+   DIFF  GPR        mass_m0b1_cat_0ex_1mx_0jx_2bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 64, 'max_rel_diff': 0.0276961955687188}
+   DIFF  GPR        mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0  {'fit': 'GPR', 'identical': False, 'n_bins': 81, 'max_rel_diff': 0.003096667685305299}
+rseed test end 2026-12-14 23:29:54

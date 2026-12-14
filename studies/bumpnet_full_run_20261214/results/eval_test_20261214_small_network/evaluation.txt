@@ -1,0 +1,13 @@
+INDICATIVE ONLY: 14 Dec small network (14,840 training histograms), test sets from its own training shapes; not a performance result
+
+== sig14 (with signal, train shapes, n = 1,696)
+   all          n=   1,696  dZmax mean -0.141 median -0.094 68%-width 0.552 std 0.805 | position: median +0.0 bins, 68% 0.0, within +-1 bin 95.5%
+   MC           n=   1,124  dZmax mean -0.084 median -0.069 68%-width 0.519 std 0.648 | position: median +0.0 bins, 68% 0.0, within +-1 bin 96.9%
+   function     n=     572  dZmax mean -0.252 median -0.137 68%-width 0.585 std 1.038 | position: median +0.0 bins, 68% 0.0, within +-1 bin 92.8%
+== bkg14 (no signal, train shapes, n = 1,696)
+   all          n=   1,696  false alarms (pred max Z > 5): 0.0590% (1); true max Z > 5: 0.0000%
+   MC           n=   1,124  false alarms (pred max Z > 5): 0.0000% (0); true max Z > 5: 0.0000%
+   function     n=     572  false alarms (pred max Z > 5): 0.1748% (1); true max Z > 5: 0.0000%
+ROC train   /all         : AUC from predicted max Z 0.9228 (true max Z, reference: 0.9421); 1,696 signal vs 1,696 no-signal histograms
+ROC train   /MC          : AUC from predicted max Z 0.9319 (true max Z, reference: 0.9451); 1,124 signal vs 1,124 no-signal histograms
+ROC train   /function    : AUC from predicted max Z 0.9033 (true max Z, reference: 0.9343); 572 signal vs 572 no-signal histograms

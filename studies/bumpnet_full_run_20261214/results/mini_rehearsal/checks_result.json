@@ -1,0 +1,434 @@
+{
+ "n_checks": 52,
+ "n_failed": 6,
+ "results": [
+  {
+   "check": "C4",
+   "set": "lists",
+   "pass": true,
+   "detail": "committed lists equal the run's hold-out folders (212 training-pool, 70 held-out names)"
+  },
+  {
+   "check": "C4",
+   "set": "lists",
+   "pass": true,
+   "detail": "disjoint, and together exactly the 282 accepted shapes"
+  },
+  {
+   "check": "C4",
+   "set": "lists",
+   "pass": true,
+   "detail": "70 of 282 held out = 24.8% (round(25%))"
+  },
+  {
+   "check": "C4",
+   "set": "lists",
+   "pass": true,
+   "detail": "110 function shapes, none named like a held-out shape"
+  },
+  {
+   "check": "C1",
+   "set": "train",
+   "pass": true,
+   "detail": "28,980 histograms (requested 30,000, -3.40%); all arrays and the provenance 28,980 long"
+  },
+  {
+   "check": "C2",
+   "set": "train",
+   "pass": true,
+   "detail": "share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.54; signal-shape sum > 0 in 100.0000%"
+  },
+  {
+   "check": "C3",
+   "set": "train",
+   "pass": true,
+   "detail": "source MC share 65.8% (60-72%), combined 47.8% (30-55%), all 3 combination kinds present"
+  },
+  {
+   "check": "C4",
+   "set": "train",
+   "pass": true,
+   "detail": "held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0"
+  },
+  {
+   "check": "C4",
+   "set": "train",
+   "pass": true,
+   "detail": "non-combined backgrounds bit-identical to their source shape: 15,125 of 15,125; combined backgrounds with the source shape's length: 13,855 of 13,855 (identical to the source shape itself, i.e. w = 1 in effect: 0)"
+  },
+  {
+   "check": "C5",
+   "set": "train",
+   "pass": true,
+   "detail": "bins per histogram 25-356 (median 141); all >= 25; every length is one of the 197 input-shape lengths (25-356)"
+  },
+  {
+   "check": "C6",
+   "set": "train",
+   "pass": false,
+   "detail": "10 piece seeds in merge order == lists/generation_seeds.txt [train]"
+  },
+  {
+   "check": "C7",
+   "set": "train",
+   "pass": true,
+   "detail": "histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0"
+  },
+  {
+   "check": "C1",
+   "set": "val",
+   "pass": true,
+   "detail": "2,898 histograms (requested 3,000, -3.40%); all arrays and the provenance 2,898 long"
+  },
+  {
+   "check": "C2",
+   "set": "val",
+   "pass": true,
+   "detail": "share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.50; signal-shape sum > 0 in 100.0000%"
+  },
+  {
+   "check": "C3",
+   "set": "val",
+   "pass": true,
+   "detail": "source MC share 65.8% (60-72%), combined 48.1% (30-55%), all 3 combination kinds present"
+  },
+  {
+   "check": "C4",
+   "set": "val",
+   "pass": true,
+   "detail": "held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0"
+  },
+  {
+   "check": "C4",
+   "set": "val",
+   "pass": true,
+   "detail": "non-combined backgrounds bit-identical to their source shape: 1,505 of 1,505; combined backgrounds with the source shape's length: 1,393 of 1,393 (identical to the source shape itself, i.e. w = 1 in effect: 0)"
+  },
+  {
+   "check": "C5",
+   "set": "val",
+   "pass": true,
+   "detail": "bins per histogram 25-356 (median 141); all >= 25; every length is one of the 197 input-shape lengths (25-356)"
+  },
+  {
+   "check": "C6",
+   "set": "val",
+   "pass": false,
+   "detail": "1 piece seeds in merge order == lists/generation_seeds.txt [val]"
+  },
+  {
+   "check": "C7",
+   "set": "val",
+   "pass": true,
+   "detail": "histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0"
+  },
+  {
+   "check": "C1",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "2,898 histograms (requested 3,000, -3.40%); all arrays and the provenance 2,898 long"
+  },
+  {
+   "check": "C2",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.61; signal-shape sum > 0 in 100.0000%"
+  },
+  {
+   "check": "C3",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "source MC share 65.8% (60-72%), combined 48.4% (30-55%), all 3 combination kinds present"
+  },
+  {
+   "check": "C4",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0"
+  },
+  {
+   "check": "C4",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "non-combined backgrounds bit-identical to their source shape: 1,496 of 1,496; combined backgrounds with the source shape's length: 1,402 of 1,402 (identical to the source shape itself, i.e. w = 1 in effect: 0)"
+  },
+  {
+   "check": "C5",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "bins per histogram 25-356 (median 141); all >= 25; every length is one of the 197 input-shape lengths (25-356)"
+  },
+  {
+   "check": "C6",
+   "set": "test_trainshapes_sig",
+   "pass": false,
+   "detail": "1 piece seeds in merge order == lists/generation_seeds.txt [test]"
+  },
+  {
+   "check": "C7",
+   "set": "test_trainshapes_sig",
+   "pass": true,
+   "detail": "histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0"
+  },
+  {
+   "check": "C1",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "2,898 histograms (requested 3,000, -3.40%); all arrays and the provenance 2,898 long"
+  },
+  {
+   "check": "C2",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "share with injected signal (mu > 0): 0.0000% (expected 0%); median injected Z 5.61; signal-shape sum > 0 in 0.0000%"
+  },
+  {
+   "check": "C3",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "source MC share 65.8% (60-72%), combined 48.4% (30-55%), all 3 combination kinds present"
+  },
+  {
+   "check": "C4",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0"
+  },
+  {
+   "check": "C4",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "non-combined backgrounds bit-identical to their source shape: 1,496 of 1,496; combined backgrounds with the source shape's length: 1,402 of 1,402 (identical to the source shape itself, i.e. w = 1 in effect: 0)"
+  },
+  {
+   "check": "C5",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "bins per histogram 25-356 (median 141); all >= 25; every length is one of the 197 input-shape lengths (25-356)"
+  },
+  {
+   "check": "C6",
+   "set": "test_trainshapes_nosig",
+   "pass": false,
+   "detail": "1 piece seeds in merge order == lists/generation_seeds.txt [test]"
+  },
+  {
+   "check": "C7",
+   "set": "test_trainshapes_nosig",
+   "pass": true,
+   "detail": "histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0"
+  },
+  {
+   "check": "C1",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "3,010 histograms (requested 3,000, +0.33%); all arrays and the provenance 3,010 long"
+  },
+  {
+   "check": "C2",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.64; signal-shape sum > 0 in 100.0000%"
+  },
+  {
+   "check": "C3",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "held-out set: source MC share 100.0% (100%), combined 0.0% (0%)"
+  },
+  {
+   "check": "C4",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "source shapes not held-out: 0; combined: 0"
+  },
+  {
+   "check": "C4",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "non-combined backgrounds bit-identical to their source shape: 3,010 of 3,010; combined backgrounds with the source shape's length: 0 of 0 (identical to the source shape itself, i.e. w = 1 in effect: 0)"
+  },
+  {
+   "check": "C5",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "bins per histogram 28-346 (median 109); all >= 25; every length is one of the 60 input-shape lengths (28-346)"
+  },
+  {
+   "check": "C6",
+   "set": "test_heldout_sig",
+   "pass": false,
+   "detail": "1 piece seeds in merge order == lists/generation_seeds.txt [test]"
+  },
+  {
+   "check": "C7",
+   "set": "test_heldout_sig",
+   "pass": true,
+   "detail": "histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0"
+  },
+  {
+   "check": "C1",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "3,010 histograms (requested 3,000, +0.33%); all arrays and the provenance 3,010 long"
+  },
+  {
+   "check": "C2",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "share with injected signal (mu > 0): 0.0000% (expected 0%); median injected Z 5.64; signal-shape sum > 0 in 0.0000%"
+  },
+  {
+   "check": "C3",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "held-out set: source MC share 100.0% (100%), combined 0.0% (0%)"
+  },
+  {
+   "check": "C4",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "source shapes not held-out: 0; combined: 0"
+  },
+  {
+   "check": "C4",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "non-combined backgrounds bit-identical to their source shape: 3,010 of 3,010; combined backgrounds with the source shape's length: 0 of 0 (identical to the source shape itself, i.e. w = 1 in effect: 0)"
+  },
+  {
+   "check": "C5",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "bins per histogram 28-346 (median 109); all >= 25; every length is one of the 60 input-shape lengths (28-346)"
+  },
+  {
+   "check": "C6",
+   "set": "test_heldout_nosig",
+   "pass": false,
+   "detail": "1 piece seeds in merge order == lists/generation_seeds.txt [test]"
+  },
+  {
+   "check": "C7",
+   "set": "test_heldout_nosig",
+   "pass": true,
+   "detail": "histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0"
+  }
+ ],
+ "summary": {
+  "train": {
+   "n": 28980,
+   "requested": 30000,
+   "categories": {
+    "pure CMS MC": 9678,
+    "pure function": 5447,
+    "combination MC+MC": 7965,
+    "combination function+function": 1582,
+    "combination MC+function": 4308
+   },
+   "source_mc_share": 0.6583850931677019,
+   "combined_share": 0.47808833678398893,
+   "nbins_min": 25,
+   "nbins_max": 356,
+   "nbins_median": 141.0,
+   "true_max_z_median_excl_first10pct": 5.1550983723098565,
+   "true_max_z_gt5": 0.5151138716356107,
+   "seconds": 1.4
+  },
+  "val": {
+   "n": 2898,
+   "requested": 3000,
+   "categories": {
+    "pure CMS MC": 953,
+    "pure function": 552,
+    "combination MC+MC": 793,
+    "combination function+function": 147,
+    "combination MC+function": 453
+   },
+   "source_mc_share": 0.6583850931677019,
+   "combined_share": 0.4806763285024155,
+   "nbins_min": 25,
+   "nbins_max": 356,
+   "nbins_median": 141.0,
+   "true_max_z_median_excl_first10pct": 5.193943361917455,
+   "true_max_z_gt5": 0.5186335403726708,
+   "seconds": 0.1
+  },
+  "test_trainshapes_sig": {
+   "n": 2898,
+   "requested": 3000,
+   "categories": {
+    "pure CMS MC": 945,
+    "pure function": 551,
+    "combination MC+MC": 822,
+    "combination function+function": 150,
+    "combination MC+function": 430
+   },
+   "source_mc_share": 0.6583850931677019,
+   "combined_share": 0.48378191856452724,
+   "nbins_min": 25,
+   "nbins_max": 356,
+   "nbins_median": 141.0,
+   "true_max_z_median_excl_first10pct": 5.223527892834612,
+   "true_max_z_gt5": 0.5241545893719807,
+   "seconds": 0.1
+  },
+  "test_trainshapes_nosig": {
+   "n": 2898,
+   "requested": 3000,
+   "categories": {
+    "pure CMS MC": 945,
+    "pure function": 551,
+    "combination MC+MC": 822,
+    "combination function+function": 150,
+    "combination MC+function": 430
+   },
+   "source_mc_share": 0.6583850931677019,
+   "combined_share": 0.48378191856452724,
+   "nbins_min": 25,
+   "nbins_max": 356,
+   "nbins_median": 141.0,
+   "true_max_z_median_excl_first10pct": 2.3348716571619765,
+   "true_max_z_gt5": 0.0,
+   "seconds": 0.1
+  },
+  "test_heldout_sig": {
+   "n": 3010,
+   "requested": 3000,
+   "categories": {
+    "pure CMS MC": 3010,
+    "pure function": 0,
+    "combination MC+MC": 0,
+    "combination function+function": 0,
+    "combination MC+function": 0
+   },
+   "source_mc_share": 1.0,
+   "combined_share": 0.0,
+   "nbins_min": 28,
+   "nbins_max": 346,
+   "nbins_median": 109.5,
+   "true_max_z_median_excl_first10pct": 5.152405510352463,
+   "true_max_z_gt5": 0.5136212624584717,
+   "seconds": 0.1
+  },
+  "test_heldout_nosig": {
+   "n": 3010,
+   "requested": 3000,
+   "categories": {
+    "pure CMS MC": 3010,
+    "pure function": 0,
+    "combination MC+MC": 0,
+    "combination function+function": 0,
+    "combination MC+function": 0
+   },
+   "source_mc_share": 1.0,
+   "combined_share": 0.0,
+   "nbins_min": 28,
+   "nbins_max": 346,
+   "nbins_median": 109.5,
+   "true_max_z_median_excl_first10pct": 2.2860697672238617,
+   "true_max_z_gt5": 0.0,
+   "seconds": 0.1
+  }
+ }
+}

@@ -1,0 +1,24 @@
+REHEARSAL ONLY: 14 Dec small network on 2%-size rehearsal test sets (Z 1-10, combinations); not a performance result
+
+== trainshapes_sig (with signal, train shapes, n = 2,898)
+   all          n=   2,898  dZmax mean +0.339 median +0.008 68%-width 0.725 std 1.523 | position: median +0.0 bins, 68% 7.0, within +-1 bin 74.2%
+   MC           n=     945  dZmax mean -0.124 median -0.134 68%-width 0.551 std 0.622 | position: median +0.0 bins, 68% 1.0, within +-1 bin 82.9%
+   combination  n=   1,402  dZmax mean +0.854 median +0.240 68%-width 1.306 std 1.947 | position: median +0.0 bins, 68% 25.5, within +-1 bin 67.5%
+   function     n=     551  dZmax mean -0.176 median -0.183 68%-width 0.514 std 0.769 | position: median +0.0 bins, 68% 1.0, within +-1 bin 76.1%
+== trainshapes_bkg (no signal, train shapes, n = 2,898)
+   all          n=   2,898  false alarms (pred max Z > 5): 13.2505% (384); true max Z > 5: 0.0000%
+   MC           n=     945  false alarms (pred max Z > 5): 0.1058% (1); true max Z > 5: 0.0000%
+   combination  n=   1,402  false alarms (pred max Z > 5): 26.9615% (378); true max Z > 5: 0.0000%
+   function     n=     551  false alarms (pred max Z > 5): 0.9074% (5); true max Z > 5: 0.0000%
+== heldout_sig (with signal, heldout shapes, n = 3,010)
+   all          n=   3,010  dZmax mean -0.106 median -0.109 68%-width 0.493 std 0.557 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.0%
+   MC           n=   3,010  dZmax mean -0.106 median -0.109 68%-width 0.493 std 0.557 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.0%
+== heldout_bkg (no signal, heldout shapes, n = 3,010)
+   all          n=   3,010  false alarms (pred max Z > 5): 0.1661% (5); true max Z > 5: 0.0000%
+   MC           n=   3,010  false alarms (pred max Z > 5): 0.1661% (5); true max Z > 5: 0.0000%
+ROC heldout /all         : AUC from predicted max Z 0.8667 (true max Z, reference: 0.8862); 3,010 signal vs 3,010 no-signal histograms
+ROC heldout /MC          : AUC from predicted max Z 0.8667 (true max Z, reference: 0.8862); 3,010 signal vs 3,010 no-signal histograms
+ROC train   /all         : AUC from predicted max Z 0.7950 (true max Z, reference: 0.8820); 2,898 signal vs 2,898 no-signal histograms
+ROC train   /MC          : AUC from predicted max Z 0.8660 (true max Z, reference: 0.8923); 945 signal vs 945 no-signal histograms
+ROC train   /combination : AUC from predicted max Z 0.7453 (true max Z, reference: 0.8807); 1,402 signal vs 1,402 no-signal histograms
+ROC train   /function    : AUC from predicted max Z 0.8307 (true max Z, reference: 0.8658); 551 signal vs 551 no-signal histograms

@@ -1,0 +1,147 @@
+# ONE config file for the FIRST FULL BumpNet training on CMS (14 Dec 2026), run by Snakemake on WIPP with our workflow copy
+# workflow/analysis_wipp_full.smk. Part 1 is read by Snakemake (--configfile); part 2 by every BumpNet script (each rule
+# passes this same file as --config, via the key bn_config). Snakemake ignores part 2; the BumpNet scripts ignore part 1.
+# Starting point: configs/cms_snakemake_1pct.yaml of the 14 Dec Snakemake test. Settings follow Maryna's (BumpNet
+# co-author) values as given by Matan on 14 Dec; every difference from the 14 Dec test is listed here and in REPORT.md.
+#
+# Part 1 (workflow), changes against the 1% test:
+#   - directory: NEW folder work/full_20261214/run
+#   - train_size 15,000 -> 1,500,000 and n_parallel 10 -> 50: 50 training pieces of 30,000; validation = 5 pieces
+#     (150,000 = 10%); each of the 4 test sets = 5 pieces (150,000)
+#   - train_percent_with_signal 0.5 -> 1.0 (Maryna: percent_with_signal 1.0)
+#   - shape_combination false -> true: the workflow passes --shape_combination to the generation of training,
+#     validation and the two test sets made from TRAINING shapes (not to the held-out test sets); see the workflow header
+#   - NEW keys read only by our workflow copy: holdout_fraction 0.25, holdout_seed 2026 (hold-out of 25% of the accepted
+#     CMS MC shapes), holdout_script, generation_seed 1 (all generation-piece seeds are derived from it)
+# Part 2 (BumpNet), changes against BumpNet's configs/analysis.yaml:
+#   - function.number_of_samples 980 -> 106 (about 1/3 analytic functions, 2/3 CMS MC before combination; the code makes
+#     ceil(106/11) = 10 per function x 11 functions = 110 shapes, for 212 MC shapes in the training pool; REPORT.md)
+#   - generate.z_range: [3, 10] in analysis.yaml and in our 13-14 Dec tests -> [1, 10] (Maryna)
+#   - generate.shape_combination: the block is Maryna's values with enabled: FALSE here, on purpose. generate.py combines
+#     whenever enabled is true, so true here would also combine the held-out test sets. The workflow switches it on
+#     with --shape_combination exactly for the sets that must have it (as BumpNet's own analysis.smk does).
+#   - generate.pool 40 (Maryna's value; phase-1 job has 40 cores), generate.seed 1 (the workflow passes per-piece seeds)
+#   - train.lr_scheduler.CosineAnnealingLR.T_max -1 -> 500 (identical to -1 when num_epochs is 500; as 14 Dec)
+#   - train.cuda_visible_devices: the GPU job replaces it in a run copy with the GPU PBS assigned
+#   - all paths: placeholders into this run's folder (the workflow passes every path on the command line)
+# Unchanged from analysis.yaml: raw_cuts (min_num_bins 25, min_total_events 100, min_num_events 1.0,
+# min_first_last_drop 10 = Maryna's values), smoothing defaults, Gaussian 1-bin injected and hypothesis signals, edge [0,1],
+# inject_at_bin_center false, optimization_tolerance 1e-4, and the full-run training block (Znet3, Anscombe, batch 1028,
+# AdamW lr 1e-3, up to 500 epochs, early stopping patience 50, z-loss only).
+
+# ================= Part 1: Snakemake workflow settings =================
+bn_code: /storage/agrp/berkom/bumpnet/BumpNet-main
+bn_config: /storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml
+smooth_driver: /storage/agrp/berkom/bumpnet/work/full_20261214/ours/scripts/smooth_snakemake_seeded.py
+holdout_script: /storage/agrp/berkom/bumpnet/work/full_20261214/ours/scripts/holdout_split.py
+holdout_fraction: 0.25
+holdout_seed: 2026
+generation_seed: 1
+container: ''
+directory: /storage/agrp/berkom/bumpnet/work/full_20261214/run
+n_parallel: 50
+n_BN: 1
+train_size: 1500000
+train_percent_with_signal: 1.0
+split_shapes: false
+morph_systematics: false
+amplitude_augmentation: false
+shape_combination: true
+sys:
+- NOSYS
+mode_smoothing:
+- accepted
+
+# ================= Part 2: BumpNet settings (copy of configs/analysis.yaml, see header) =================
+evaluation_edge: [0.2, 1.0]
+raw_cuts:
+  min_num_bins: 25
+  min_total_events: 100
+  min_num_events: 1.0
+  min_first_last_drop: 10
+  skipped_bins: 0.0
+  blacklist: [mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even, mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd, mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even,
+    mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd, mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even, mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd]
+smooth:
+  input_path: /storage/agrp/berkom/bumpnet/work/full_20261214/run/rebinned/NOSYS/rebinned.root
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS
+  min_background: 1
+  smooth_method: ''
+  verbose: false
+  plotting: {residuals: false, zlr: true, fail_reason: true, entire_range: false}
+function:
+  smooth_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/holdout/train_pool/NOSYS
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/functions
+  background_functions: [exponential, linear, one_over_x, one_over_x_squared, one_over_x_cubed, one_over_x_to_4th, one_over_x_to_nth,
+    parabola_half, ln_negative, cos_quarter, cosh_half]
+  seed: 42
+  rescale_minimum: 1
+  number_of_samples: 106
+generate:
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/generated/train/percent_with_signal_1.0/seed_X
+  input_paths: [/storage/agrp/berkom/bumpnet/work/full_20261214/run/holdout/train_pool/NOSYS, /storage/agrp/berkom/bumpnet/work/full_20261214/run/functions]
+  injected_signal: {function: gaussian, width: 1.0}
+  hypothesis_signal: {function: gaussian, width: 1.0}
+  seed: 1
+  pool: 40
+  percent_with_signal: 1.0
+  inject_at_bin_center: false
+  edge: [0, 1]
+  z_range: [1, 10]
+  number_of_samples: 1500000
+  optimization_tolerance: 0.0001
+  amplitude_augmentation:
+    enabled: false
+    range: [0.5, 2.0]
+    min_background: 0.5
+    max_bin_content: null
+  shape_combination:
+    enabled: false          # switched on per set by the workflow (--shape_combination); see header
+    fraction: 0.5
+    weight_range: [0.0, 0.6]
+    max_length_ratio: 2.0
+    min_range_fraction: 0.7
+    min_background: 1.0
+    min_first_last_drop: 10
+    max_attempts: 20
+merge:
+  input_paths: [/storage/agrp/berkom/bumpnet/work/full_20261214/run/generated/train/percent_with_signal_1.0/seed_X]
+  seed: 42
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/train/percent_with_signal_1.0
+  shuffle: false
+train:
+  name: BumpNetModel
+  cuda_visible_devices: '0'
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run
+  train_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/train/percent_with_signal_1.0
+  val_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/val/percent_with_signal_1.0
+  resume_from_checkpoint: null
+  seed: 42
+  anscombe: true
+  batch_size: 1028
+  num_epochs: 500
+  early_stopping: true
+  patience: 50
+  min_delta: 1.0e-06
+  rel_mse: false
+  z_loss_wt: 1
+  b_loss_wt: 0
+  b_loss_type: mse_err
+  learning_rate: 0.001
+  lr_scheduler:
+    CosineAnnealingLR: {T_max: 500, eta_min: 1.0e-06, last_epoch: -1, verbose: true}
+  num_workers: 4
+  csv_logger: {name: BumpNet}
+  device: cuda
+predict:
+  checkpoint_path: /storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_SEED/best_model.ckpt
+  seed: 42
+  batch_size: 5000
+  num_workers: 4
+  input_dirs: [/storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0]
+  output_dirs: [/storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_SEED/test/trainshapes/percent_with_signal_1.0]
+mergeBNoutput:
+  input_dirs: [/storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_SEED/test/trainshapes/percent_with_signal_1.0]
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction/test/trainshapes/percent_with_signal_1.0
+  files: [pred_z, pred_b]
+  quality_check: {enabled: false, threshold: 0.9, max_fraction: 0.1}

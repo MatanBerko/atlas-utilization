@@ -1,0 +1,77 @@
+{
+ "train": {
+  "merged_dir": "/var/tmp/pbs.5797297.pbs/bn_5797297.pbs/mini/run/merged/train/percent_with_signal_1.0",
+  "n_pieces": 10,
+  "shuffle": false,
+  "n_merged": 28980,
+  "n_pieces_total": 28980,
+  "n_histograms_differing": 0,
+  "problems": [],
+  "verified_identical": true,
+  "n_combined": 13855,
+  "seconds": 1.4
+ },
+ "val": {
+  "merged_dir": "/var/tmp/pbs.5797297.pbs/bn_5797297.pbs/mini/run/merged/val/percent_with_signal_1.0",
+  "n_pieces": 1,
+  "shuffle": false,
+  "n_merged": 2898,
+  "n_pieces_total": 2898,
+  "n_histograms_differing": 0,
+  "problems": [],
+  "verified_identical": true,
+  "n_combined": 1393,
+  "seconds": 0.1
+ },
+ "test_trainshapes_sig": {
+  "merged_dir": "/var/tmp/pbs.5797297.pbs/bn_5797297.pbs/mini/run/merged/test/trainshapes/percent_with_signal_1.0",
+  "n_pieces": 1,
+  "shuffle": false,
+  "n_merged": 2898,
+  "n_pieces_total": 2898,
+  "n_histograms_differing": 0,
+  "problems": [],
+  "verified_identical": true,
+  "n_combined": 1402,
+  "seconds": 0.1
+ },
+ "test_trainshapes_nosig": {
+  "merged_dir": "/var/tmp/pbs.5797297.pbs/bn_5797297.pbs/mini/run/merged/test/trainshapes/percent_with_signal_0.0",
+  "n_pieces": 1,
+  "shuffle": false,
+  "n_merged": 2898,
+  "n_pieces_total": 2898,
+  "n_histograms_differing": 0,
+  "problems": [],
+  "verified_identical": true,
+  "n_combined": 1402,
+  "seconds": 0.1
+ },
+ "test_heldout_sig": {
+  "merged_dir": "/var/tmp/pbs.5797297.pbs/bn_5797297.pbs/mini/run/merged/test/heldout/percent_with_signal_1.0",
+  "n_pieces": 1,
+  "shuffle": false,
+  "n_merged": 3010,
+  "n_pieces_total": 3010,
+  "n_histograms_differing": 0,
+  "problems": [],
+  "verified_identical": true,
+  "n_combined": 0,
+  "seconds": 0.1
+ },
+ "test_heldout_nosig": {
+  "merged_dir": "/var/tmp/pbs.5797297.pbs/bn_5797297.pbs/mini/run/merged/test/heldout/percent_with_signal_0.0",
+  "n_pieces": 1,
+  "shuffle": false,
+  "n_merged": 3010,
+  "n_pieces_total": 3010,
+  "n_histograms_differing": 0,
+  "problems": [],
+  "verified_identical": true,
+  "n_combined": 0,
+  "seconds": 0.1
+ },
+ "all_verified": true,
+ "pruned": true,
+ "pruned_entries": 176
+}
