@@ -1,0 +1,203 @@
+LQ injection test, network 152430741 (best_model.ckpt). ALL NUMBERS VERIFIED BY RUNNING.
+Columns: Ztrue = true per-bin max Z (expected s, b); ZLR_A = BumpNet target Z_LR on expected S+B; pos_true = bin centre of Ztrue [GeV];
+det% = predicted max Z > 5 within ±2 bins of pos_true (S+B PEs); Z>5% = predicted max Z > 5 anywhere; Zpred = predicted max Z;
+ZLR(PE) = Z_LR on each pseudo-experiment; pos_pred = position of predicted max Z [GeV] median [16%, 84%];
+FA% = B-only PEs with predicted max Z > 5 anywhere; FA±2% = same, within ±2 bins of pos_true; ZpredB = mean predicted max Z, B-only;
+b_peak, s_peak = expected background, signal in the true-peak bin; b_±5bin = mean expected background over ±5 bins around it
+(b_peak << b_±5bin means the true max Z sits on a downward MC fluctuation); b<=0 = window bins with expected background <= 0.
+
+=== M500_pair nominal: signal scale 1, 171 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train    47.63  87.66      495 |   100   100  20.04±0.96     87.50±1.45       495 [495,495] |   11     0   3.82 |    4.99    8.38  342.97   9
+   2 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train    37.18  69.92      495 |   100   100  14.59±0.95     69.90±1.63       495 [485,495] |   68     0   5.47 |    4.60    8.33  229.66  13
+   3 m1b1_cat_0ex_2mx_0jx_2bx_width_10.0          train    24.22  85.01      475 |    91   100   8.32±1.05     84.54±2.50       485 [475,495] |    4     0   3.06 |    2.46    3.79  102.95  11
+   4 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train    23.61  40.67      505 |   100   100  12.12±0.92     40.96±1.23       495 [495,495] |    7     0   3.64 |   21.31   38.51  182.95  13
+   5 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train    20.93  57.28      735 |     0     0   3.03±0.59     56.59±3.08       685 [593,1245] |    1     0   2.92 |    1.63    5.52   74.70  17
+   6 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train    19.12  34.28      485 |   100   100  13.66±0.99     34.34±1.26       495 [485,495] |   75     0   5.77 |   19.42   27.75  133.82  13
+   7 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout  19.06  51.61     1125 |     0     3   3.26±0.72     50.34±2.87      1085 [1065,1915] |    0     0   3.36 |    1.68    5.63   65.34  21
+   8 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train    18.96  54.45      745 |     0     3   3.31±0.64     53.82±3.04       670 [595,1425] |   12     0   3.83 |    2.45   11.59   71.28  35
+   9 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train    17.64  31.13      925 |     0     0   3.14±0.54     32.38±1.66      1320 [875,1645] |   22     1   4.37 |    0.38    7.89   41.58  26
+  10 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train    17.11  67.59      695 |     1     1   3.13±0.53     67.44±2.65       785 [699,1291] |   28     1   4.44 |    2.34   19.24   60.52  20
+pseudo-experiments with a detection in a top-10 histogram: 100%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 62.93, B-only 61.58; of these within ±10% of 500 GeV: S+B 10.69, B-only 2.82; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M500_pair z5: signal scale 0.04322, 171 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     5.00   8.12      495 |    24    27   4.51±0.93      8.19±1.02       505 [485,525] |   12     0   3.84 |    4.99    8.38   14.82   9
+   2 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     3.68   7.35      495 |    16    61   5.35±0.83      6.24±1.09       405 [225,485] |   71     0   5.54 |    4.60    8.33    9.93  13
+   3 m1b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     2.32  13.72      475 |     0     3   3.11±0.91     13.09±2.22       515 [235,515] |    1     0   2.82 |    2.46    3.79    4.45   2
+   4 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.12   5.40      965 |     0     9   4.01±0.75      4.57±1.07      1045 [865,1205] |   23     0   4.35 |    0.21    5.09    1.56  26
+   5 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.04   9.82     1005 |     0     9   3.93±0.81      5.83±1.92       875 [863,1127] |   17     2   4.14 |    0.03    2.39    0.85  35
+   6 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.04   9.87      735 |     1     5   3.40±0.84      6.73±1.92       395 [285,835] |   12     0   3.21 |    1.63    5.52    3.23   8
+   7 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   1.80   8.92     1125 |     0     4   3.41±0.73      5.95±1.71      1325 [1032,1475] |    1     0   3.30 |    1.68    5.63    2.82  21
+   8 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     1.62   5.12      505 |     0     3   3.44±0.77      4.13±0.87       705 [527,1065] |    9     0   3.71 |   21.31   38.51    7.91  10
+   9 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.49  11.70      695 |     0    19   4.31±0.81     11.62±2.49       725 [355,1285] |   30     0   4.55 |    2.34   19.24    2.62  13
+  10 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     1.25   4.08      485 |     2    74   5.54±0.85      2.88±0.60       315 [315,775] |   74     0   5.57 |   19.42   27.75    5.78  13
+pseudo-experiments with a detection in a top-10 histogram: 38%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 60.77, B-only 61.99; of these within ±10% of 500 GeV: S+B 3.16, B-only 2.76; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M700_pair nominal: signal scale 1, 165 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train    13.53  43.48      705 |    99   100  10.49±0.97     42.86±2.69       695 [685,695] |    9     0   3.76 |    0.58    0.59   30.02   9
+   2 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train    10.41  29.45      705 |    94   100   7.89±1.19     29.58±2.28       685 [685,695] |   71     0   5.53 |    0.50    1.24   19.51  13
+   3 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     9.65  24.34      685 |    17    67   5.50±1.13     21.95±2.35       315 [315,705] |   75     0   5.72 |    0.10    4.12   12.12  13
+   4 m1b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     8.90  19.14      645 |     4    20   4.15±0.99     20.28±1.74       685 [655,705] |    3     0   2.96 |    0.05    0.40    9.31   3
+   5 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     8.49  27.50     1005 |     0     1   3.17±0.72     25.56±2.90       930 [815,1398] |    9     0   4.01 |    0.03    2.39    7.91  35
+   6 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     6.27  23.31     1065 |     0     2   3.08±0.81     22.75±1.91       485 [385,1137] |    2     0   3.00 |    0.14    0.07    6.67  12
+   7 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     6.23  12.69      705 |    72    80   5.95±1.07     11.73±1.38       695 [685,705] |    2     0   3.55 |    4.36    6.27   18.53  10
+   8 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   5.83  24.40     1705 |     0     3   3.40±0.75     21.98±2.17      1245 [815,1915] |    6     0   3.47 |    0.03   -0.11    4.20  21
+   9 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     5.06  16.63      965 |     0     6   3.60±0.82     15.49±1.90      1145 [893,1435] |   17     0   4.28 |    0.21    5.09    5.30  26
+  10 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     5.01  27.18     1185 |     0    20   4.21±0.95     24.52±3.00       605 [355,965] |   28     0   4.63 |    0.32    0.79    5.88  15
+pseudo-experiments with a detection in a top-10 histogram: 100%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 56.85, B-only 55.43; of these within ±10% of 700 GeV: S+B 10.01, B-only 6.45; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M700_pair z5: signal scale 0.2329, 165 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     5.00  18.61      705 |    28    32   4.61±1.14     17.79±2.71       695 [665,705] |   12     0   3.83 |    0.58    0.59    6.99   9
+   2 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     3.77  12.20      705 |     7    64   5.44±1.05     11.43±2.07       405 [225,449] |   63     0   5.50 |    0.50    1.24    4.54  13
+   3 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     3.75  10.79      685 |     0    69   5.55±1.06      6.82±1.83       315 [315,775] |   73     0   5.77 |    0.10    4.12    2.82  13
+   4 m1b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     3.53   8.45      645 |     0     0   2.64±0.72      8.38±1.66       415 [235,675] |    1     0   2.99 |    0.05    0.40    2.17   2
+   5 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     3.41  12.43     1005 |     2    11   3.84±0.99      8.33±2.15       880 [857,1135] |   11     1   3.95 |    0.03    2.39    1.84  35
+   6 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.33  10.06     1285 |     0     8   3.28±0.96      8.12±1.59       405 [285,917] |    2     0   3.17 |    0.00    0.06    0.67   8
+   7 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.29  10.70     1705 |     0     2   3.53±0.73      6.93±1.64      1325 [823,1475] |    2     0   3.41 |    0.03   -0.11    0.98  21
+   8 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.88  12.08     1555 |     0    27   4.46±0.85      7.87±2.05       725 [355,967] |   31     0   4.55 |    0.01    0.10    0.56  13
+   9 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     1.82   5.67      705 |     1     4   3.58±0.77      4.88±1.00       685 [445,1065] |   10     0   3.71 |    4.36    6.27    4.31  10
+  10 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.77   7.44      965 |     0    13   4.07±0.82      5.79±1.38      1045 [892,1215] |   22     0   4.29 |    0.21    5.09    1.23  26
+pseudo-experiments with a detection in a top-10 histogram: 35%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 55.36, B-only 56.62; of these within ±10% of 700 GeV: S+B 7.05, B-only 6.61; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1000_pair nominal: signal scale 1, 158 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     3.41   7.85      995 |     0    79   5.67±0.94      6.51±1.21       405 [225,415] |   74     0   5.59 |    0.00   -0.11    1.18  13
+   2 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     2.92   8.54      985 |     0     8   3.64±0.89      6.02±1.18       615 [365,673] |    6     0   3.62 |    0.07    0.07    1.75   9
+   3 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.21   5.79     1415 |     0     5   3.22±0.92      5.60±1.56       395 [285,736] |    9     0   3.32 |    0.00    0.30    0.47   8
+   4 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.07   4.12     2415 |     0     4   3.49±0.66      6.46±1.26      1085 [892,1475] |    2     0   3.43 |    0.00   -0.15    0.24  21
+   5 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     1.98   4.20     1005 |     0    71   5.52±0.98      3.74±0.90       315 [315,775] |   72     0   5.64 |    0.02    0.42    0.72  13
+   6 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.83   4.48     1765 |     0    31   4.64±0.87      4.53±1.20       725 [355,1205] |   33     0   4.73 |    0.00    0.40    0.32  13
+   7 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.64   4.96     2015 |     0    17   4.21±0.87      5.34±0.98      1035 [875,1205] |   15     0   4.19 |    0.00    0.04    0.20  26
+   8 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.45   3.83     1655 |     0    12   3.95±0.96      4.94±0.91       880 [815,1135] |   22     0   4.15 |    0.00    0.24    0.26  35
+   9 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     1.25   7.51      985 |     0     8   3.58±0.81      4.20±1.27       555 [445,1065] |   11     0   3.71 |    0.60    0.80    1.20  10
+  10 m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0        train     1.21   4.34     1495 |     0    77   5.86±1.04      4.77±1.28      1135 [733,1135] |   86     0   6.12 |    0.00    1.14    0.24  24
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 57.25, B-only 58.40; of these within ±10% of 1000 GeV: S+B 6.14, B-only 6.00; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1000_pair z5: signal scale 1.9, 158 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     5.00  11.54      995 |     0    59   5.27±1.04      9.47±1.39       405 [225,415] |   63     0   5.40 |    0.00   -0.11    2.24  13
+   2 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     4.47  12.63      985 |     2    11   3.78±0.87     10.50±1.84       615 [525,997] |    8     0   3.73 |    0.07    0.07    3.33   9
+   3 m1b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     3.68  10.48      905 |     0     3   3.00±0.96     11.21±1.90       415 [235,515] |    1     0   2.91 |    0.00    0.01    0.89   7
+   4 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     3.23   8.36     1415 |     0     6   3.43±0.94      8.09±1.68       395 [285,923] |    3     0   3.39 |    0.00    0.30    0.89   8
+   5 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     3.02   6.18     1005 |     0    72   5.57±1.12      4.90±1.09       315 [315,775] |   78     0   5.79 |    0.02    0.42    1.37  13
+   6 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.95   5.92     2415 |     0     6   3.49±0.68      8.16±1.35      1085 [815,1467] |    2     0   3.49 |    0.00   -0.15    0.45  21
+   7 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.68   6.47     1765 |     0    41   4.79±0.82      6.30±1.59       725 [355,1195] |   38     0   4.77 |    0.00    0.40    0.61  13
+   8 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.36   7.05     2015 |     0    16   4.22±0.83      6.69±1.14      1035 [865,1205] |   14     0   4.15 |    0.00    0.04    0.38  26
+   9 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.14   5.56     1655 |     0     8   3.82±0.84      6.24±1.03       875 [873,1153] |   12     0   3.88 |    0.00    0.24    0.49  35
+  10 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     2.12  10.70      985 |     0     7   3.31±0.85      7.03±1.71       550 [445,867] |    7     0   3.69 |    0.60    0.80    2.29  10
+pseudo-experiments with a detection in a top-10 histogram: 2%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 57.33, B-only 57.52; of these within ±10% of 1000 GeV: S+B 6.33, B-only 6.47; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1300_pair nominal: signal scale 1, 169 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     1.30   2.83     1245 |     0    68   5.54±0.93      3.83±1.38       235 [225,415] |   66     0   5.41 |    0.00    0.02    0.11  13
+   2 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     0.95   2.68     1235 |     0     8   3.76±0.97      3.40±1.33       615 [365,615] |   12     0   3.84 |    0.00    0.04    0.10   9
+   3 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   0.68   1.56     2855 |     0     5   3.60±0.77      3.60±1.05      1085 [825,1467] |    4     0   3.47 |    0.00    0.00    0.03  21
+   4 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.58   1.20     2015 |     0    19   4.30±0.84      3.40±0.99      1035 [875,1205] |   19     0   4.25 |    0.00    0.04    0.03  26
+   5 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.54   1.25     2165 |     0    10   3.93±0.88      3.83±1.09       885 [815,985] |   12     0   3.92 |    0.00    0.00    0.02  35
+   6 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     0.48   2.09     1325 |     0    82   5.79±0.98      2.78±0.99       315 [315,775] |   80     0   5.77 |    0.00    0.29    0.05  13
+   7 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.46   0.99     1765 |     0    29   4.63±0.67      2.48±0.56       725 [355,965] |   29     0   4.63 |    0.00    0.40    0.03  13
+   8 m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0        train     0.39   0.85     2415 |     0    47   5.01±0.84      2.86±0.78      1405 [905,1415] |   56     0   5.30 |    0.00    0.04    0.02  27
+   9 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     0.37   1.75     1375 |     0     8   3.70±0.94      2.64±0.73       555 [455,1065] |    8     0   3.57 |    0.01    0.13    0.04  10
+  10 m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.35   0.83     1415 |     0     5   3.29±0.97      2.30±0.43       395 [285,715] |    6     0   3.26 |    0.00    0.30    0.02   8
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 58.30, B-only 57.99; of these within ±10% of 1300 GeV: S+B 5.82, B-only 6.42; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1300_pair z5: signal scale 11.28, 169 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     5.00  11.67     1245 |     0    69   5.43±0.92     11.30±2.17       405 [225,415] |   72     0   5.60 |    0.00    0.02    1.23  13
+   2 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     4.14  11.11     1315 |     0    11   3.86±0.86     11.35±1.99       615 [383,615] |    7     0   3.64 |    0.00    0.27    1.50   9
+   3 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.63   6.14     2855 |     0     2   3.36±0.67      8.35±1.38      1085 [823,1398] |    3     0   3.48 |    0.00    0.00    0.36  21
+   4 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.39   4.95     2015 |     0    22   4.25±0.87      7.35±1.28      1035 [905,1205] |   16     0   4.20 |    0.00    0.04    0.38  26
+   5 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     2.27   8.17     1325 |     0    82   5.68±0.92      6.93±1.56       315 [315,775] |   72     0   5.66 |    0.00    0.29    0.57  13
+   6 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.24   5.14     1655 |     0    14   3.98±0.92      7.44±1.32       875 [865,985] |   15     0   4.01 |    0.00    0.24    0.52  35
+   7 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.05   4.10     1765 |     0    31   4.50±0.87      4.41±1.44       725 [355,1195] |   32     0   4.64 |    0.00    0.40    0.39  13
+   8 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   1.94   5.65     1265 |     0    57   5.11±0.68      4.74±1.26       690 [535,1325] |   59     0   5.19 |    0.08    2.02    1.04  29
+   9 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     1.92   6.94     1305 |     0     5   3.55±0.79      5.33±0.85       555 [445,1065] |    3     0   3.60 |    0.17   -0.15    1.28  10
+  10 m1j0_cat_0ex_2mx_1jx_1bx_width_10.0          train     1.65   3.43     1295 |     0    66   5.41±0.82      4.31±0.82       865 [455,1115] |   73     0   5.57 |    0.13    0.35    0.97   4
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 57.67, B-only 57.69; of these within ±10% of 1300 GeV: S+B 6.30, B-only 6.24; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1500_pair nominal: signal scale 1, 153 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m1j0_cat_0ex_2mx_1jx_1bx_width_10.0          train     0.47   0.58     1465 |     0    75   5.60±0.99      2.41±0.54       865 [465,1115] |   66     0   5.36 |    0.00    0.04    0.02   4
+   2 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     0.34   0.71     1245 |     0    73   5.55±1.06      2.25±0.63       235 [225,415] |   75     0   5.57 |    0.00    0.02    0.01  13
+   3 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.32   0.72     2135 |     0    10   3.97±0.79      2.82±1.00       875 [815,885] |    8     0   3.95 |    0.00   -0.17    0.01  35
+   4 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   0.28   1.06     1465 |     0    50   5.11±0.69      2.56±0.69       685 [535,1327] |   56     0   5.15 |    0.00    0.08    0.02  29
+   5 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   0.24   0.52     2855 |     0     6   3.54±0.78      2.69±0.65      1085 [815,1475] |    4     0   3.44 |    0.00    0.00    0.01  21
+   6 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     0.23   0.56     1425 |     0    80   5.85±0.94      2.24±0.47       315 [315,775] |   69     0   5.80 |    0.00    0.65    0.01  13
+   7 m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0        train     0.22   0.53     2415 |     0    55   5.28±0.93      2.74±0.76      1405 [913,1415] |   62     0   5.30 |    0.00    0.04    0.01  27
+   8 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.22   0.65     2015 |     0    15   4.18±0.75      2.70±0.73      1035 [875,1205] |   15     0   4.18 |    0.00    0.04    0.01  26
+   9 m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0      heldout   0.20   0.48     3695 |     0    19   4.35±0.76      2.96±0.69      1475 [935,1915] |   22     0   4.36 |    0.00    0.01    0.00  39
+  10 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     0.20   0.69     1535 |     0     4   3.52±0.88      2.42±0.51       555 [445,1065] |    4     0   3.53 |    0.00    0.05    0.02  10
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 54.95, B-only 54.90; of these within ±10% of 1500 GeV: S+B 6.03, B-only 5.99; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1500_pair z5: signal scale 47.07, 153 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b1_cat_0ex_2mx_0jx_2bx_width_10.0          train     5.00  13.59     1445 |     0    44   4.94±1.15     14.15±2.39       415 [405,475] |   60     0   5.18 |    0.00    0.00    1.15  21
+   2 m1b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     4.62  10.82     1465 |     0    14   3.82±1.14     11.90±1.62       615 [503,615] |    9     0   3.66 |    0.00    0.02    1.71  13
+   3 m1j0_cat_0ex_2mx_1jx_1bx_width_10.0          train     4.38   6.70     1465 |     0    65   5.40±0.91      7.16±1.68       865 [613,1115] |   74     0   5.57 |    0.00    0.04    1.17   4
+   4 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   3.39   9.17     1465 |     0    49   5.02±0.74      6.79±1.64       685 [625,1325] |   51     0   5.11 |    0.00    0.08    1.13  29
+   5 m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.83   6.84     2135 |     0     7   3.80±0.81      9.02±1.35       875 [813,993] |    9     0   3.90 |    0.00   -0.17    0.41  35
+   6 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     2.72   7.24     1535 |     0     4   3.66±0.78      8.45±1.96       555 [455,1065] |    3     0   3.57 |    0.00    0.05    0.82  10
+   7 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     2.72   4.92     1425 |     0    75   5.73±1.02      6.32±1.27       315 [315,775] |   68     0   5.59 |    0.00    0.65    0.70  13
+   8 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.23   6.25     2455 |     0    17   4.26±0.83      8.06±1.50      1040 [893,1205] |   21     0   4.31 |    0.00    0.00    0.36  26
+   9 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.20   5.22     2975 |     0     2   3.55±0.74      6.78±1.35      1085 [913,1475] |    4     0   3.60 |    0.00    0.27    0.39  21
+  10 m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0        train     2.16   4.94     2415 |     0    62   5.25±0.81      7.08±1.46      1405 [913,1415] |   52     0   5.20 |    0.00    0.04    0.30  27
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 55.10, B-only 54.31; of these within ±10% of 1500 GeV: S+B 5.88, B-only 5.51; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1600_single nominal: signal scale 1, 179 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   0.23   0.86     1585 |     0    56   5.20±0.74      2.42±0.59       685 [535,1327] |   58     0   5.20 |    0.00    0.86    0.02  29
+   2 m0m1b0_cat_0ex_2mx_0jx_1bx_width_10.0        train     0.19   0.35     1955 |     0    61   5.34±0.86      2.49±0.76       545 [545,755] |   71     0   5.48 |    0.00    0.01    0.00  91
+   3 m0b0_cat_0ex_2mx_0jx_1bx_width_10.0          train     0.19   0.46     1545 |     0    93   6.69±1.25      2.45±0.69       625 [625,625] |   91     0   6.66 |    0.00    0.36    0.01  81
+   4 m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0        train     0.14   0.98     2145 |     0    89   6.13±1.03      2.56±0.64      1135 [1089,1135] |   79     0   6.01 |    0.00    0.19    0.01  24
+   5 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   0.14   0.28     2415 |     0     3   3.51±0.73      2.54±0.57      1085 [743,1475] |    3     0   3.41 |    0.00   -0.15    0.00  21
+   6 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     0.11   0.34     1535 |     0     4   3.70±0.80      2.26±0.52       555 [453,1065] |    6     0   3.69 |    0.00    0.05    0.01  10
+   7 m1b0_cat_0ex_2mx_0jx_1bx_width_10.0          train     0.11   0.35     1395 |     0    42   4.93±1.07      2.26±0.63       515 [305,515] |   40     0   4.99 |    0.00    0.00    0.00  22
+   8 m0m1_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   0.10   0.40     1055 |     0     3   2.85±0.85      2.28±0.57       455 [225,785] |    1     0   2.83 |    0.00    0.08    0.01   3
+   9 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.10   0.29     1765 |     0    34   4.59±0.96      2.41±0.47       725 [355,965] |   29     0   4.57 |    0.00    0.40    0.00  13
+  10 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.10   0.34     2015 |     0    21   4.36±0.73      2.51±0.51      1035 [875,1205] |   13     0   4.10 |    0.00    0.04    0.00  26
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 64.97, B-only 66.07; of these within ±10% of 1600 GeV: S+B 5.22, B-only 4.94; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M1600_single z5: signal scale 106.4, 179 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   5.00  11.74     1585 |     0    52   5.03±0.78     10.75±1.73       685 [535,1325] |   52     0   5.20 |    0.00    0.86    2.36  29
+   2 m0b0_cat_0ex_2mx_0jx_1bx_width_10.0          train     3.46   7.95     1545 |     0    94   6.84±1.08      9.37±1.53       625 [625,625] |   89     0   6.44 |    0.00    0.36    0.92  81
+   3 m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0        train     2.88  13.56     2145 |     0    85   5.84±0.94     10.40±2.00      1135 [843,1135] |   81     0   5.96 |    0.00    0.19    0.73  24
+   4 m0m1b0_cat_0ex_2mx_0jx_1bx_width_10.0        train     2.81   6.03     1955 |     0    62   5.39±0.97      8.18±1.31       545 [545,755] |   51     0   5.14 |    0.00    0.01    0.43  91
+   5 m0b0_cat_0ex_2mx_0jx_2bx_width_10.0          train     2.80   6.07     1535 |     0     6   3.48±0.93      7.60±1.43       555 [455,1065] |    5     0   3.63 |    0.00    0.05    0.86  10
+   6 m0m1_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   2.74   5.32     1055 |     0     6   2.95±0.90      5.74±1.25       455 [223,945] |    1     0   2.94 |    0.00    0.08    0.83   3
+   7 m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.20   4.52     1765 |     0    32   4.56±0.84      4.65±1.61       725 [355,965] |   33     0   4.63 |    0.00    0.40    0.44  13
+   8 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.06   4.23     2415 |     0     5   3.43±0.77      6.50±1.28      1085 [823,1475] |    2     0   3.47 |    0.00   -0.15    0.24  21
+   9 m1b0_cat_0ex_2mx_1jx_1bx_width_10.0          train     1.99   6.87     1425 |     0    73   5.51±0.95      6.33±1.48       315 [315,775] |   80     0   5.69 |    0.00    0.65    0.41  13
+  10 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     1.86   4.68     1765 |     0    15   4.12±0.71      5.77±1.18      1035 [875,1205] |   15     0   4.17 |    0.01    0.28    0.56  26
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 65.15, B-only 65.18; of these within ±10% of 1600 GeV: S+B 5.10, B-only 4.97; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M2000_single nominal: signal scale 1, 179 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   0.07   0.33     2045 |     0    56   5.16±0.77      2.34±0.40       695 [535,1335] |   57     0   5.18 |    0.00    0.01    0.00  29
+   2 m0b0_cat_0ex_2mx_0jx_1bx_width_10.0          train     0.07   0.20     1985 |     0    91   6.77±1.17      2.24±0.64       625 [625,625] |   89     0   6.67 |    0.00    0.00    0.00  81
+   3 m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0        train     0.05   0.25     2375 |     0    81   5.84±1.01      2.42±0.46      1135 [725,1135] |   78     0   5.86 |    0.00    0.21    0.00  24
+   4 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     0.05   0.11     2015 |     0    18   4.24±0.81      2.42±0.45      1035 [875,1205] |   22     0   4.28 |    0.00    0.04    0.00  26
+   5 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   0.05   0.13     2415 |     0     7   3.56±0.89      2.42±0.48      1085 [815,1475] |    3     0   3.49 |    0.00   -0.15    0.00  21
+   6 m0m1b0_cat_0ex_2mx_0jx_1bx_width_10.0        train     0.05   0.12     2495 |     0    58   5.22±0.92      2.34±0.52       555 [545,755] |   57     0   5.19 |    0.00    0.00    0.00  91
+   7 m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0        train     0.05   0.14     2415 |     0    56   5.17±0.90      2.49±0.50      1405 [985,1415] |   62     0   5.27 |    0.00    0.04    0.00  27
+   8 m1b0_cat_0ex_2mx_0jx_1bx_width_10.0          train     0.04   0.09     1355 |     0    37   4.79±0.93      2.18±0.57       515 [323,525] |   49     0   5.01 |    0.00    0.00    0.00  22
+   9 m1j0_cat_0ex_2mx_2jx_0bx_width_10.0          heldout   0.03   0.11     1995 |     0    97   6.53±0.84      2.31±0.50       775 [765,775] |   94     0   6.54 |    0.00   -0.73    0.00  25
+  10 m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0      heldout   0.03   0.22     3695 |     0    18   4.31±0.74      2.63±0.41      1185 [935,1764] |   14     0   4.24 |    0.00    0.01    0.00  39
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 65.81, B-only 66.09; of these within ±10% of 2000 GeV: S+B 4.39, B-only 5.04; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
+
+=== M2000_single z5: signal scale 659.9, 179 histograms pass the raw cuts ===
+rank histogram                                    shape    Ztrue  ZLR_A pos_true |  det%  Z>5%  Zpred mean±sd ZLR(PE) mean±sd  pos_pred med[16,84] |  FA% FA±2% ZpredB |  b_peak b_±5bin  s_peak b<=0
+   1 m0b0_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   5.00  13.92     1955 |     0    53   5.09±0.70     13.68±1.87       685 [535,1325] |   64     0   5.29 |    0.00    0.04    1.87  29
+   2 m0b0_cat_0ex_2mx_0jx_1bx_width_10.0          train     3.43   8.73     1985 |     0    94   6.55±1.13      9.96±1.83       625 [625,625] |   94     0   6.64 |    0.00    0.00    0.68  81
+   3 m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0        train     3.42   9.92     2375 |     0    82   6.09±1.17     10.53±1.66      1135 [845,1135] |   84     0   6.02 |    0.00    0.21    0.83  24
+   4 m0b0b1_cat_0ex_2mx_0jx_2bx_width_10.0        train     2.98   5.71     2015 |     0    24   4.20±0.95      7.57±1.53      1035 [873,1205] |   13     0   4.22 |    0.00    0.04    0.57  26
+   5 m0m1_cat_0ex_2mx_1jx_1bx_width_10.0          heldout   2.61   5.01     1055 |     0     1   2.95±0.84      5.73±0.96       455 [225,945] |    1     0   2.81 |    0.00    0.08    0.77   3
+   6 m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0        train     2.54   5.47     2415 |     0    54   5.19±0.97      7.44±1.50      1405 [905,1415] |   53     0   5.13 |    0.00    0.04    0.40  27
+   7 m0m1b0_cat_0ex_2mx_0jx_1bx_width_10.0        train     2.47   5.61     2285 |     0    62   5.27±0.94      8.63±1.20       745 [545,755] |   58     0   5.17 |    0.00    0.18    0.37  91
+   8 m0j0b0_cat_0ex_2mx_1jx_1bx_width_10.0        train     2.46  11.53     1945 |     0    52   5.10±0.76      6.01±1.04       940 [765,2145] |   54     1   5.11 |    0.13    1.39    1.65  38
+   9 m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0      heldout   2.41   8.93     3055 |     0    19   4.37±0.78      7.92±1.29      1195 [935,2231] |   19     0   4.35 |    0.00    0.20    0.52  39
+  10 m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0      heldout   2.36   5.78     2575 |     0     4   3.63±0.73      7.35±1.37      1080 [815,1368] |    3     0   3.45 |    0.00    0.34    0.38  21
+pseudo-experiments with a detection in a top-10 histogram: 0%; histograms with pred. max Z > 5 per pseudo-experiment: S+B 65.75, B-only 65.84; of these within ±10% of 2000 GeV: S+B 4.69, B-only 5.08; pseudo-experiments with >= 1 histogram above 5: S+B 100%, B-only 100%
