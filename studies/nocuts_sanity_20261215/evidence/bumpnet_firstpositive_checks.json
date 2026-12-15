@@ -1,0 +1,129 @@
+{
+ "what": "BumpNet folder, first-positive common-start rule (Matan, 15 Dec 2026)",
+ "inputs": {
+  "data_uncropped": {
+   "path": "/var/tmp/pbs.5803494.pbs/nocuts_bnfp/data.root",
+   "sha256": "4d611188e277faf7026862f459828eb96077ea1cc88a233aab7f161aca0b4408"
+  },
+  "mc": {
+   "path": "/var/tmp/pbs.5803494.pbs/nocuts_bnfp/mc.root",
+   "sha256": "57faa3fff02dab78668bfdaf87d4b4d2e74dda81cf3c63c609b06bf5fc115a04"
+  }
+ },
+ "outputs": {
+  "CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts-firstpositive2026-12-15_data_bumpnet_cropped.root": "26cb33fbb2342b60838162808d925454a596c3da5400b137cd69458c57d08b3b",
+  "CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts-firstpositive2026-12-15_mc_bumpnet_cropped.root": "620158cf36e762dbfa41b29b652f8752ccb29b4c91ac8f0e6a4e7cabcb03da04",
+  "CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_nocuts-firstpositive2026-12-15_common_start_masses.csv": "5c016e59dc4c2be29a089f4eb4c59e849eb4fec012199133f7840b6ae721acf8"
+ },
+ "checks": {
+  "data_contents_equal_source_window": {
+   "n": 313,
+   "bad": [],
+   "pass": true
+  },
+  "mc_contents_variances_equal_source_window": {
+   "n": 331,
+   "bad": [],
+   "pass": true
+  },
+  "structure": {
+   "n_data": 313,
+   "n_mc": 331,
+   "n_mc_only": 18,
+   "first_bin_not_positive_data": [
+    "ROI_mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1m2j0_cat_0ex_3mx_1jx_0bx_width_10.0"
+   ],
+   "first_bin_not_positive_mc": [
+    "ROI_mass_e0j0j1_cat_1ex_1mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0m0_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m1b0_cat_0ex_3mx_0jx_1bx_width_10.0"
+   ],
+   "data_mc_start_differs": [],
+   "bin_width_not_10": [],
+   "nan_or_inf": [],
+   "negative_variance": [],
+   "n_mc_ending_in_negative_bin": "14",
+   "pass": false
+  },
+  "integrals_from_common_start_vs_table": {
+   "max_rel_diff": 4.1754302473478445e-16,
+   "pass": "True"
+  },
+  "start_moved_vs_first_nonzero_rule": {
+   "n_moved": 3,
+   "n_moved_both": 3,
+   "n_moved_mc_only": 0,
+   "moved": [
+    {
+     "histogram": "ROI_mass_e0j0j1_cat_1ex_0mx_3jx_0bx_width_10.0",
+     "status": "both",
+     "start_first_nonzero_rule_gev": 30.0,
+     "start_first_positive_rule_gev": 40.0,
+     "moved_by_gev": 10.0,
+     "mc_content_in_skipped_bins": -0.03749493247702289,
+     "data_content_in_skipped_bins": 1.0,
+     "mc_first_nonzero_bin_content": -0.03749493247702289
+    },
+    {
+     "histogram": "ROI_mass_e1j0j1_cat_2ex_0mx_2jx_0bx_width_10.0",
+     "status": "both",
+     "start_first_nonzero_rule_gev": 30.0,
+     "start_first_positive_rule_gev": 40.0,
+     "moved_by_gev": 10.0,
+     "mc_content_in_skipped_bins": -9.606544168233482,
+     "data_content_in_skipped_bins": 16.0,
+     "mc_first_nonzero_bin_content": -9.606544168233482
+    },
+    {
+     "histogram": "ROI_mass_m0m1j0_cat_0ex_2mx_1jx_0bx_width_10.0",
+     "status": "both",
+     "start_first_nonzero_rule_gev": 20.0,
+     "start_first_positive_rule_gev": 30.0,
+     "moved_by_gev": 10.0,
+     "mc_content_in_skipped_bins": -13.873413793812356,
+     "data_content_in_skipped_bins": 42.0,
+     "mc_first_nonzero_bin_content": -13.873413793812356
+    }
+   ]
+  },
+  "exceptions_start_bin_not_positive_in_both": {
+   "n": 5,
+   "list": [
+    {
+     "histogram": "ROI_mass_e0j0j1_cat_1ex_1mx_2jx_0bx_width_10.0",
+     "common_start_gev": 40.0,
+     "data_in_start_bin": 2.0,
+     "mc_in_start_bin": -2.5718720880912342
+    },
+    {
+     "histogram": "ROI_mass_e0m0_cat_1ex_2mx_0jx_1bx_width_10.0",
+     "common_start_gev": 10.0,
+     "data_in_start_bin": 4.0,
+     "mc_in_start_bin": -3.846687686163432
+    },
+    {
+     "histogram": "ROI_mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+     "common_start_gev": 80.0,
+     "data_in_start_bin": 0.0,
+     "mc_in_start_bin": 0.08244415694251846
+    },
+    {
+     "histogram": "ROI_mass_m0m1m2j0_cat_0ex_3mx_1jx_0bx_width_10.0",
+     "common_start_gev": 50.0,
+     "data_in_start_bin": 0.0,
+     "mc_in_start_bin": 0.001153018955016224
+    },
+    {
+     "histogram": "ROI_mass_m1b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+     "common_start_gev": 20.0,
+     "data_in_start_bin": 2.0,
+     "mc_in_start_bin": -0.6327771145501075
+    }
+   ],
+   "pass": false
+  },
+  "n_common_start_below_110": 307
+ },
+ "all_pass": false
+}

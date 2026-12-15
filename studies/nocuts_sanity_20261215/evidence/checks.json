@@ -1,0 +1,2933 @@
+{
+ "1_control_vs_13dec": {
+  "data": {
+   "n_files": 2,
+   "n_histograms": 626,
+   "n_bins": 394525,
+   "bad": [],
+   "missing_files": [],
+   "sha_identical": 0,
+   "sha_different": 2,
+   "byte_classes": {
+    "file UUID": 20,
+    "write date": 5325,
+    "top directory record": 20
+   },
+   "byte_other_examples": [],
+   "size_differs": [],
+   "pass": true,
+   "bytes_only_dates_ids": true
+  },
+  "mc": {
+   "n_files": 78,
+   "n_histograms": 21849,
+   "n_bins": 21892698,
+   "bad": [],
+   "missing_files": [],
+   "sha_identical": 0,
+   "sha_different": 78,
+   "byte_classes": {
+    "file UUID": 780,
+    "write date": 150579,
+    "top directory record": 779,
+    "other": 9
+   },
+   "byte_other_examples": [
+    [
+     "mc/fullrun_record35669_mc.root",
+     583458,
+     "0da806fedc06fe0d53cb9ad6f50079000100",
+     "0da806fedc06fe0d53cb9ad6330079000100"
+    ],
+    [
+     "mc/fullrun_record67691_mc.root",
+     261759,
+     "981af85fdfc07f01c77aeb0e05b700810001",
+     "981af85fdfc07f01c77aeb0e074200810001"
+    ],
+    [
+     "mc/fullrun_record67691_mc.root",
+     261760,
+     "1af85fdfc07f01c77aeb0e05b70081000100",
+     "1af85fdfc07f01c77aeb0e07420081000100"
+    ],
+    [
+     "mc/fullrun_record68571_mc.root",
+     132464,
+     "0d180dfcff35f06f38b675bf0c007d000100",
+     "0d180dfcff35f06f38b675bf49007d000100"
+    ],
+    [
+     "mc/fullrun_record71295_mc.root",
+     85888,
+     "dd806ee0531af80f23f8fc10df0079000100",
+     "dd806ee0531af80f23f8fc10510079000100"
+    ],
+    [
+     "mc/fullrun_record71636_mc.root",
+     263202,
+     "03ae06fe971af81be113d65841007d000100",
+     "03ae06fe971af81be113d65852007d000100"
+    ],
+    [
+     "mc/fullrun_record71640_mc.root",
+     155417,
+     "346034706903ff011864e9990b7600790001",
+     "346034706903ff011864e999075300790001"
+    ],
+    [
+     "mc/fullrun_record71640_mc.root",
+     155418,
+     "6034706903ff011864e9990b760079000100",
+     "6034706903ff011864e99907530079000100"
+    ],
+    [
+     "mc/fullrun_record74314_mc.root",
+     340084,
+     "037a03ff8106fe0992b69ed5150079000100",
+     "037a03ff8106fe0992b69ed55b0079000100"
+    ]
+   ],
+   "size_differs": [],
+   "pass": true,
+   "bytes_only_dates_ids": false,
+   "extra_files_in_new": []
+  },
+  "pass": true
+ },
+ "2_zon_peakoff_vs_14dec_nopeakcut": {
+  "n_files": 78,
+  "n_histograms": 22069,
+  "n_bins": 22113138,
+  "bad": [],
+  "missing_files": [],
+  "sha_identical": 0,
+  "sha_different": 78,
+  "byte_classes": {
+   "file UUID": 857,
+   "write date": 156255,
+   "top directory record": 858,
+   "other": 27
+  },
+  "byte_other_examples": [
+   [
+    "mc/fullrun_record35631_mc.root",
+    91977,
+    "1ad01af80537f01f0d1ddcbb2e007d000100",
+    "1ad01af80537f01f0d1ddcbb62007d000100"
+   ],
+   [
+    "mc/fullrun_record41914_mc.root",
+    549443,
+    "606ce0efd8c0bf0012cceb56850079000100",
+    "606ce0efd8c0bf0012cceb56690079000100"
+   ],
+   [
+    "mc/fullrun_record64839_mc.root",
+    195831,
+    "37a01bf85a35f05f014660e6195100790001",
+    "37a01bf85a35f05f014660e6076c00790001"
+   ],
+   [
+    "mc/fullrun_record64839_mc.root",
+    195832,
+    "a01bf85a35f05f014660e619510079000100",
+    "a01bf85a35f05f014660e6076c0079000100"
+   ],
+   [
+    "mc/fullrun_record64873_mc.root",
+    264637,
+    "014b037fce06fe0f5a3078621d1988007d00",
+    "014b037fce06fe0f5a3078621f076c007d00"
+   ],
+   [
+    "mc/fullrun_record64873_mc.root",
+    264638,
+    "4b037fce06fe0f5a3078621d1988007d0001",
+    "4b037fce06fe0f5a3078621f076c007d0001"
+   ],
+   [
+    "mc/fullrun_record64873_mc.root",
+    264639,
+    "037fce06fe0f5a3078621d1988007d000100",
+    "037fce06fe0f5a3078621f076c007d000100"
+   ],
+   [
+    "mc/fullrun_record67801_mc.root",
+    1067478,
+    "1a301af8af37f04f6e4d5a3d1a6200790001",
+    "1a301af8af37f04f6e4d5a3d076f00790001"
+   ],
+   [
+    "mc/fullrun_record67801_mc.root",
+    1067479,
+    "301af8af37f04f6e4d5a3d1a620079000100",
+    "301af8af37f04f6e4d5a3d076f0079000100"
+   ],
+   [
+    "mc/fullrun_record68045_mc.root",
+    217735,
+    "c068e0bfb081ff0300660a761afa00790001",
+    "c068e0bfb081ff0300660a76077000790001"
+   ],
+   [
+    "mc/fullrun_record68045_mc.root",
+    217736,
+    "68e0bfb081ff0300660a761afa0079000100",
+    "68e0bfb081ff0300660a7607700079000100"
+   ],
+   [
+    "mc/fullrun_record68591_mc.root",
+    340220,
+    "0de806ee5003ff05cb56ef481ca100790001",
+    "0de806ee5003ff05cb56ef48077500790001"
+   ],
+   [
+    "mc/fullrun_record68591_mc.root",
+    340221,
+    "e806ee5003ff05cb56ef481ca10079000100",
+    "e806ee5003ff05cb56ef4807750079000100"
+   ],
+   [
+    "mc/fullrun_record70383_mc.root",
+    59509,
+    "065403ff7b03ff0551ec70bf1e5200790001",
+    "065403ff7b03ff0551ec70bf077a00790001"
+   ],
+   [
+    "mc/fullrun_record70383_mc.root",
+    59510,
+    "5403ff7b03ff0551ec70bf1e520079000100",
+    "5403ff7b03ff0551ec70bf077a0079000100"
+   ],
+   [
+    "mc/fullrun_record70383_mc.root",
+    738095,
+    "80dec0ffb5817f020e5c25c51e5200790001",
+    "80dec0ffb5817f020e5c25c5077a00790001"
+   ],
+   [
+    "mc/fullrun_record70383_mc.root",
+    738096,
+    "dec0ffb5817f020e5c25c51e520079000100",
+    "dec0ffb5817f020e5c25c5077a0079000100"
+   ],
+   [
+    "mc/fullrun_record71636_mc.root",
+    1049296,
+    "1a301af88237f0779c66448520ba00810001",
+    "1a301af88237f0779c664485078300810001"
+   ],
+   [
+    "mc/fullrun_record71636_mc.root",
+    1049297,
+    "301af88237f0779c66448520ba0081000100",
+    "301af88237f0779c66448507830081000100"
+   ],
+   [
+    "mc/fullrun_record74684_mc.root",
+    809408,
+    "01a381df6b03ff0152940ac42404007d0001",
+    "01a381df6b03ff0152940ac4078d007d0001"
+   ],
+   [
+    "mc/fullrun_record74684_mc.root",
+    809409,
+    "a381df6b03ff0152940ac42404007d000100",
+    "a381df6b03ff0152940ac4078d007d000100"
+   ],
+   [
+    "mc/fullrun_record75561_mc.root",
+    299034,
+    "0d681af83f35f02f1da8fbf81d24b4007900",
+    "0d681af83f35f02f1da8fbf81f078f007900"
+   ],
+   [
+    "mc/fullrun_record75561_mc.root",
+    299035,
+    "681af83f35f02f1da8fbf81d24b400790001",
+    "681af83f35f02f1da8fbf81f078f00790001"
+   ],
+   [
+    "mc/fullrun_record75561_mc.root",
+    299036,
+    "1af83f35f02f1da8fbf81d24b40079000100",
+    "1af83f35f02f1da8fbf81f078f0079000100"
+   ],
+   [
+    "mc/fullrun_record75589_mc.root",
+    169915,
+    "06cc0dfcb506fe071bbb188a1d255d007900",
+    "06cc0dfcb506fe071bbb188a1f0791007900"
+   ],
+   [
+    "mc/fullrun_record75589_mc.root",
+    169916,
+    "cc0dfcb506fe071bbb188a1d255d00790001",
+    "cc0dfcb506fe071bbb188a1f079100790001"
+   ],
+   [
+    "mc/fullrun_record75589_mc.root",
+    169917,
+    "0dfcb506fe071bbb188a1d255d0079000100",
+    "0dfcb506fe071bbb188a1f07910079000100"
+   ]
+  ],
+  "size_differs": [],
+  "pass": true,
+  "bytes_only_dates_ids": false,
+  "extra_files_in_new": []
+ },
+ "3_bothoff_vs_zon_peakoff": {
+  "data": {
+   "file": "data/fullrun_bumpnet.root",
+   "n_a": 313,
+   "n_b": 313,
+   "added": [],
+   "missing": [],
+   "bad_above": [],
+   "changed_below": [
+    "ROI_mass_e0e1_cat_2ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0b0_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1j0j1_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1j1_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1j0j1_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1m2j0_cat_0ex_3mx_1jx_0bx_width_10.0"
+   ],
+   "changed_no_sf_pair": [],
+   "n_bins_above_compared": 309870,
+   "n_changed_below": 75,
+   "pass": true
+  },
+  "mc_summed": {
+   "file": "mc/fullrun_summedSM_mc.root",
+   "n_a": 331,
+   "n_b": 331,
+   "added": [],
+   "missing": [],
+   "bad_above": [],
+   "changed_below": [
+    "ROI_mass_e0e1_cat_2ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1_cat_4ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1b0b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2_cat_4ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2b0_cat_3ex_0mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1e2e3_cat_4ex_0mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2j0_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0_cat_3ex_0mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1j0b0_cat_2ex_0mx_1jx_1bx_width_10.0",
+    "ROI_mass_e0e1j0j1_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1j1_cat_2ex_0mx_2jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0_cat_3ex_1mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0b0_cat_2ex_1mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0e1m0j0_cat_2ex_1mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_e0m0m1j0_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_e0m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0_cat_1ex_2mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+    "ROI_mass_m0m1j0j1_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+    "ROI_mass_m0m1m2j0_cat_0ex_3mx_1jx_0bx_width_10.0",
+    "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0"
+   ],
+   "changed_no_sf_pair": [],
+   "n_bins_above_compared": 327690,
+   "n_changed_below": 95,
+   "pass": true
+  },
+  "mc_files_only_in_one": [],
+  "mc_per_process": {
+   "n_files": 77,
+   "n_histograms_changed_below_110": 3962,
+   "n_bins_above_compared": 21848310,
+   "bad_above": [],
+   "changed_no_sf_pair": [],
+   "added": {
+    "mc/fullrun_record35631_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1046.1813569186243
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 135.00834960733994
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 4.068339596238483
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.257992896686403
+     },
+     {
+      "histogram": "ROI_mass_e0e1b0_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.257992896686403
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 2430.350220712437
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 173.48657434367368
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 27.567713960540463
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 16.31970926194659
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 32.13611074728715
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 9.048783118129869
+     }
+    ],
+    "mc/fullrun_record35669_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 47.6273008871396
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -0.04185294041829635
+     }
+    ],
+    "mc/fullrun_record37446_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.14449286139681805
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.015245451046060114
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.030424504713774767
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.02976643878557248
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.007662366787924522
+     }
+    ],
+    "mc/fullrun_record37474_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 2.0778001348156963
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.2935765050631915
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.006387458870014177
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 3.3327287644145462
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.006388991385162749
+     },
+     {
+      "histogram": "ROI_mass_m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.006388991385162749
+     }
+    ],
+    "mc/fullrun_record37604_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.010857817357099755
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.010166649494334379
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010997663323535783
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.009639352427046489
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.15757427615984593
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.004979368213671886
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0005694679532096084
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.008465268736073377
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.011810231005920794
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0005544889623288443
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.2002484213605994
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.006563653878854126
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.10043755013710515
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0005544889623288443
+     }
+    ],
+    "mc/fullrun_record37616_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.4404863811747347
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.04047068262234221
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.40796915068959344
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.010115397178030169
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.004491248385023349
+     },
+     {
+      "histogram": "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0011341573513878199
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.6294998302870533
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.052242909495214276
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.47447408278053116
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.007802318374517097
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0011341573513878199
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.009511475366829822
+     }
+    ],
+    "mc/fullrun_record37728_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.020059118006672733
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.2694398909108062
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.73901006812524
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.06184381507177028
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05941728117580053
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.02912832665999381
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.32698531078237814
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.7882907437782645
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.06913202927224502
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.002530421678713959
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.18011384567833721
+     }
+    ],
+    "mc/fullrun_record41873_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0019636726956851892
+     }
+    ],
+    "mc/fullrun_record41877_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010113470932188616
+     },
+     {
+      "histogram": "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010113470932188616
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010767428456964735
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010113470932188616
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010767428456964735
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010767428456964735
+     }
+    ],
+    "mc/fullrun_record64635_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.026234125633410384
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.029509190571509053
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.015251870606836427
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.07159609106156008
+     }
+    ],
+    "mc/fullrun_record64659_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0808623484481881
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.045538992299246926
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.04605351019325288
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.09210702038650576
+     },
+     {
+      "histogram": "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.045538992299246926
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.042712525726052775
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.2662023373442123
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.33034991438522066
+     }
+    ],
+    "mc/fullrun_record64759_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.07545467695033214
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0754587203738427
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.1736282509212217
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.37215239337323114
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.36168843161310166
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.1736282509212217
+     }
+    ],
+    "mc/fullrun_record64839_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.086785531506463
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.16525245245763986
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.086785531506463
+     }
+    ],
+    "mc/fullrun_record64895_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.08999894047146276
+     }
+    ],
+    "mc/fullrun_record67645_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0029286865374436007
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009745306302555342
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009717198421651518
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0029696021239659495
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009876425678270147
+     },
+     {
+      "histogram": "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009717198421651518
+     },
+     {
+      "histogram": "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009876425678270147
+     },
+     {
+      "histogram": "ROI_mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009745306302555342
+     },
+     {
+      "histogram": "ROI_mass_e0e1m0_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009876425678270147
+     },
+     {
+      "histogram": "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009745306302555342
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009745306302555342
+     }
+    ],
+    "mc/fullrun_record67841_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.17125936034380476
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05749099238995448
+     },
+     {
+      "histogram": "ROI_mass_e0e1e2_cat_3ex_0mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05749099238995448
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05500423623723729
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.16857210753045412
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05500423623723729
+     }
+    ],
+    "mc/fullrun_record68083_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -0.0403004515862178
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.039781407710873476
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.08259534796799207
+     },
+     {
+      "histogram": "ROI_mass_m0m1b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.039781407710873476
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.039781407710873476
+     }
+    ],
+    "mc/fullrun_record68185_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.023248418502624105
+     }
+    ],
+    "mc/fullrun_record68206_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0030393851608586783
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00301023971699858
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0030393851608586783
+     }
+    ],
+    "mc/fullrun_record68571_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.2495617403041644e-05
+     },
+     {
+      "histogram": "ROI_mass_e0e1m0_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.2495617403041644e-05
+     }
+    ],
+    "mc/fullrun_record68591_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.020264151823143325
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.017414167244892982
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.2474701307266641
+     }
+    ],
+    "mc/fullrun_record68601_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.042388503215938816
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0015434789650481122
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0026660362006086006
+     }
+    ],
+    "mc/fullrun_record68731_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.001522083562267968
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009381770445781316
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.522753313580818e-05
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0019027782320334555
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0004073254380280937
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010794498163170406
+     },
+     {
+      "histogram": "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0004073254380280937
+     },
+     {
+      "histogram": "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00040732543802809377
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.001701293694481396
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0012169062734534342
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.442583547578938e-05
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0001553549999862795
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0016345934073915744
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.01952294451834361
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0004073254380280937
+     }
+    ],
+    "mc/fullrun_record68741_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.007972049468269909
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00025882635968007346
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.742119299790023e-05
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0006002204675211442
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00870355817432621
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.686646901272595e-05
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0028139309575829527
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.683198954084543e-05
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0033980759400841286
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.686646901272595e-05
+     }
+    ],
+    "mc/fullrun_record68847_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00471805926130847
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.004136125863523803
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.018267220006829045
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.017242745782189307
+     }
+    ],
+    "mc/fullrun_record69715_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.197454687656708
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 25.082116198143833
+     }
+    ],
+    "mc/fullrun_record69717_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 18.56604187151025
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 12.133507399807904
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.215047199731595
+     },
+     {
+      "histogram": "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.215047199731595
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.066518445538463
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -6.164952514227407
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 36.87306831496815
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.066518445538463
+     }
+    ],
+    "mc/fullrun_record69719_mc.root": [
+     {
+      "histogram": "ROI_mass_e0m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.8144535600768128
+     },
+     {
+      "histogram": "ROI_mass_e0m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.8144535600768128
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.8282360060762994
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -3.7689545442872294
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.8144535600768128
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.8144535600768128
+     }
+    ],
+    "mc/fullrun_record70301_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00023021632233686493
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0004134431386344449
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_4ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 8.714064009231752e-05
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00041936974777261293
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00017316772055758179
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.007718587373372913
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00025601341652586716
+     }
+    ],
+    "mc/fullrun_record70383_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0008843986362917247
+     }
+    ],
+    "mc/fullrun_record70451_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 6.623979424656335e-06
+     }
+    ],
+    "mc/fullrun_record70453_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00028736221590207854
+     },
+     {
+      "histogram": "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00028736221590207854
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00028736221590207854
+     }
+    ],
+    "mc/fullrun_record71145_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0009623374543913847
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0002604601450076963
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0004074692638153772
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00040746477766136826
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0006667120830840345
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0010235687473914307
+     }
+    ],
+    "mc/fullrun_record71295_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.0355671646051531e-05
+     }
+    ],
+    "mc/fullrun_record71636_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_4ex_0mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0002897170471376464
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.001041400578510327
+     }
+    ],
+    "mc/fullrun_record72648_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0050096486907271745
+     }
+    ],
+    "mc/fullrun_record72658_mc.root": [
+     {
+      "histogram": "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.07050419863858227
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.06979741509240744
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -0.0707999340827079
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.07050419863858227
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.3475496451502995
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.06979741509240744
+     }
+    ],
+    "mc/fullrun_record72676_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.2093814985600651
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.014848651425652983
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.4183414493468803
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.13147204547236063
+     }
+    ],
+    "mc/fullrun_record72738_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.15542624933446478
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.22819423440362208
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.07276815304518494
+     },
+     {
+      "histogram": "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.07276815304518494
+     }
+    ],
+    "mc/fullrun_record72742_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.013823120110262535
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -0.013582414561779513
+     }
+    ],
+    "mc/fullrun_record74292_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.003314890744809752
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00044661398569195444
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.006597216019290883
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00036327896325044715
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.021819946493651852
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.013876023862082455
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.005992144765043133
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0013521681413398469
+     }
+    ],
+    "mc/fullrun_record74682_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.6289455934671036e-05
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 5.808275343682277e-06
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00045783976087925406
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 1.6095663801288616e-05
+     },
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.00021385414160056526
+     }
+    ],
+    "mc/fullrun_record74894_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.6455990299792849
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.6357234179752915
+     },
+     {
+      "histogram": "ROI_mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.6357234179752915
+     }
+    ],
+    "mc/fullrun_record74898_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_0mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.1599362637531894
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.18619718286820475
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.093404791186155
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.3651687899578486
+     }
+    ],
+    "mc/fullrun_record74902_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05553094223852045
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.055097068000965276
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.027072958796476317
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.12958309117695402
+     }
+    ],
+    "mc/fullrun_record74904_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0217606099847342
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.04085988694187739
+     },
+     {
+      "histogram": "ROI_mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.04085988694187739
+     }
+    ],
+    "mc/fullrun_record74906_mc.root": [
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05587163515312698
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.05378801377647535
+     }
+    ],
+    "mc/fullrun_record75567_mc.root": [
+     {
+      "histogram": "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0033273375709432862
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.0033273375709432867
+     }
+    ],
+    "mc/fullrun_record75573_mc.root": [
+     {
+      "histogram": "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -0.00024276246023685957
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": 0.01512778114378425
+     },
+     {
+      "histogram": "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+      "same_flavour_pair": true,
+      "content_at_or_above_110": 0.0,
+      "total": -0.00024276246023685957
+     }
+    ]
+   },
+   "missing": {},
+   "pass": true
+  },
+  "n_histograms_with_same_flavour_pair": {
+   "data": 81,
+   "mc_summed": 95
+  },
+  "pass": true
+ },
+ "4_bothoff": {
+  "a_per_process_sum": {
+   "n_per_process_files": 77,
+   "names_equal": true,
+   "n_histograms": 331,
+   "n_bit_exact": 331,
+   "max_abs_diff": 0.0,
+   "max_diff_over_histogram_total": 0.0,
+   "pass": true
+  },
+  "b_numbers": {
+   "nan_or_inf": [],
+   "negative_variance": [],
+   "negative_content_bins_summed_mc": 4815,
+   "negative_content_bins_all_mc": 60895,
+   "negative_content_bins_data": 0,
+   "classes_data": [
+    "TH1F"
+   ],
+   "classes_mc": [
+    "TH1D"
+   ],
+   "pass": true
+  },
+  "c_names_vs_13dec": {
+   "data": {
+    "n_13dec": 313,
+    "n_new": 313,
+    "added": {},
+    "missing": []
+   },
+   "mc_summed": {
+    "n_13dec": 331,
+    "n_new": 331,
+    "added": {},
+    "missing": []
+   },
+   "mc_per_process": {
+    "n_files_with_changes": 54,
+    "n_added_by_reason": {
+     "peak removal": 220,
+     "Z cut": 241
+    },
+    "n_missing": 0,
+    "files": {
+     "fullrun_record35631_mc.root": {
+      "n_13dec": 248,
+      "n_new": 265,
+      "added": {
+       "ROI_mass_e0b0_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1b0_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1b0_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record35669_mc.root": {
+      "n_13dec": 314,
+      "n_new": 316,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record37432_mc.root": {
+      "n_13dec": 154,
+      "n_new": 156,
+      "added": {
+       "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_b0b1b2_cat_0ex_1mx_0jx_3bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record37446_mc.root": {
+      "n_13dec": 272,
+      "n_new": 285,
+      "added": {
+       "ROI_mass_e0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record37474_mc.root": {
+      "n_13dec": 279,
+      "n_new": 296,
+      "added": {
+       "ROI_mass_e0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m1b0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record37604_mc.root": {
+      "n_13dec": 276,
+      "n_new": 305,
+      "added": {
+       "ROI_mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_b0b1b2_cat_0ex_1mx_0jx_3bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_1ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0b0_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record37616_mc.root": {
+      "n_13dec": 257,
+      "n_new": 272,
+      "added": {
+       "ROI_mass_e0b0_cat_1ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record37728_mc.root": {
+      "n_13dec": 318,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record41873_mc.root": {
+      "n_13dec": 312,
+      "n_new": 313,
+      "added": {
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record41877_mc.root": {
+      "n_13dec": 321,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record64635_mc.root": {
+      "n_13dec": 272,
+      "n_new": 281,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_1mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1b0_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record64659_mc.root": {
+      "n_13dec": 283,
+      "n_new": 296,
+      "added": {
+       "ROI_mass_e0b0_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record64759_mc.root": {
+      "n_13dec": 294,
+      "n_new": 302,
+      "added": {
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record64839_mc.root": {
+      "n_13dec": 316,
+      "n_new": 319,
+      "added": {
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record64895_mc.root": {
+      "n_13dec": 304,
+      "n_new": 305,
+      "added": {
+       "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record67645_mc.root": {
+      "n_13dec": 297,
+      "n_new": 319,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2j0_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1j0_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record67841_mc.root": {
+      "n_13dec": 253,
+      "n_new": 262,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record68083_mc.root": {
+      "n_13dec": 276,
+      "n_new": 284,
+      "added": {
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1b0_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m1b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record68185_mc.root": {
+      "n_13dec": 324,
+      "n_new": 325,
+      "added": {
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record68206_mc.root": {
+      "n_13dec": 301,
+      "n_new": 307,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record68571_mc.root": {
+      "n_13dec": 202,
+      "n_new": 212,
+      "added": {
+       "ROI_mass_b0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0j1_cat_1ex_0mx_2jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_1mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_j0b0_cat_1ex_0mx_2jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record68591_mc.root": {
+      "n_13dec": 263,
+      "n_new": 268,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_1ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record68601_mc.root": {
+      "n_13dec": 299,
+      "n_new": 302,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record68731_mc.root": {
+      "n_13dec": 282,
+      "n_new": 313,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record68741_mc.root": {
+      "n_13dec": 279,
+      "n_new": 291,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record68847_mc.root": {
+      "n_13dec": 327,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record69715_mc.root": {
+      "n_13dec": 196,
+      "n_new": 199,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record69717_mc.root": {
+      "n_13dec": 223,
+      "n_new": 238,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0b0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record69719_mc.root": {
+      "n_13dec": 291,
+      "n_new": 300,
+      "added": {
+       "ROI_mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m1b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record70301_mc.root": {
+      "n_13dec": 312,
+      "n_new": 328,
+      "added": {
+       "ROI_mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_b0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_4ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2_cat_4ex_0mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2e3_cat_4ex_0mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record70383_mc.root": {
+      "n_13dec": 329,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0b1_cat_1ex_0mx_0jx_3bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record70451_mc.root": {
+      "n_13dec": 235,
+      "n_new": 239,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1j0_cat_2ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1j0_cat_2ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record70453_mc.root": {
+      "n_13dec": 320,
+      "n_new": 325,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record71145_mc.root": {
+      "n_13dec": 319,
+      "n_new": 328,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record71295_mc.root": {
+      "n_13dec": 252,
+      "n_new": 254,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_0mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record71297_mc.root": {
+      "n_13dec": 305,
+      "n_new": 308,
+      "added": {
+       "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record71636_mc.root": {
+      "n_13dec": 326,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0e1_cat_4ex_0mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1e2_cat_4ex_0mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2e3_cat_4ex_0mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record72648_mc.root": {
+      "n_13dec": 307,
+      "n_new": 308,
+      "added": {
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record72658_mc.root": {
+      "n_13dec": 264,
+      "n_new": 279,
+      "added": {
+       "ROI_mass_e0m0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0b0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1b0_cat_1ex_2mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m1b0_cat_0ex_3mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record72676_mc.root": {
+      "n_13dec": 303,
+      "n_new": 308,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record72738_mc.root": {
+      "n_13dec": 244,
+      "n_new": 251,
+      "added": {
+       "ROI_mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_0ex_3mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record72740_mc.root": {
+      "n_13dec": 179,
+      "n_new": 180,
+      "added": {
+       "ROI_mass_e0b0_cat_1ex_1mx_0jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record72742_mc.root": {
+      "n_13dec": 316,
+      "n_new": 322,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74292_mc.root": {
+      "n_13dec": 322,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74682_mc.root": {
+      "n_13dec": 282,
+      "n_new": 310,
+      "added": {
+       "ROI_mass_b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_b0b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_0jx_2bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_0mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1b0b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1e2m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0b0_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1b0_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1b0b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1j0_cat_3ex_0mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_j0b0_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_j0b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_j0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74684_mc.root": {
+      "n_13dec": 330,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74894_mc.root": {
+      "n_13dec": 67,
+      "n_new": 75,
+      "added": {
+       "ROI_mass_j1b0_cat_1ex_0mx_2jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0j0j1_cat_0ex_2mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0j1_cat_0ex_2mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1j0j1_cat_0ex_2mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m1j1_cat_0ex_2mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74896_mc.root": {
+      "n_13dec": 55,
+      "n_new": 58,
+      "added": {
+       "ROI_mass_b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0b0b1_cat_1ex_0mx_1jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74898_mc.root": {
+      "n_13dec": 118,
+      "n_new": 136,
+      "added": {
+       "ROI_mass_e0b1_cat_1ex_0mx_0jx_3bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1_cat_2ex_0mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1j0_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0e1j0j1_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0_cat_2ex_0mx_1jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e0j0j1_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1j0_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1j0j1_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_j0j1_cat_1ex_1mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_j0j1_cat_2ex_0mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b1_cat_0ex_1mx_0jx_2bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0j0j1_cat_1ex_1mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0j1_cat_1ex_1mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1j0_cat_0ex_2mx_1jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74902_mc.root": {
+      "n_13dec": 156,
+      "n_new": 163,
+      "added": {
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0b0_cat_1ex_1mx_1jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_0jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74904_mc.root": {
+      "n_13dec": 110,
+      "n_new": 115,
+      "added": {
+       "ROI_mass_m0j1_cat_0ex_2mx_2jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     },
+     "fullrun_record74906_mc.root": {
+      "n_13dec": 110,
+      "n_new": 112,
+      "added": {
+       "ROI_mass_m0m1_cat_0ex_2mx_1jx_1bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record75567_mc.root": {
+      "n_13dec": 314,
+      "n_new": 316,
+      "added": {
+       "ROI_mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True"
+      },
+      "missing": []
+     },
+     "fullrun_record75573_mc.root": {
+      "n_13dec": 325,
+      "n_new": 331,
+      "added": {
+       "ROI_mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_e0e1_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_e1m0_cat_3ex_1mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)",
+       "ROI_mass_m0m1_cat_1ex_3mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0": "the Z cut emptied it (all entries below 110 GeV); same-flavour pair: True",
+       "ROI_mass_m0m1m2_cat_1ex_3mx_0jx_0bx_width_10.0": "on 13 Dec the peak removal emptied it (present with the Z cut on and peak removal off)"
+      },
+      "missing": []
+     }
+    }
+   },
+   "pass_nothing_missing": true
+  },
+  "pass": true
+ },
+ "all_pass": true
+}

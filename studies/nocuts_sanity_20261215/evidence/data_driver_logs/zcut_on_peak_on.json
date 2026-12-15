@@ -1,0 +1,24 @@
+{
+ "data_code_pin": "75b399e2dfdacc50affd4e2c78bc865b12f000cc",
+ "repo": "/storage/agrp/berkom/atlas-utilization/checkouts/fullrun_20261025/repo_75b399e",
+ "builder_args": [
+  "--runs-dir",
+  "/var/tmp/pbs.5803414.pbs/nocuts_data/runs",
+  "--datasets",
+  "DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron",
+  "--out-dir",
+  "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on",
+  "--out-prefix",
+  "fullrun"
+ ],
+ "z_cut": "on",
+ "peak_removal": "on",
+ "tails": "kept (13 Dec)",
+ "n_split_calls": 313,
+ "n_tail_entries_kept": 19383,
+ "n_z_calls": 0,
+ "n_z_calls_that_would_remove": 0,
+ "n_entries_kept_by_z_off": 0,
+ "n_peak_calls": 0,
+ "n_entries_kept_by_peak_off": 0
+}

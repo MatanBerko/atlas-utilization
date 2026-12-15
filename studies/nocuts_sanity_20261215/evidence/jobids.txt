@@ -1,0 +1,5 @@
+5803414 job 1 data (3 settings + smoke test), wn010, 46 min, exit 0
+5803488 job 2 MC + checks 1-5 + old-rule BumpNet folder, wn010, 57 min, exit 8 (= only the old-rule BumpNet step failed its check d, expected)
+5803489 job 3 loader on the old-rule folder: cancelled before it ran (qdel, after Matan's first-positive decision)
+5803494 job 4 first-positive BumpNet folder, wn016, 12 min, exit 1 (= 5 exceptions, see REPORT)
+5803495 job 5 BumpNet loader check, wn018, 1 min, exit 0

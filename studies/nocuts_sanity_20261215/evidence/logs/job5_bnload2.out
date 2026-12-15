@@ -1,0 +1,36 @@
+CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_common_start_masses.csv: OK
+bumpnet_loader_check.py: OK
+checks_nocuts.py: OK
+crop_mc_bumpnet.py: OK
+make_bumpnet_nocuts.py: OK
+nocuts_build_data.py: OK
+nocuts_build_mc.py: OK
+pbs_bumpnet_loader.sh: OK
+pbs_nocuts_data.sh: OK
+pbs_nocuts_mc.sh: OK
+physics_sanity.py: OK
+pbs_nocuts_mc_v2.sh: OK
+crop_bumpnet_firstpositive.py: OK
+pbs_bumpnet_firstpositive.sh: OK
+pbs_bumpnet_loader_v2.sh: OK
+bn_env: host=wn018 scratch=/var/tmp/pbs.5803495.pbs/bn_5803495.pbs python=Python 3.13.11
+> Successfully loaded 313 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet_firstpositive/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts-firstpositive2026-12-15_data_bumpnet_cropped.root
+> Successfully loaded 148 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet_firstpositive/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts-firstpositive2026-12-15_data_bumpnet_cropped.root
+nocuts_firstpositive_data {'path': '/storage/agrp/berkom/cms_nocuts_20261215/bumpnet_firstpositive/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts-firstpositive2026-12-15_data_bumpnet_cropped.root', 'MC_flag': False, 'n_loaded_no_cuts': 313, 'raw_cuts_reasons': {'PASS': 148, 'flat_first_last_drop_less_than_10': 159, 'less_than_25_bins_after_event_cut': 6}, 'n_pass_raw_cuts': 148, 'n_loaded_with_cuts_by_loader': 148, 'error': None}
+> Successfully loaded 331 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet_firstpositive/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts-firstpositive2026-12-15_mc_bumpnet_cropped.root
+> Successfully loaded 118 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet_firstpositive/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts-firstpositive2026-12-15_mc_bumpnet_cropped.root
+nocuts_firstpositive_mc {'path': '/storage/agrp/berkom/cms_nocuts_20261215/bumpnet_firstpositive/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts-firstpositive2026-12-15_mc_bumpnet_cropped.root', 'MC_flag': True, 'n_loaded_no_cuts': 331, 'raw_cuts_reasons': {'PASS': 118, 'flat_first_last_drop_less_than_10': 182, 'less_than_25_bins_after_event_cut': 23, 'less_than_100_events': 8}, 'n_pass_raw_cuts': 118, 'n_loaded_with_cuts_by_loader': 118, 'error': None}
+> Successfully loaded 313 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts2026-12-15_data_bumpnet_cropped.root
+> Successfully loaded 143 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts2026-12-15_data_bumpnet_cropped.root
+nocuts_firstnonzero_data {'path': '/storage/agrp/berkom/cms_nocuts_20261215/bumpnet/CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts2026-12-15_data_bumpnet_cropped.root', 'MC_flag': False, 'n_loaded_no_cuts': 313, 'raw_cuts_reasons': {'PASS': 143, 'flat_first_last_drop_less_than_10': 164, 'less_than_25_bins_after_event_cut': 6}, 'n_pass_raw_cuts': 143, 'n_loaded_with_cuts_by_loader': 143, 'error': None}
+> Successfully loaded 331 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts2026-12-15_mc_bumpnet_cropped.root
+> Successfully loaded 107 histograms from /storage/agrp/berkom/cms_nocuts_20261215/bumpnet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts2026-12-15_mc_bumpnet_cropped.root
+nocuts_firstnonzero_mc {'path': '/storage/agrp/berkom/cms_nocuts_20261215/bumpnet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts2026-12-15_mc_bumpnet_cropped.root', 'MC_flag': True, 'n_loaded_no_cuts': 331, 'raw_cuts_reasons': {'PASS': 107, 'flat_first_last_drop_less_than_10': 193, 'less_than_25_bins_after_event_cut': 21, 'less_than_100_events': 10}, 'n_pass_raw_cuts': 107, 'n_loaded_with_cuts_by_loader': 107, 'error': None}
+> Successfully loaded 313 histograms from /storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root
+> Successfully loaded 289 histograms from /storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root
+dec13_data {'path': '/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root', 'MC_flag': False, 'n_loaded_no_cuts': 313, 'raw_cuts_reasons': {'PASS': 289, 'less_than_100_events': 7, 'less_than_25_bins_after_event_cut': 16, 'flat_first_last_drop_less_than_10': 1}, 'n_pass_raw_cuts': 289, 'n_loaded_with_cuts_by_loader': 289, 'error': None}
+> Successfully loaded 331 histograms from /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+> Successfully loaded 286 histograms from /storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root
+dec13_mc {'path': '/storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root', 'MC_flag': True, 'n_loaded_no_cuts': 331, 'raw_cuts_reasons': {'PASS': 286, 'less_than_25_bins_after_event_cut': 43, 'flat_first_last_drop_less_than_10': 2}, 'n_pass_raw_cuts': 286, 'n_loaded_with_cuts_by_loader': 286, 'error': None}
+all files read without error: True
+Job 5803495.pbs finished at Tue Dec 15 04:49:45 PM IST 2026

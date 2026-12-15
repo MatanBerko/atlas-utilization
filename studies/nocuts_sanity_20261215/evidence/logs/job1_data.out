@@ -1,0 +1,809 @@
+Job 5803414.pbs on wn010 at Tue Dec 15 02:50:34 PM IST 2026
+/dev/sda2       2.0T  408G  1.5T  22% /
+CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_common_start_masses.csv: OK
+bumpnet_loader_check.py: OK
+checks_nocuts.py: OK
+crop_mc_bumpnet.py: OK
+make_bumpnet_nocuts.py: OK
+nocuts_build_data.py: OK
+nocuts_build_mc.py: OK
+pbs_bumpnet_loader.sh: OK
+pbs_nocuts_data.sh: OK
+pbs_nocuts_mc.sh: OK
+physics_sanity.py: OK
+hashed 7089 input files at Tue Dec 15 02:52:23 PM IST 2026
+node-local copies verified: 6924 runs files
+/dev/sda2       2.0T  378G  1.5T  20% /
+nocuts build (data): z_cut=on peak_removal=on tails kept; builder args: ['--runs-dir', '/var/tmp/pbs.5803414.pbs/nocuts_data/runs', '--datasets', 'DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron', '--out-dir', '/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on', '--out-prefix', 'fullrun']
+=== 5-dataset delivery, version=rare4 ===
+priority order (highest first): ['DoubleMuon', 'SingleMuon', 'DoubleEG', 'MuonEG', 'SingleElectron']
+width suffix: _width_10.0
+per-histogram minimum entries: 1
+filled-bin cut: NONE
+events per final state: >= 100 (applied once, combined)
+multiplicity rule: upstream40
+DoubleMuon   inclusive: 57 shards
+SingleMuon   exclusive: 152 shards
+DoubleEG     exclusive: 133 shards
+MuonEG       exclusive: 48 shards
+SingleElectron exclusive: 151 shards
+total shards pooled: 541
+
+=== Funnel (the shared post-processing chain) ===
+distinct raw signatures across all 541 shards: 531360
+multiplicity rule upstream40: 270 exact label(s) -> 55 final state(s); 68050 signatures after regrouping
+stage_b(>=100 events per final state)=313 stage_c(post-processed)=313 stage_d(>30 bins, informational)=288
+
+delivered histograms: 313
+  of which >=25 filled bins (BumpNet's own cut, informational): 301
+
+=== Writing ROOT files ===
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on/fullrun_bumpnet.root (313 histograms, uncropped)
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on/fullrun_bumpnet_cropped.root (313 histograms, cropped <- BumpNet uses this one)
+
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on/README.txt
+{
+  "what": "combined four-dataset matched BumpNet delivery (electron-datasets task B3)",
+  "version": "rare4",
+  "priority_order_highest_first": [
+    "DoubleMuon",
+    "SingleMuon",
+    "DoubleEG",
+    "MuonEG",
+    "SingleElectron"
+  ],
+  "pooling": {
+    "DoubleMuon": {
+      "shards": 57,
+      "contribution": "inclusive"
+    },
+    "SingleMuon": {
+      "shards": 152,
+      "contribution": "exclusive"
+    },
+    "DoubleEG": {
+      "shards": 133,
+      "contribution": "exclusive"
+    },
+    "MuonEG": {
+      "shards": 48,
+      "contribution": "exclusive"
+    },
+    "SingleElectron": {
+      "shards": 151,
+      "contribution": "exclusive"
+    }
+  },
+  "per_dataset_event_counts": {
+    "DoubleMuon": {
+      "contribution": "inclusive",
+      "n_events_pooled_rare4": 9627969,
+      "n_own_accepted": 9629231,
+      "n_own_exclusive": 9629231,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleMuon": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 155900821,
+      "n_own_accepted": 165419655,
+      "n_own_exclusive": 155904913,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "DoubleEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 6157959,
+      "n_own_accepted": 6159445,
+      "n_own_exclusive": 6158747,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "MuonEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 19547,
+      "n_own_accepted": 188633,
+      "n_own_exclusive": 19658,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleElectron": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 96293946,
+      "n_own_accepted": 102022396,
+      "n_own_exclusive": 96296146,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    }
+  },
+  "n_shards_total": 541,
+  "n_distinct_raw_signatures": 531360,
+  "min_events_per_final_state": 100,
+  "min_events_per_final_state_applied": "once, on the combined shards of all files",
+  "per_histogram_min_entries": 1,
+  "per_histogram_min_entries_source": "upstream: no minimum, a histogram is written whenever it has >=1 entry",
+  "filled_bin_cut": "NONE (applied on the BumpNet side during smoothing)",
+  "width_suffix": "_width_10.0",
+  "width_suffix_matches_upstream": true,
+  "legacy_gt_label_conversion_applied": false,
+  "funnel": {
+    "b_after_min_events_per_fs": 313,
+    "c_after_postprocessing": 313,
+    "d_gt30bins_informational": 288
+  },
+  "n_delivered_histograms": 313,
+  "n_distinct_final_state_categories_delivered": 49,
+  "informational_bin_counts": {
+    "n_with_ge_25_filled_bins": 301,
+    "n_with_gt_25_filled_bins": 298,
+    "n_with_gt_30_filled_bins": 291
+  },
+  "n_excluded_at_histogram_step": 0,
+  "n_excluded_at_postprocessing_step": 0,
+  "output_files": {
+    "fullrun_bumpnet.root": "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on/fullrun_bumpnet.root",
+    "fullrun_bumpnet_cropped.root": "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_on/fullrun_bumpnet_cropped.root"
+  },
+  "file_for_bumpnet": "fullrun_bumpnet_cropped.root",
+  "multiplicity_rule": "upstream40"
+}
+
+All mandatory build-time checks PASSED (per-histogram TH1F verification already run inside write_root_file/write_cropped_root_file via verify_written_th1f).
+nocuts driver: {'z_cut': 'on', 'peak_removal': 'on', 'tails': 'kept (13 Dec)', 'n_split_calls': 313, 'n_tail_entries_kept': 19383, 'n_z_calls': 0, 'n_z_calls_that_would_remove': 0, 'n_entries_kept_by_z_off': 0, 'n_peak_calls': 0, 'n_entries_kept_by_peak_off': 0}
+nocuts build (data): z_cut=on peak_removal=off tails kept; builder args: ['--runs-dir', '/var/tmp/pbs.5803414.pbs/nocuts_data/runs', '--datasets', 'DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron', '--out-dir', '/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_off', '--out-prefix', 'fullrun']
+=== 5-dataset delivery, version=rare4 ===
+priority order (highest first): ['DoubleMuon', 'SingleMuon', 'DoubleEG', 'MuonEG', 'SingleElectron']
+width suffix: _width_10.0
+per-histogram minimum entries: 1
+filled-bin cut: NONE
+events per final state: >= 100 (applied once, combined)
+multiplicity rule: upstream40
+DoubleMuon   inclusive: 57 shards
+SingleMuon   exclusive: 152 shards
+DoubleEG     exclusive: 133 shards
+MuonEG       exclusive: 48 shards
+SingleElectron exclusive: 151 shards
+total shards pooled: 541
+
+=== Funnel (the shared post-processing chain) ===
+distinct raw signatures across all 541 shards: 531360
+multiplicity rule upstream40: 270 exact label(s) -> 55 final state(s); 68050 signatures after regrouping
+stage_b(>=100 events per final state)=313 stage_c(post-processed)=313 stage_d(>30 bins, informational)=297
+
+delivered histograms: 313
+  of which >=25 filled bins (BumpNet's own cut, informational): 304
+
+=== Writing ROOT files ===
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_off/fullrun_bumpnet.root (313 histograms, uncropped)
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_off/fullrun_bumpnet_cropped.root (313 histograms, cropped <- BumpNet uses this one)
+
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_off/README.txt
+{
+  "what": "combined four-dataset matched BumpNet delivery (electron-datasets task B3)",
+  "version": "rare4",
+  "priority_order_highest_first": [
+    "DoubleMuon",
+    "SingleMuon",
+    "DoubleEG",
+    "MuonEG",
+    "SingleElectron"
+  ],
+  "pooling": {
+    "DoubleMuon": {
+      "shards": 57,
+      "contribution": "inclusive"
+    },
+    "SingleMuon": {
+      "shards": 152,
+      "contribution": "exclusive"
+    },
+    "DoubleEG": {
+      "shards": 133,
+      "contribution": "exclusive"
+    },
+    "MuonEG": {
+      "shards": 48,
+      "contribution": "exclusive"
+    },
+    "SingleElectron": {
+      "shards": 151,
+      "contribution": "exclusive"
+    }
+  },
+  "per_dataset_event_counts": {
+    "DoubleMuon": {
+      "contribution": "inclusive",
+      "n_events_pooled_rare4": 9627969,
+      "n_own_accepted": 9629231,
+      "n_own_exclusive": 9629231,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleMuon": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 155900821,
+      "n_own_accepted": 165419655,
+      "n_own_exclusive": 155904913,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "DoubleEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 6157959,
+      "n_own_accepted": 6159445,
+      "n_own_exclusive": 6158747,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "MuonEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 19547,
+      "n_own_accepted": 188633,
+      "n_own_exclusive": 19658,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleElectron": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 96293946,
+      "n_own_accepted": 102022396,
+      "n_own_exclusive": 96296146,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    }
+  },
+  "n_shards_total": 541,
+  "n_distinct_raw_signatures": 531360,
+  "min_events_per_final_state": 100,
+  "min_events_per_final_state_applied": "once, on the combined shards of all files",
+  "per_histogram_min_entries": 1,
+  "per_histogram_min_entries_source": "upstream: no minimum, a histogram is written whenever it has >=1 entry",
+  "filled_bin_cut": "NONE (applied on the BumpNet side during smoothing)",
+  "width_suffix": "_width_10.0",
+  "width_suffix_matches_upstream": true,
+  "legacy_gt_label_conversion_applied": false,
+  "funnel": {
+    "b_after_min_events_per_fs": 313,
+    "c_after_postprocessing": 313,
+    "d_gt30bins_informational": 297
+  },
+  "n_delivered_histograms": 313,
+  "n_distinct_final_state_categories_delivered": 49,
+  "informational_bin_counts": {
+    "n_with_ge_25_filled_bins": 304,
+    "n_with_gt_25_filled_bins": 303,
+    "n_with_gt_30_filled_bins": 298
+  },
+  "n_excluded_at_histogram_step": 0,
+  "n_excluded_at_postprocessing_step": 0,
+  "output_files": {
+    "fullrun_bumpnet.root": "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_off/fullrun_bumpnet.root",
+    "fullrun_bumpnet_cropped.root": "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_on_peak_off/fullrun_bumpnet_cropped.root"
+  },
+  "file_for_bumpnet": "fullrun_bumpnet_cropped.root",
+  "multiplicity_rule": "upstream40"
+}
+
+All mandatory build-time checks PASSED (per-histogram TH1F verification already run inside write_root_file/write_cropped_root_file via verify_written_th1f).
+nocuts driver: {'z_cut': 'on', 'peak_removal': 'off', 'tails': 'kept (13 Dec)', 'n_split_calls': 313, 'n_tail_entries_kept': 19184, 'n_z_calls': 0, 'n_z_calls_that_would_remove': 0, 'n_entries_kept_by_z_off': 0, 'n_peak_calls': 313, 'n_entries_kept_by_peak_off': 43276900}
+nocuts build (data): z_cut=off peak_removal=off tails kept; builder args: ['--runs-dir', '/var/tmp/pbs.5803414.pbs/nocuts_data/runs', '--datasets', 'DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron', '--out-dir', '/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_off_peak_off', '--out-prefix', 'fullrun']
+=== 5-dataset delivery, version=rare4 ===
+priority order (highest first): ['DoubleMuon', 'SingleMuon', 'DoubleEG', 'MuonEG', 'SingleElectron']
+width suffix: _width_10.0
+per-histogram minimum entries: 1
+filled-bin cut: NONE
+events per final state: >= 100 (applied once, combined)
+multiplicity rule: upstream40
+DoubleMuon   inclusive: 57 shards
+SingleMuon   exclusive: 152 shards
+DoubleEG     exclusive: 133 shards
+MuonEG       exclusive: 48 shards
+SingleElectron exclusive: 151 shards
+total shards pooled: 541
+
+=== Funnel (the shared post-processing chain) ===
+distinct raw signatures across all 541 shards: 531360
+multiplicity rule upstream40: 270 exact label(s) -> 55 final state(s); 68050 signatures after regrouping
+stage_b(>=100 events per final state)=313 stage_c(post-processed)=313 stage_d(>30 bins, informational)=305
+
+delivered histograms: 313
+  of which >=25 filled bins (BumpNet's own cut, informational): 308
+
+=== Writing ROOT files ===
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_off_peak_off/fullrun_bumpnet.root (313 histograms, uncropped)
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_off_peak_off/fullrun_bumpnet_cropped.root (313 histograms, cropped <- BumpNet uses this one)
+
+wrote /var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_off_peak_off/README.txt
+{
+  "what": "combined four-dataset matched BumpNet delivery (electron-datasets task B3)",
+  "version": "rare4",
+  "priority_order_highest_first": [
+    "DoubleMuon",
+    "SingleMuon",
+    "DoubleEG",
+    "MuonEG",
+    "SingleElectron"
+  ],
+  "pooling": {
+    "DoubleMuon": {
+      "shards": 57,
+      "contribution": "inclusive"
+    },
+    "SingleMuon": {
+      "shards": 152,
+      "contribution": "exclusive"
+    },
+    "DoubleEG": {
+      "shards": 133,
+      "contribution": "exclusive"
+    },
+    "MuonEG": {
+      "shards": 48,
+      "contribution": "exclusive"
+    },
+    "SingleElectron": {
+      "shards": 151,
+      "contribution": "exclusive"
+    }
+  },
+  "per_dataset_event_counts": {
+    "DoubleMuon": {
+      "contribution": "inclusive",
+      "n_events_pooled_rare4": 9627969,
+      "n_own_accepted": 9629231,
+      "n_own_exclusive": 9629231,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleMuon": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 155900821,
+      "n_own_accepted": 165419655,
+      "n_own_exclusive": 155904913,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "DoubleEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 6157959,
+      "n_own_accepted": 6159445,
+      "n_own_exclusive": 6158747,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "MuonEG": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 19547,
+      "n_own_accepted": 188633,
+      "n_own_exclusive": 19658,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    },
+    "SingleElectron": {
+      "contribution": "exclusive",
+      "n_events_pooled_rare4": 96293946,
+      "n_own_accepted": 102022396,
+      "n_own_exclusive": 96296146,
+      "per_file_delivery_veto_orders": [
+        [
+          "DoubleMuon",
+          "SingleMuon",
+          "DoubleEG",
+          "MuonEG",
+          "SingleElectron"
+        ]
+      ]
+    }
+  },
+  "n_shards_total": 541,
+  "n_distinct_raw_signatures": 531360,
+  "min_events_per_final_state": 100,
+  "min_events_per_final_state_applied": "once, on the combined shards of all files",
+  "per_histogram_min_entries": 1,
+  "per_histogram_min_entries_source": "upstream: no minimum, a histogram is written whenever it has >=1 entry",
+  "filled_bin_cut": "NONE (applied on the BumpNet side during smoothing)",
+  "width_suffix": "_width_10.0",
+  "width_suffix_matches_upstream": true,
+  "legacy_gt_label_conversion_applied": false,
+  "funnel": {
+    "b_after_min_events_per_fs": 313,
+    "c_after_postprocessing": 313,
+    "d_gt30bins_informational": 305
+  },
+  "n_delivered_histograms": 313,
+  "n_distinct_final_state_categories_delivered": 49,
+  "informational_bin_counts": {
+    "n_with_ge_25_filled_bins": 308,
+    "n_with_gt_25_filled_bins": 306,
+    "n_with_gt_30_filled_bins": 305
+  },
+  "n_excluded_at_histogram_step": 0,
+  "n_excluded_at_postprocessing_step": 0,
+  "output_files": {
+    "fullrun_bumpnet.root": "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_off_peak_off/fullrun_bumpnet.root",
+    "fullrun_bumpnet_cropped.root": "/var/tmp/pbs.5803414.pbs/nocuts_data/out/data/zcut_off_peak_off/fullrun_bumpnet_cropped.root"
+  },
+  "file_for_bumpnet": "fullrun_bumpnet_cropped.root",
+  "multiplicity_rule": "upstream40"
+}
+
+All mandatory build-time checks PASSED (per-histogram TH1F verification already run inside write_root_file/write_cropped_root_file via verify_written_th1f).
+nocuts driver: {'z_cut': 'off', 'peak_removal': 'off', 'tails': 'kept (13 Dec)', 'n_split_calls': 313, 'n_tail_entries_kept': 18978, 'n_z_calls': 313, 'n_z_calls_that_would_remove': 75, 'n_entries_kept_by_z_off': 17900272, 'n_peak_calls': 313, 'n_entries_kept_by_peak_off': 51097003}
+4d219295a0b2751adf4c6c8aa5cec993892ae68052bede68de91d028f79639e4  zcut_off_peak_off/fullrun_bumpnet_cropped.root
+4d611188e277faf7026862f459828eb96077ea1cc88a233aab7f161aca0b4408  zcut_off_peak_off/fullrun_bumpnet.root
+9c5a0233ad01887b04c693ea5cbf1b043b8f9ebd29bafe793fb6d96f1feeca4b  zcut_on_peak_off/fullrun_bumpnet_cropped.root
+a0c9476faae3788e38728cfbee38886c6cd9cd4c4841945463ec7f74bca47f57  zcut_on_peak_off/fullrun_bumpnet.root
+3954235840b6dbd19813e03bd086cc3d7a5c96a31f0bfd5e6ab0764b35f6feee  zcut_on_peak_on/fullrun_bumpnet_cropped.root
+7c65c87e403f8129c241a6ad2815c6e5f241cd1f53a24bace284d1d08f1f8515  zcut_on_peak_on/fullrun_bumpnet.root
+check 1 data {'n_files': 2, 'n_histograms': 626, 'n_bins': 394525, 'bad': [], 'missing_files': [], 'sha_identical': 0, 'sha_different': 2, 'byte_classes': {'file UUID': 20, 'write date': 5325, 'top directory record': 20}, 'size_differs': [], 'pass': True, 'bytes_only_dates_ids': True}
+check 1 mc {'n_files': 78, 'n_histograms': 21849, 'n_bins': 21892698, 'bad': [], 'missing_files': [], 'sha_identical': 78, 'sha_different': 0, 'byte_classes': {}, 'size_differs': [], 'pass': True, 'bytes_only_dates_ids': True, 'extra_files_in_new': []}
+check 2 {'n_files': 78, 'n_histograms': 22069, 'n_bins': 22113138, 'bad': [], 'missing_files': [], 'sha_identical': 78, 'sha_different': 0, 'byte_classes': {}, 'size_differs': [], 'pass': True, 'bytes_only_dates_ids': True, 'extra_files_in_new': []}
+check 3 data {'file': 'data/fullrun_bumpnet.root', 'n_a': 313, 'n_b': 313, 'added': 0, 'missing': 0, 'bad_above': 0, 'changed_below': 75, 'changed_no_sf_pair': 0, 'n_bins_above_compared': 309870, 'n_changed_below': 75, 'pass': True}
+check 3 mc summed {'file': 'mc/fullrun_summedSM_mc.root', 'n_a': 331, 'n_b': 331, 'added': 0, 'missing': 0, 'bad_above': 0, 'changed_below': 0, 'changed_no_sf_pair': 0, 'n_bins_above_compared': 327690, 'n_changed_below': 0, 'pass': True}
+check 3 mc per process {'n_files': 77, 'n_histograms_changed_below_110': 0, 'n_bins_above_compared': 21848310, 'bad_above': 0, 'changed_no_sf_pair': 0, 'added': 0, 'missing': 0, 'pass': True} sf {'data': 81, 'mc_summed': 95}
+check 4a {'n_per_process_files': 77, 'names_equal': True, 'n_histograms': 331, 'n_bit_exact': 331, 'max_abs_diff': 0.0, 'max_diff_over_histogram_total': 0.0, 'pass': True}
+check 4b {'nan_or_inf': 0, 'negative_variance': 0, 'negative_content_bins_summed_mc': 4790, 'negative_content_bins_all_mc': 60235, 'negative_content_bins_data': 0, 'classes_data': 1, 'classes_mc': 1, 'pass': True}
+check 4c data {'n_13dec': 313, 'n_new': 313, 'added': 0, 'missing': 0} {}
+check 4c mc summed {'n_13dec': 331, 'n_new': 331, 'added': 0, 'missing': 0} {}
+check 4c mc per process {'n_files_with_changes': 44, 'n_added_by_reason': {'peak removal': 220}, 'n_missing': 0}
+all_pass True
+SMOKE checks rc=0
+{
+ "higgs_samples": {
+  "37432": "GluGluHToMuMu_M125-powheg-pythia8",
+  "37446": "GluGluHToTauTau_M125-powheg-pythia8",
+  "37474": "GluGluHToWWTo2L2Nu_M-125-powheg-pythia8",
+  "37604": "GluGluHToZG_ZToLL_M-125-powheg-pythia8",
+  "37616": "GluGluHToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythia8",
+  "37728": "GluGluHToZZTo4L_M125",
+  "40062": "GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8",
+  "40095": "GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8",
+  "41873": "HWminusJ_HToWW_M-125-powheg-jhugen727-pythia8",
+  "41877": "HWplusJ_HToWW_M-125-powheg-jhugen727-pythia8",
+  "41914": "HZJ_HToWW_M-125-powheg-jhugen727-pythia8",
+  "67645": "ttHTobb_M125-powheg-pythia8",
+  "67691": "ttHToNonbb_M125-powheg-pythia8",
+  "68571": "VBFHToMuMu_M125_withDipoleRecoil-powheg-pythia8",
+  "68591": "VBFHToTauTau_M125-powheg-pythia8",
+  "68601": "VBFHToWWTo2L2Nu_M125_powheg2_JHUGenV714_pythia8",
+  "68731": "VBFHToZG_ZToLL_M-125-powheg-pythia8",
+  "68741": "VBF_HToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythia8",
+  "68847": "VBF_HToZZTo4L_M125",
+  "70301": "WminusH_HToZG_WToAll_M-125-powheg-pythia8",
+  "70383": "WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8",
+  "70451": "WminusHToMuMu_M125-powheg-pythia8",
+  "70453": "WminusHToTauTau_M125-powheg-pythia8",
+  "71145": "WplusH_HToZG_WToAll_M-125-powheg-pythia8",
+  "71227": "WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8",
+  "71295": "WplusHToMuMu_M125-powheg-pythia8",
+  "71297": "WplusHToTauTau_M125-powheg-pythia8",
+  "74292": "ZH_HToZG_ZToAll_M-125-powheg-pythia8",
+  "74314": "ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8",
+  "74682": "ZHToMuMu_M125_CP5-powheg-pythia8",
+  "74684": "ZHToTauTau_M125_CP5-powheg-pythia8_ext1"
+ },
+ "histograms": {
+  "mumu": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0",
+  "ee": "ROI_mass_e0e1_cat_2ex_0mx_0jx_0bx_width_10.0",
+  "4e": "ROI_mass_e0e1e2e3_cat_4ex_0mx_0jx_0bx_width_10.0",
+  "4mu": "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0",
+  "2e2mu": "ROI_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+  "4l": "sum of 4e+4mu+2e2mu"
+ },
+ "in_data_file": {
+  "mumu": true,
+  "ee": true,
+  "4e": false,
+  "4mu": false,
+  "2e2mu": true
+ },
+ "in_mc_file": {
+  "mumu": true,
+  "ee": true,
+  "4e": true,
+  "4mu": true,
+  "2e2mu": true
+ },
+ "z_peak": {
+  "mumu": {
+   "mc": {
+    "peak_bin_gev": "110-120",
+    "height": 66188.11273820329
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 4758752.0
+   },
+   "window_80_100": {
+    "mc": 0.0,
+    "mc_stat_err": 0.0,
+    "data": 7659757.0,
+    "data_over_mc": null
+   }
+  },
+  "ee": {
+   "mc": {
+    "peak_bin_gev": "110-120",
+    "height": 51058.782743637006
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 2979041.0
+   },
+   "window_80_100": {
+    "mc": 0.0,
+    "mc_stat_err": 0.0,
+    "data": 5407633.0,
+    "data_over_mc": null
+   }
+  },
+  "4e": {
+   "mc": {
+    "peak_bin_gev": "110-120",
+    "height": 0.014198015990852207
+   },
+   "data": null,
+   "window_80_100": {
+    "mc": 0.0,
+    "mc_stat_err": 0.0,
+    "data": null,
+    "data_over_mc": null
+   }
+  },
+  "4mu": {
+   "mc": {
+    "peak_bin_gev": "110-120",
+    "height": 0.030213548932376707
+   },
+   "data": null,
+   "window_80_100": {
+    "mc": 0.0,
+    "mc_stat_err": 0.0,
+    "data": null,
+    "data_over_mc": null
+   }
+  },
+  "2e2mu": {
+   "mc": {
+    "peak_bin_gev": "110-120",
+    "height": 0.023855993874198324
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 1.0
+   },
+   "window_80_100": {
+    "mc": 0.0,
+    "mc_stat_err": 0.0,
+    "data": 1.0,
+    "data_over_mc": null
+   }
+  },
+  "4l": {
+   "mc": {
+    "peak_bin_gev": "110-120",
+    "height": 0.06826755879742724
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 1.0
+   },
+   "window_80_100": {
+    "mc": 0.0,
+    "mc_stat_err": 0.0,
+    "data": 1.0,
+    "data_over_mc": null
+   }
+  }
+ },
+ "higgs_120_130": {
+  "4e": {
+   "expected_higgs_s": 0.1175163526979575,
+   "expected_other_b": -0.006835310825170804,
+   "mc_total": 0.1106810418727867,
+   "mc_stat_err": 0.011601895239735033,
+   "observed_data": null,
+   "rough_expected_Z": null,
+   "higgs_by_sample": {
+    "37728 GluGluHToZZTo4L_M125": 0.08006551069910504,
+    "40062 GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8": 0.0011921951947817284,
+    "40095 GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8": 1.722701901143754e-05,
+    "67691 ttHToNonbb_M125-powheg-pythia8": 0.001345681389591056,
+    "68847 VBF_HToZZTo4L_M125": 0.024960537450904517,
+    "70383 WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.0026619693275334606,
+    "71227 WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.004003393709884044,
+    "74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8": 0.0032698379071462226
+   }
+  },
+  "4mu": {
+   "expected_higgs_s": 0.18806942532297435,
+   "expected_other_b": 0.027449473839389088,
+   "mc_total": 0.21551889916236344,
+   "mc_stat_err": 0.010245421054424837,
+   "observed_data": null,
+   "rough_expected_Z": 0.7156126271846075,
+   "higgs_by_sample": {
+    "37604 GluGluHToZG_ZToLL_M-125-powheg-pythia8": 0.0005544889623288443,
+    "37728 GluGluHToZZTo4L_M125": 0.13096008836830622,
+    "40062 GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8": 0.001960386828907098,
+    "40095 GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8": 3.4868334328554084e-05,
+    "67691 ttHToNonbb_M125-powheg-pythia8": 0.0014938110279027106,
+    "68731 VBFHToZG_ZToLL_M-125-powheg-pythia8": 0.0001553549999862795,
+    "68847 VBF_HToZZTo4L_M125": 0.038439891027103414,
+    "70383 WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.003669087349807571,
+    "71227 WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.005847625537014238,
+    "74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8": 0.004953822887289423
+   }
+  },
+  "2e2mu": {
+   "expected_higgs_s": 0.24222333465269374,
+   "expected_other_b": 0.01702905864576204,
+   "mc_total": 0.2592523932984558,
+   "mc_stat_err": 0.007133296771256936,
+   "observed_data": 0.0,
+   "rough_expected_Z": 0.9630057584764407,
+   "higgs_by_sample": {
+    "37728 GluGluHToZZTo4L_M125": 0.17045563755207227,
+    "40062 GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8": 0.002535033306668984,
+    "40095 GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8": 2.694533978293375e-05,
+    "41914 HZJ_HToWW_M-125-powheg-jhugen727-pythia8": -0.000625673087583662,
+    "68731 VBFHToZG_ZToLL_M-125-powheg-pythia8": 0.0004073254380280937,
+    "68847 VBF_HToZZTo4L_M125": 0.04929110800320668,
+    "70383 WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.00500896337821937,
+    "71227 WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.007547845702999742,
+    "74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8": 0.007576149019299308
+   }
+  },
+  "4l": {
+   "expected_higgs_s": 0.5478091126736255,
+   "expected_other_b": 0.037643221659980464,
+   "mc_total": 0.585452334333606,
+   "mc_stat_err": 0.017042785821662573,
+   "observed_data": 0.0,
+   "rough_expected_Z": 1.4552029685685786,
+   "higgs_by_sample": {}
+  }
+ },
+ "plots": [
+  "overlay_mumu.png",
+  "overlay_ee.png",
+  "overlay_4e.png",
+  "overlay_4e_log.png",
+  "overlay_4mu.png",
+  "overlay_4mu_log.png",
+  "overlay_2e2mu.png",
+  "overlay_2e2mu_log.png",
+  "overlay_4l.png",
+  "overlay_4l_log.png"
+ ]
+}
+SMOKE physics OK
+SMOKE start_masses OK
+{"a_mc_contents_variances_bit_identical": true, "b_removed_by_cropping": true, "data_cropped_equals_uncropped_window": true, "table_vs_cropped_files": true, "c_integrals_from_common_start": true, "d_structure": false, "e_root_reader": null, "f_plots": ["example_dilepton.png", "example_lepton_jets.png"]}
+b total removed content 0.0 variance 0.0
+c 3.872903002984274e-16 4.345944978223493e-06
+all_pass False
+crop_mc_bumpnet rc 1 | d re-judged: False | h: {'n_both': 313, 'n_mc_only': 18, 'n_mismatch': 0, 'n_common_start_below_110': 232, 'start_moved_down_vs_2dec_13dec_gev': {'0.0': 18, '10.0': 7, '20.0': 5, '30.0': 11, '40.0': 9, '50.0': 10, '60.0': 17, '70.0': 27, '80.0': 40, '90.0': 49, '100.0': 20, '110.0': 12, '120.0': 8, '130.0': 8, '140.0': 19, '150.0': 19, '160.0': 9, '170.0': 7, '180.0': 6, '190.0': 2, '200.0': 3, '210.0': 2, '220.0': 5}, 'names_only_in_new_table': [], 'names_only_in_old_table': [], 'data_copy_identical': True, 'pass': True}
+all_pass False
+SMOKE bumpnet rc=1 (expected to differ: MC stand-in has the Z cut)
+/var/tmp/pbs.5803414.pbs/nocuts_data/smoke_bn:
+checks.json
+CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_nocuts2026-12-15_common_start_masses.csv
+CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_nocuts2026-12-15_data_bumpnet_cropped.root
+CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_nocuts2026-12-15_mc_bumpnet_cropped.root
+example_dilepton.png
+example_lepton_jets.png
+
+/var/tmp/pbs.5803414.pbs/nocuts_data/smoke_phys:
+overlay_2e2mu_log.png
+overlay_2e2mu.png
+overlay_4e_log.png
+overlay_4e.png
+overlay_4l_log.png
+overlay_4l.png
+overlay_4mu_log.png
+overlay_4mu.png
+overlay_ee.png
+overlay_mumu.png
+physics_sanity.json
+physics_tables_70_200.csv
+INPUTS UNCHANGED
+Job 5803414.pbs finished at Tue Dec 15 03:37:02 PM IST 2026

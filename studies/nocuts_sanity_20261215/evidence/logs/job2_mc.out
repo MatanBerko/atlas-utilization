@@ -1,0 +1,729 @@
+Job 5803488.pbs on wn010 at Tue Dec 15 03:39:11 PM IST 2026; CHECKS=checks_nocuts.py PHYS=physics_sanity.py BNW=make_bumpnet_nocuts.py
+/dev/sda2       2.0T  372G  1.6T  20% /
+CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_common_start_masses.csv: OK
+bumpnet_loader_check.py: OK
+checks_nocuts.py: OK
+crop_mc_bumpnet.py: OK
+make_bumpnet_nocuts.py: OK
+nocuts_build_data.py: OK
+nocuts_build_mc.py: OK
+pbs_bumpnet_loader.sh: OK
+pbs_nocuts_data.sh: OK
+pbs_nocuts_mc.sh: OK
+physics_sanity.py: OK
+pbs_nocuts_mc_v2.sh: OK
+hashed 5787 input files at Tue Dec 15 03:41:02 PM IST 2026
+node-local copies verified
+[35631] 25 shard(s), 265 name(s)
+[35669] 41 shard(s), 316 name(s)
+[37432] 1 shard(s), 156 name(s)
+[37446] 40 shard(s), 285 name(s)
+[37474] 10 shard(s), 296 name(s)
+[37604] 19 shard(s), 305 name(s)
+[37616] 2 shard(s), 272 name(s)
+[37728] 8 shard(s), 331 name(s)
+[40062] 21 shard(s), 331 name(s)
+[40095] 5 shard(s), 331 name(s)
+[41873] 66 shard(s), 313 name(s)
+[41877] 58 shard(s), 331 name(s)
+[41914] 6 shard(s), 331 name(s)
+[64635] 19 shard(s), 281 name(s)
+[64659] 35 shard(s), 296 name(s)
+[64759] 86 shard(s), 302 name(s)
+[64839] 10 shard(s), 319 name(s)
+[64873] 2 shard(s), 331 name(s)
+[64895] 11 shard(s), 305 name(s)
+[67645] 26 shard(s), 319 name(s)
+[67691] 20 shard(s), 331 name(s)
+[67801] 49 shard(s), 331 name(s)
+[67841] 146 shard(s), 262 name(s)
+[67993] 138 shard(s), 308 name(s)
+[68045] 23 shard(s), 331 name(s)
+[68073] 12 shard(s), 331 name(s)
+[68083] 8 shard(s), 284 name(s)
+[68185] 9 shard(s), 325 name(s)
+[68187] 42 shard(s), 331 name(s)
+[68206] 20 shard(s), 307 name(s)
+[68325] 52 shard(s), 331 name(s)
+[68571] 1 shard(s), 212 name(s)
+[68591] 7 shard(s), 268 name(s)
+[68601] 30 shard(s), 302 name(s)
+[68731] 4 shard(s), 313 name(s)
+[68741] 21 shard(s), 291 name(s)
+[68847] 24 shard(s), 331 name(s)
+[69715] 97 shard(s), 199 name(s)
+[69717] 30 shard(s), 238 name(s)
+[69719] 63 shard(s), 300 name(s)
+[70301] 9 shard(s), 328 name(s)
+[70383] 7 shard(s), 331 name(s)
+[70451] 1 shard(s), 239 name(s)
+[70453] 3 shard(s), 325 name(s)
+[71145] 1 shard(s), 328 name(s)
+[71227] 12 shard(s), 331 name(s)
+[71295] 1 shard(s), 254 name(s)
+[71297] 7 shard(s), 308 name(s)
+[71636] 22 shard(s), 331 name(s)
+[71640] 22 shard(s), 300 name(s)
+[72648] 5 shard(s), 308 name(s)
+[72658] 30 shard(s), 279 name(s)
+[72676] 7 shard(s), 308 name(s)
+[72701] 24 shard(s), 328 name(s)
+[72711] 7 shard(s), 331 name(s)
+[72720] 20 shard(s), 331 name(s)
+[72738] 23 shard(s), 251 name(s)
+[72740] 21 shard(s), 180 name(s)
+[72742] 39 shard(s), 322 name(s)
+[72752] 31 shard(s), 331 name(s)
+[72761] 6 shard(s), 331 name(s)
+[74292] 8 shard(s), 331 name(s)
+[74314] 4 shard(s), 331 name(s)
+[74682] 1 shard(s), 310 name(s)
+[74684] 6 shard(s), 331 name(s)
+[74894] 18 shard(s), 75 name(s)
+[74896] 21 shard(s), 58 name(s)
+[74898] 10 shard(s), 136 name(s)
+[74900] 2 shard(s), 60 name(s)
+[74902] 13 shard(s), 163 name(s)
+[74904] 21 shard(s), 115 name(s)
+[74906] 22 shard(s), 112 name(s)
+[75561] 9 shard(s), 331 name(s)
+[75567] 15 shard(s), 316 name(s)
+[75573] 14 shard(s), 331 name(s)
+[75589] 98 shard(s), 331 name(s)
+[75600] 20 shard(s), 331 name(s)
+[35631] zcut_off_peak_off: 265 / zcut_on_peak_on: 248 / zcut_on_peak_off: 254 histogram(s)
+[35669] zcut_off_peak_off: 316 / zcut_on_peak_on: 314 / zcut_on_peak_off: 314 histogram(s)
+[37432] zcut_off_peak_off: 156 / zcut_on_peak_on: 154 / zcut_on_peak_off: 156 histogram(s)
+[37446] zcut_off_peak_off: 285 / zcut_on_peak_on: 272 / zcut_on_peak_off: 280 histogram(s)
+[37474] zcut_off_peak_off: 296 / zcut_on_peak_on: 279 / zcut_on_peak_off: 290 histogram(s)
+[37604] zcut_off_peak_off: 305 / zcut_on_peak_on: 276 / zcut_on_peak_off: 291 histogram(s)
+[37616] zcut_off_peak_off: 272 / zcut_on_peak_on: 257 / zcut_on_peak_off: 260 histogram(s)
+[37728] zcut_off_peak_off: 331 / zcut_on_peak_on: 318 / zcut_on_peak_off: 320 histogram(s)
+[40062] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[40095] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[41873] zcut_off_peak_off: 313 / zcut_on_peak_on: 312 / zcut_on_peak_off: 312 histogram(s)
+[41877] zcut_off_peak_off: 331 / zcut_on_peak_on: 321 / zcut_on_peak_off: 325 histogram(s)
+[41914] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[64635] zcut_off_peak_off: 281 / zcut_on_peak_on: 272 / zcut_on_peak_off: 277 histogram(s)
+[64659] zcut_off_peak_off: 296 / zcut_on_peak_on: 283 / zcut_on_peak_off: 288 histogram(s)
+[64759] zcut_off_peak_off: 302 / zcut_on_peak_on: 294 / zcut_on_peak_off: 296 histogram(s)
+[64839] zcut_off_peak_off: 319 / zcut_on_peak_on: 316 / zcut_on_peak_off: 316 histogram(s)
+[64873] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[64895] zcut_off_peak_off: 305 / zcut_on_peak_on: 304 / zcut_on_peak_off: 304 histogram(s)
+[67645] zcut_off_peak_off: 319 / zcut_on_peak_on: 297 / zcut_on_peak_off: 308 histogram(s)
+[67691] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[67801] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[67841] zcut_off_peak_off: 262 / zcut_on_peak_on: 253 / zcut_on_peak_off: 256 histogram(s)
+[67993] zcut_off_peak_off: 308 / zcut_on_peak_on: 308 / zcut_on_peak_off: 308 histogram(s)
+[68045] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[68073] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[68083] zcut_off_peak_off: 284 / zcut_on_peak_on: 276 / zcut_on_peak_off: 279 histogram(s)
+[68185] zcut_off_peak_off: 325 / zcut_on_peak_on: 324 / zcut_on_peak_off: 324 histogram(s)
+[68187] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[68206] zcut_off_peak_off: 307 / zcut_on_peak_on: 301 / zcut_on_peak_off: 304 histogram(s)
+[68325] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[68571] zcut_off_peak_off: 212 / zcut_on_peak_on: 202 / zcut_on_peak_off: 210 histogram(s)
+[68591] zcut_off_peak_off: 268 / zcut_on_peak_on: 263 / zcut_on_peak_off: 265 histogram(s)
+[68601] zcut_off_peak_off: 302 / zcut_on_peak_on: 299 / zcut_on_peak_off: 299 histogram(s)
+[68731] zcut_off_peak_off: 313 / zcut_on_peak_on: 282 / zcut_on_peak_off: 298 histogram(s)
+[68741] zcut_off_peak_off: 291 / zcut_on_peak_on: 279 / zcut_on_peak_off: 281 histogram(s)
+[68847] zcut_off_peak_off: 331 / zcut_on_peak_on: 327 / zcut_on_peak_off: 327 histogram(s)
+[69715] zcut_off_peak_off: 199 / zcut_on_peak_on: 196 / zcut_on_peak_off: 197 histogram(s)
+[69717] zcut_off_peak_off: 238 / zcut_on_peak_on: 223 / zcut_on_peak_off: 230 histogram(s)
+[69719] zcut_off_peak_off: 300 / zcut_on_peak_on: 291 / zcut_on_peak_off: 294 histogram(s)
+[70301] zcut_off_peak_off: 328 / zcut_on_peak_on: 312 / zcut_on_peak_off: 321 histogram(s)
+[70383] zcut_off_peak_off: 331 / zcut_on_peak_on: 329 / zcut_on_peak_off: 330 histogram(s)
+[70451] zcut_off_peak_off: 239 / zcut_on_peak_on: 235 / zcut_on_peak_off: 238 histogram(s)
+[70453] zcut_off_peak_off: 325 / zcut_on_peak_on: 320 / zcut_on_peak_off: 322 histogram(s)
+[71145] zcut_off_peak_off: 328 / zcut_on_peak_on: 319 / zcut_on_peak_off: 322 histogram(s)
+[71227] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[71295] zcut_off_peak_off: 254 / zcut_on_peak_on: 252 / zcut_on_peak_off: 253 histogram(s)
+[71297] zcut_off_peak_off: 308 / zcut_on_peak_on: 305 / zcut_on_peak_off: 308 histogram(s)
+[71636] zcut_off_peak_off: 331 / zcut_on_peak_on: 326 / zcut_on_peak_off: 329 histogram(s)
+[71640] zcut_off_peak_off: 300 / zcut_on_peak_on: 300 / zcut_on_peak_off: 300 histogram(s)
+[72648] zcut_off_peak_off: 308 / zcut_on_peak_on: 307 / zcut_on_peak_off: 307 histogram(s)
+[72658] zcut_off_peak_off: 279 / zcut_on_peak_on: 264 / zcut_on_peak_off: 273 histogram(s)
+[72676] zcut_off_peak_off: 308 / zcut_on_peak_on: 303 / zcut_on_peak_off: 304 histogram(s)
+[72701] zcut_off_peak_off: 328 / zcut_on_peak_on: 328 / zcut_on_peak_off: 328 histogram(s)
+[72711] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[72720] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[72738] zcut_off_peak_off: 251 / zcut_on_peak_on: 244 / zcut_on_peak_off: 247 histogram(s)
+[72740] zcut_off_peak_off: 180 / zcut_on_peak_on: 179 / zcut_on_peak_off: 180 histogram(s)
+[72742] zcut_off_peak_off: 322 / zcut_on_peak_on: 316 / zcut_on_peak_off: 320 histogram(s)
+[72752] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[72761] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[74292] zcut_off_peak_off: 331 / zcut_on_peak_on: 322 / zcut_on_peak_off: 323 histogram(s)
+[74314] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[74682] zcut_off_peak_off: 310 / zcut_on_peak_on: 282 / zcut_on_peak_off: 305 histogram(s)
+[74684] zcut_off_peak_off: 331 / zcut_on_peak_on: 330 / zcut_on_peak_off: 331 histogram(s)
+[74894] zcut_off_peak_off: 75 / zcut_on_peak_on: 67 / zcut_on_peak_off: 72 histogram(s)
+[74896] zcut_off_peak_off: 58 / zcut_on_peak_on: 55 / zcut_on_peak_off: 58 histogram(s)
+[74898] zcut_off_peak_off: 136 / zcut_on_peak_on: 118 / zcut_on_peak_off: 132 histogram(s)
+[74900] zcut_off_peak_off: 60 / zcut_on_peak_on: 60 / zcut_on_peak_off: 60 histogram(s)
+[74902] zcut_off_peak_off: 163 / zcut_on_peak_on: 156 / zcut_on_peak_off: 159 histogram(s)
+[74904] zcut_off_peak_off: 115 / zcut_on_peak_on: 110 / zcut_on_peak_off: 112 histogram(s)
+[74906] zcut_off_peak_off: 112 / zcut_on_peak_on: 110 / zcut_on_peak_off: 110 histogram(s)
+[75561] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[75567] zcut_off_peak_off: 316 / zcut_on_peak_on: 314 / zcut_on_peak_off: 314 histogram(s)
+[75573] zcut_off_peak_off: 331 / zcut_on_peak_on: 325 / zcut_on_peak_off: 328 histogram(s)
+[75589] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+[75600] zcut_off_peak_off: 331 / zcut_on_peak_on: 331 / zcut_on_peak_off: 331 histogram(s)
+control zcut_on_peak_on vs 13 Dec: {'reference': '13 Dec', 'n_files_compared': 78, 'n_reference_files': 78, 'n_differences': 0, 'pass': True}
+control zcut_on_peak_off vs 14 Dec nopeakcut: {'reference': '14 Dec nopeakcut', 'n_files_compared': 78, 'n_reference_files': 78, 'n_differences': 0, 'pass': True}
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record35631_mc.root -- 265 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record35669_mc.root -- 316 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record37432_mc.root -- 156 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record37446_mc.root -- 285 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record37474_mc.root -- 296 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record37604_mc.root -- 305 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record37616_mc.root -- 272 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record37728_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record40062_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record40095_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record41873_mc.root -- 313 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record41877_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record41914_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record64635_mc.root -- 281 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record64659_mc.root -- 296 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record64759_mc.root -- 302 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record64839_mc.root -- 319 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record64873_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record64895_mc.root -- 305 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record67645_mc.root -- 319 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record67691_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record67801_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record67841_mc.root -- 262 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record67993_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68045_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68073_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68083_mc.root -- 284 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68185_mc.root -- 325 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68187_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68206_mc.root -- 307 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68325_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68571_mc.root -- 212 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68591_mc.root -- 268 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68601_mc.root -- 302 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68731_mc.root -- 313 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68741_mc.root -- 291 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record68847_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record69715_mc.root -- 199 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record69717_mc.root -- 238 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record69719_mc.root -- 300 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record70301_mc.root -- 328 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record70383_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record70451_mc.root -- 239 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record70453_mc.root -- 325 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record71145_mc.root -- 328 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record71227_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record71295_mc.root -- 254 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record71297_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record71636_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record71640_mc.root -- 300 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72648_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72658_mc.root -- 279 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72676_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72701_mc.root -- 328 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72711_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72720_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72738_mc.root -- 251 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72740_mc.root -- 180 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72742_mc.root -- 322 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72752_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record72761_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74292_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74314_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74682_mc.root -- 310 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74684_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74894_mc.root -- 75 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74896_mc.root -- 58 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74898_mc.root -- 136 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74900_mc.root -- 60 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74902_mc.root -- 163 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74904_mc.root -- 115 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record74906_mc.root -- 112 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record75561_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record75567_mc.root -- 316 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record75573_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record75589_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_record75600_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_summedSM_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record35631_mc.root -- 248 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record35669_mc.root -- 314 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record37432_mc.root -- 154 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record37446_mc.root -- 272 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record37474_mc.root -- 279 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record37604_mc.root -- 276 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record37616_mc.root -- 257 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record37728_mc.root -- 318 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record40062_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record40095_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record41873_mc.root -- 312 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record41877_mc.root -- 321 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record41914_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record64635_mc.root -- 272 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record64659_mc.root -- 283 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record64759_mc.root -- 294 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record64839_mc.root -- 316 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record64873_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record64895_mc.root -- 304 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record67645_mc.root -- 297 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record67691_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record67801_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record67841_mc.root -- 253 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record67993_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68045_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68073_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68083_mc.root -- 276 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68185_mc.root -- 324 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68187_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68206_mc.root -- 301 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68325_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68571_mc.root -- 202 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68591_mc.root -- 263 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68601_mc.root -- 299 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68731_mc.root -- 282 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68741_mc.root -- 279 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record68847_mc.root -- 327 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record69715_mc.root -- 196 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record69717_mc.root -- 223 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record69719_mc.root -- 291 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record70301_mc.root -- 312 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record70383_mc.root -- 329 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record70451_mc.root -- 235 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record70453_mc.root -- 320 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record71145_mc.root -- 319 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record71227_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record71295_mc.root -- 252 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record71297_mc.root -- 305 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record71636_mc.root -- 326 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record71640_mc.root -- 300 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72648_mc.root -- 307 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72658_mc.root -- 264 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72676_mc.root -- 303 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72701_mc.root -- 328 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72711_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72720_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72738_mc.root -- 244 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72740_mc.root -- 179 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72742_mc.root -- 316 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72752_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record72761_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74292_mc.root -- 322 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74314_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74682_mc.root -- 282 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74684_mc.root -- 330 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74894_mc.root -- 67 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74896_mc.root -- 55 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74898_mc.root -- 118 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74900_mc.root -- 60 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74902_mc.root -- 156 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74904_mc.root -- 110 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record74906_mc.root -- 110 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record75561_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record75567_mc.root -- 314 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record75573_mc.root -- 325 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record75589_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_record75600_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_on/fullrun_summedSM_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record35631_mc.root -- 254 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record35669_mc.root -- 314 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record37432_mc.root -- 156 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record37446_mc.root -- 280 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record37474_mc.root -- 290 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record37604_mc.root -- 291 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record37616_mc.root -- 260 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record37728_mc.root -- 320 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record40062_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record40095_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record41873_mc.root -- 312 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record41877_mc.root -- 325 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record41914_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record64635_mc.root -- 277 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record64659_mc.root -- 288 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record64759_mc.root -- 296 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record64839_mc.root -- 316 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record64873_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record64895_mc.root -- 304 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record67645_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record67691_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record67801_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record67841_mc.root -- 256 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record67993_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68045_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68073_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68083_mc.root -- 279 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68185_mc.root -- 324 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68187_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68206_mc.root -- 304 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68325_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68571_mc.root -- 210 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68591_mc.root -- 265 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68601_mc.root -- 299 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68731_mc.root -- 298 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68741_mc.root -- 281 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record68847_mc.root -- 327 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record69715_mc.root -- 197 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record69717_mc.root -- 230 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record69719_mc.root -- 294 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record70301_mc.root -- 321 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record70383_mc.root -- 330 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record70451_mc.root -- 238 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record70453_mc.root -- 322 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record71145_mc.root -- 322 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record71227_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record71295_mc.root -- 253 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record71297_mc.root -- 308 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record71636_mc.root -- 329 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record71640_mc.root -- 300 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72648_mc.root -- 307 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72658_mc.root -- 273 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72676_mc.root -- 304 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72701_mc.root -- 328 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72711_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72720_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72738_mc.root -- 247 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72740_mc.root -- 180 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72742_mc.root -- 320 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72752_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record72761_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74292_mc.root -- 323 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74314_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74682_mc.root -- 305 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74684_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74894_mc.root -- 72 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74896_mc.root -- 58 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74898_mc.root -- 132 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74900_mc.root -- 60 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74902_mc.root -- 159 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74904_mc.root -- 112 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record74906_mc.root -- 110 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record75561_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record75567_mc.root -- 314 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record75573_mc.root -- 328 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record75589_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_record75600_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+wrote /var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_on_peak_off/fullrun_summedSM_mc.root -- 331 TH1D histogram(s), all read-back assertions passed
+done; wrote 234 files
+target MC copied: 78 ROOT files at Tue Dec 15 04:30:28 PM IST 2026
+check 1 data {'n_files': 2, 'n_histograms': 626, 'n_bins': 394525, 'bad': [], 'missing_files': [], 'sha_identical': 0, 'sha_different': 2, 'byte_classes': {'file UUID': 20, 'write date': 5325, 'top directory record': 20}, 'size_differs': [], 'pass': True, 'bytes_only_dates_ids': True}
+check 1 mc {'n_files': 78, 'n_histograms': 21849, 'n_bins': 21892698, 'bad': [], 'missing_files': [], 'sha_identical': 0, 'sha_different': 78, 'byte_classes': {'file UUID': 780, 'write date': 150579, 'top directory record': 779, 'other': 9}, 'size_differs': [], 'pass': True, 'bytes_only_dates_ids': False, 'extra_files_in_new': []}
+check 2 {'n_files': 78, 'n_histograms': 22069, 'n_bins': 22113138, 'bad': [], 'missing_files': [], 'sha_identical': 0, 'sha_different': 78, 'byte_classes': {'file UUID': 857, 'write date': 156255, 'top directory record': 858, 'other': 27}, 'size_differs': [], 'pass': True, 'bytes_only_dates_ids': False, 'extra_files_in_new': []}
+check 3 data {'file': 'data/fullrun_bumpnet.root', 'n_a': 313, 'n_b': 313, 'added': 0, 'missing': 0, 'bad_above': 0, 'changed_below': 75, 'changed_no_sf_pair': 0, 'n_bins_above_compared': 309870, 'n_changed_below': 75, 'pass': True}
+check 3 mc summed {'file': 'mc/fullrun_summedSM_mc.root', 'n_a': 331, 'n_b': 331, 'added': 0, 'missing': 0, 'bad_above': 0, 'changed_below': 95, 'changed_no_sf_pair': 0, 'n_bins_above_compared': 327690, 'n_changed_below': 95, 'pass': True}
+check 3 mc per process {'n_files': 77, 'n_histograms_changed_below_110': 3962, 'n_bins_above_compared': 21848310, 'bad_above': 0, 'changed_no_sf_pair': 0, 'added': 49, 'missing': 0, 'pass': True} sf {'data': 81, 'mc_summed': 95}
+check 4a {'n_per_process_files': 77, 'names_equal': True, 'n_histograms': 331, 'n_bit_exact': 331, 'max_abs_diff': 0.0, 'max_diff_over_histogram_total': 0.0, 'pass': True}
+check 4b {'nan_or_inf': 0, 'negative_variance': 0, 'negative_content_bins_summed_mc': 4815, 'negative_content_bins_all_mc': 60895, 'negative_content_bins_data': 0, 'classes_data': 1, 'classes_mc': 1, 'pass': True}
+check 4c data {'n_13dec': 313, 'n_new': 313, 'added': 0, 'missing': 0} {}
+check 4c mc summed {'n_13dec': 331, 'n_new': 331, 'added': 0, 'missing': 0} {}
+check 4c mc per process {'n_files_with_changes': 54, 'n_added_by_reason': {'peak removal': 220, 'Z cut': 241}, 'n_missing': 0}
+all_pass True
+checks rc=0 at Tue Dec 15 04:34:23 PM IST 2026
+{
+ "higgs_samples": {
+  "37432": "GluGluHToMuMu_M125-powheg-pythia8",
+  "37446": "GluGluHToTauTau_M125-powheg-pythia8",
+  "37474": "GluGluHToWWTo2L2Nu_M-125-powheg-pythia8",
+  "37604": "GluGluHToZG_ZToLL_M-125-powheg-pythia8",
+  "37616": "GluGluHToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythia8",
+  "37728": "GluGluHToZZTo4L_M125",
+  "40062": "GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8",
+  "40095": "GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8",
+  "41873": "HWminusJ_HToWW_M-125-powheg-jhugen727-pythia8",
+  "41877": "HWplusJ_HToWW_M-125-powheg-jhugen727-pythia8",
+  "41914": "HZJ_HToWW_M-125-powheg-jhugen727-pythia8",
+  "67645": "ttHTobb_M125-powheg-pythia8",
+  "67691": "ttHToNonbb_M125-powheg-pythia8",
+  "68571": "VBFHToMuMu_M125_withDipoleRecoil-powheg-pythia8",
+  "68591": "VBFHToTauTau_M125-powheg-pythia8",
+  "68601": "VBFHToWWTo2L2Nu_M125_powheg2_JHUGenV714_pythia8",
+  "68731": "VBFHToZG_ZToLL_M-125-powheg-pythia8",
+  "68741": "VBF_HToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythia8",
+  "68847": "VBF_HToZZTo4L_M125",
+  "70301": "WminusH_HToZG_WToAll_M-125-powheg-pythia8",
+  "70383": "WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8",
+  "70451": "WminusHToMuMu_M125-powheg-pythia8",
+  "70453": "WminusHToTauTau_M125-powheg-pythia8",
+  "71145": "WplusH_HToZG_WToAll_M-125-powheg-pythia8",
+  "71227": "WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8",
+  "71295": "WplusHToMuMu_M125-powheg-pythia8",
+  "71297": "WplusHToTauTau_M125-powheg-pythia8",
+  "74292": "ZH_HToZG_ZToAll_M-125-powheg-pythia8",
+  "74314": "ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8",
+  "74682": "ZHToMuMu_M125_CP5-powheg-pythia8",
+  "74684": "ZHToTauTau_M125_CP5-powheg-pythia8_ext1"
+ },
+ "histograms": {
+  "mumu": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0",
+  "ee": "ROI_mass_e0e1_cat_2ex_0mx_0jx_0bx_width_10.0",
+  "4e": "ROI_mass_e0e1e2e3_cat_4ex_0mx_0jx_0bx_width_10.0",
+  "4mu": "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0",
+  "2e2mu": "ROI_mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0",
+  "4l": "sum of 4e+4mu+2e2mu"
+ },
+ "in_data_file": {
+  "mumu": true,
+  "ee": true,
+  "4e": false,
+  "4mu": false,
+  "2e2mu": true
+ },
+ "in_mc_file": {
+  "mumu": true,
+  "ee": true,
+  "4e": true,
+  "4mu": true,
+  "2e2mu": true
+ },
+ "z_peak": {
+  "mumu": {
+   "mc": {
+    "peak_bin_gev": "90-100",
+    "height": 4650189.972254541
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 4758752.0
+   },
+   "window_80_100": {
+    "mc": 7332747.90479301,
+    "mc_stat_err": 4212.134763949834,
+    "data": 7659757.0,
+    "data_over_mc": 1.0445957094738307
+   }
+  },
+  "ee": {
+   "mc": {
+    "peak_bin_gev": "90-100",
+    "height": 3074278.6963501377
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 2979041.0
+   },
+   "window_80_100": {
+    "mc": 5539470.858280065,
+    "mc_stat_err": 3671.85172109198,
+    "data": 5407633.0,
+    "data_over_mc": 0.9762002794756107
+   }
+  },
+  "4e": {
+   "mc": {
+    "peak_bin_gev": "90-100",
+    "height": 0.07027584623245739
+   },
+   "data": null,
+   "window_80_100": {
+    "mc": 0.1008560230452446,
+    "mc_stat_err": 0.010439060371803857,
+    "data": null,
+    "data_over_mc": null
+   }
+  },
+  "4mu": {
+   "mc": {
+    "peak_bin_gev": "90-100",
+    "height": 3.9427206709819926
+   },
+   "data": null,
+   "window_80_100": {
+    "mc": 4.02137383084599,
+    "mc_stat_err": 2.6731820180914343,
+    "data": null,
+    "data_over_mc": null
+   }
+  },
+  "2e2mu": {
+   "mc": {
+    "peak_bin_gev": "90-100",
+    "height": 2.1002080699212957
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 1.0
+   },
+   "window_80_100": {
+    "mc": 2.177895668689562,
+    "mc_stat_err": 1.9165885121801667,
+    "data": 1.0,
+    "data_over_mc": 0.45915881755791327
+   }
+  },
+  "4l": {
+   "mc": {
+    "peak_bin_gev": "90-100",
+    "height": 6.113204587135746
+   },
+   "data": {
+    "peak_bin_gev": "90-100",
+    "height": 1.0
+   },
+   "window_80_100": {
+    "mc": 6.300125522580797,
+    "mc_stat_err": 3.28927387136581,
+    "data": 1.0,
+    "data_over_mc": 0.15872699621869724
+   }
+  }
+ },
+ "higgs_120_130": {
+  "4e": {
+   "expected_higgs_s": 0.1175163526979575,
+   "expected_other_b": -0.006835310825170804,
+   "mc_total": 0.1106810418727867,
+   "mc_stat_err": 0.011601895239735033,
+   "observed_data": null,
+   "rough_expected_Z": null,
+   "higgs_by_sample": {
+    "37728 GluGluHToZZTo4L_M125": 0.08006551069910504,
+    "40062 GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8": 0.0011921951947817284,
+    "40095 GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8": 1.722701901143754e-05,
+    "67691 ttHToNonbb_M125-powheg-pythia8": 0.001345681389591056,
+    "68847 VBF_HToZZTo4L_M125": 0.024960537450904517,
+    "70383 WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.0026619693275334606,
+    "71227 WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.004003393709884044,
+    "74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8": 0.0032698379071462226
+   }
+  },
+  "4mu": {
+   "expected_higgs_s": 0.18806942532297435,
+   "expected_other_b": 0.027449473839389088,
+   "mc_total": 0.21551889916236344,
+   "mc_stat_err": 0.010245421054424837,
+   "observed_data": null,
+   "rough_expected_Z": 0.7156126271846075,
+   "higgs_by_sample": {
+    "37604 GluGluHToZG_ZToLL_M-125-powheg-pythia8": 0.0005544889623288443,
+    "37728 GluGluHToZZTo4L_M125": 0.13096008836830622,
+    "40062 GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8": 0.001960386828907098,
+    "40095 GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8": 3.4868334328554084e-05,
+    "67691 ttHToNonbb_M125-powheg-pythia8": 0.0014938110279027106,
+    "68731 VBFHToZG_ZToLL_M-125-powheg-pythia8": 0.0001553549999862795,
+    "68847 VBF_HToZZTo4L_M125": 0.038439891027103414,
+    "70383 WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.003669087349807571,
+    "71227 WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.005847625537014238,
+    "74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8": 0.004953822887289423
+   }
+  },
+  "2e2mu": {
+   "expected_higgs_s": 0.24222333465269374,
+   "expected_other_b": 0.01702905864576204,
+   "mc_total": 0.2592523932984558,
+   "mc_stat_err": 0.007133296771256936,
+   "observed_data": 0.0,
+   "rough_expected_Z": 0.9630057584764407,
+   "higgs_by_sample": {
+    "37728 GluGluHToZZTo4L_M125": 0.17045563755207227,
+    "40062 GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8": 0.002535033306668984,
+    "40095 GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8": 2.694533978293375e-05,
+    "41914 HZJ_HToWW_M-125-powheg-jhugen727-pythia8": -0.000625673087583662,
+    "68731 VBFHToZG_ZToLL_M-125-powheg-pythia8": 0.0004073254380280937,
+    "68847 VBF_HToZZTo4L_M125": 0.04929110800320668,
+    "70383 WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.00500896337821937,
+    "71227 WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7011_pythia8": 0.007547845702999742,
+    "74314 ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV7011_pythia8": 0.007576149019299308
+   }
+  },
+  "4l": {
+   "expected_higgs_s": 0.5478091126736255,
+   "expected_other_b": 0.037643221659980464,
+   "mc_total": 0.585452334333606,
+   "mc_stat_err": 0.017042785821662573,
+   "observed_data": 0.0,
+   "rough_expected_Z": 1.4552029685685786,
+   "higgs_by_sample": {}
+  }
+ },
+ "plots": [
+  "overlay_mumu.png",
+  "overlay_ee.png",
+  "overlay_4e.png",
+  "overlay_4e_log.png",
+  "overlay_4mu.png",
+  "overlay_4mu_log.png",
+  "overlay_2e2mu.png",
+  "overlay_2e2mu_log.png",
+  "overlay_4l.png",
+  "overlay_4l_log.png"
+ ]
+}
+{
+ "what": "start masses, final MC vs 25 Oct data (report only)",
+ "data_root": "/var/tmp/pbs.5803488.pbs/nocuts_mc/out/data/zcut_off_peak_off/fullrun_bumpnet.root",
+ "mc_root": "/var/tmp/pbs.5803488.pbs/nocuts_mc/out/mc/zcut_off_peak_off/fullrun_summedSM_mc.root",
+ "n_mc": 331,
+ "n_data": 313,
+ "n_both": 313,
+ "data_only": [],
+ "n_first_filled_same": 208,
+ "shift_mc_minus_data_gev": {
+  "-90.0": 1,
+  "-70.0": 1,
+  "-60.0": 2,
+  "-50.0": 8,
+  "-40.0": 9,
+  "-30.0": 7,
+  "-20.0": 16,
+  "-10.0": 53,
+  "0.0": 208,
+  "10.0": 6,
+  "20.0": 2
+ },
+ "n_mismatch_by_n_leptons": {
+  "1": {
+   "n_hist": 96,
+   "n_mismatch": 23
+  },
+  "2": {
+   "n_hist": 126,
+   "n_mismatch": 31
+  },
+  "3": {
+   "n_hist": 80,
+   "n_mismatch": 44
+  },
+  "4": {
+   "n_hist": 11,
+   "n_mismatch": 7
+  }
+ },
+ "examples": {
+  "ROI_mass_e0j0_cat_1ex_0mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 10.0,
+   "mc_first_filled_gev": 10.0,
+   "common_start_gev": 10.0,
+   "data_over_mc_own_range": 1.697358203391484,
+   "data_over_mc_from_common_start": 1.697358203391484
+  },
+  "ROI_mass_e0m0_cat_1ex_1mx_0jx_0bx_width_10.0": {
+   "data_first_filled_gev": 0.0,
+   "mc_first_filled_gev": 0.0,
+   "common_start_gev": 0.0,
+   "data_over_mc_own_range": 1.2932146264540456,
+   "data_over_mc_from_common_start": 1.2932146264540456
+  },
+  "ROI_mass_m0j0_cat_0ex_1mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 10.0,
+   "mc_first_filled_gev": 10.0,
+   "common_start_gev": 10.0,
+   "data_over_mc_own_range": 1.248060732659813,
+   "data_over_mc_from_common_start": 1.248060732659813
+  },
+  "ROI_mass_m0j0j1_cat_0ex_1mx_2jx_0bx_width_10.0": {
+   "data_first_filled_gev": 30.0,
+   "mc_first_filled_gev": 20.0,
+   "common_start_gev": 30.0,
+   "data_over_mc_own_range": 1.1727705011946767,
+   "data_over_mc_from_common_start": 1.1727719432117847
+  }
+ }
+}
+{"a_mc_contents_variances_bit_identical": true, "b_removed_by_cropping": true, "data_cropped_equals_uncropped_window": true, "table_vs_cropped_files": true, "c_integrals_from_common_start": true, "d_structure": false, "e_root_reader": null, "f_plots": ["example_dilepton.png", "example_lepton_jets.png"]}
+b total removed content 0.0 variance 0.0
+c 4.1754302473478445e-16 4.470110765542046e-06
+all_pass False
+crop_mc_bumpnet rc 1 | d re-judged: False | h: {'n_both': 313, 'n_mc_only': 18, 'n_mismatch': 0, 'n_common_start_below_110': 307, 'start_moved_down_vs_2dec_13dec_gev': {'50.0': 4, '60.0': 14, '70.0': 27, '80.0': 40, '90.0': 47, '100.0': 22, '110.0': 35, '120.0': 25, '130.0': 16, '140.0': 21, '150.0': 17, '160.0': 13, '170.0': 10, '180.0': 8, '190.0': 3, '200.0': 4, '210.0': 2, '220.0': 5}, 'names_only_in_new_table': [], 'names_only_in_old_table': [], 'data_copy_identical': True, 'pass': True}
+all_pass False
+INPUTS UNCHANGED
+Job 5803488.pbs finished at Tue Dec 15 04:36:17 PM IST 2026, rc=8

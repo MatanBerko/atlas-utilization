@@ -1,0 +1,23 @@
+Job 5803494.pbs on wn016 at Tue Dec 15 04:36:21 PM IST 2026
+CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_common_start_masses.csv: OK
+bumpnet_loader_check.py: OK
+checks_nocuts.py: OK
+crop_mc_bumpnet.py: OK
+make_bumpnet_nocuts.py: OK
+nocuts_build_data.py: OK
+nocuts_build_mc.py: OK
+pbs_bumpnet_loader.sh: OK
+pbs_nocuts_data.sh: OK
+pbs_nocuts_mc.sh: OK
+physics_sanity.py: OK
+pbs_nocuts_mc_v2.sh: OK
+crop_bumpnet_firstpositive.py: OK
+pbs_bumpnet_firstpositive.sh: OK
+pbs_bumpnet_loader_v2.sh: OK
+{"data_contents_equal_source_window": {"n": 313, "bad": 0, "pass": true}, "mc_contents_variances_equal_source_window": {"n": 331, "bad": 0, "pass": true}, "structure": {"n_data": 313, "n_mc": 331, "n_mc_only": 18, "first_bin_not_positive_data": 2, "first_bin_not_positive_mc": 3, "data_mc_start_differs": 0, "bin_width_not_10": 0, "nan_or_inf": 0, "negative_variance": 0, "n_mc_ending_in_negative_bin": "14", "pass": false}, "integrals_from_common_start_vs_table": {"max_rel_diff": 4.1754302473478445e-16, "pass": "True"}, "start_moved_vs_first_nonzero_rule": {"n_moved": 3, "n_moved_both": 3, "n_moved_mc_only": 0, "moved": 3}, "exceptions_start_bin_not_positive_in_both": {"n": 5, "list": 5, "pass": false}, "n_common_start_below_110": 307}
+moved {'histogram': 'ROI_mass_e0j0j1_cat_1ex_0mx_3jx_0bx_width_10.0', 'status': 'both', 'start_first_nonzero_rule_gev': np.float64(30.0), 'start_first_positive_rule_gev': np.float64(40.0), 'moved_by_gev': np.float64(10.0), 'mc_content_in_skipped_bins': -0.03749493247702289, 'data_content_in_skipped_bins': 1.0, 'mc_first_nonzero_bin_content': -0.03749493247702289}
+moved {'histogram': 'ROI_mass_e1j0j1_cat_2ex_0mx_2jx_0bx_width_10.0', 'status': 'both', 'start_first_nonzero_rule_gev': np.float64(30.0), 'start_first_positive_rule_gev': np.float64(40.0), 'moved_by_gev': np.float64(10.0), 'mc_content_in_skipped_bins': -9.606544168233482, 'data_content_in_skipped_bins': 16.0, 'mc_first_nonzero_bin_content': -9.606544168233482}
+moved {'histogram': 'ROI_mass_m0m1j0_cat_0ex_2mx_1jx_0bx_width_10.0', 'status': 'both', 'start_first_nonzero_rule_gev': np.float64(20.0), 'start_first_positive_rule_gev': np.float64(30.0), 'moved_by_gev': np.float64(10.0), 'mc_content_in_skipped_bins': -13.873413793812356, 'data_content_in_skipped_bins': 42.0, 'mc_first_nonzero_bin_content': -13.873413793812356}
+all_pass False
+INPUTS UNCHANGED
+Job 5803494.pbs finished at Tue Dec 15 04:48:27 PM IST 2026, rc=1
