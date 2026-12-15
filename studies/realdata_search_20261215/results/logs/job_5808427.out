@@ -1,0 +1,49 @@
+files at start: 134783
+search_predict_fast.py: OK
+pbs_search_fast.sh: OK
+bn_env: host=wn009 scratch=/var/tmp/pbs.5808427.pbs/bn_5808427.pbs python=Python 3.13.11
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/input/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root: OK
+== search_predict.py
+> Successfully loaded 313 histograms from /var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/data.root
+> Successfully loaded 289 histograms from /var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/data.root
+> Successfully loaded 331 histograms from /var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/mc.root
+> Successfully loaded 291 histograms from /var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/mc.root
+{
+ "ckpt": "/var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/best_model.ckpt",
+ "data": "/var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/data.root",
+ "mc": "/var/tmp/pbs.5808427.pbs/bn_5808427.pbs/rs/in/mc.root",
+ "npe": 100,
+ "seed": 20261215,
+ "seed_rule": "default_rng(SeedSequence(seed, spawn_key=(pe, hist_index)))",
+ "torch": "2.11.0",
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "anscombe": 1.0,
+ "epoch": 498,
+ "n_data_histograms_in_file": 313,
+ "n_data_pass_raw_cuts_as_delivered": 289,
+ "n_mc_pass_raw_cuts_own": 291,
+ "n_pass_raw_cuts_common_start": 286,
+ "raw_cut_failures_common_start": {
+  "less_than_100_events": 8,
+  "less_than_25_bins_after_event_cut": 17,
+  "flat_first_last_drop_less_than_10": 2
+ },
+ "n_start_moved": 101,
+ "n_mc_padded_end": 0,
+ "n_checked_equal_to_load_ATLAS_cuts": 185,
+ "as_delivered_pass_but_not_common_start": [
+  "mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0",
+  "mass_e0m0b0_cat_2ex_1mx_0jx_1bx_width_10.0",
+  "mass_e0m1_cat_1ex_2mx_0jx_1bx_width_10.0"
+ ],
+ "common_start_pass_but_not_as_delivered": [],
+ "batch_vs_single_max_abs_dz_first3pe": 0.0004215240478515625,
+ "pe_seconds": 940.5,
+ "n_mc_bins_negative": 2359,
+ "n_predicted": 286
+}
+inputs unchanged (SHA-256)
+files at end: 134788
+Job 5808427.pbs finished OK at Tue Dec 15 11:06:22 PM IST 2026

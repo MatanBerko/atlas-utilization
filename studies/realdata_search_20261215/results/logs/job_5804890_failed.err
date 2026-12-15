@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/storage/agrp/berkom/realdata_search_20261215/scripts/search_predict.py", line 92, in <module>
+    s = int(np.where(np.isclose(me, e[0]))[0][0])
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0
