@@ -1,0 +1,263 @@
+{
+ "groups": {
+  "function": {
+   "n_signal": 28389,
+   "n_nosignal": 28389,
+   "dzmax_mean": -0.1973174334243884,
+   "dzmax_median": -0.16545808144919683,
+   "dzmax_std": 0.7706909577308464,
+   "dzmax_width68_half": 0.614170663323293,
+   "dzmax_std_zlr_ge_2": 0.7784881836391883,
+   "dzmax_mean_zlr_ge_2": -0.2049702092547265,
+   "false_alarm_rate": 0.0012328718869984853,
+   "n_false_alarms": 35,
+   "true_maxz_gt5_rate_nosignal": 7.044982211419916e-05,
+   "auc_bumpnet": 0.8450969100782221,
+   "auc_likelihood_ratio": 0.8780008966749331,
+   "pos_n": 25706,
+   "pos_median": 0.0,
+   "pos_width68_half": 1.0,
+   "pos_within_0": 0.6240566404730413,
+   "pos_within_1": 0.7994631603516689,
+   "pos_within_2": 0.8058040924297829,
+   "pos_within_1_zlr_ge_2": 0.8117241105778765,
+   "pos_n_zlr_ge_2": 25213,
+   "pos_within_1_of_zlr_max_bin": 0.8292648561062383
+  },
+  "MC": {
+   "n_signal": 50017,
+   "n_nosignal": 50017,
+   "dzmax_mean": -0.14369295420442926,
+   "dzmax_median": -0.1415327704960756,
+   "dzmax_std": 0.5861192250146743,
+   "dzmax_width68_half": 0.5281628779192269,
+   "dzmax_std_zlr_ge_2": 0.592378443671831,
+   "dzmax_mean_zlr_ge_2": -0.15631329647416478,
+   "false_alarm_rate": 0.0005798028670252114,
+   "n_false_alarms": 29,
+   "true_maxz_gt5_rate_nosignal": 0.0,
+   "auc_bumpnet": 0.8624596809166376,
+   "auc_likelihood_ratio": 0.8874223018487247,
+   "pos_n": 45224,
+   "pos_median": 0.0,
+   "pos_width68_half": 1.0,
+   "pos_within_0": 0.6328055899522378,
+   "pos_within_1": 0.838161153369892,
+   "pos_within_2": 0.8452812665841146,
+   "pos_within_1_zlr_ge_2": 0.8605556700794796,
+   "pos_n_zlr_ge_2": 43659,
+   "pos_within_1_of_zlr_max_bin": 0.8834196373233101
+  },
+  "combination": {
+   "n_signal": 71324,
+   "n_nosignal": 71324,
+   "dzmax_mean": -0.1133598405540869,
+   "dzmax_median": -0.10556721174316008,
+   "dzmax_std": 0.6764853666218592,
+   "dzmax_width68_half": 0.5805347158643143,
+   "dzmax_std_zlr_ge_2": 0.683922503605546,
+   "dzmax_mean_zlr_ge_2": -0.12349072864293875,
+   "false_alarm_rate": 0.0017665862823173127,
+   "n_false_alarms": 126,
+   "true_maxz_gt5_rate_nosignal": 7.010263025068701e-05,
+   "auc_bumpnet": 0.8515842434477122,
+   "auc_likelihood_ratio": 0.8800453214074638,
+   "pos_n": 64532,
+   "pos_median": 0.0,
+   "pos_width68_half": 1.0,
+   "pos_within_0": 0.6260924812496126,
+   "pos_within_1": 0.8151614702783115,
+   "pos_within_2": 0.8217473501518626,
+   "pos_within_1_zlr_ge_2": 0.8322392530512094,
+   "pos_n_zlr_ge_2": 62762,
+   "pos_within_1_of_zlr_max_bin": 0.8490550165442208
+  },
+  "held-out MC": {
+   "n_signal": 150150,
+   "n_nosignal": 150150,
+   "dzmax_mean": -0.12975820233888022,
+   "dzmax_median": -0.13002457581255622,
+   "dzmax_std": 0.5948617962015135,
+   "dzmax_width68_half": 0.5331363568767569,
+   "dzmax_std_zlr_ge_2": 0.6000633127440687,
+   "dzmax_mean_zlr_ge_2": -0.1422667186703025,
+   "false_alarm_rate": 0.0011988011988011988,
+   "n_false_alarms": 180,
+   "true_maxz_gt5_rate_nosignal": 4.662004662004662e-05,
+   "auc_bumpnet": 0.8588403727252878,
+   "auc_likelihood_ratio": 0.883887801243046,
+   "pos_n": 135956,
+   "pos_median": 0.0,
+   "pos_width68_half": 1.0,
+   "pos_within_0": 0.6259083821236282,
+   "pos_within_1": 0.8302024184294919,
+   "pos_within_2": 0.8379181499897026,
+   "pos_within_1_zlr_ge_2": 0.8513012282621915,
+   "pos_n_zlr_ge_2": 131568,
+   "pos_within_1_of_zlr_max_bin": 0.873979353979354
+  },
+  "all training shapes": {
+   "n_signal": 149730,
+   "n_nosignal": 149730,
+   "dzmax_mean": -0.13941102234427033,
+   "dzmax_median": -0.12854211190597864,
+   "dzmax_std": 0.6680812753586336,
+   "dzmax_width68_half": 0.5694241115679747,
+   "dzmax_std_zlr_ge_2": 0.6757272324247967,
+   "dzmax_mean_zlr_ge_2": -0.15000140873125106,
+   "false_alarm_rate": 0.0012689507780671875,
+   "n_false_alarms": 190,
+   "true_maxz_gt5_rate_nosignal": 4.675081813931744e-05,
+   "auc_bumpnet": 0.8540946557384181,
+   "auc_likelihood_ratio": 0.881988054421287,
+   "pos_n": 135462,
+   "pos_median": 0.0,
+   "pos_width68_half": 1.0,
+   "pos_within_0": 0.627947321019917,
+   "pos_within_1": 0.8198609204057227,
+   "pos_within_2": 0.8265786715093532,
+   "pos_within_1_zlr_ge_2": 0.8377015056900193,
+   "pos_n_zlr_ge_2": 131634,
+   "pos_within_1_of_zlr_max_bin": 0.8567822079743538
+  },
+  "all": {
+   "n_signal": 299880,
+   "n_nosignal": 299880,
+   "dzmax_mean": -0.13457785266370034,
+   "dzmax_median": -0.12926239354396651,
+   "dzmax_std": 0.6324990999155744,
+   "dzmax_width68_half": 0.5509606091226358,
+   "dzmax_std_zlr_ge_2": 0.6391188961391696,
+   "dzmax_mean_zlr_ge_2": -0.14614338808296926,
+   "false_alarm_rate": 0.001233826864078965,
+   "n_false_alarms": 370,
+   "true_maxz_gt5_rate_nosignal": 4.668534080298786e-05,
+   "auc_bumpnet": 0.8565026166306636,
+   "auc_likelihood_ratio": 0.8829136863884766,
+   "pos_n": 271418,
+   "pos_median": 0.0,
+   "pos_width68_half": 1.0,
+   "pos_within_0": 0.6269259960651099,
+   "pos_within_1": 0.8250410805473476,
+   "pos_within_2": 0.8322587300768556,
+   "pos_within_1_zlr_ge_2": 0.8444996618566728,
+   "pos_n_zlr_ge_2": 263202,
+   "pos_within_1_of_zlr_max_bin": 0.8653928237961851
+  }
+ },
+ "all_signal": {
+  "dzmax_std_all_bins": 0.9025799281918079,
+  "dzmax_mean_all_bins": -0.21840713209980855,
+  "dzmax_std_excl": 0.6324990999155744,
+  "dzmax_mean_excl": -0.13457785266370034
+ },
+ "definitions": "Figures of arXiv:2501.05603 (BumpNet paper) section 3.1, remade for OUR network on OUR four test sets.\n\nReads (read-only) the test sets (generate/merge format), the network's predictions (predict.py: pred_z.npy) and the\nprovenance files of job 1 (category per histogram: MC / function / combination). Writes only to --out.\n\nSame definitions as evaluate_bumpnet.py and the paper (sec. 3.1):\n  Z_LR      = true_z.npy (per-bin likelihood-ratio significance against the true background, the training target)\n  Z_pred    = pred_z.npy (BumpNet's per-bin output)\n  Z_max     = max over the bins [floor(0.1 n), n) (first 10% of bins excluded), unless a panel says \"all bins\"\n  dZmax     = Z_max^pred - Z_max^LR\n  rel. pos. = (bin of Z_max^LR) / n\n  position  = bin of Z_max^pred - injected bin (argmax of signal_shape), injected bin outside the first 10%\n  injected signal events = signal_shape * mu (mu = wanted_z_and_mu[:,1]), as BumpNet's plotting/performance_util.py\nGroups: function, MC, combination (training-shape test sets) and held-out MC (held-out test sets).\n\nFigures: figA_examples.png (paper Fig. 4), figB_dzmax_vs_relpos.png (Fig. 5), figC_dzmax_vs_zlr.png (Fig. 6),\nfigD_position.png (Fig. 7), figE_maxz_roc.png (Fig. 9), figF_by_group.png (our split). Plus summary_numbers.json\n(every number shown) and per_histogram_summary.npz (one row per histogram; stays on the cluster).\nUsage: python make_paper_figures.py --run RUN_DIR --pred PRED_DIR --out OUT_DIR\n",
+ "dzmax_by_zlr": {
+  "0-2": {
+   "n": 14113,
+   "mean": 0.09960682530400433,
+   "std": 0.4147955501687377
+  },
+  "2-4": {
+   "n": 99680,
+   "mean": -0.2218940007095843,
+   "std": 0.5517337850355976
+  },
+  "4-6": {
+   "n": 63233,
+   "mean": -0.10604674190972514,
+   "std": 0.7192188704667213
+  },
+  "6-8": {
+   "n": 61286,
+   "mean": -0.013012240600518797,
+   "std": 0.6529318318883572
+  },
+  "8-10": {
+   "n": 47483,
+   "mean": -0.13286684637502483,
+   "std": 0.6285829263025684
+  },
+  "10-99": {
+   "n": 14085,
+   "mean": -0.4140948041553541,
+   "std": 0.6530729469507796
+  }
+ },
+ "dzmax_by_relpos": {
+  "all_bins": {
+   "0.0-0.1": {
+    "n": 31613,
+    "mean": -1.0616674094822791,
+    "std": 1.8512620090210175
+   },
+   "0.1-0.2": {
+    "n": 30178,
+    "mean": -0.19733818081136578,
+    "std": 0.7913241700660562
+   },
+   "0.2-0.4": {
+    "n": 60466,
+    "mean": -0.11184247720349262,
+    "std": 0.6308893957840239
+   },
+   "0.4-0.6": {
+    "n": 60159,
+    "mean": -0.09451298514724855,
+    "std": 0.5544660179466381
+   },
+   "0.6-0.8": {
+    "n": 59929,
+    "mean": -0.08443154399924312,
+    "std": 0.5575794370671963
+   },
+   "0.8-0.9": {
+    "n": 29678,
+    "mean": -0.13146009167970957,
+    "std": 0.5927033386754108
+   },
+   "0.9-1.0": {
+    "n": 27857,
+    "mean": -0.16399191716053918,
+    "std": 0.8463099269040544
+   }
+  },
+  "first_10pct_excluded": {
+   "0.0-0.1": {
+    "n": 7294,
+    "mean": -0.3510566387921378,
+    "std": 1.0554086464757557
+   },
+   "0.1-0.2": {
+    "n": 33369,
+    "mean": -0.2141891122017049,
+    "std": 0.7720173648146
+   },
+   "0.2-0.4": {
+    "n": 65997,
+    "mean": -0.12387005470447428,
+    "std": 0.6047501673193788
+   },
+   "0.4-0.6": {
+    "n": 65629,
+    "mean": -0.10480111666850306,
+    "std": 0.5266028338951323
+   },
+   "0.6-0.8": {
+    "n": 65147,
+    "mean": -0.09279621138534254,
+    "std": 0.531255415993207
+   },
+   "0.8-0.9": {
+    "n": 32165,
+    "mean": -0.13757932064003126,
+    "std": 0.567696909683459
+   },
+   "0.9-1.0": {
+    "n": 30279,
+    "mean": -0.16928051556213955,
+    "std": 0.814695868497113
+   }
+  }
+ }
+}
