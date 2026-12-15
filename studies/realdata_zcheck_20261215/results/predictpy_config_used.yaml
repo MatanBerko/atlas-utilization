@@ -1,0 +1,20 @@
+raw_cuts:
+  min_num_bins: 25
+  min_total_events: 100
+  min_num_events: 1.0
+  min_first_last_drop: 10
+  skipped_bins: 0.0
+  blacklist:
+  - mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even
+  - mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd
+  - mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even
+  - mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd
+  - mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even
+  - mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd
+predict:
+  checkpoint_path: /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/best_model.ckpt
+  seed: 42
+  batch_size: 5000
+  num_workers: 4
+  input_dirs: []
+  output_dirs: []

@@ -1,0 +1,55 @@
+files at start: 134700
+crosscheck_npy.py: OK
+pbs_crosscheck_npy.sh: OK
+smk_env (gpu): host=wn048 scratch=/var/tmp/pbs.5804370.pbs/smk_5804370.pbs python=Python 3.11.9 snakemake=9.27.2
+python Python 3.11.9, torch 2.6.0+cu126
+exported 148 data and MC histograms
+>>>>> Starting evaluating BumpNet step...
+
+checkpoint loaded from - /var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/best_model.ckpt 
+
+running prediction on -
+/var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/x/data
+
+predictions saved at - /var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/x/pred_data 
+
+Loading data from /var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/x/data ...
+number of histograms 148
+done
+
+>>>>> Finished evaluating BumpNet step.
+>>>>> Starting evaluating BumpNet step...
+
+checkpoint loaded from - /var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/best_model.ckpt 
+
+running prediction on -
+/var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/x/mc
+
+predictions saved at - /var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/x/pred_mc 
+
+Loading data from /var/tmp/pbs.5804370.pbs/smk_5804370.pbs/zx/x/mc ...
+number of histograms 148
+done
+
+>>>>> Finished evaluating BumpNet step.
+{
+ "data": {
+  "n_ours": 148,
+  "n_predictpy": 148,
+  "length_mismatch": [],
+  "max_abs_diff_z": 0.00022792816162109375,
+  "max_rel_diff_b": 1.322476593982692e-07
+ },
+ "mc": {
+  "n_ours": 148,
+  "n_predictpy": 148,
+  "length_mismatch": [],
+  "max_abs_diff_z": 0.000278472900390625,
+  "max_rel_diff_b": 1.3224942585564882e-07
+ },
+ "tolerance_z": 0.001,
+ "PASS": true
+}
+inputs unchanged (SHA-256)
+files at end: 134704
+Job 5804370.pbs finished OK at Tue Dec 15 07:03:41 PM IST 2026

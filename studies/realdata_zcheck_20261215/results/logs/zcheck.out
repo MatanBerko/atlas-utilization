@@ -1,0 +1,59 @@
+files at start: 134678
+predict_real.py: OK
+crosscheck_predictpy.py: OK
+pbs_zcheck.sh: OK
+bn_env: host=wn048 scratch=/var/tmp/pbs.5804367.pbs/bn_5804367.pbs python=Python 3.13.11
+== 1. predict_real.py
+> Successfully loaded 148 histograms from /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/data.root
+> Successfully loaded 307 histograms from /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/data.root
+> Successfully loaded 331 histograms from /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/mc.root
+> Successfully loaded 124 histograms from /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/mc.root
+{
+ "predictpy_loader_cuts": {
+  "min_num_events": 1.0,
+  "min_num_bins": 25,
+  "skipped_bins": 0.0,
+  "min_total_events": 100
+ },
+ "ckpt": "/var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/best_model.ckpt",
+ "data": "/var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/data.root",
+ "mc": "/var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/mc.root",
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "anscombe": 1.0,
+ "scale": {
+  "min_x": 1.2247449159622192,
+  "max_x": 12521.341796875,
+  "min_z": -6.619526386260986,
+  "max_z": 14.735137939453125,
+  "min_b": 1.0,
+  "max_b": 39188120.0
+ },
+ "epoch": 498,
+ "n_data_pass_raw_cuts": 148,
+ "excluded_requested": [
+  "mass_e0j0j1_cat_1ex_1mx_2jx_0bx_width_10.0",
+  "mass_e0m0_cat_1ex_2mx_0jx_1bx_width_10.0",
+  "mass_m1b0_cat_0ex_3mx_0jx_1bx_width_10.0",
+  "mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+  "mass_m0m1m2j0_cat_0ex_3mx_1jx_0bx_width_10.0"
+ ],
+ "excluded_present_after_cuts": [],
+ "window_equal_to_predictpy_loader": 148,
+ "n_predicted": 148,
+ "n_mc_own_window_pass": 121
+}
+== 2. BumpNet's predict.py (unmodified), node-local output
+{'checkpoint_path': '/var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/best_model.ckpt', 'seed': 42, 'batch_size': 5000, 'num_workers': 4, 'input_dirs': [], 'output_dirs': []}
+>>>>> Starting evaluating BumpNet step...
+
+checkpoint loaded from - /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/best_model.ckpt 
+
+running prediction on -
+/var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/data.root
+
+predictions saved at - /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/pp/data 
+
+Loading data from /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/data.root ...
+> Successfully loaded 307 histograms from /var/tmp/pbs.5804367.pbs/bn_5804367.pbs/zc/in/data.root
+number of histograms 307

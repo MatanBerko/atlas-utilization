@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/predict.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "/storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/predict.py", line 114, in main
+    predict(config)
+    ~~~~~~~^^^^^^^^
+  File "/storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/predict.py", line 54, in predict
+    batch_sampler = DdpSampler(config, ds.n_bins, batch_size=config['batch_size'], shuffle=False)
+  File "/storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/dataset.py", line 132, in __init__
+    super().__init__(n_bins_array.size)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: object.__init__() takes exactly one argument (the instance to initialize)
