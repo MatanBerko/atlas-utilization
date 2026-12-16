@@ -1,0 +1,79 @@
+{
+ "label": "VERIFIED BY RUNNING unless a key says ESTIMATE",
+ "data_alone": {
+  "n_hist": 313,
+  "n_pass_cuts": 289,
+  "n_flagged": 0,
+  "n_families": 0,
+  "max_maxz": 4.683688640594482,
+  "max_hist": "ROI_mass_e0m0_cat_1ex_1mx_0jx_0bx_width_10.0",
+  "max_pos_gev": 145.0
+ },
+ "build_log": {
+  "raw_cuts_run_config": {
+   "min_num_bins": 25,
+   "min_total_events": 100,
+   "min_num_events": 1.0,
+   "min_first_last_drop": 10,
+   "skipped_bins": 0.0,
+   "blacklist": [
+    "mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even",
+    "mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd",
+    "mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even",
+    "mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd",
+    "mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even",
+    "mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd"
+   ]
+  },
+  "ckpt": "/var/tmp/pbs.5814712.pbs/bn_5814712.pbs/lqd/in/best_model.ckpt",
+  "npe": 100,
+  "entropy": 20261216,
+  "seed_rule": "default_rng(SeedSequence(20261216, spawn_key=(sample_index, strength_index, hist_index))).poisson(k*s, size=(npe, 1000)), row = pe",
+  "torch": "2.11.0",
+  "anscombe": 1.0,
+  "epoch": 498,
+  "data_alone_check_vs_load_ATLAS_13Dec_cuts": {
+   "n_load_ATLAS_pass": 289,
+   "identical": 289,
+   "bad": []
+  },
+  "data_alone": {
+   "n_hist": 313,
+   "n_pass": 289,
+   "n_flagged": 0,
+   "max_maxz": 4.683688640594482,
+   "seconds": 97.9
+  },
+  "seconds_total": 7651.0
+ },
+ "n_family_rows_all": 971,
+ "n_family_rows_main": 448
+}
+M500_pair nominal data 1 1.0 0.0 0.0 41.934 19.856 1.0
+M500_pair nominal MC 1 1.0 5.43 7.11 47.626 20.045 1.0
+M500_pair z5 data 0.05422 0.0 0.0 0.0 5.0 5.116 0.52
+M500_pair z5 MC 0.04322 0.46 7.04 7.22 5.0 4.512 0.24
+M700_pair nominal data 1 0.29 0.0 0.0 10.842 10.455 0.99
+M700_pair nominal MC 1 0.92 5.3 6.14 13.53 10.494 0.99
+M700_pair z5 data 0.3515 0.0 0.0 0.0 5.0 6.816 0.87
+M700_pair z5 MC 0.2329 0.22 6.46 6.43 5.0 4.606 0.28
+M1000_pair nominal data 1 0.0 0.0 0.0 1.362 2.804 0.01
+M1000_pair nominal MC 1 0.11 6.78 6.35 3.414 5.673 0.0
+M1000_pair z5 data 5.061 0.04 0.01 0.0 5.0 5.926 0.72
+M1000_pair z5 MC 1.9 0.16 6.65 6.53 5.0 5.268 0.0
+M1300_pair nominal data 1 0.0 0.0 0.0 0.149 2.318 0.0
+M1300_pair nominal MC 1 0.04 6.84 6.89 1.299 5.54 0.0
+M1300_pair z5 data 54.73 0.04 0.01 0.0 5.0 4.698 0.18
+M1300_pair z5 MC 11.28 0.05 6.86 6.88 5.0 5.427 0.0
+M1500_pair nominal data 1 0.0 0.0 0.0 0.035 2.317 0.0
+M1500_pair nominal MC 1 0.02 5.95 6.04 0.468 5.601 0.0
+M1500_pair z5 data 234.6 0.01 0.0 0.0 5.0 4.224 0.16
+M1500_pair z5 MC 47.07 0.0 6.24 5.81 5.0 4.939 0.0
+M1600_single nominal data 1 0.0 0.0 0.0 0.023 3.129 0.0
+M1600_single nominal MC 1 0.0 7.84 8.01 0.227 5.203 0.0
+M1600_single z5 data 357.6 0.0 0.0 0.0 5.0 3.606 0.0
+M1600_single z5 MC 106.4 0.0 7.95 8.14 5.0 5.034 0.0
+M2000_single nominal data 1 0.0 0.0 0.0 0.003 3.13 0.0
+M2000_single nominal MC 1 0.02 8.2 7.75 0.073 5.163 0.0
+M2000_single z5 data 2975 0.0 0.0 0.0 5.0 3.347 0.01
+M2000_single z5 MC 659.9 0.03 8.12 8.08 5.0 5.094 0.0

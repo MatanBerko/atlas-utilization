@@ -1,0 +1,1738 @@
+{
+ "label": "VERIFIED BY RUNNING unless a key says ESTIMATE",
+ "data_alone": {
+  "n_hist": 313,
+  "n_pass_cuts": 289,
+  "n_flagged": 0,
+  "n_families": 0,
+  "max_maxz": 4.683688640594482,
+  "max_hist": "ROI_mass_e0m0_cat_1ex_1mx_0jx_0bx_width_10.0",
+  "max_pos_gev": 145.0
+ },
+ "build_log": {
+  "raw_cuts_run_config": {
+   "min_num_bins": 25,
+   "min_total_events": 100,
+   "min_num_events": 1.0,
+   "min_first_last_drop": 10,
+   "skipped_bins": 0.0,
+   "blacklist": [
+    "mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even",
+    "mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd",
+    "mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even",
+    "mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd",
+    "mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even",
+    "mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd"
+   ]
+  },
+  "ckpt": "/var/tmp/pbs.5814712.pbs/bn_5814712.pbs/lqd/in/best_model.ckpt",
+  "npe": 100,
+  "entropy": 20261216,
+  "seed_rule": "default_rng(SeedSequence(20261216, spawn_key=(sample_index, strength_index, hist_index))).poisson(k*s, size=(npe, 1000)), row = pe",
+  "torch": "2.11.0",
+  "anscombe": 1.0,
+  "epoch": 498,
+  "data_alone_check_vs_load_ATLAS_13Dec_cuts": {
+   "n_load_ATLAS_pass": 289,
+   "identical": 289,
+   "bad": []
+  },
+  "data_alone": {
+   "n_hist": 313,
+   "n_pass": 289,
+   "n_flagged": 0,
+   "max_maxz": 4.683688640594482,
+   "seconds": 97.9
+  },
+  "seconds_total": 7651.0
+ },
+ "samples": {
+  "M500_pair": {
+   "info": {
+    "mass_gev": 500,
+    "production": "pair",
+    "n_signal_hists": 174,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {},
+    "z5_scale_factor": 0.05421861787564759,
+    "alt_z5_scale_factor_b_floor_1_event": 0.05421861787564759,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 41.93408480461584,
+    "nominal_best_expected_maxZ": 41.93408480461584,
+    "z5_check_best_expected_maxZ": 5.000000000000001,
+    "batch_vs_single_max_abs_dz": 3.910064797265625e-05,
+    "n_rows_deduplicated": 2130,
+    "seconds": 1012.0
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 41.93408480461584,
+     "best_expected_pos_gev": 505.0,
+     "best_fwhm_bins": 6,
+     "best_pred_maxZ_mean": 19.856498165130617,
+     "best_pred_maxZ_sd": 0.8465550600989419,
+     "best_pred_pos_median": 495.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 1.0,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       41.93408480461584,
+       505.0
+      ],
+      [
+       "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       31.494989036154045,
+       495.0
+      ],
+      [
+       "ROI_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       23.438864811899073,
+       475.0
+      ]
+     ],
+     "n_flagged_mean": 7.72,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 3458.09,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 62.93,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 47.62626873988964,
+       "best_expected_pos_gev": 495.0,
+       "best_pred_maxZ_mean": 20.04497652053833,
+       "best_pred_maxZ_sd": 0.9603860173404736,
+       "best_pred_pos_median": 495.0,
+       "best_detected_fraction": 1.0,
+       "n_hist": 171
+      },
+      "MC B-only": {
+       "n_flagged_mean": 61.58,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 47.62626873988964,
+       "best_expected_pos_gev": 495.0,
+       "best_pred_maxZ_mean": 3.819362688064575,
+       "best_pred_maxZ_sd": 0.9649142364525137,
+       "best_pred_pos_median": 605.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 171
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M500_pair",
+      "lq_mass_GeV": 500,
+      "production": "pair",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.29,
+      "mean_false_families_per_pe": 7.11,
+      "sd_false_families_per_pe": 1.896,
+      "mean_flagged_histograms_per_pe": 61.58,
+      "reference_family_at_LQ_mass_without_signal": 0.29,
+      "reference_false_families_without_signal": 7.11,
+      "best_histogram": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 2 + b-jet 1",
+      "best_expected_peak_GeV": 495.0,
+      "best_expected_maxZ_ESTIMATE": 47.626,
+      "best_predicted_maxZ_mean": 3.819,
+      "best_predicted_maxZ_sd": 0.965,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": {
+      "n_families_at_mass": 100,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1b0 0ex_2mx_1jx_1bx"
+      ],
+      "modal_set_count": 100,
+      "type": "lepton + jet",
+      "pos_median": 495.0,
+      "seed_z_median": 19.88213539123535,
+      "seed_z_q16_84": [
+       19.03800521850586,
+       20.79648910522461
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m1b0 0ex_2mx_0jx_2bx": 1.0,
+       "m1b0 0ex_2mx_1jx_1bx": 1.0
+      }
+     },
+     "typical_family_MC": {
+      "n_families_at_mass": 100,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1b0 0ex_2mx_1jx_1bx",
+       "m1j0 0ex_2mx_1jx_0bx"
+      ],
+      "modal_set_count": 58,
+      "type": "lepton + jet",
+      "pos_median": 495.0,
+      "seed_z_median": 20.2099027633667,
+      "seed_z_q16_84": [
+       19.0891259765625,
+       20.867801055908203
+      ],
+      "n_members_median": 3.0,
+      "member_freq": {
+       "m1b0 0ex_2mx_0jx_2bx": 1.0,
+       "m1b0 0ex_2mx_1jx_1bx": 1.0,
+       "m1j0 0ex_2mx_1jx_0bx": 0.83,
+       "m1b0 0ex_2mx_0jx_1bx": 0.26,
+       "m0j1 0ex_1mx_2jx_1bx": 0.04,
+       "m1j0 0ex_2mx_2jx_0bx": 0.03,
+       "m0b1 0ex_1mx_1jx_2bx": 0.02,
+       "m0j0 1ex_2mx_1jx_0bx": 0.02
+      }
+     }
+    },
+    "z5": {
+     "scale": 0.05421861787564759,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.000000000000001,
+     "best_expected_pos_gev": 505.0,
+     "best_fwhm_bins": 6,
+     "best_pred_maxZ_mean": 5.116151132583618,
+     "best_pred_maxZ_sd": 0.8117102160717039,
+     "best_pred_pos_median": 495.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.52,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       5.000000000000001,
+       505.0
+      ],
+      [
+       "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       3.1474181837770487,
+       495.0
+      ],
+      [
+       "ROI_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       2.622173442608642,
+       475.0
+      ]
+     ],
+     "n_flagged_mean": 0.92,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 186.43,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 60.77,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 495.0,
+       "best_pred_maxZ_mean": 4.512286224365234,
+       "best_pred_maxZ_sd": 0.937542539792904,
+       "best_pred_pos_median": 505.0,
+       "best_detected_fraction": 0.24,
+       "n_hist": 171
+      },
+      "MC B-only": {
+       "n_flagged_mean": 61.99,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 495.0,
+       "best_pred_maxZ_mean": 3.840111894607544,
+       "best_pred_maxZ_sd": 0.9698871905597343,
+       "best_pred_pos_median": 615.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 171
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M500_pair",
+      "lq_mass_GeV": 500,
+      "production": "pair",
+      "strength": "z5",
+      "signal_scale_factor": "0.04322",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.25,
+      "mean_false_families_per_pe": 7.22,
+      "sd_false_families_per_pe": 1.63,
+      "mean_flagged_histograms_per_pe": 61.99,
+      "reference_family_at_LQ_mass_without_signal": 0.25,
+      "reference_false_families_without_signal": 7.22,
+      "best_histogram": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 2 + b-jet 1",
+      "best_expected_peak_GeV": 495.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 3.84,
+      "best_predicted_maxZ_sd": 0.97,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 46,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1j0 0ex_2mx_1jx_0bx"
+      ],
+      "modal_set_count": 12,
+      "type": "lepton + jet",
+      "pos_median": 495.0,
+      "seed_z_median": 7.119702339172363,
+      "seed_z_q16_84": [
+       6.294138050079345,
+       7.972716617584228
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m1j0 0ex_2mx_1jx_0bx": 0.41,
+       "m1b0 0ex_2mx_0jx_2bx": 0.21,
+       "m1b0 0ex_2mx_0jx_1bx": 0.17,
+       "m0b1 0ex_2mx_0jx_2bx": 0.12,
+       "m0j0 1ex_2mx_1jx_0bx": 0.03,
+       "m0j1 0ex_1mx_2jx_1bx": 0.02,
+       "m0j1 0ex_1mx_3jx_0bx": 0.01,
+       "j0b0 0ex_1mx_1jx_1bx": 0.01
+      }
+     }
+    }
+   }
+  },
+  "M700_pair": {
+   "info": {
+    "mass_gev": 700,
+    "production": "pair",
+    "n_signal_hists": 168,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {},
+    "z5_scale_factor": 0.35145303918150594,
+    "alt_z5_scale_factor_b_floor_1_event": 0.35145303918150594,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 10.842297845184017,
+    "nominal_best_expected_maxZ": 10.842297845184017,
+    "z5_check_best_expected_maxZ": 5.0,
+    "batch_vs_single_max_abs_dz": 4.720687966210938e-05,
+    "n_rows_deduplicated": 2026,
+    "seconds": 907.3
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 10.842297845184017,
+     "best_expected_pos_gev": 705.0,
+     "best_fwhm_bins": 7,
+     "best_pred_maxZ_mean": 10.455328540802002,
+     "best_pred_maxZ_sd": 0.8852048709114738,
+     "best_pred_pos_median": 695.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.99,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       10.842297845184017,
+       705.0
+      ],
+      [
+       "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       9.212908699730688,
+       705.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       5.609078204705275,
+       685.0
+      ]
+     ],
+     "n_flagged_mean": 2.92,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 445.91,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 56.85,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 13.530297320079663,
+       "best_expected_pos_gev": 705.0,
+       "best_pred_maxZ_mean": 10.493856887817383,
+       "best_pred_maxZ_sd": 0.9757969555399278,
+       "best_pred_pos_median": 695.0,
+       "best_detected_fraction": 0.99,
+       "n_hist": 165
+      },
+      "MC B-only": {
+       "n_flagged_mean": 55.43,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 13.530297320079663,
+       "best_expected_pos_gev": 705.0,
+       "best_pred_maxZ_mean": 3.7552477741241455,
+       "best_pred_maxZ_sd": 0.8963043226020523,
+       "best_pred_pos_median": 605.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 165
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M700_pair",
+      "lq_mass_GeV": 700,
+      "production": "pair",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.17,
+      "mean_false_families_per_pe": 6.14,
+      "sd_false_families_per_pe": 1.729,
+      "mean_flagged_histograms_per_pe": 55.43,
+      "reference_family_at_LQ_mass_without_signal": 0.17,
+      "reference_false_families_without_signal": 6.14,
+      "best_histogram": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 2 + b-jet 1",
+      "best_expected_peak_GeV": 705.0,
+      "best_expected_maxZ_ESTIMATE": 13.53,
+      "best_predicted_maxZ_mean": 3.755,
+      "best_predicted_maxZ_sd": 0.896,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": {
+      "n_families_at_mass": 29,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1j0 0ex_2mx_1jx_1bx"
+      ],
+      "modal_set_count": 26,
+      "type": "lepton + jet",
+      "pos_median": 695.0,
+      "seed_z_median": 10.558563232421875,
+      "seed_z_q16_84": [
+       9.947926635742187,
+       11.28634880065918
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m1j0 0ex_2mx_1jx_1bx": 0.28,
+       "m1b0 0ex_2mx_0jx_2bx": 0.27,
+       "m0b1 0ex_2mx_0jx_2bx": 0.02,
+       "m1b0 0ex_2mx_1jx_1bx": 0.01
+      }
+     },
+     "typical_family_MC": {
+      "n_families_at_mass": 93,
+      "modal_member_set": [
+       "m0b0 0ex_2mx_1jx_1bx",
+       "m1b0 0ex_2mx_0jx_2bx"
+      ],
+      "modal_set_count": 22,
+      "type": "lepton + jet",
+      "pos_median": 695.0,
+      "seed_z_median": 10.509771347045898,
+      "seed_z_q16_84": [
+       9.671601943969726,
+       11.307766036987305
+      ],
+      "n_members_median": 3.0,
+      "member_freq": {
+       "m1b0 0ex_2mx_0jx_2bx": 0.89,
+       "m0b0 0ex_2mx_1jx_1bx": 0.46,
+       "m1j0 0ex_2mx_1jx_1bx": 0.39,
+       "m1j1 0ex_2mx_2jx_0bx": 0.27,
+       "m0b0 0ex_1mx_1jx_1bx": 0.25,
+       "m0j1 0ex_1mx_2jx_1bx": 0.04,
+       "m0j1 0ex_1mx_2jx_0bx": 0.03,
+       "m0b1 0ex_2mx_0jx_2bx": 0.03
+      }
+     }
+    },
+    "z5": {
+     "scale": 0.35145303918150594,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.0,
+     "best_expected_pos_gev": 705.0,
+     "best_fwhm_bins": 7,
+     "best_pred_maxZ_mean": 6.816314253807068,
+     "best_pred_maxZ_sd": 0.993469565684749,
+     "best_pred_pos_median": 685.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.87,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       5.0,
+       705.0
+      ],
+      [
+       "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       4.321280001177867,
+       705.0
+      ],
+      [
+       "ROI_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       2.3737227768256717,
+       635.0
+      ]
+     ],
+     "n_flagged_mean": 1.26,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 155.91,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 55.36,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 705.0,
+       "best_pred_maxZ_mean": 4.606260604858399,
+       "best_pred_maxZ_sd": 1.1491442613292835,
+       "best_pred_pos_median": 695.0,
+       "best_detected_fraction": 0.28,
+       "n_hist": 165
+      },
+      "MC B-only": {
+       "n_flagged_mean": 56.62,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 705.0,
+       "best_pred_maxZ_mean": 3.8314300918579103,
+       "best_pred_maxZ_sd": 0.9207712478048375,
+       "best_pred_pos_median": 615.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 165
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M700_pair",
+      "lq_mass_GeV": 700,
+      "production": "pair",
+      "strength": "z5",
+      "signal_scale_factor": "0.2329",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.14,
+      "mean_false_families_per_pe": 6.43,
+      "sd_false_families_per_pe": 1.991,
+      "mean_flagged_histograms_per_pe": 56.62,
+      "reference_family_at_LQ_mass_without_signal": 0.14,
+      "reference_false_families_without_signal": 6.43,
+      "best_histogram": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 2 + b-jet 1",
+      "best_expected_peak_GeV": 705.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 3.831,
+      "best_predicted_maxZ_sd": 0.921,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 22,
+      "modal_member_set": [
+       "m0b0 0ex_1mx_1jx_1bx",
+       "m1b0 0ex_2mx_0jx_2bx"
+      ],
+      "modal_set_count": 6,
+      "type": "lepton + jet",
+      "pos_median": 705.0,
+      "seed_z_median": 6.762295722961426,
+      "seed_z_q16_84": [
+       5.906302089691162,
+       8.128453578948974
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m0b0 0ex_1mx_1jx_1bx": 0.1,
+       "m1b0 0ex_2mx_0jx_2bx": 0.1,
+       "m0b0 0ex_2mx_1jx_1bx": 0.05,
+       "m0j0j1 0ex_1mx_2jx_0bx": 0.04,
+       "m0m1b0 0ex_2mx_0jx_2bx": 0.03,
+       "e0j0j1 1ex_1mx_2jx_0bx": 0.03,
+       "e0m1j0 1ex_2mx_1jx_0bx": 0.02,
+       "m0b1 0ex_2mx_0jx_2bx": 0.02
+      }
+     }
+    }
+   }
+  },
+  "M1000_pair": {
+   "info": {
+    "mass_gev": 1000,
+    "production": "pair",
+    "n_signal_hists": 161,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {},
+    "z5_scale_factor": 5.061401316629552,
+    "alt_z5_scale_factor_b_floor_1_event": 4.619731515553071,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 1.4734696392007982,
+    "nominal_best_expected_maxZ": 1.362320977184249,
+    "z5_check_best_expected_maxZ": 5.0,
+    "batch_vs_single_max_abs_dz": 4.291534523828125e-05,
+    "n_rows_deduplicated": 1486,
+    "seconds": 1031.5
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 1.362320977184249,
+     "best_expected_pos_gev": 975.0,
+     "best_fwhm_bins": 10,
+     "best_pred_maxZ_mean": 2.803933582305908,
+     "best_pred_maxZ_sd": 0.6884922796783628,
+     "best_pred_pos_median": 965.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.01,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       1.362320977184249,
+       975.0
+      ],
+      [
+       "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       0.9806290418776101,
+       975.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       0.9297666260098568,
+       1005.0
+      ]
+     ],
+     "n_flagged_mean": 0.01,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 33.54,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 57.25,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 3.4144874361479856,
+       "best_expected_pos_gev": 995.0,
+       "best_pred_maxZ_mean": 5.672692890167236,
+       "best_pred_maxZ_sd": 0.9405011164233559,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 158
+      },
+      "MC B-only": {
+       "n_flagged_mean": 58.4,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 3.4144874361479856,
+       "best_expected_pos_gev": 995.0,
+       "best_pred_maxZ_mean": 5.586270952224732,
+       "best_pred_maxZ_sd": 0.9798873092025778,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 158
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1000_pair",
+      "lq_mass_GeV": 1000,
+      "production": "pair",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.11,
+      "mean_false_families_per_pe": 6.35,
+      "sd_false_families_per_pe": 1.708,
+      "mean_flagged_histograms_per_pe": 58.4,
+      "reference_family_at_LQ_mass_without_signal": 0.11,
+      "reference_false_families_without_signal": 6.35,
+      "best_histogram": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 2",
+      "best_expected_peak_GeV": 995.0,
+      "best_expected_maxZ_ESTIMATE": 3.414,
+      "best_predicted_maxZ_mean": 5.586,
+      "best_predicted_maxZ_sd": 0.98,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 11,
+      "modal_member_set": [
+       "j0b0 0ex_2mx_1jx_1bx",
+       "j0j1 0ex_1mx_3jx_0bx"
+      ],
+      "modal_set_count": 6,
+      "type": "jet + jet",
+      "pos_median": 995.0,
+      "seed_z_median": 7.340240955352783,
+      "seed_z_q16_84": [
+       6.8833600044250485,
+       7.716752338409424
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "j0j1 0ex_1mx_3jx_0bx": 0.06,
+       "j0b0 0ex_2mx_1jx_1bx": 0.06,
+       "m0b0 0ex_1mx_1jx_1bx": 0.03,
+       "m0j1 0ex_2mx_2jx_0bx": 0.03,
+       "m0j0 0ex_2mx_1jx_0bx": 0.02,
+       "m0m1j0 0ex_2mx_1jx_1bx": 0.01,
+       "m0m1b0 0ex_2mx_0jx_2bx": 0.01,
+       "m0j0 0ex_2mx_1jx_1bx": 0.01
+      }
+     }
+    },
+    "z5": {
+     "scale": 5.061401316629552,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.0,
+     "best_expected_pos_gev": 975.0,
+     "best_fwhm_bins": 10,
+     "best_pred_maxZ_mean": 5.92574939250946,
+     "best_pred_maxZ_sd": 0.94270553160545,
+     "best_pred_pos_median": 985.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.72,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       5.0,
+       975.0
+      ],
+      [
+       "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       3.764185972724716,
+       975.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       3.594550398767834,
+       1005.0
+      ]
+     ],
+     "n_flagged_mean": 1.04,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 180.45,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 57.33,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 995.0,
+       "best_pred_maxZ_mean": 5.267758393287659,
+       "best_pred_maxZ_sd": 1.0422747340868248,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 158
+      },
+      "MC B-only": {
+       "n_flagged_mean": 57.52,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 995.0,
+       "best_pred_maxZ_mean": 5.401861972808838,
+       "best_pred_maxZ_sd": 0.9582723979353427,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 158
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1000_pair",
+      "lq_mass_GeV": 1000,
+      "production": "pair",
+      "strength": "z5",
+      "signal_scale_factor": "1.9",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.09,
+      "mean_false_families_per_pe": 6.53,
+      "sd_false_families_per_pe": 1.69,
+      "mean_flagged_histograms_per_pe": 57.52,
+      "reference_family_at_LQ_mass_without_signal": 0.09,
+      "reference_false_families_without_signal": 6.53,
+      "best_histogram": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 2",
+      "best_expected_peak_GeV": 995.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 5.402,
+      "best_predicted_maxZ_sd": 0.958,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": {
+      "n_families_at_mass": 4,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1b0 0ex_2mx_1jx_1bx"
+      ],
+      "modal_set_count": 3,
+      "type": "lepton + jet",
+      "pos_median": 995.0,
+      "seed_z_median": 6.233236789703369,
+      "seed_z_q16_84": [
+       5.99816125869751,
+       6.740515193939209
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m1b0 0ex_2mx_1jx_1bx": 0.04,
+       "m1b0 0ex_2mx_0jx_2bx": 0.03,
+       "m0b0 0ex_2mx_0jx_2bx": 0.01
+      }
+     },
+     "typical_family_MC": {
+      "n_families_at_mass": 16,
+      "modal_member_set": [
+       "j0b0 0ex_2mx_1jx_1bx",
+       "j0j1 0ex_1mx_3jx_0bx"
+      ],
+      "modal_set_count": 7,
+      "type": "lepton + jet",
+      "pos_median": 995.0,
+      "seed_z_median": 7.196296691894531,
+      "seed_z_q16_84": [
+       6.728512096405029,
+       7.428318881988526
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "j0j1 0ex_1mx_3jx_0bx": 0.07,
+       "j0b0 0ex_2mx_1jx_1bx": 0.07,
+       "m0j1 0ex_2mx_2jx_0bx": 0.07,
+       "m0b0 0ex_1mx_1jx_1bx": 0.03,
+       "m0j0 0ex_1mx_1jx_1bx": 0.02,
+       "m0j0 0ex_2mx_1jx_1bx": 0.02,
+       "m0j0 0ex_1mx_3jx_0bx": 0.01,
+       "m0b0 0ex_1mx_0jx_2bx": 0.01
+      }
+     }
+    }
+   }
+  },
+  "M1300_pair": {
+   "info": {
+    "mass_gev": 1300,
+    "production": "pair",
+    "n_signal_hists": 175,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {
+     "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": 0.00020560439297011008,
+     "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": 0.00020560439297011008,
+     "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": 0.00020560439297011008
+    },
+    "z5_scale_factor": 54.73254714120254,
+    "alt_z5_scale_factor_b_floor_1_event": 52.40668572324052,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 0.15494550076422695,
+    "nominal_best_expected_maxZ": 0.1485126491377572,
+    "z5_check_best_expected_maxZ": 5.0,
+    "batch_vs_single_max_abs_dz": 4.9591065453125e-05,
+    "n_rows_deduplicated": 2264,
+    "seconds": 1121.6
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 0.1485126491377572,
+     "best_expected_pos_gev": 1265.0,
+     "best_fwhm_bins": 14,
+     "best_pred_maxZ_mean": 2.317571382522583,
+     "best_pred_maxZ_sd": 0.006167718510778575,
+     "best_pred_pos_median": 305.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.0,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       0.1485126491377572,
+       1265.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       0.09112292337343347,
+       1315.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.09064644910745305,
+       1265.0
+      ]
+     ],
+     "n_flagged_mean": 0.0,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 2.22,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 58.3,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 1.2993764452848982,
+       "best_expected_pos_gev": 1245.0,
+       "best_pred_maxZ_mean": 5.540040979385376,
+       "best_pred_maxZ_sd": 0.9345477072943333,
+       "best_pred_pos_median": 235.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 169
+      },
+      "MC B-only": {
+       "n_flagged_mean": 57.99,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 1.2993764452848982,
+       "best_expected_pos_gev": 1245.0,
+       "best_pred_maxZ_mean": 5.4126173734664915,
+       "best_pred_maxZ_sd": 0.9839425808071672,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 169
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1300_pair",
+      "lq_mass_GeV": 1300,
+      "production": "pair",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.1,
+      "mean_false_families_per_pe": 6.89,
+      "sd_false_families_per_pe": 1.842,
+      "mean_flagged_histograms_per_pe": 57.99,
+      "reference_family_at_LQ_mass_without_signal": 0.1,
+      "reference_false_families_without_signal": 6.89,
+      "best_histogram": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 2",
+      "best_expected_peak_GeV": 1245.0,
+      "best_expected_maxZ_ESTIMATE": 1.299,
+      "best_predicted_maxZ_mean": 5.413,
+      "best_predicted_maxZ_sd": 0.984,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 4,
+      "modal_member_set": [
+       "j0b0 0ex_1mx_1jx_1bx",
+       "j0j1 1ex_1mx_2jx_0bx"
+      ],
+      "modal_set_count": 3,
+      "type": "jet + jet",
+      "pos_median": 1290.0,
+      "seed_z_median": 6.672882080078125,
+      "seed_z_q16_84": [
+       6.24646879196167,
+       7.140529346466065
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "j0b0 0ex_1mx_1jx_1bx": 0.03,
+       "j0j1 1ex_1mx_2jx_0bx": 0.03,
+       "m0j0j1 0ex_2mx_2jx_0bx": 0.01,
+       "m0j0b0 0ex_1mx_2jx_1bx": 0.01
+      }
+     }
+    },
+    "z5": {
+     "scale": 54.73254714120254,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.0,
+     "best_expected_pos_gev": 1265.0,
+     "best_fwhm_bins": 14,
+     "best_pred_maxZ_mean": 4.697877950668335,
+     "best_pred_maxZ_sd": 1.0839768856705914,
+     "best_pred_pos_median": 1285.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.18,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       5.0,
+       1265.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       3.4243237311657473,
+       1315.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       3.410176173350316,
+       1265.0
+      ]
+     ],
+     "n_flagged_mean": 0.61,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 227.1,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 57.67,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1245.0,
+       "best_pred_maxZ_mean": 5.427287883758545,
+       "best_pred_maxZ_sd": 0.9288840571049635,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 169
+      },
+      "MC B-only": {
+       "n_flagged_mean": 57.69,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1245.0,
+       "best_pred_maxZ_mean": 5.601506609916687,
+       "best_pred_maxZ_sd": 0.9686081100932479,
+       "best_pred_pos_median": 405.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 169
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1300_pair",
+      "lq_mass_GeV": 1300,
+      "production": "pair",
+      "strength": "z5",
+      "signal_scale_factor": "11.28",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.08,
+      "mean_false_families_per_pe": 6.88,
+      "sd_false_families_per_pe": 1.788,
+      "mean_flagged_histograms_per_pe": 57.69,
+      "reference_family_at_LQ_mass_without_signal": 0.08,
+      "reference_false_families_without_signal": 6.88,
+      "best_histogram": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 2",
+      "best_expected_peak_GeV": 1245.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 5.602,
+      "best_predicted_maxZ_sd": 0.969,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": {
+      "n_families_at_mass": 4,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1j0 0ex_2mx_1jx_1bx"
+      ],
+      "modal_set_count": 2,
+      "type": "lepton + jet",
+      "pos_median": 1285.0,
+      "seed_z_median": 5.805692195892334,
+      "seed_z_q16_84": [
+       5.336074466705322,
+       6.253278102874756
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m1b0 0ex_2mx_0jx_2bx": 0.03,
+       "m1j0 0ex_2mx_1jx_1bx": 0.03,
+       "m1b0 0ex_2mx_1jx_1bx": 0.01,
+       "m0b1 0ex_2mx_0jx_2bx": 0.01
+      }
+     },
+     "typical_family_MC": {
+      "n_families_at_mass": 5,
+      "modal_member_set": [
+       "j0b0 0ex_1mx_1jx_1bx",
+       "j0j1 1ex_1mx_2jx_0bx"
+      ],
+      "modal_set_count": 5,
+      "type": "jet + jet",
+      "pos_median": 1295.0,
+      "seed_z_median": 6.197569370269775,
+      "seed_z_q16_84": [
+       5.801244258880615,
+       7.033516902923584
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "j0j1 1ex_1mx_2jx_0bx": 0.05,
+       "j0b0 0ex_1mx_1jx_1bx": 0.05
+      }
+     }
+    }
+   }
+  },
+  "M1500_pair": {
+   "info": {
+    "mass_gev": 1500,
+    "production": "pair",
+    "n_signal_hists": 159,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {
+     "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": 5.781575527145388e-05,
+     "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": 5.781575527145388e-05,
+     "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": 5.781575527145388e-05
+    },
+    "z5_scale_factor": 234.6391866298571,
+    "alt_z5_scale_factor_b_floor_1_event": 227.7936802909311,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 0.03610700427495972,
+    "nominal_best_expected_maxZ": 0.035282832199840554,
+    "z5_check_best_expected_maxZ": 5.0,
+    "batch_vs_single_max_abs_dz": 4.9591065453125e-05,
+    "n_rows_deduplicated": 2886,
+    "seconds": 1241.0
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 0.035282832199840554,
+     "best_expected_pos_gev": 1475.0,
+     "best_fwhm_bins": 17,
+     "best_pred_maxZ_mean": 2.317420425415039,
+     "best_pred_maxZ_sd": 0.0010425074677196308,
+     "best_pred_pos_median": 305.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.0,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       0.035282832199840554,
+       1475.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       0.02539695921673143,
+       1475.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.023836899847749487,
+       1465.0
+      ]
+     ],
+     "n_flagged_mean": 0.0,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 0.43,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 54.95,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 0.4676622351255959,
+       "best_expected_pos_gev": 1465.0,
+       "best_pred_maxZ_mean": 5.600922837257385,
+       "best_pred_maxZ_sd": 0.9905733680424635,
+       "best_pred_pos_median": 865.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 153
+      },
+      "MC B-only": {
+       "n_flagged_mean": 54.9,
+       "npe": 100,
+       "best_hist": "ROI_mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 0.4676622351255959,
+       "best_expected_pos_gev": 1465.0,
+       "best_pred_maxZ_mean": 5.357474002838135,
+       "best_pred_maxZ_sd": 0.8630974209909295,
+       "best_pred_pos_median": 865.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 153
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1500_pair",
+      "lq_mass_GeV": 1500,
+      "production": "pair",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.02,
+      "mean_false_families_per_pe": 6.04,
+      "sd_false_families_per_pe": 1.729,
+      "mean_flagged_histograms_per_pe": 54.9,
+      "reference_family_at_LQ_mass_without_signal": 0.02,
+      "reference_false_families_without_signal": 6.04,
+      "best_histogram": "ROI_mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 1 jets, 1 b-jets",
+      "best_histogram_objects": "muon 2 + jet 1",
+      "best_expected_peak_GeV": 1465.0,
+      "best_expected_maxZ_ESTIMATE": 0.468,
+      "best_predicted_maxZ_mean": 5.357,
+      "best_predicted_maxZ_sd": 0.863,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 2,
+      "modal_member_set": [
+       "j0b0 0ex_1mx_1jx_1bx",
+       "j0j1 0ex_2mx_2jx_0bx"
+      ],
+      "modal_set_count": 1,
+      "type": "jet + jet",
+      "pos_median": 1510.0,
+      "seed_z_median": 6.69587516784668,
+      "seed_z_q16_84": [
+       6.533241138458252,
+       6.858509197235107
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "j0j1 0ex_2mx_2jx_0bx": 0.01,
+       "j0b0 0ex_1mx_1jx_1bx": 0.01,
+       "m0j0j1j2 0ex_1mx_3jx_0bx": 0.01,
+       "m0j0j1b0 0ex_1mx_2jx_1bx": 0.01
+      }
+     }
+    },
+    "z5": {
+     "scale": 234.6391866298571,
+     "best_hist": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.0,
+     "best_expected_pos_gev": 1475.0,
+     "best_fwhm_bins": 17,
+     "best_pred_maxZ_mean": 4.223780927658081,
+     "best_pred_maxZ_sd": 0.9256461387609709,
+     "best_pred_pos_median": 1485.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.16,
+     "data_alone_best_maxZ": 2.317556858062744,
+     "top3_expected": [
+      [
+       "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       5.0,
+       1475.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+       3.8963633801168442,
+       1475.0
+      ],
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       3.710377276203417,
+       1465.0
+      ]
+     ],
+     "n_flagged_mean": 0.36,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 249.73,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 55.1,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1445.0,
+       "best_pred_maxZ_mean": 4.938947649002075,
+       "best_pred_maxZ_sd": 1.1524085201112007,
+       "best_pred_pos_median": 415.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 153
+      },
+      "MC B-only": {
+       "n_flagged_mean": 54.31,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1445.0,
+       "best_pred_maxZ_mean": 5.179205598831177,
+       "best_pred_maxZ_sd": 1.0233919490662604,
+       "best_pred_pos_median": 415.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 153
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1500_pair",
+      "lq_mass_GeV": 1500,
+      "production": "pair",
+      "strength": "z5",
+      "signal_scale_factor": "47.07",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.01,
+      "mean_false_families_per_pe": 5.81,
+      "sd_false_families_per_pe": 1.562,
+      "mean_flagged_histograms_per_pe": 54.31,
+      "reference_family_at_LQ_mass_without_signal": 0.01,
+      "reference_false_families_without_signal": 5.81,
+      "best_histogram": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 0 jets, 2 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 2",
+      "best_expected_peak_GeV": 1445.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 5.179,
+      "best_predicted_maxZ_sd": 1.023,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": {
+      "n_families_at_mass": 1,
+      "modal_member_set": [
+       "m1b0 0ex_2mx_0jx_2bx",
+       "m1j0 0ex_2mx_1jx_1bx"
+      ],
+      "modal_set_count": 1,
+      "type": "lepton + jet",
+      "pos_median": 1505.0,
+      "seed_z_median": 5.788888454437256,
+      "seed_z_q16_84": [
+       5.788888454437256,
+       5.788888454437256
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m1j0 0ex_2mx_1jx_1bx": 0.01,
+       "m1b0 0ex_2mx_0jx_2bx": 0.01
+      }
+     },
+     "typical_family_MC": null
+    }
+   }
+  },
+  "M1600_single": {
+   "info": {
+    "mass_gev": 1600,
+    "production": "single",
+    "n_signal_hists": 186,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {
+     "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": 0.0001033598606972077,
+     "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": 0.0001033598606972077,
+     "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": 0.0001033598606972077
+    },
+    "z5_scale_factor": 357.60158007986877,
+    "alt_z5_scale_factor_b_floor_1_event": 357.60158007986877,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 0.02319695260987108,
+    "nominal_best_expected_maxZ": 0.02319695260987108,
+    "z5_check_best_expected_maxZ": 5.0,
+    "batch_vs_single_max_abs_dz": 3.290176491601563e-05,
+    "n_rows_deduplicated": 2098,
+    "seconds": 991.8
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 0.02319695260987108,
+     "best_expected_pos_gev": 1545.0,
+     "best_fwhm_bins": 24,
+     "best_pred_maxZ_mean": 3.1294928646087645,
+     "best_pred_maxZ_sd": 0.033125678561669473,
+     "best_pred_pos_median": 765.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.0,
+     "data_alone_best_maxZ": 3.1300339698791504,
+     "top3_expected": [
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.02319695260987108,
+       1545.0
+      ],
+      [
+       "ROI_mass_m0j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.01749765197451839,
+       1605.0
+      ],
+      [
+       "ROI_mass_m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.01131803924909552,
+       1815.0
+      ]
+     ],
+     "n_flagged_mean": 0.0,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 1.02,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 64.97,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 0.2265769239588917,
+       "best_expected_pos_gev": 1585.0,
+       "best_pred_maxZ_mean": 5.203424062728882,
+       "best_pred_maxZ_sd": 0.7396401437264772,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      },
+      "MC B-only": {
+       "n_flagged_mean": 66.07,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 0.2265769239588917,
+       "best_expected_pos_gev": 1585.0,
+       "best_pred_maxZ_mean": 5.195178833007812,
+       "best_pred_maxZ_sd": 0.763837431822991,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1600_single",
+      "lq_mass_GeV": 1600,
+      "production": "single",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.0,
+      "mean_false_families_per_pe": 8.01,
+      "sd_false_families_per_pe": 2.082,
+      "mean_flagged_histograms_per_pe": 66.07,
+      "reference_family_at_LQ_mass_without_signal": 0.0,
+      "reference_false_families_without_signal": 8.01,
+      "best_histogram": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 1 jets, 1 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 1",
+      "best_expected_peak_GeV": 1585.0,
+      "best_expected_maxZ_ESTIMATE": 0.227,
+      "best_predicted_maxZ_mean": 5.195,
+      "best_predicted_maxZ_sd": 0.764,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": null
+    },
+    "z5": {
+     "scale": 357.60158007986877,
+     "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.0,
+     "best_expected_pos_gev": 1545.0,
+     "best_fwhm_bins": 24,
+     "best_pred_maxZ_mean": 3.605914602279663,
+     "best_pred_maxZ_sd": 0.7509347380218669,
+     "best_pred_pos_median": 1595.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.0,
+     "data_alone_best_maxZ": 3.1300339698791504,
+     "top3_expected": [
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       5.0,
+       1545.0
+      ],
+      [
+       "ROI_mass_m0j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       4.04045561069927,
+       1605.0
+      ],
+      [
+       "ROI_mass_m0m1b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       2.876098573981296,
+       1815.0
+      ]
+     ],
+     "n_flagged_mean": 0.07,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 355.37,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 65.15,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1585.0,
+       "best_pred_maxZ_mean": 5.033895521163941,
+       "best_pred_maxZ_sd": 0.7867915253445695,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      },
+      "MC B-only": {
+       "n_flagged_mean": 65.18,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1585.0,
+       "best_pred_maxZ_mean": 5.196897411346436,
+       "best_pred_maxZ_sd": 0.7832114211883585,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M1600_single",
+      "lq_mass_GeV": 1600,
+      "production": "single",
+      "strength": "z5",
+      "signal_scale_factor": "106.4",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.01,
+      "mean_false_families_per_pe": 8.14,
+      "sd_false_families_per_pe": 1.682,
+      "mean_flagged_histograms_per_pe": 65.18,
+      "reference_family_at_LQ_mass_without_signal": 0.01,
+      "reference_false_families_without_signal": 8.14,
+      "best_histogram": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 1 jets, 1 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 1",
+      "best_expected_peak_GeV": 1585.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 5.197,
+      "best_predicted_maxZ_sd": 0.783,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": null
+    }
+   }
+  },
+  "M2000_single": {
+   "info": {
+    "mass_gev": 2000,
+    "production": "single",
+    "n_signal_hists": 186,
+    "n_data_hists": 313,
+    "n_negative_signal_bins_set_to_0": 0,
+    "signal_names_not_in_data_and_their_signal": {
+     "ROI_mass_m0m1_cat_0ex_4mx_0jx_0bx_width_10.0": 2.5389442206299793e-05,
+     "ROI_mass_m0m1m2_cat_0ex_4mx_0jx_0bx_width_10.0": 2.538944220629979e-05,
+     "ROI_mass_m0m1m2m3_cat_0ex_4mx_0jx_0bx_width_10.0": 2.5389442206299793e-05
+    },
+    "z5_scale_factor": 2974.6044181594143,
+    "alt_z5_scale_factor_b_floor_1_event": 2873.896853382811,
+    "alt_nominal_best_expected_maxZ_b_floor_1_event": 0.0028961580475730117,
+    "nominal_best_expected_maxZ": 0.002798152008443818,
+    "z5_check_best_expected_maxZ": 5.0,
+    "batch_vs_single_max_abs_dz": 3.290176491601563e-05,
+    "n_rows_deduplicated": 2549,
+    "seconds": 1244.8
+   },
+   "strengths": {
+    "nominal": {
+     "scale": 1.0,
+     "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 0.002798152008443818,
+     "best_expected_pos_gev": 1915.0,
+     "best_fwhm_bins": 31,
+     "best_pred_maxZ_mean": 3.1300339698791504,
+     "best_pred_maxZ_sd": 0.0,
+     "best_pred_pos_median": 765.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.0,
+     "data_alone_best_maxZ": 3.1300339698791504,
+     "top3_expected": [
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.002798152008443818,
+       1915.0
+      ],
+      [
+       "ROI_mass_m0j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.0026386870203853993,
+       2035.0
+      ],
+      [
+       "ROI_mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       0.0016337564434816254,
+       2555.0
+      ]
+     ],
+     "n_flagged_mean": 0.0,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 0.14,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 65.81,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 0.0730820072535824,
+       "best_expected_pos_gev": 2045.0,
+       "best_pred_maxZ_mean": 5.163053588867188,
+       "best_pred_maxZ_sd": 0.7710509202183373,
+       "best_pred_pos_median": 695.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      },
+      "MC B-only": {
+       "n_flagged_mean": 66.09,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 0.0730820072535824,
+       "best_expected_pos_gev": 2045.0,
+       "best_pred_maxZ_mean": 5.181097793579101,
+       "best_pred_maxZ_sd": 0.7915896827124965,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M2000_single",
+      "lq_mass_GeV": 2000,
+      "production": "single",
+      "strength": "nominal",
+      "signal_scale_factor": "1",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.01,
+      "mean_false_families_per_pe": 7.75,
+      "sd_false_families_per_pe": 1.966,
+      "mean_flagged_histograms_per_pe": 66.09,
+      "reference_family_at_LQ_mass_without_signal": 0.01,
+      "reference_false_families_without_signal": 7.75,
+      "best_histogram": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 1 jets, 1 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 1",
+      "best_expected_peak_GeV": 2045.0,
+      "best_expected_maxZ_ESTIMATE": 0.073,
+      "best_predicted_maxZ_mean": 5.181,
+      "best_predicted_maxZ_sd": 0.792,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 2,
+      "modal_member_set": [
+       "e0j1b0 1ex_0mx_2jx_1bx",
+       "m0j0j1 0ex_1mx_2jx_0bx"
+      ],
+      "modal_set_count": 1,
+      "type": "lepton + jet + jet",
+      "pos_median": 2005.0,
+      "seed_z_median": 6.869553804397583,
+      "seed_z_q16_84": [
+       5.941813907623291,
+       7.797293701171875
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m0j0j1 0ex_1mx_2jx_0bx": 0.01,
+       "e0j1b0 1ex_0mx_2jx_1bx": 0.01,
+       "m0j0b0 0ex_1mx_1jx_1bx": 0.01,
+       "m0j1b0 0ex_1mx_2jx_1bx": 0.01
+      }
+     }
+    },
+    "z5": {
+     "scale": 2974.6044181594143,
+     "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+     "best_expected_maxZ_ESTIMATE": 5.0,
+     "best_expected_pos_gev": 1915.0,
+     "best_fwhm_bins": 31,
+     "best_pred_maxZ_mean": 3.3472312259674073,
+     "best_pred_maxZ_sd": 0.5799792389177467,
+     "best_pred_pos_median": 765.0,
+     "best_pass_fraction": 1.0,
+     "best_detected_fraction": 0.01,
+     "data_alone_best_maxZ": 3.1300339698791504,
+     "top3_expected": [
+      [
+       "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       5.0,
+       1915.0
+      ],
+      [
+       "ROI_mass_m0j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       4.78584338882017,
+       2035.0
+      ],
+      [
+       "ROI_mass_m0m1j0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       3.3176213471223357,
+       2555.0
+      ]
+     ],
+     "n_flagged_mean": 0.02,
+     "n_start_moved_by_signal_expected": 0,
+     "injected_events_in_best_window_mean": 495.05,
+     "MC": {
+      "MC": {
+       "n_flagged_mean": 65.75,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1955.0,
+       "best_pred_maxZ_mean": 5.093652772903442,
+       "best_pred_maxZ_sd": 0.7052006559347233,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      },
+      "MC B-only": {
+       "n_flagged_mean": 65.84,
+       "npe": 100,
+       "best_hist": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+       "best_true_maxZ_ESTIMATE": 5.0,
+       "best_expected_pos_gev": 1955.0,
+       "best_pred_maxZ_mean": 5.292941255569458,
+       "best_pred_maxZ_sd": 0.7167550148290781,
+       "best_pred_pos_median": 685.0,
+       "best_detected_fraction": 0.0,
+       "n_hist": 179
+      }
+     },
+     "MC_Bonly_summary": {
+      "sample": "M2000_single",
+      "lq_mass_GeV": 2000,
+      "production": "single",
+      "strength": "z5",
+      "signal_scale_factor": "659.9",
+      "background": "MC B-only",
+      "n_pseudo_experiments": 100,
+      "detection_fraction_family_at_LQ_mass": 0.06,
+      "mean_false_families_per_pe": 8.08,
+      "sd_false_families_per_pe": 1.851,
+      "mean_flagged_histograms_per_pe": 65.84,
+      "reference_family_at_LQ_mass_without_signal": 0.06,
+      "reference_false_families_without_signal": 8.08,
+      "best_histogram": "ROI_mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0",
+      "best_histogram_final_state": "0 electrons, 2 muons, 1 jets, 1 b-jets",
+      "best_histogram_objects": "muon 1 + b-jet 1",
+      "best_expected_peak_GeV": 1955.0,
+      "best_expected_maxZ_ESTIMATE": 5.0,
+      "best_predicted_maxZ_mean": 5.293,
+      "best_predicted_maxZ_sd": 0.717,
+      "best_histogram_detection_fraction": 0.0
+     },
+     "typical_family_data": null,
+     "typical_family_MC": {
+      "n_families_at_mass": 3,
+      "modal_member_set": [
+       "e0j1b0 1ex_0mx_2jx_1bx",
+       "m0j0j1 0ex_1mx_2jx_0bx"
+      ],
+      "modal_set_count": 2,
+      "type": "lepton + jet + jet",
+      "pos_median": 1995.0,
+      "seed_z_median": 8.490779876708984,
+      "seed_z_q16_84": [
+       8.267648391723633,
+       9.632425231933594
+      ],
+      "n_members_median": 2.0,
+      "member_freq": {
+       "m0j0j1 0ex_1mx_2jx_0bx": 0.03,
+       "e0j1b0 1ex_0mx_2jx_1bx": 0.02,
+       "m0j0j1 0ex_2mx_2jx_0bx": 0.01
+      }
+     }
+    }
+   }
+  }
+ },
+ "n_family_rows_all": 971,
+ "n_family_rows_main": 448
+}
