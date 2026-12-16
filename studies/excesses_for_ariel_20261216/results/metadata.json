@@ -1,0 +1,896 @@
+{
+ "description": "Metadata of the CMS 2016 data and MC histograms given to BumpNet, and of the BumpNet network, for the excess list of 16 Dec 2026. Source of each value in \"source\"; UNVERIFIED = not confirmed from a record.",
+ "collision_data": {
+  "experiment": "CMS",
+  "sqrt_s_TeV": 13,
+  "year": 2016,
+  "eras": [
+   "Run2016G",
+   "Run2016H"
+  ],
+  "format": "NanoAOD v9 (UL2016_MiniAODv2_NanoAODv9), CERN Open Data",
+  "run_range": {
+   "Run2016G": [
+    278820,
+    280385
+   ],
+   "Run2016H": [
+    280919,
+    284044
+   ],
+   "source": "text of Open Data record 14220 (golden JSON), quoted in data/cms/validated_runs/README.md",
+   "note": "era boundaries; the first/last run actually present among the selected events was not extracted (no run numbers are stored in the outputs, see README section 6)"
+  },
+  "records": [
+   {
+    "primary_dataset": "DoubleMuon",
+    "era": "Run2016G",
+    "opendata_record_id": 30522,
+    "opendata_url": "https://opendata.cern.ch/record/30522",
+    "doi": "10.7483/OPENDATA.CMS.ZQS3.LGLP",
+    "dataset_name": "/DoubleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v2/NANOAOD",
+    "portal_number_files": 29,
+    "portal_number_events": 45235604,
+    "portal_size_bytes": 42213844893,
+    "files_used_both_eras": 57
+   },
+   {
+    "primary_dataset": "DoubleMuon",
+    "era": "Run2016H",
+    "opendata_record_id": 30555,
+    "opendata_url": "https://opendata.cern.ch/record/30555",
+    "doi": "10.7483/OPENDATA.CMS.UZD7.Z50M",
+    "dataset_name": "/DoubleMuon/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 28,
+    "portal_number_events": 48912812,
+    "portal_size_bytes": 46040882201,
+    "files_used_both_eras": 57
+   },
+   {
+    "primary_dataset": "SingleMuon",
+    "era": "Run2016G",
+    "opendata_record_id": 30530,
+    "opendata_url": "https://opendata.cern.ch/record/30530",
+    "doi": "10.7483/OPENDATA.CMS.DM27.QUP0",
+    "dataset_name": "/SingleMuon/Run2016G-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 70,
+    "portal_number_events": 149916849,
+    "portal_size_bytes": 119597103616,
+    "files_used_both_eras": 152
+   },
+   {
+    "primary_dataset": "SingleMuon",
+    "era": "Run2016H",
+    "opendata_record_id": 30563,
+    "opendata_url": "https://opendata.cern.ch/record/30563",
+    "doi": "10.7483/OPENDATA.CMS.4BUS.64MV",
+    "dataset_name": "/SingleMuon/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 82,
+    "portal_number_events": 174035164,
+    "portal_size_bytes": 140061944181,
+    "files_used_both_eras": 152
+   },
+   {
+    "primary_dataset": "DoubleEG",
+    "era": "Run2016G",
+    "opendata_record_id": 30521,
+    "opendata_url": "https://opendata.cern.ch/record/30521",
+    "doi": "10.7483/OPENDATA.CMS.1L0M.8KNQ",
+    "dataset_name": "/DoubleEG/Run2016G-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 47,
+    "portal_number_events": 78797031,
+    "portal_size_bytes": 75705443664,
+    "files_used_both_eras": 133
+   },
+   {
+    "primary_dataset": "DoubleEG",
+    "era": "Run2016H",
+    "opendata_record_id": 30554,
+    "opendata_url": "https://opendata.cern.ch/record/30554",
+    "doi": "10.7483/OPENDATA.CMS.NNTS.OX28",
+    "dataset_name": "/DoubleEG/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 86,
+    "portal_number_events": 85388673,
+    "portal_size_bytes": 83808508571,
+    "files_used_both_eras": 133
+   },
+   {
+    "primary_dataset": "MuonEG",
+    "era": "Run2016G",
+    "opendata_record_id": 30528,
+    "opendata_url": "https://opendata.cern.ch/record/30528",
+    "doi": "10.7483/OPENDATA.CMS.LHU6.56MQ",
+    "dataset_name": "/MuonEG/Run2016G-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 29,
+    "portal_number_events": 33854612,
+    "portal_size_bytes": 35596555653,
+    "files_used_both_eras": 48
+   },
+   {
+    "primary_dataset": "MuonEG",
+    "era": "Run2016H",
+    "opendata_record_id": 30561,
+    "opendata_url": "https://opendata.cern.ch/record/30561",
+    "doi": "10.7483/OPENDATA.CMS.9VSG.QAKY",
+    "dataset_name": "/MuonEG/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 19,
+    "portal_number_events": 29236516,
+    "portal_size_bytes": 32122335193,
+    "files_used_both_eras": 48
+   },
+   {
+    "primary_dataset": "SingleElectron",
+    "era": "Run2016G",
+    "opendata_record_id": 30529,
+    "opendata_url": "https://opendata.cern.ch/record/30529",
+    "doi": "10.7483/OPENDATA.CMS.W8GF.6EVL",
+    "dataset_name": "/SingleElectron/Run2016G-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 71,
+    "portal_number_events": 153363109,
+    "portal_size_bytes": 137667849272,
+    "files_used_both_eras": 151
+   },
+   {
+    "primary_dataset": "SingleElectron",
+    "era": "Run2016H",
+    "opendata_record_id": 30562,
+    "opendata_url": "https://opendata.cern.ch/record/30562",
+    "doi": "10.7483/OPENDATA.CMS.C1XT.GE54",
+    "dataset_name": "/SingleElectron/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD",
+    "portal_number_files": 80,
+    "portal_number_events": 129021893,
+    "portal_size_bytes": 119388902892,
+    "files_used_both_eras": 151
+   }
+  ],
+  "records_source": "CERN Open Data portal API metadata stored in the repo, commit 1528046 (studies/cms_coverage/portal_raw/data/record_<id>.json); record ids and file counts also in studies/cms_datasets/cluster/datasets_records.py:30-40 (production commit 75b399e)",
+  "n_files_processed": 541,
+  "events_after_deduplication": {
+   "DoubleMuon": 9627969,
+   "SingleMuon": 155900821,
+   "DoubleEG": 6157959,
+   "MuonEG": 19547,
+   "SingleElectron": 96293946,
+   "source": "25 Oct data README (studies/fullrun_20261025/delivery/readmes)"
+  }
+ },
+ "luminosity": {
+  "certified_lumi_json": "Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt",
+  "certified_lumi_json_record": "https://opendata.cern.ch/record/14220",
+  "certified_lumi_json_sha256": "e63961f7d175746c3d1ba985d293de0a822d041094c7991c41cffa661d982e28",
+  "certified_lumi_json_in_repo": "data/cms/validated_runs/Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt",
+  "certified_lumi_json_applied_at": "studies/cms_datasets/cluster/run_dataset_on_file.py:192-193, :2267 (commit 75b399e)",
+  "certified_sections": {
+   "Run2016G": {
+    "runs": 70,
+    "lumisections": 43014
+   },
+   "Run2016H": {
+    "runs": 86,
+    "lumisections": 47793
+   }
+  },
+  "integrated_luminosity_fb": 16.393,
+  "by_era_fb": {
+   "Run2016G": 7.653261227,
+   "Run2016H": 8.740119304
+  },
+  "relative_uncertainty": 0.012,
+  "source": "Open Data record 1059 (Run2016Glumi.txt, Run2016Hlumi.txt; uncertainty 1.2% quoted verbatim from the record) as recorded in studies/hgg_cms/INVENTORY.md A.2 (repo commit c1e4da5); 16.393 is the value used for the MC normalisation (build_mc_delivery.py:149)",
+  "caveat": "The integrated luminosity is the documented G+H value for the certified sections; it was not recomputed for the exact trigger paths used (the portal says to sum per run for the chosen trigger). UNVERIFIED for the trigger mix used here."
+ },
+ "trigger_and_deduplication": {
+  "triggers": {
+   "DoubleMuon": "HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ OR HLT_Mu17_TrkIsoVVL_TkMu8_TrkIsoVVL_DZ; >= 2 matched muons, leading > 17 GeV",
+   "SingleMuon": "HLT_IsoMu24 OR HLT_IsoTkMu24; >= 1 matched muon > 24 GeV",
+   "DoubleEG": "HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_DZ; 2 matched electrons, both offline > 30 GeV",
+   "MuonEG": "HLT_Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL_DZ OR HLT_Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ; >= 1 selected muon, electron leg 12/23 GeV by path",
+   "SingleElectron": "HLT_Ele27_WPTight_Gsf; matched electron, offline > 32 GeV",
+   "trigger_object_match_dR": 0.1
+  },
+  "deduplication_priority": [
+   "DoubleMuon",
+   "SingleMuon",
+   "DoubleEG",
+   "MuonEG",
+   "SingleElectron"
+  ],
+  "deduplication_rule": "each collision counted once: DoubleMuon contributes all its accepted events, every other dataset only events that no higher-priority dataset accepted",
+  "source": "studies/fullrun_20261025/delivery/MANIFEST.md (file:line at commit 75b399e): datasets_records.py:30-40, run_dataset_on_file.py:247-251, 272, 400-461"
+ },
+ "object_selection": {
+  "muons": "pT > 25 GeV, |eta| < 2.4, Muon_looseId, pfRelIso04_all < 0.15",
+  "electrons": "pT > 25 GeV, |eta| < 2.5, cutBased >= 2 (Loose, Fall17 V2)",
+  "jets": "pT > 30 GeV, |eta| < 2.5, tight jet ID (Jet_jetId & 2), removed within dR < 0.4 of a selected lepton",
+  "b_jets": "DeepJet Jet_btagDeepFlavB > 0.2489 (UL2016 postVFP medium WP); b-tagged jets are counted as b, the others as light jets j",
+  "e_mu_overlap": "electrons within dR < 0.12 of a selected muon removed",
+  "final_states": "categories fix the exact numbers of e, mu, light jets, b-jets; at most 4 objects (e+mu+b > 4 rejected; light jets fill free slots); >= 100 events per final state",
+  "mass_post_processing": "same-flavour dilepton masses < 110 GeV removed (Z-peak cut); masses > 10 TeV removed; peak removal: entries below the rightmost highest 10 GeV bin removed; tails kept (13 Dec)",
+  "object_indices": "e0, m0, j0, b0 = highest-pT object of that type (written e1, mu1, j1, b1 in the excess list)",
+  "source": "studies/m0m1j0_cms/selection.py:56-77, :214; run_dataset_on_file.py:489; multiplicity.py:56-96; merge_and_count.py:60-73 (all at commit 75b399e, listed in studies/fullrun_20261025/delivery/MANIFEST.md)"
+ },
+ "code_versions": {
+  "data_production_25oct2026": {
+   "commit": "75b399e2dfdacc50affd4e2c78bc865b12f000cc",
+   "branch": "run/cms-fullrun-20261025",
+   "repo": "github.com/MatanBerko/atlas-utilization",
+   "note": "all 541 per-file job_metadata.json record this commit (checked 16 Dec)"
+  },
+  "tails_rebuild_12dec2026": {
+   "commit": "7ab56e5",
+   "scripts": "studies/tails_rebuild_20261212/tails_build_data.py, tails_build_mc.py, make_bumpnet_tails.py",
+   "note": "data rebuilt from the same 541 per-file outputs with the 25 Oct code, tails kept; MC refilled from the 29 Nov build intermediates"
+  },
+  "delivery_13dec2026": {
+   "commits": [
+    "f5dc90d",
+    "aefba40"
+   ],
+   "branch": "delivery/2026-12-13",
+   "folder": "CMS_delivary_13_Dec"
+  },
+  "mc_build_29nov2026": {
+   "commit": "6de9d3e605900a628bae372bdba4ea3308e9750f",
+   "cross_section_registry": "studies/cms_mc_weights_v3/cms_mc_normalisation_v6.json at 871b2a5"
+  },
+  "realdata_scan_15dec2026": {
+   "commit": "749eb3e",
+   "script": "studies/realdata_search_20261215/search_predict_fast.py",
+   "job": 5808427,
+   "network_call_validated_in": "studies/realdata_zcheck_20261215/predict_real.py (29e4e89)"
+  }
+ },
+ "mc": {
+  "summed_file": "CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "n_samples": 77,
+  "campaign": "RunIISummer20UL16 NanoAODv9 (postVFP)",
+  "normalisation": "w = genWeight x L1PreFiringWeight_Nom x sigma_eff[pb] x 1000 x 16.393 / sum(genWeight)",
+  "not_included": "QCD multijet and photon processes (and others listed in the MC README)",
+  "samples": [
+   {
+    "record": 35631,
+    "sample": "DYJetsToLL_M-10to50_amcatnloFXFX",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 18610.0,
+    "sigma_source": "secondary-table: table value, 18610.0 pb  [RazorAnalyzer public cross-section table (SECONDARY source)]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 35669,
+    "sample": "DYJetsToLL_M-50_amcatnloFXFX",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 5765.4,
+    "sigma_source": "secondary-table: 3 x 1921.8 pb  [RazorAnalyzer public cross-section table (SECONDARY source)]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 37432,
+    "sample": "GluGluHToMuMu_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.010571,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 37446,
+    "sample": "GluGluHToTauTau_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 3.04694,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 37474,
+    "sample": "GluGluHToWWTo2L2Nu_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 1.11145,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.2137 x 0.10706  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, W boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 37604,
+    "sample": "GluGluHToZG_ZToLL_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.00752104,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.001533 x 0.10099  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 37616,
+    "sample": "GluGluHToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythi",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.0342475,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 48.58 x 0.02619 x 0.0269176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 37728,
+    "sample": "GluGluHToZZTo4L_M125",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 0.013335,
+    "sigma_source": "N3LO QCD + NLO EW: 48.58 pb x 2.745e-4  [LHC Higgs WG twiki CERNYellowReportPageAt13TeV; LHC Higgs WG twiki CERNYellowReportPageBR]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 40062,
+    "sample": "GluGluToZH_HToZZTo4L_M125-jhugenv723-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 9.27518e-05,
+    "sigma_source": "LO (JHUGen gg->ZH) normalised to YR4 x BR x McM filter efficiency: 0.1227 x 0.02619 x (2 x 0.10099 - 0.10099^2) x 0.1505  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; arithmetic on the v5 factor BR(Z -> ll), l = e, mu, tau; McM request HIG-RunIISummer20UL16wmLHEGEN-00294]",
+    "status": "VERIFIED BY MATAN 2026-11-28 CHANGED"
+   },
+   {
+    "record": 40095,
+    "sample": "GluGluZH_HToWW_ZTo2L_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.00264806,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.1227 x 0.2137 x 0.10099  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 41873,
+    "sample": "HWminusJ_HToWW_M-125-powheg-jhugen727-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.113859,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.2137  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 41877,
+    "sample": "HWplusJ_HToWW_M-125-powheg-jhugen727-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.179508,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.2137  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 41914,
+    "sample": "HZJ_HToWW_M-125-powheg-jhugen727-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.162668,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.2137  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 64635,
+    "sample": "ST_s-channel_4f_leptonDecays-amcatnlo-pythia8",
+    "group": "single top t/s",
+    "sigma_eff_pb": 3.3767,
+    "sigma_source": "NLO (Hathor) x BR: 10.32 x 0.3272  [LHC Top WG SingleTopRefXsec (Hathor NLO); PDG live, W boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 64659,
+    "sample": "ST_t-channel_antitop_4f_InclusiveDecays-powheg-m",
+    "group": "single top t/s",
+    "sigma_eff_pb": 80.95,
+    "sigma_source": "NLO (Hathor): 80.95 (Hathor NLO, t-channel antitop)  [LHC Top WG SingleTopRefXsec (Hathor NLO)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 64759,
+    "sample": "ST_t-channel_top_4f_InclusiveDecays-powheg-madsp",
+    "group": "single top t/s",
+    "sigma_eff_pb": 136.02,
+    "sigma_source": "NLO (Hathor): 136.02 (Hathor NLO, t-channel top)  [LHC Top WG SingleTopRefXsec (Hathor NLO)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 64839,
+    "sample": "ST_tW_antitop_5f_NoFullyHadronicDecays",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 19.56,
+    "sigma_source": "approx. NNLO: 71.7 pb / 2 x (1 - 0.6741^2) (antitop half)  [LHC Top WG twiki SingleTopRefXsec]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 64873,
+    "sample": "ST_tWll_5f-madgraph-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.01105,
+    "sigma_source": "generator LO: 0.01105 (generator LO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 64872 (generator cross section)]",
+    "status": "VERIFIED BY MATAN; generator LO only"
+   },
+   {
+    "record": 64895,
+    "sample": "ST_tW_top_5f_NoFullyHadronicDecays",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 19.56,
+    "sigma_source": "approx. NNLO: 71.7 pb / 2 x (1 - 0.6741^2)  [LHC Top WG twiki SingleTopRefXsec]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 67645,
+    "sample": "ttHTobb_M125-powheg-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.29534,
+    "sigma_source": "NLO QCD + NLO EW (YR4) x BR: 0.5071 x 0.5824  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 67691,
+    "sample": "ttHToNonbb_M125-powheg-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.21176,
+    "sigma_source": "NLO QCD + NLO EW (YR4) x BR: 0.5071 x (1 - 0.5824)  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 67801,
+    "sample": "TTTo2L2Nu",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 89.28,
+    "sigma_source": "NNLO+NNLL: 833.9 pb x 0.10706, where 0.10706 = (0.1071 + 0.1063 + 0.1138)^2  [LHC Top WG twiki TtbarNNLO; PDG W branching ratios]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 67841,
+    "sample": "TTToHadronic-powheg-pythia8",
+    "group": "tt̄ hadronic",
+    "sigma_eff_pb": 378.93,
+    "sigma_source": "NNLO+NNLL x BR: 833.9 x 0.6741^2  [LHC Top WG TtbarNNLO; PDG live, W boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 67993,
+    "sample": "TTToSemiLeptonic",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 367.86,
+    "sigma_source": "NNLO+NNLL: 833.9 pb x 0.44113, where 0.44113 = 2 x 0.3272 x 0.6741  [LHC Top WG twiki TtbarNNLO; PDG W branching ratios]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 68045,
+    "sample": "TTTT-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.01197,
+    "sigma_source": "complete NLO QCD+EW: 11.97 fb (complete NLO QCD+EW)  [arXiv:1711.02116]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68073,
+    "sample": "TTWJetsToLNu",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 0.2151,
+    "sigma_source": "NLO: generator value  [CERN Open Data record 68072 (generator cross section)]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 68083,
+    "sample": "TTWJetsToQQ-amcatnloFXFX-madspin-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.4375,
+    "sigma_source": "NLO (generator): 0.4375 (generator NLO)  [CERN Open Data MiniAOD record 68082 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68185,
+    "sample": "TTZToLL_M-1to10-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.0537,
+    "sigma_source": "generator NLO: 0.0537 (generator NLO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 68184 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68187,
+    "sample": "TTZToLLNuNu_M-10",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 0.2439,
+    "sigma_source": "NLO: generator value  [CERN Open Data record 68186 (generator cross section)]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 68206,
+    "sample": "TTZToQQ-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.5113,
+    "sigma_source": "generator NLO: 0.5113 (generator NLO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 68204 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68325,
+    "sample": "tZq_ll_4f_ckm_NLO-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.07561,
+    "sigma_source": "generator NLO: 0.07561 (generator NLO, portal total_value; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 68324 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68571,
+    "sample": "VBFHToMuMu_M125_withDipoleRecoil-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000822963,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68591,
+    "sample": "VBFHToTauTau_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.237207,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68601,
+    "sample": "VBFHToWWTo2L2Nu_M125_powheg2_JHUGenV714_pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.0865272,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.2137 x 0.10706  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, W boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68731,
+    "sample": "VBFHToZG_ZToLL_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.00058552,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.001533 x 0.10099  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68741,
+    "sample": "VBF_HToZZTo2L2Nu_M125_powheg2_JHUGenV735_pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.0026662,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 3.782 x 0.02619 x 0.0269176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; PDG live, Z boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 68847,
+    "sample": "VBF_HToZZTo4L_M125",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 0.0010382,
+    "sigma_source": "NNLO QCD + NLO EW (LHC Higgs WG YR4, mH = 125.00 GeV): 3.782 pb x 2.745e-4  [LHC Higgs WG twiki CERNYellowReportPageAt13TeV; LHC Higgs WG twiki CERNYellowReportPageBR]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 69715,
+    "sample": "WJetsToLNu_0J-amcatnloFXFX-pythia8",
+    "group": "W+jets",
+    "sigma_eff_pb": 49999.6,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 53300 x 61526.7 / (53300 + 8958 + 3330)  [CERN Open Data MiniAOD record 69714 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source)]",
+    "status": "portal value VERIFIED BY MATAN on the live portal, 14 Nov 2026; 61526.7 VERIFIED BY MATAN (RazorAnalyzer stays SECONDARY)"
+   },
+   {
+    "record": 69717,
+    "sample": "WJetsToLNu_1J-amcatnloFXFX-pythia8",
+    "group": "W+jets",
+    "sigma_eff_pb": 8403.3,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 8958 x 61526.7 / (53300 + 8958 + 3330)  [CERN Open Data MiniAOD record 69716 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source)]",
+    "status": "portal value VERIFIED BY MATAN on the live portal, 14 Nov 2026; 61526.7 VERIFIED BY MATAN (RazorAnalyzer stays SECONDARY)"
+   },
+   {
+    "record": 69719,
+    "sample": "WJetsToLNu_2J-amcatnloFXFX-pythia8",
+    "group": "W+jets",
+    "sigma_eff_pb": 3123.8,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 3330 x 61526.7 / (53300 + 8958 + 3330)  [CERN Open Data MiniAOD record 69718 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source)]",
+    "status": "portal value VERIFIED BY MATAN on the live portal, 14 Nov 2026; 61526.7 VERIFIED BY MATAN (RazorAnalyzer stays SECONDARY)"
+   },
+   {
+    "record": 70301,
+    "sample": "WminusH_HToZG_WToAll_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000816782,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.001533  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 70383,
+    "sample": "WminusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000146254,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.0002745  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 70451,
+    "sample": "WminusHToMuMu_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000115937,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 70453,
+    "sample": "WminusHToTauTau_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.0334172,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.5328 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 71145,
+    "sample": "WplusH_HToZG_WToAll_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.00128772,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.001533  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 71227,
+    "sample": "WplusH_HToZZTo4L_M125_powheg2-minlo-HWJ_JHUGenV7",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.00023058,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.0002745  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 71295,
+    "sample": "WplusHToMuMu_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000182784,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 71297,
+    "sample": "WplusHToTauTau_M125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.0526848,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.84 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 71636,
+    "sample": "WpWpJJ_EWKnotop-madgraph-pythia8",
+    "group": "EW VV+2j (new 29 Nov)",
+    "sigma_eff_pb": 0.02694,
+    "sigma_source": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.02694 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 71635 (generator cross section)]",
+    "status": "VERIFIED BY MATAN 2026-11-28 NEW"
+   },
+   {
+    "record": 71640,
+    "sample": "WpWpJJ_QCDnotop-madgraph-pythia8",
+    "group": "EW VV+2j (new 29 Nov)",
+    "sigma_eff_pb": 0.02037,
+    "sigma_source": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.02037 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 71639 (generator cross section)]",
+    "status": "VERIFIED BY MATAN 2026-11-28 NEW"
+   },
+   {
+    "record": 72648,
+    "sample": "WWJJToLNuLNu_EWK_noTop-madgraph-pythia8",
+    "group": "EW VV+2j (new 29 Nov)",
+    "sigma_eff_pb": 0.09219,
+    "sigma_source": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.09219 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 72647 (generator cross section)]",
+    "status": "VERIFIED BY MATAN 2026-11-28 NEW"
+   },
+   {
+    "record": 72658,
+    "sample": "WWTo1L1Nu2Q_4f-amcatnloFXFX-pythia8",
+    "group": "dibosons (new)",
+    "sigma_eff_pb": 52.362,
+    "sigma_source": "NNLO x BR: 118.7 x 2 x 0.3272 x 0.6741  [arXiv:1408.5243; PDG live, W boson]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 72676,
+    "sample": "WWTo2L2Nu",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 12.708,
+    "sigma_source": "NNLO: 118.7 pb x 0.10706  [arXiv:1408.5243]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 72701,
+    "sample": "WWW_4F-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.2158,
+    "sigma_source": "NLO (generator): 0.2158 (generator NLO)  [CERN Open Data MiniAOD record 72699 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 72711,
+    "sample": "WWZ_4F-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.1707,
+    "sigma_source": "NLO (generator): 0.1707 (generator NLO)  [CERN Open Data MiniAOD record 72709 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 72720,
+    "sample": "WZ2JetsTo3LNu_MJJ-100toInf_TuneCP5_EWKnotop_13Te",
+    "group": "EW VV+2j (new 29 Nov)",
+    "sigma_eff_pb": 0.0137,
+    "sigma_source": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.0137 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 72719 (generator cross section)]",
+    "status": "VERIFIED BY MATAN 2026-11-28 NEW"
+   },
+   {
+    "record": 72738,
+    "sample": "WZTo1L1Nu2Q_4f-amcatnloFXFX-pythia8",
+    "group": "dibosons (new)",
+    "sigma_eff_pb": 10.161,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 9.159 x (51.11 / 46.068)  [CERN Open Data MiniAOD record 72737 (generator cross section); arXiv:1604.08576]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 72740,
+    "sample": "WZTo1L3Nu_4f-amcatnloFXFX-pythia8",
+    "group": "dibosons (new)",
+    "sigma_eff_pb": 3.7888,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 3.415 x (51.11 / 46.068)  [CERN Open Data MiniAOD record 72739 (generator cross section); arXiv:1604.08576]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 72742,
+    "sample": "WZTo2Q2L_mllmin4p0-amcatnloFXFX-pythia8",
+    "group": "dibosons (new)",
+    "sigma_eff_pb": 7.1326,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 6.429 x (51.11 / 46.068)  [CERN Open Data MiniAOD record 72741 (generator cross section); arXiv:1604.08576]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 72752,
+    "sample": "WZTo3LNu_amcatnloFXFX",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 5.789,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: generator 5.218 pb x (51.11 / 46.068)  [CERN Open Data record 72751 (generator cross section); arXiv:1604.08576]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 72761,
+    "sample": "WZZ-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.05709,
+    "sigma_source": "NLO (generator): 0.05709 (generator NLO)  [CERN Open Data MiniAOD record 72759 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74292,
+    "sample": "ZH_HToZG_ZToAll_M-125-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.00116692,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.001533  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74314,
+    "sample": "ZH_HToZZ_4LFilter_M125_powheg2-minlo-HZJ_JHUGenV",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000576938,
+    "sigma_source": "YR4 production (NNLO QCD + NLO EW) x YR4 BR x generator filter efficiency: 0.7612 x 0.02619 x (2 x 0.10099 - 0.10099^2) x 0.1509  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios; arithmetic on the v5 factor BR(Z -> ll), l = e, mu, tau; McM request HIG-RunIISummer20UL16wmLHEGEN-00239]",
+    "status": "VERIFIED BY MATAN 2026-11-28 NEW"
+   },
+   {
+    "record": 74682,
+    "sample": "ZHToMuMu_M125_CP5-powheg-pythia8",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.000165637,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.0002176  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74684,
+    "sample": "ZHToTauTau_M125_CP5-powheg-pythia8_ext1",
+    "group": "Higgs (new)",
+    "sigma_eff_pb": 0.0477425,
+    "sigma_source": "YR4 production x YR4 BR (x PDG W/Z BR): 0.7612 x 0.06272  [LHC Higgs WG YR4, 13 TeV; LHC Higgs WG YR4 branching ratios]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74894,
+    "sample": "ZJetsToNuNu_HT-100To200-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 284.53,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 266.3 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74893 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74896,
+    "sample": "ZJetsToNuNu_HT-1200To2500-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 0.26658,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 0.2495 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74895 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74898,
+    "sample": "ZJetsToNuNu_HT-200To400-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 78.019,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 73.02 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74897 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74900,
+    "sample": "ZJetsToNuNu_HT-2500ToInf-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 0.0059985,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 0.005614 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74899 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74902,
+    "sample": "ZJetsToNuNu_HT-400To600-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 10.593,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 9.914 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74901 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74904,
+    "sample": "ZJetsToNuNu_HT-600To800-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 2.5739,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 2.409 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74903 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 74906,
+    "sample": "ZJetsToNuNu_HT-800To1200-madgraphMLM-pythia8",
+    "group": "Z → νν",
+    "sigma_eff_pb": 1.1507,
+    "sigma_source": "LO generator x NNLO/LO k-factor (from DY): 1.077 x 5765.4 / 5396  [CERN Open Data MiniAOD record 74905 (generator cross section); RazorAnalyzer data/xSections.dat (SECONDARY source; the value our delivered DY M-50 uses)]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 75561,
+    "sample": "ZZJJTo4L_EWKnotop-madgraph-pythia8",
+    "group": "EW VV+2j (new 29 Nov)",
+    "sigma_eff_pb": 0.0009928,
+    "sigma_source": "LO (generator, MadGraph5_aMC@NLO 2.6.5 LO): 0.0009928 (generator LO, portal total_value, rule R1; k_factor = gen_filt_eff = 1.0)  [CERN Open Data MiniAOD record 75560 (generator cross section)]",
+    "status": "VERIFIED BY MATAN 2026-11-28 NEW"
+   },
+   {
+    "record": 75567,
+    "sample": "ZZTo2L2Nu_powheg_pythia8",
+    "group": "dibosons (new)",
+    "sigma_eff_pb": 1.1349,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 0.9738 x (16.91 / 14.51)  [CERN Open Data MiniAOD record 75566 (generator cross section); arXiv:1405.2219]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 75573,
+    "sample": "ZZTo2Q2L_mllmin4p0-amcatnloFXFX-pythia8",
+    "group": "dibosons (new)",
+    "sigma_eff_pb": 4.3108,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: 3.699 x (16.91 / 14.51)  [CERN Open Data MiniAOD record 75572 (generator cross section); arXiv:1405.2219]",
+    "status": "VERIFIED BY MATAN"
+   },
+   {
+    "record": 75589,
+    "sample": "ZZTo4L",
+    "group": "delivered 13 (25 Oct)",
+    "sigma_eff_pb": 1.544,
+    "sigma_source": "NLO generator x NNLO/NLO k-factor: generator 1.325 pb x (16.91 / 14.51)  [CERN Open Data record 75588 (generator cross section); arXiv:1405.2219]",
+    "status": "decided by Matan 15 Oct (25 Oct delivery)"
+   },
+   {
+    "record": 75600,
+    "sample": "ZZZ-amcatnlo-pythia8",
+    "group": "VVV, tt̄X, 4t, rare top",
+    "sigma_eff_pb": 0.01476,
+    "sigma_source": "NLO (generator): 0.01476 (generator NLO)  [CERN Open Data MiniAOD record 75598 (generator cross section)]",
+    "status": "VERIFIED BY MATAN"
+   }
+  ],
+  "source": "CMS_MC_delivery_2026-11-29 README (77-sample table)"
+ },
+ "bumpnet": {
+  "code": "Ilan's BumpNet code, our unmodified copy BumpNet-main (cluster /storage/agrp/berkom/bumpnet/BumpNet-main)",
+  "code_version": "UNVERIFIED: the copy is not a git checkout, so no commit id exists; identified by md5 below",
+  "md5": {
+   "ml_scripts/predict.py": "5334ec766262a30874f4299f5caed591",
+   "ml_scripts/dataset.py": "7560538ef2b23604ac815c67573e65fc",
+   "ml_scripts/models/Znet3.py": "6dd6563ff2ff88462b277ee8ed291077",
+   "utilities/data_loading.py": "801048629f11b29b0df17d27bb7d4274",
+   "source": "studies/realdata_search_20261215/results/bumpnet_md5_job5808427.txt"
+  },
+  "training_run": "full_20261214",
+  "network_id": 152430741,
+  "training_report": "studies/bumpnet_full_run_20261214/REPORT.md, EVALUATION.md (commits e751f21, dc44f97, branch feature/bumpnet-training-test-20261213)",
+  "training_data": "CMS 2016 MC shapes only (212 training-pool MC shapes + 110 functions); no collision data",
+  "checkpoint": "best_model.ckpt -> checkpoints/epoch=498-val/loss=0.3155.ckpt (epoch 498 of 500)",
+  "checkpoint_sha256": "35bf0175a38d78941a5752509a4c75a91067c9ec0a63ab4ceb457cd4c7d1e5b2",
+  "training_config": "studies/bumpnet_full_run_20261214/configs/cms_full_20261214.yaml",
+  "training_config_sha256": "8fa1d37872339133c405888989b9cf8b04246ac387fbddf8d5c5ddaf83ee9718",
+  "raw_cuts": {
+   "min_num_bins": 25,
+   "min_total_events": 100,
+   "min_num_events": 1.0,
+   "min_first_last_drop": 10
+  },
+  "evaluation": "false alarms 0.12% per histogram at Z > 5 on simulated tests; underestimates peaks wider than one bin",
+  "checksum_source": "studies/realdata_search_20261215/results/input_sha256_job5808427.txt"
+ }
+}
