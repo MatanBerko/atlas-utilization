@@ -755,6 +755,8 @@ def build(args) -> dict:
             **({"keep_tail": True} if getattr(args, "keep_tail", False) else {}),
             **({"cuts_from_report": args.cuts_from_report}
                if getattr(args, "cuts_from_report", None) else {}),
+            **({"peak_removal": "off"}
+               if getattr(args, "peak_removal", "on") == "off" else {}),
         },
         "constants": {
             "target_luminosity_fb": TARGET_LUMINOSITY_FB,
@@ -943,6 +945,12 @@ def build(args) -> dict:
                 if (cuts_by_name[n]["peak_mass"], cuts_by_name[n]["split_mass"])
                 != (given[n]["peak_mass"], given[n]["split_mass"]))
             cuts_by_name = {n: given[n] for n in names}
+        if getattr(args, "peak_removal", "on") == "off":
+            # --peak-removal off ("nopeakcut", 14 Dec 2026): the same cuts with
+            # peak_mass None, the mechanism of studies/mc_nopeakcut_20261214/
+            # nopeakcut_build_mc.py and the LQ nopeakcut signals. The Z cut and
+            # the 10 TeV cap still apply.
+            cuts_by_name = {n: {**c, "peak_mass": None} for n, c in cuts_by_name.items()}
         report["combined_cuts"] = cuts_by_name
         for rid in record_order:
             hists = histograms_from_name_arrays(
@@ -1238,7 +1246,13 @@ def main() -> int:
     p.add_argument("--cuts-from-report", default=None,
                    help="apply the combined peak/split cuts stored in this build "
                         "report (e.g. the nominal build) instead of re-finding them.")
+    p.add_argument("--peak-removal", choices=("on", "off"), default="on",
+                   help="on (default): remove the masses below each name's combined "
+                        "peak. off: keep them (the 14 Dec 2026 'nopeakcut' MC); needs "
+                        "--peak-scope combined.")
     args = p.parse_args()
+    if args.peak_removal == "off" and args.peak_scope != "combined":
+        p.error("--peak-removal off needs --peak-scope combined")
     if args.registry:
         global REGISTRY_PATH
         REGISTRY_PATH = pathlib.Path(args.registry).resolve()
