@@ -1,9 +1,10 @@
-# Excesses for Ariel: BumpNet local maxima Z ≥ 2 in the real CMS 2016 data, with raw histograms and metadata (16 Dec 2026)
+# Excesses for Ariel: BumpNet local maxima Z ≥ 2 in the real CMS 2016 data, with raw histograms and metadata (16 Dec 2026), and event numbers (17 Dec 2026)
 
 **What this is.** Ariel (Shikma's group) asked for the list of excesses BumpNet finds in the real data, for an LLM
 pipeline that proposes theories from "BumpNet-type excesses", with the raw histograms and the data's metadata. This
 folder builds that list from the **stored predictions of the 15 Dec real-data scan** (`../realdata_search_20261215`,
-job 5808427, network 152430741, best checkpoint). **No network was run again and no cluster job was submitted.**
+job 5808427, network 152430741, best checkpoint). **No network was run again.** The event numbers (§5) were added on
+17 Dec by re-reading the 541 data files on the cluster with the unchanged production code (approved by Matan).
 
 **Labels.** Every number is **VERIFIED BY RUNNING** unless marked **ESTIMATE** or **UNVERIFIED**.
 
@@ -16,6 +17,8 @@ job 5808427, network 152430741, best checkpoint). **No network was run again and
   category. At this low threshold that is common (interpretation: with 261 excesses spread over ~0.2-5 TeV, chance
   coincidences within ±20 GeV are frequent), so it is not by itself evidence of anything.
 - The 15 Dec top value (eμ, 145 GeV, Z 4.68) is no longer listed: it lies in the now-excluded first 20%.
+- **Event numbers: 53,167 (event, excess) rows** for the data events in each excess bin ± 1 bin
+  (`events/events_in_excesses.csv`); the counts equal the histograms exactly in all 781 bins (§5).
 - Top 5:
 
 | id | final state | mass of | position (GeV) | local Z | also in MC | data/MC ±2 bins |
@@ -82,48 +85,63 @@ Not confirmed (**UNVERIFIED** in `metadata.json`):
 - The Open Data portal itself could not be reached from the Mac today, so the DOIs were not re-read live; they come
   from the stored portal metadata above.
 
-## 5. Event-level run / luminosity block / event numbers: NOT available; cost estimate (not run)
+## 5. Event-level run / luminosity block / event numbers (done 17 Dec; `events/`)
 
-**Are they stored?** No (VERIFIED, read-only, 16 Dec):
-- The 541 per-file outputs (`/storage/agrp/berkom/atlas-utilization/work/fullrun_20261025/data/runs/<dataset>/job_<i>/`)
-  hold SQLite shards with one table of **mass values per signature** (`<dataset>_record<id>_file<i>_FS_<final state>_IM_<objects>`),
-  plus counts and per-file metadata. One shard (MuonEG job 0) was copied to the Mac and opened there: tables
-  `array_chunks(signature, n_entries, payload)`, `shard_metadata`, `final_state_counts`; no event identifiers.
-- The production code reads `run`, `luminosityBlock`, `event` (`run_dataset_on_file.py:199`) but writes them only
-  with `--debug-event-dump` (`:2970`), which was off: 0 `debug_events.csv` files among the 541 job folders.
+**Why a re-read was needed** (VERIFIED, 16 Dec): the 25 Oct per-file outputs (SQLite shards in
+`/storage/agrp/berkom/atlas-utilization/work/fullrun_20261025/data/runs/<dataset>/job_<i>/`) hold only mass values
+per signature, no event identifiers; the production option `--debug-event-dump` that writes them was off.
 
-**What re-reading would cost (ESTIMATE):**
-- **Files:** all 541 NanoAOD files (0.83 TB, streamed from EOS). The excesses lie in 36 categories, 15 without
-  electrons and 13 without muons, so both the muon and the electron datasets are needed. A category also needs
-  every higher-priority dataset to apply the de-duplication, which the per-file code does within each file.
-- **CPU:** the 25 Oct production took **39.9 job-hours** in total (sum of `elapsed_sec` of the 541 jobs, VERIFIED):
-  SingleMuon 18.3 h, SingleElectron 14.2 h, DoubleEG 3.4 h, DoubleMuon 2.4 h, MuonEG 1.7 h; median 92-388 s per file,
-  max 1,414 s. A re-read with the same selection would cost about the same, **~40 CPU-hours**, and ~2-3 h wall
-  time with 32 jobs at once (io=25).
-- **Cluster files:** the file count is 134,838 (16 Dec), 1,162 below the 136,000 stop. One job per file (541 outputs
-  + 1,082 logs) would cross it. Plan: ~60 jobs of ~9 files each, each writing one small CSV, so ~200 new files.
+**Method** (no change to the production code or to BumpNet):
+- `make_targets.py` → `targets.json`: 147 histograms, **781 target bins** (each excess bin ± 1 bin; 261 × 3 − 2, as
+  X102 and X226 are in the last bin of their histogram), **53,167 expected (event, histogram) entries** (sum of the
+  data counts). The ±1-bin windows of different excesses never overlap.
+- `extract_one_file.py`: runs the unchanged production driver (`run_dataset_on_file.py` at the pinned checkout
+  `75b399e`, the 25 Oct commit) in-process on one file, with the same arguments as 25 Oct plus `--debug-event-dump`,
+  and with the file URL recorded on 25 Oct. It only *listens* to three driver functions (final-state grouping,
+  mass calculation, combination funnel) to note which rows land in a target bin, then joins those rows to the
+  event dump (run, lumi, event). The delivered-version rule is kept (DoubleMuon inclusive, the others exclusive).
+- `pbs_extract.sh`: 60 PBS jobs (`make_plan.py` → `plan.json`, 7-10 files each), queue N, `-m n`, io=25,
+  outputs only in `/storage/agrp/berkom/excesses_for_ariel_20261216/`; guards before start (file count, checkout
+  clean at `75b399e`, script checksums). Results are saved after every finished file.
+- `merge_events.py` (Mac): checks and writes `events_in_excesses.csv` + `events_summary.json`.
 
-**Plan, if Matan decides to do it:**
-1. A new wrapper (no change to the production or BumpNet code) that runs the 25 Oct per-file selection at commit
-   `75b399e` with the event dump on, and keeps only events in the listed categories whose mass falls in an excess
-   bin ± 1 bin: (run, luminosity block, event, dataset, category, mass).
-2. Validation: the number of events per bin must equal `data_count` in the histogram CSVs exactly; a 2-file pilot
-   first.
-3. Queue N, `#PBS -m n`, io=25, outputs only in a new folder `/storage/agrp/berkom/excesses_for_ariel_20261216/`.
-- A cheaper option: only the top ~20 excesses. This does **not** reduce the file count much, since every dataset is
-  needed for most categories; CPU stays ~40 h (I/O-bound reading).
+**Checks** (all VERIFIED BY RUNNING, full run):
+- 541 / 541 files done; all 60 jobs exit 0.
+- For **every file**, the rebuilt intermediate shards were **byte-identical** to the 25 Oct production → same
+  selection, same events.
+- **0** label mismatches, **0** exclusive-flag mismatches.
+- **All 781 bins: listed events = data count in the histogram, exactly** (53,167 / 53,167). 0 duplicate events within a
+  histogram. The excess-bin counts of all 261 excesses equal `data_count_bin` in `excesses.csv`.
+- 18,609 rows are in an excess bin itself; 50,292 different events; per excess 5-6,425 rows (median 50).
+  By dataset: SingleMuon 23,008, SingleElectron 18,546, DoubleMuon 5,741, DoubleEG 5,504, MuonEG 368.
+
+**History and cost:**
+- Pilot (job 5817375, 3 files, one job): OK.
+- **First full attempt lost** (array 5817395): its end-of-job collection step used a file-name pattern on the job's
+  scratch folder, and in PBS array jobs that folder name contains brackets (`[n]`), so the pattern matched nothing and
+  the results were deleted with the scratch. Found after 232 / 541 files; I stopped the array. ~34 job-hours wasted.
+  Its 19 output files in `out/` are empty (kept).
+- Fix: plain directory listing instead of the pattern, and a save after every file. **Smoke test** (array 5817649,
+  3 jobs together, 1 file each): all 3 collected; counts equal the lost run's logs; shards identical. Passed.
+- **Full run** (array 5817688, 60 jobs): 16 Dec 21:26 → 23:53 (~2.5 h wall), **59.5 job-hours** (limit ~80;
+  first estimate ~40, files ran ~1.5× slower than on 25 Oct with 32+ jobs reading at once). Max memory 4.4 GB.
+- Cluster files: 134,988 at submission → **135,169** after (limit 136,000). The project folder has 331 entries
+  (scripts, scripts_v2, logs, out (empty, lost run), smoke, out2 (60 result files, 5.2 MB)).
 
 ## 6. Package
 
 `~/Desktop/BumpNet_CMS2016_excesses_for_Ariel_2026-12-16/` and `.zip` next to it: `README.md` (= `package_README.md`
 here, with every column defined and the caveats), `excesses.csv`, `excesses.json`, `metadata.json`, `histograms/`
-(147 CSVs + the exact ROOT copies), `plots/` (147 PNG). **Not sent to anyone.**
+(147 CSVs + the exact ROOT copies), `plots/` (147 PNG), and since 17 Dec `events_in_excesses.csv` (7.9 MB) and
+`events_summary.json`. The zip was rebuilt with them. **Not sent to anyone.**
 
 ## 7. Files in git
 
 - `make_excess_list.py`, `make_metadata.py`, `package_README.md`, this report;
 - `results/`: `excesses.csv`, `excesses.json`, `metadata.json`, `histograms/*.csv` (147);
 - `plots/`: only the plots of the histograms holding the top 20 excesses (all 147 are in the package; 16 MB in all).
+- `events/`: `make_targets.py`, `make_plan.py`, `extract_one_file.py`, `pbs_extract.sh`, `merge_events.py`,
+  `SHA256SUMS`, `targets.json`, `plan.json`, `files_25oct.json`, `events_summary.json`, `events_in_excesses.csv`.
 - No ROOT files, predictions or checkpoints.
 
 Reproduce (Mac, env `hep`):
@@ -132,13 +150,16 @@ python make_excess_list.py search_predictions.npz <13 Dec BumpNet data cropped .
 python make_metadata.py <29 Nov MC README> OUTDIR/metadata.json
 ```
 
-**Cluster:** only read (listing, `job_metadata.json`, one shard copied out via `tar` to the Mac). Nothing written on
-the cluster, nothing in `$HOME`, `/storage/agrp/marybo/` not touched. wipp-campus: no route; wipp-home used.
-File count 134,838 (unchanged).
+**Cluster:** for the list itself, only reads. For the event numbers (§5), writes only in
+`/storage/agrp/berkom/excesses_for_ariel_20261216/`; all inputs opened read-only (the pinned checkout and the 25 Oct
+shards are copied to job scratch, never written). Nothing in `$HOME` (jobs point HOME and caches to scratch);
+`/storage/agrp/marybo/` not touched. wipp-campus: no route; wipp-home used. One small note: early on 16 Dec a plain
+`git status` was run in the pinned production checkout, which can refresh git's index file there (no content change;
+later checks used `--no-optional-locks`). File count 135,169.
 
 ## 8. Next (for Matan to decide)
 
 1. Look at the package and send it to Ariel (with the caveats).
-2. Decide whether to run the event-level extraction (§5, ~40 CPU-hours).
+2. ~~Event-level extraction~~: done (§5).
 3. Optionally give the excess list a background reference: the same Z ≥ 2 count in pseudo-experiments from a
    smooth background (15 Dec report §9), so Ariel can see how many excesses to expect from fluctuations alone.

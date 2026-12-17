@@ -17,6 +17,8 @@ run again for this package.
 - Histograms: invariant mass of a fixed set of objects in one exclusive final state, 10 GeV bins.
 - Result: **261 excesses with Z ≥ 2 in 147 of the 286 histograms**: 242 with Z 2-3, 18 with Z 3-4, 1 with Z 4-5,
   none ≥ 5. 34 of them are flagged `also_in_MC`.
+- Event numbers (added 17 Dec 2026): for every excess, the run, luminosity block and event number of each data event
+  in the excess bin ± 1 bin, with its mass value (`events_in_excesses.csv`, section 3.3).
 
 ## 2. Files
 
@@ -27,6 +29,8 @@ run again for this package.
 | `histograms/<histogram>.csv` | one file per histogram with at least one excess: the data and MC bin by bin, with BumpNet's Z (section 3.2) |
 | `histograms/excess_histograms_exact_copies.root` | exact copies of the 147 data histograms (`data/<name>`) and MC histograms (`mc/<name>`) as delivered to BumpNet (full delivered range, before the scan window is applied) |
 | `plots/<histogram>.png` | per histogram: data and MC (top, log scale) and BumpNet's Z on data and MC (bottom); linear mass axis; grey = excluded first 20%; vertical lines = listed excesses |
+| `events_in_excesses.csv` | one row per (data event, excess): run, luminosity block, event number and mass of every data event in the excess bin ± 1 bin; 53,167 rows (section 3.3) |
+| `events_summary.json` | the checks of the event extraction (all 541 files read, every bin count equal to the histogram) |
 | `metadata.json` | datasets, record ids and DOIs, luminosity, triggers, selection, code versions, MC samples and cross sections, BumpNet version |
 
 Source files of the histograms (13 Dec 2026 delivery, folder `BumpNet/`), SHA-256:
@@ -93,6 +97,32 @@ such bins in the same histogram are less than 3 bins apart, only the higher one 
 The ROOT copies hold the complete delivered histograms (data: TH1F counts; MC: TH1D with exact sums of squared
 weights), on the same 10 GeV grid; the window above is a sub-range.
 
+### 3.3 `events_in_excesses.csv` (event numbers)
+
+One row per data event and excess, for the events in the excess bin and its two neighbours (excess bin ± 1 bin,
+30 GeV in total). Sorted by excess id, then bin, run, luminosity block and event.
+
+| column | meaning |
+|---|---|
+| `excess_id`, `histogram`, `final_state`, `objects_in_mass` | as in `excesses.csv` |
+| `excess_position_gev` | centre of the excess bin [GeV] |
+| `run`, `luminosityBlock`, `event` | the CMS event identifiers, as stored in the NanoAOD file |
+| `mass_gev` | the event's invariant mass for this histogram [GeV], exactly as filled (32-bit float) |
+| `bin_low_gev`, `bin_high_gev` | the bin this event fills |
+| `in_excess_bin` | 1 if the event is in the excess bin itself, 0 if in a neighbouring bin |
+| `primary_dataset`, `opendata_record_id`, `file_index_in_record` | where the event was read: CMS primary dataset, CERN Open Data record id (see `metadata.json`) and position of the file in that record's file list (0-based) |
+
+How it was made: the 541 data files were re-read on the cluster with the same, unchanged production code and
+settings as the 25 Oct 2026 production (commit `75b399e`), with the code's own event-list output switched on; each
+event's mass was taken at the point where the histogram is filled. Checks (all passed): for all 541 files the
+intermediate outputs from which the histograms are built were byte-identical to the 25 Oct production; in all 781
+bins the number of listed events equals the data count in the histogram exactly; no event appears twice in one
+histogram. (781 = 261 × 3 − 2: X102 and X226 are in the last bin of their histogram and have no upper neighbour.)
+
+Numbers: 53,167 rows, 18,609 of them in an excess bin itself; 50,292 different events (one event can be in excesses
+of different histograms). Per excess 5 to 6,425 rows (median 50). The excess-bin counts of all 261 excesses equal
+`data_count_bin` in `excesses.csv`.
+
 ## 4. Metadata (details and sources in `metadata.json`)
 
 - **Datasets.** CMS Open Data, NanoAOD v9 (`UL2016_MiniAODv2_NanoAODv9`), 541 files:
@@ -141,5 +171,6 @@ weights), on the same 10 GeV grid; the window above is a sub-range.
 6. The MC lacks QCD multijet and photon+jets, and its own statistical noise is visible as bin-to-bin wiggles; the
    data/MC column is therefore only indicative.
 7. One network, no ensemble (the BumpNet paper uses an ensemble on real data).
-8. Event-level information (run, luminosity block and event numbers) is **not included**: it is not stored in the
-   intermediate outputs. Getting it means re-reading all 541 data files (estimated ~40 CPU-hours); not done.
+8. Event numbers (`events_in_excesses.csv`) cover only the excess bin ± 1 bin. They were obtained by re-running the
+   production code on all 541 files (17 Dec 2026); the counts match the histograms exactly in all 781 bins. Events of
+   excesses in the same category overlap (different mass combinations of the same events).
