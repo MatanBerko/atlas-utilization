@@ -1,0 +1,681 @@
+start 2026-12-17 11:08:48 host wn048 job 5820227.pbs
+files before: 135171 (stop line for starting: 135800)
+python Python 3.11.9, torch 2.6.0+cu126
+config written /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml
+
+===== mergeBN_generated_trainshapes_1.0  2026-12-17 11:08:50
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/mergeBNoutput.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_1.0 --input_dirs /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_1.0
+2026-12-17 11:08:57,494 INFO Quality check [/storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_1.0] PASS (veto disabled, not enforced): 1227/149730 histograms with corrCoeff > 0.90 (0.82%)
+2026-12-17 11:08:57,526 INFO Quality check veto disabled; merging all 1 runs regardless of verdict.
+2026-12-17 11:08:57,526 INFO Creating /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_1.0
+2026-12-17 11:08:57,527 INFO Merging pred_z across 1 runs
+2026-12-17 11:09:03,908 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_1.0/pred_z.npy
+2026-12-17 11:09:04,025 INFO Merging pred_b across 1 runs
+2026-12-17 11:09:09,663 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_1.0/pred_b.npy
+----- mergeBN_generated_trainshapes_1.0 exit 0 after 19 s
+
+===== mergeBN_generated_trainshapes_0.0  2026-12-17 11:09:09
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/mergeBNoutput.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_0.0 --input_dirs /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0
+2026-12-17 11:09:16,442 INFO Quality check [/storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0] PASS (veto disabled, not enforced): 45/149730 histograms with corrCoeff > 0.90 (0.03%)
+2026-12-17 11:09:16,476 INFO Quality check veto disabled; merging all 1 runs regardless of verdict.
+2026-12-17 11:09:16,478 INFO Creating /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_0.0
+2026-12-17 11:09:16,479 INFO Merging pred_z across 1 runs
+2026-12-17 11:09:22,902 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_0.0/pred_z.npy
+2026-12-17 11:09:23,010 INFO Merging pred_b across 1 runs
+2026-12-17 11:09:28,738 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_0.0/pred_b.npy
+----- mergeBN_generated_trainshapes_0.0 exit 0 after 19 s
+
+===== validate_mergeBN_generated_trainshapes  2026-12-17 11:09:28
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/plotting/validate_merging_BN.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/ --predictions_S /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_1.0 --predictions_merge_S /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_1.0 --predictions_B /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0 --predictions_merge_B /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_0.0 --input_dir_S /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0 --input_dir_B /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_0.0
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/performance_util.py:4: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.3.3)
+  from scipy.stats import gaussian_kde
+Producing validation plots
+Processing test directory: /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_1.0
+Processing test directory: /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_0.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+AUC for /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0 : 0.8191376214535612
+Tight AUC for /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0 : 0.974614708584061
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_0.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+Tight AUC for /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/trainshapes/percent_with_signal_0.0 : 0.974614708584061
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_sigma.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_mean.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_bin_sigma.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_bin_sigma_zoom.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_bin_mean.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_mean_vs_ztrue_max_SBonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_mean_vs_ztrue_max_Bonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_sigma_vs_ztrue_max_SBonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_sigma_vs_ztrue_max_Bonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/AUC_distribution.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/AUCsan_distribution.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/fracCC09_scatter.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZ_vs_deltaB_B.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZ_vs_deltaB_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_vs_deltaB_B.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_vs_deltaB_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_vs_AUC_B.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_vs_AUC_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_ZLR5_vs_AUC_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/trainshapes/deltaZmax_ZLR5_vs_deltaZmax_ZLR3_SB.png
+Producing validation plots............ Done !
+----- validate_mergeBN_generated_trainshapes exit 0 after 139 s
+
+===== plot_generated_trainshapes  2026-12-17 11:11:47
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plot.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --bkg_input_dir /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_0.0 --bkg_prediction_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_0.0 --sig_input_dir /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0 --sig_prediction_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/trainshapes/percent_with_signal_1.0 --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/performance_util.py:4: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.3.3)
+  from scipy.stats import gaussian_kde
+>>>>> Starting plotting results step...
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_0.0...
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_content_bsm. Setting it to None.
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_errors. Setting it to None.
+Shuffling entries...
+Finished loading data
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0...
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_content_bsm. Setting it to None.
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_errors. Setting it to None.
+Shuffling entries...
+Finished loading data
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/roc_curve.png
+Gaussian fit (17523396 entries): mu = 0.06201 +/- 0.0002389, sigma = 0.9863 +/- 0.0002356, KS distance = 0.02472 (fit), 0.03334 (N(0,1))
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Z_sig.png
+Gaussian fit (17703750 entries): mu = 0.01936 +/- 0.0002377, sigma = 0.9041 +/- 0.0002149, KS distance = 0.004199 (fit), 0.03302 (N(0,1))
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Z_bkg.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_vs_ZLR_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_vs_ZLR_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_vs_Zpred_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_vs_Zpred_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/deltaz_vs_bin_content_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/deltaz_vs_bin_content_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/deltaz_vs_background_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/deltaz_vs_background_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/deltaz_vs_mass_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/deltaz_vs_mass_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/zpred_vs_mass_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/zpred_vs_mass_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_vs_bin_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_vs_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Zmax.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Zextremum_sig.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Zextremum_bkg.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Zmax_bin.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/Statistics.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_log.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_ZLRmax_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_ZLRmax_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bin_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bin_number_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bin_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_first_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_first_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_last_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_last_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_B_sig_bin.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_ZLRmax_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_ZLRmax_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_entries_sig_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bkg_zLRmax_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bkg_zLRmax_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bins_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_vs_bins_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_bin_number_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_bin_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_bin_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZ_bin_vs_zLRmax_number_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/DeltaZmax_bin_vs_zLRmax_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/false_discovery_rate_plot.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/false_discovery_rate_table.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/outlier_rate_plot.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/outlier_DeltaZmax.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/outlier_rate_table.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/predictions_heatmap_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/predictions_heatmap_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/z_pred_corrCeff.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-3700_4.2e+06_79.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_2.6e-16_-260000_47.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_3.2e-09_-210000_46.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_940000_7e+06_83.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_5.4e-23_-3.6e+07_4.4_20.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_2e-13_-550000_64.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_1.6e-13_-1e+06_37.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_4.4e-19_-13000_47.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_2.6e-16_-260000_31.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.21_0_64.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_340000_2.7e+06_11.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_1.2e-20_-9300_4.5_66.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_1.6e-13_-1e+06_75.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_1.3e+07_1.1e+08_9.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-21_66000_33.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.55_0_80.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.21_0_19.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_1.2e-20_-9300_4.5_65.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_340000_2.7e+06_56.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_cos_quarter_0.002_-620_82.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_420000_3.1e+06_63.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_1.3e+07_1.1e+08_10.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_cos_quarter_0.00067_-2100_23.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_1.1_0_65.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_3.6e-29_-190_7.7_34.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_2.6e-16_-260000_23.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-3700_4.2e+06_7.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_1.3e+07_1.1e+08_84.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.55_0_43.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_3.5e-08_-14000_22.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_1.7e-26_-150000_7.6_19.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-2800_4.9e+06_50.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-700_2e+06_7.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_exponential_4.8e+09_0.013_56.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-700_2e+06_19.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_1.4e-13_-670000_57.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_1.7e-17_-1.7e+06_13.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_2.2e-31_-2.1e+06_7_90.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_7.4e-12_-13000_78.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_5.4e-23_-3.6e+07_4.4_86.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0_45.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_3.2e-09_-210000_88.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_2.9e-16_-520000_17.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_270000_2.2e+06_14.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-3700_4.2e+06_48.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_2.9e-18_-5500_67.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_340000_2.7e+06_32.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.21_0_9.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_2.4e-20_-460000_43.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_2.9e-18_-5500_91.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_7.4e-12_-13000_65.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-3600_4.4e+06_48.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_3.6e-29_-190_7.7_54.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_270000_2.2e+06_81.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_1.7e-17_-1.7e+06_37.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_6.4e-11_-1.5e+07_57.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_3.2e-09_-210000_67.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_1.4e-17_-1200_75.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_1.7e-26_-150000_7.6_79.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_1.7e-17_-2100_84.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_3.7e-12_-8.8e+06_1.3_7.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_1.8e-16_-620000_76.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_1.5e+07_1.2e+08_52.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_420000_3.1e+06_66.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_1.7e-26_-150000_7.6_44.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_1.6e-17_-1900_9.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_3.7e-12_-8.8e+06_1.3_16.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_1.2e-20_-9300_4.5_68.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_cosh_half_-0.033_0.35_80.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_16_0_51.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_2e-13_-550000_5.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_7.4e-12_-13000_62.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_1.9e-12_-59000_60.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_1.4e-16_-160000_79.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.2_0_45.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_cos_quarter_0.009_-93_31.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-3700_4.2e+06_77.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-2800_4.9e+06_24.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_2.1e-10_-2.4e+06_10.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-21_66000_78.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0_56.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_exponential_9.2e+15_0.0096_79.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-700_2e+06_9.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_2.1e-10_-2.4e+06_41.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_mass_e1m0_cat_2ex_1mx_1jx_0bx_width_10.0_56.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_nth_2.2e-31_-7400_7.9_71.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_1.1e-12_-790000_19.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_exponential_4.1e+50_0.069_71.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_2e-13_-550000_44.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_2.1e-10_-2.4e+06_73.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_cubed_4.3e-16_-48000_60.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_cos_quarter_0.009_-93_11.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_940000_7e+06_45.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_squared_7.4e-12_-13000_71.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_2.9e-18_-5500_46.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_linear_-2800_4.9e+06_85.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_210_0_24.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_one_over_x_to_4th_1.4e-17_-1200_71.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_ln_negative_420000_3.1e+06_29.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_signal_parabola_half_0.21_0_11.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_to_nth_1.2e-20_-9300_4.5_66.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_cos_quarter_0.00056_-2500_30.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_j0b1_cat_1ex_0mx_1jx_2bx_width_10.0_26.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_to_4th_3.1e-22_-3.6e+07_78.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_e0b0b1_cat_1ex_0mx_1jx_2bx_width_10.0_56.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_2.1e-10_-2.4e+06_73.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_to_4th_3.1e-22_-3.6e+07_91.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_e0b0b1_cat_1ex_0mx_1jx_2bx_width_10.0_85.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_parabola_half_0.095_0_4.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_parabola_half_1.1_0_3.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_e0e1b0_cat_2ex_0mx_0jx_1bx_width_10.0_41.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_cos_quarter_0.00067_-2100_56.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_to_4th_2.4e-20_-460000_55.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_2.1e-10_-2.4e+06_69.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_e0m1_cat_1ex_2mx_0jx_0bx_width_10.0_64.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0_58.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_squared_1.4e-13_-670000_65.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_m0j1_cat_0ex_1mx_3jx_0bx_width_10.0_5.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_parabola_half_0.55_0_71.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_to_4th_4.4e-19_-13000_88.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_one_over_x_squared_1.1e-12_-790000_27.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/example_background_mass_e0j0_cat_1ex_0mx_2jx_1bx_width_10.0_19.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/bgd_shapes_log.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/confidence_intervals_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/trainshapes/confidence_intervals_background.png
+>>>>> Finished plotting results step.
+----- plot_generated_trainshapes exit 0 after 196 s
+
+===== mergeBN_generated_heldout_1.0  2026-12-17 11:15:03
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/mergeBNoutput.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_1.0 --input_dirs /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_1.0
+2026-12-17 11:15:09,938 INFO Quality check [/storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_1.0] PASS (veto disabled, not enforced): 1486/150150 histograms with corrCoeff > 0.90 (0.99%)
+2026-12-17 11:15:09,964 INFO Quality check veto disabled; merging all 1 runs regardless of verdict.
+2026-12-17 11:15:09,964 INFO Creating /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_1.0
+2026-12-17 11:15:09,965 INFO Merging pred_z across 1 runs
+2026-12-17 11:15:15,811 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_1.0/pred_z.npy
+2026-12-17 11:15:15,921 INFO Merging pred_b across 1 runs
+2026-12-17 11:15:21,488 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_1.0/pred_b.npy
+----- mergeBN_generated_heldout_1.0 exit 0 after 18 s
+
+===== mergeBN_generated_heldout_0.0  2026-12-17 11:15:21
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/mergeBNoutput.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_0.0 --input_dirs /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0
+2026-12-17 11:15:27,831 INFO Quality check [/storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0] PASS (veto disabled, not enforced): 95/150150 histograms with corrCoeff > 0.90 (0.06%)
+2026-12-17 11:15:27,857 INFO Quality check veto disabled; merging all 1 runs regardless of verdict.
+2026-12-17 11:15:27,858 INFO Creating /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_0.0
+2026-12-17 11:15:27,858 INFO Merging pred_z across 1 runs
+2026-12-17 11:15:33,713 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_0.0/pred_z.npy
+2026-12-17 11:15:33,811 INFO Merging pred_b across 1 runs
+2026-12-17 11:15:39,392 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_0.0/pred_b.npy
+----- mergeBN_generated_heldout_0.0 exit 0 after 18 s
+
+===== validate_mergeBN_generated_heldout  2026-12-17 11:15:39
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/plotting/validate_merging_BN.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/ --predictions_S /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_1.0 --predictions_merge_S /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_1.0 --predictions_B /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0 --predictions_merge_B /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_0.0 --input_dir_S /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_1.0 --input_dir_B /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_0.0
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/performance_util.py:4: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.3.3)
+  from scipy.stats import gaussian_kde
+Producing validation plots
+Processing test directory: /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_1.0
+Processing test directory: /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_0.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_1.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+AUC for /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0 : 0.8242368877875375
+Tight AUC for /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0 : 0.9829140104901757
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_0.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_1.0...
+Could not load data for bin_content_bsm. Setting it to None.
+Could not load data for bin_errors. Setting it to None.
+Finished loading data
+Tight AUC for /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_152430741/test/heldout/percent_with_signal_0.0 : 0.9829140104901757
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_sigma.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_mean.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_bin_sigma.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_bin_sigma_zoom.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_bin_mean.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_mean_vs_ztrue_max_SBonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_mean_vs_ztrue_max_Bonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_sigma_vs_ztrue_max_SBonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_sigma_vs_ztrue_max_Bonly.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/AUC_distribution.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/AUCsan_distribution.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/fracCC09_scatter.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZ_vs_deltaB_B.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZ_vs_deltaB_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_vs_deltaB_B.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_vs_deltaB_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_vs_AUC_B.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_vs_AUC_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_ZLR5_vs_AUC_SB.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/validateMerging/generated/heldout/deltaZmax_ZLR5_vs_deltaZmax_ZLR3_SB.png
+Producing validation plots............ Done !
+----- validate_mergeBN_generated_heldout exit 0 after 109 s
+
+===== plot_generated_heldout  2026-12-17 11:17:28
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plot.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --bkg_input_dir /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_0.0 --bkg_prediction_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_0.0 --sig_input_dir /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_1.0 --sig_prediction_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/test/heldout/percent_with_signal_1.0 --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/performance_util.py:4: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.3.3)
+  from scipy.stats import gaussian_kde
+>>>>> Starting plotting results step...
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_0.0...
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_content_bsm. Setting it to None.
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_errors. Setting it to None.
+Shuffling entries...
+Finished loading data
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/heldout/percent_with_signal_1.0...
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_content_bsm. Setting it to None.
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_errors. Setting it to None.
+Shuffling entries...
+Finished loading data
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/roc_curve.png
+Gaussian fit (15470360 entries): mu = 0.02737 +/- 0.0002542, sigma = 1.027 +/- 0.0002611, KS distance = 0.02617 (fit), 0.0143 (N(0,1))
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Z_sig.png
+Gaussian fit (15656303 entries): mu = -0.01736 +/- 0.0002527, sigma = 0.9334 +/- 0.0002359, KS distance = 0.004588 (fit), 0.02499 (N(0,1))
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Z_bkg.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_vs_ZLR_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_vs_ZLR_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_vs_Zpred_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_vs_Zpred_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/deltaz_vs_bin_content_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/deltaz_vs_bin_content_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/deltaz_vs_background_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/deltaz_vs_background_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/deltaz_vs_mass_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/deltaz_vs_mass_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/zpred_vs_mass_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/zpred_vs_mass_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_vs_bin_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_vs_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Zmax.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Zextremum_sig.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Zextremum_bkg.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Zmax_bin.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/Statistics.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_log.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_ZLRmax_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_ZLRmax_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bin_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bin_number_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bin_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_first_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_first_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_last_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_last_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_B_sig_bin.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_ZLRmax_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_ZLRmax_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_entries_sig_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bkg_zLRmax_bin_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bkg_zLRmax_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bins_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_vs_bins_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_bin_number_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_bin_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_bin_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZ_bin_vs_zLRmax_number_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_ratio_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/DeltaZmax_bin_vs_zLRmax_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/false_discovery_rate_plot.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/false_discovery_rate_table.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/outlier_rate_plot.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/outlier_DeltaZmax.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/outlier_rate_table.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/predictions_heatmap_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/predictions_heatmap_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/z_pred_corrCeff.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e0b0_cat_1ex_1mx_0jx_1bx_width_10.0_185.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0_114.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0_193.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0_215.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0_181.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0_148.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0_149.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0_292.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0_307.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e0b0_cat_1ex_1mx_1jx_1bx_width_10.0_38.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/example_signal_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0_120.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/bgd_shapes_log.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/confidence_intervals_signal.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/generated/heldout/confidence_intervals_background.png
+>>>>> Finished plotting results step.
+----- plot_generated_heldout exit 0 after 136 s
+
+===== predict_raw_accepted_NOSYS  2026-12-17 11:19:44
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/predict.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --input_dirs /storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS --output_dirs /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction_152430741/accepted/NOSYS --checkpoint_path /storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt
+>>>>> Starting evaluating BumpNet step...
+
+checkpoint loaded from - /storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt 
+
+running prediction on -
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS
+
+predictions saved at - /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction_152430741/accepted/NOSYS 
+
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS ...
+number of histograms 282
+/usr/wipp/conda/24.5.0u/envs/common/lib/python3.11/site-packages/torch/utils/data/sampler.py:77: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn(
+
+done
+
+>>>>> Finished evaluating BumpNet step.
+----- predict_raw_accepted_NOSYS exit 0 after 9 s
+
+===== mergeBN_raw_accepted_NOSYS  2026-12-17 11:19:53
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/ml_scripts/mergeBNoutput.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/accepted/NOSYS --input_dirs /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction_152430741/accepted/NOSYS
+2026-12-17 11:19:53,587 INFO Quality check [/var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction_152430741/accepted/NOSYS] PASS (veto disabled, not enforced): 1/282 histograms with corrCoeff > 0.90 (0.35%)
+2026-12-17 11:19:53,587 INFO Quality check veto disabled; merging all 1 runs regardless of verdict.
+2026-12-17 11:19:53,587 INFO Creating /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/accepted/NOSYS
+2026-12-17 11:19:53,587 INFO Merging pred_z across 1 runs
+2026-12-17 11:19:53,598 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/accepted/NOSYS/pred_z.npy
+2026-12-17 11:19:53,598 INFO Merging pred_b across 1 runs
+2026-12-17 11:19:53,607 INFO Saved merged predictions to /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/accepted/NOSYS/pred_b.npy
+----- mergeBN_raw_accepted_NOSYS exit 0 after 0 s
+
+===== plot_raw_accepted_NOSYS  2026-12-17 11:19:53
++ python3 /storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plot.py --config /var/tmp/pbs.5820227.pbs/std_perf_5820227/bn_config_standard_performance.yaml --bkg_input_dir /storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS --bkg_prediction_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/prediction/accepted/NOSYS --output_dir /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/performance_util.py:4: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.3.3)
+  from scipy.stats import gaussian_kde
+>>>>> Starting plotting results step...
+Loading data from /storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS...
+starting to load data
+starting to load data
+list index out of range
+Could not load data for bin_content_bsm. Setting it to None.
+starting to load data
+starting to load data
+starting to load data
+list index out of range
+Could not load data for signal_shape. Setting it to None.
+starting to load data
+list index out of range
+Could not load data for wanted_z_and_mu. Setting it to None.
+starting to load data
+starting to load data
+starting to load data
+Shuffling entries...
+Finished loading data
+Gaussian fit (28362 entries): mu = 0.1756 +/- 0.008362, sigma = 1.404 +/- 0.005997, KS distance = 0.05415 (fit), 0.08776 (N(0,1))
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+findfont: Font family ['Nimbus Sans'] not found. Falling back to DejaVu Sans.
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/Z_bkg.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZ_vs_ZLR_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZ_vs_Zpred_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/deltaz_vs_bin_content_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/deltaz_vs_background_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/deltaz_vs_mass_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/zpred_vs_mass_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZ_vs_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/Zmax.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:315: UserWarning: No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+  ax.legend(loc='upper right', frameon=False)
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/Zextremum_sig.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/Zextremum_bkg.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/Zmax_bin.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/Statistics.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_bin.png
+/storage/agrp/berkom/bumpnet/BumpNet-main/plotting/plotting_helper.py:68: UserWarning: AutoMinorLocator does not work on logarithmic scales
+  fig.savefig(str(save_path), bbox_inches='tight')
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_bin_log.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_ZLRmax_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_bin_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_entries_first_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_entries_last_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_entries_ZLRmax_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_bkg_zLRmax_bin_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_vs_bins_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_bin_vs_zLRmax_bin_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_bin_vs_zLRmax_bin_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_bin_vs_zLRmax_number_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/DeltaZmax_bin_vs_zLRmax_ratio_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/false_discovery_rate_plot.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/false_discovery_rate_table.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/outlier_rate_plot.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/outlier_rate_table.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/predictions_heatmap_background.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/z_pred_corrCeff.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/example_background_mass_e0m0_cat_1ex_2mx_0jx_0bx_width_10.0.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/bgd_shapes_log.png
+Saved /var/tmp/pbs.5820227.pbs/std_perf_5820227/plots/BumpNet/accepted/NOSYS/confidence_intervals_background.png
+>>>>> Finished plotting results step.
+----- plot_raw_accepted_NOSYS exit 0 after 10 s
+
+===== summary of exit codes
+mergeBN_generated_heldout_0.0 0
+mergeBN_generated_heldout_1.0 0
+mergeBN_generated_trainshapes_0.0 0
+mergeBN_generated_trainshapes_1.0 0
+mergeBN_raw_accepted_NOSYS 0
+plot_generated_heldout 0
+plot_generated_trainshapes 0
+plot_raw_accepted_NOSYS 0
+predict_raw_accepted_NOSYS 0
+validate_mergeBN_generated_heldout 0
+validate_mergeBN_generated_trainshapes 0
+files written:
+   1 validateMerging/generated/trainshapes/deltaZmax_sigma.png
+   1 validateMerging/generated/trainshapes/deltaZmax_vs_AUC_SB.png
+   1 validateMerging/generated/heldout/deltaZmax_vs_deltaB_B.png
+   1 validateMerging/generated/trainshapes/deltaZmax_sigma_vs_ztrue_max_Bonly.png
+   1 validateMerging/generated/trainshapes/deltaZmax_sigma_vs_ztrue_max_SBonly.png
+   1 validateMerging/generated/heldout/deltaZmax_sigma_vs_ztrue_max_SBonly.png
+   1 validateMerging/generated/heldout/deltaZmax_ZLR5_vs_AUC_SB.png
+   1 validateMerging/generated/heldout/deltaZmax_vs_AUC_B.png
+   1 validateMerging/generated/trainshapes/deltaZmax_mean_vs_ztrue_max_SBonly.png
+   1 validateMerging/generated/heldout/deltaZmax_sigma_vs_ztrue_max_Bonly.png
+   1 validateMerging/generated/trainshapes/deltaZmax_vs_AUC_B.png
+   1 validateMerging/generated/trainshapes/AUC_distribution.png
+   1 validateMerging/generated/heldout/deltaZmax_mean_vs_ztrue_max_SBonly.png
+   1 validateMerging/generated/trainshapes/deltaZmax_ZLR5_vs_AUC_SB.png
+   1 validateMerging/generated/heldout/deltaZmax_bin_sigma.png
+   1 validateMerging/generated/trainshapes/AUCsam_distribution.png
+   1 validateMerging/generated/trainshapes/deltaZ_vs_deltaB_SB.png
+   1 validateMerging/generated/heldout/deltaZ_vs_deltaB_B.png
+   1 validateMerging/generated/heldout/deltaZmax_vs_AUC_SB.png
+   1 validateMerging/generated/trainshapes/deltaZ_vs_deltaB_B.png
+   1 validateMerging/generated/heldout/deltaZmax_mean.png
+   1 validateMerging/generated/heldout/deltaZmax_bin_sigma_zoom.png
+   1 validateMerging/generated/trainshapes/deltaZmax_bin_sigma_zoom.png
+   1 validateMerging/generated/trainshapes/deltaZmax_vs_deltaB_SB.png
+   1 validateMerging/generated/trainshapes/deltaZmax_ZLR5_vs_deltaZmax_ZLR3_SB.png
+   1 validateMerging/generated/heldout/AUCsam_distribution.png
+   1 validateMerging/generated/heldout/deltaZ_vs_deltaB_SB.png
+   1 validateMerging/generated/heldout/deltaZmax_mean_vs_ztrue_max_Bonly.png
+   38 plots/BumpNet/accepted/NOSYS
+   1 validateMerging/generated/heldout/fracCC09_scatter.png
+   1 validateMerging/generated/heldout/deltaZmax_ZLR5_vs_deltaZmax_ZLR3_SB.png
+   1 validateMerging/generated/trainshapes/deltaZmax_mean.png
+   1 validateMerging/generated/trainshapes/deltaZmax_mean_vs_ztrue_max_Bonly.png
+   187 plots/BumpNet/generated/trainshapes
+   1 validateMerging/generated/heldout/deltaZmax_bin_mean.png
+   1 validateMerging/generated/trainshapes/deltaZmax_vs_deltaB_B.png
+   1 validateMerging/generated/heldout/AUC_distribution.png
+   76 plots/BumpNet/generated/heldout
+   1 validateMerging/generated/heldout/deltaZmax_vs_deltaB_SB.png
+   1 validateMerging/generated/trainshapes/fracCC09_scatter.png
+   1 validateMerging/generated/trainshapes/deltaZmax_bin_sigma.png
+   1 validateMerging/generated/heldout/deltaZmax_sigma.png
+   1 validateMerging/generated/trainshapes/deltaZmax_bin_mean.png
+total 24604
+drwxr-xr-x 2 berkom watlas     4096 Dec 17 11:20 .
+drwxr-xr-x 9 berkom watlas     4096 Dec 17 11:08 ..
+-rw-r--r-- 1 berkom watlas     7231 Dec 17 11:08 job_standard_performance.sh
+-rw------- 1 berkom watlas 28736391 Dec 17 11:20 standard_performance_plots_5820227.tar.gz
+files after: 135172
+end 2026-12-17 11:20:04

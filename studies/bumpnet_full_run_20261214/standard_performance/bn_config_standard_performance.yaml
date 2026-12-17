@@ -1,0 +1,226 @@
+# RUN COPY of /storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml (md5 c792704daad46cd77fec38b7a5edb97e) for the standard performance step, 17 Dec 2026.
+# Added: sections plot and validateMergingBN copied from /storage/agrp/berkom/bumpnet/BumpNet-main/configs/analysis.yaml (md5 6cbd79b52042a04be4a12557d3289461);
+# one change: plot.atlas_label null (Matan, 17 Dec). Nothing else differs.
+bn_code: /storage/agrp/berkom/bumpnet/BumpNet-main
+bn_config: /storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml
+smooth_driver: /storage/agrp/berkom/bumpnet/work/full_20261214/ours/scripts/smooth_snakemake_seeded.py
+holdout_script: /storage/agrp/berkom/bumpnet/work/full_20261214/ours/scripts/holdout_split.py
+holdout_fraction: 0.25
+holdout_seed: 2026
+generation_seed: 1
+container: ''
+directory: /storage/agrp/berkom/bumpnet/work/full_20261214/run
+n_parallel: 50
+n_BN: 1
+train_size: 1500000
+train_percent_with_signal: 1.0
+split_shapes: false
+morph_systematics: false
+amplitude_augmentation: false
+shape_combination: true
+sys:
+- NOSYS
+mode_smoothing:
+- accepted
+evaluation_edge:
+- 0.2
+- 1.0
+raw_cuts:
+  min_num_bins: 25
+  min_total_events: 100
+  min_num_events: 1.0
+  min_first_last_drop: 10
+  skipped_bins: 0.0
+  blacklist:
+  - mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even
+  - mass_e0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd
+  - mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_even
+  - mass_e0j0j1_cat_1ex_1mx_0bx_2jx_0Zx_1MET_SS_odd
+  - mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_even
+  - mass_j0j1_cat_0ex_2mx_0bx_2jx_0Zx_0MET_SS_odd
+smooth:
+  input_path: /storage/agrp/berkom/bumpnet/work/full_20261214/run/rebinned/NOSYS/rebinned.root
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/smoothed/NOSYS
+  min_background: 1
+  smooth_method: ''
+  verbose: false
+  plotting:
+    residuals: false
+    zlr: true
+    fail_reason: true
+    entire_range: false
+function:
+  smooth_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/holdout/train_pool/NOSYS
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/functions
+  background_functions:
+  - exponential
+  - linear
+  - one_over_x
+  - one_over_x_squared
+  - one_over_x_cubed
+  - one_over_x_to_4th
+  - one_over_x_to_nth
+  - parabola_half
+  - ln_negative
+  - cos_quarter
+  - cosh_half
+  seed: 42
+  rescale_minimum: 1
+  number_of_samples: 106
+generate:
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/generated/train/percent_with_signal_1.0/seed_X
+  input_paths:
+  - /storage/agrp/berkom/bumpnet/work/full_20261214/run/holdout/train_pool/NOSYS
+  - /storage/agrp/berkom/bumpnet/work/full_20261214/run/functions
+  injected_signal:
+    function: gaussian
+    width: 1.0
+  hypothesis_signal:
+    function: gaussian
+    width: 1.0
+  seed: 1
+  pool: 40
+  percent_with_signal: 1.0
+  inject_at_bin_center: false
+  edge:
+  - 0
+  - 1
+  z_range:
+  - 1
+  - 10
+  number_of_samples: 1500000
+  optimization_tolerance: 0.0001
+  amplitude_augmentation:
+    enabled: false
+    range:
+    - 0.5
+    - 2.0
+    min_background: 0.5
+    max_bin_content: null
+  shape_combination:
+    enabled: false
+    fraction: 0.5
+    weight_range:
+    - 0.0
+    - 0.6
+    max_length_ratio: 2.0
+    min_range_fraction: 0.7
+    min_background: 1.0
+    min_first_last_drop: 10
+    max_attempts: 20
+merge:
+  input_paths:
+  - /storage/agrp/berkom/bumpnet/work/full_20261214/run/generated/train/percent_with_signal_1.0/seed_X
+  seed: 42
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/train/percent_with_signal_1.0
+  shuffle: false
+train:
+  name: BumpNetModel
+  cuda_visible_devices: '0'
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run
+  train_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/train/percent_with_signal_1.0
+  val_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/val/percent_with_signal_1.0
+  resume_from_checkpoint: null
+  seed: 42
+  anscombe: true
+  batch_size: 1028
+  num_epochs: 500
+  early_stopping: true
+  patience: 50
+  min_delta: 1.0e-06
+  rel_mse: false
+  z_loss_wt: 1
+  b_loss_wt: 0
+  b_loss_type: mse_err
+  learning_rate: 0.001
+  lr_scheduler:
+    CosineAnnealingLR:
+      T_max: 500
+      eta_min: 1.0e-06
+      last_epoch: -1
+      verbose: true
+  num_workers: 4
+  csv_logger:
+    name: BumpNet
+  device: cuda
+predict:
+  checkpoint_path: /storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_SEED/best_model.ckpt
+  seed: 42
+  batch_size: 5000
+  num_workers: 4
+  input_dirs:
+  - /storage/agrp/berkom/bumpnet/work/full_20261214/run/merged/test/trainshapes/percent_with_signal_1.0
+  output_dirs:
+  - /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_SEED/test/trainshapes/percent_with_signal_1.0
+mergeBNoutput:
+  input_dirs:
+  - /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction_SEED/test/trainshapes/percent_with_signal_1.0
+  output_dir: /storage/agrp/berkom/bumpnet/work/full_20261214/run/prediction/test/trainshapes/percent_with_signal_1.0
+  files:
+  - pred_z
+  - pred_b
+  quality_check:
+    enabled: false
+    threshold: 0.9
+    max_fraction: 0.1
+plot:
+  datasets:
+  - output_dir: ANA-EXOT-2023-18/analysis2.0/plots/BumpNet/analysis/
+    bkg_input_dir: ANA-EXOT-2023-18/analysis2.0/generated/test/percent_with_signal_0.0
+    bkg_prediction_dir: ANA-EXOT-2023-18/analysis2.0/prediction/percent_with_signal_0.0
+  what_to_plot:
+  - all
+  - examples
+  - roc_curve
+  - z_distributions
+  - deltaz_distributions
+  - deltaz_vs_zLR
+  - z_extremum
+  - zmax_distributions
+  - deltazmax_distributions
+  - deltazmax_vs_zLRmax
+  - false_discovery_rate_table
+  - zmax_bin_distributions
+  - correlation_stat_false_discoveries
+  - z_pred_corrCoeff
+  conditions:
+    z_fit_range:
+    - -5
+    - 5
+    n_examples: 100
+    signal_examples_condition: abs(perf_sig.z_pred_max[i] - perf_sig.z_lr_max[i])
+      > 3
+    background_examples_condition: abs(perf_bkg.z_pred_max[i] - perf_bkg.z_lr_max[i])
+      > 3
+    deltaz_lim:
+    - -5
+    - 5
+    deltazmax_lim:
+    - -5
+    - 5
+    interpolate: false
+    outliers_zmax_threshold: 5
+    corrCoeff_threshold: 0.9
+    outliers_in_std_units: false
+  format: png
+  seed: 10
+  max_rows: 10000
+  verbose: true
+  shuffle: true
+  atlas_label: null
+  lumi_label: 140
+  show: false
+  show_corrCoeff: true
+  plot_std_dist: false
+  plot_kde: false
+validateMergingBN:
+  predictions:
+  - ANA-EXOT-2023-18/analysis2.0/prediction_42/
+  input_dir_B: ANA-EXOT-2023-18/analysis2.0/generated/test/percent_with_signal_0.0
+  input_dir_S: ANA-EXOT-2023-18/analysis2.0/generated/test/percent_with_signal_1.0
+  predictions_B: ANA-EXOT-2023-18/analysis2.0/prediction_42/percent_with_signal_0.0
+  predictions_S: ANA-EXOT-2023-18/analysis2.0/prediction_42/percent_with_signal_1.0
+  predictions_merge_B: ANA-EXOT-2023-18/analysis2.0/prediction/percent_with_signal_0.0
+  predictions_merge_S: ANA-EXOT-2023-18/analysis2.0/prediction/percent_with_signal_1.0
+  output_dir: ANA-EXOT-2023-18/analysis2.0/prediction_plot/
+  format: png
