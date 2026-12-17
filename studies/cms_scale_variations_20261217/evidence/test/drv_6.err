@@ -1,0 +1,25 @@
+Plugin No such file or directory loading sec.protocol libXrdSeckrb5-5.so
+2026-12-17 18:38:23,254 WARNING --scale-weights: root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/ZH_HToZG_ZToAll_M-125_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/50000/E33E1F63-F68A-7948-A4EB-B95AF6714CAE.root has no LHEScaleWeight for ['GEN_muR_05_muF_10', 'GEN_muR_10_muF_05', 'GEN_muR_10_muF_20', 'GEN_muR_20_muF_10']; the builder will use the nominal weight for those variations
+	Command being timed: "python -u studies/cms_datasets/cluster/run_dataset_on_file.py --is-mc --dataset-label MC --record-id 74292 --file-index 6 --output-dir /var/tmp/pbs.5821977[6].pbs/sv_5821977[6].pbs/out --population matched4 --scale-weights"
+	User time (seconds): 53.61
+	System time (seconds): 0.36
+	Percent of CPU this job got: 86%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:02.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 102416
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1279
+	Minor (reclaiming a frame) page faults: 83920
+	Voluntary context switches: 7509
+	Involuntary context switches: 237
+	Swaps: 0
+	File system inputs: 42688
+	File system outputs: 13304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

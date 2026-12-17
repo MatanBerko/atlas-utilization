@@ -1,0 +1,38 @@
+commit=2d3cbbf96d9617debca076b4484a0b7e537a6145 dirty=0 host=wn010 record=74292 file=2 mode=sv
+[MC] resolved record 74292 file index 2 -> root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/ZH_HToZG_ZToAll_M-125_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/2530000/A042C9B4-B7F0-9549-AFC2-16C0C88BB743.root
+[MC] scale weights: available=[] indices={'GEN_muR_20_muF_10': None, 'GEN_muR_05_muF_10': None, 'GEN_muR_10_muF_20': None, 'GEN_muR_10_muF_05': None}
+[MC] read 1000 events
+[MC] simulation confirmed; golden-JSON filter SKIPPED (1000 events kept)
+[MC] own-trigger requirement (('HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_DZ', 'HLT_Ele27_WPTight_Gsf', 'HLT_IsoMu24', 'HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ', 'HLT_Mu17_TrkIsoVVL_TkMu8_TrkIsoVVL_DZ', 'HLT_Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL_DZ', 'HLT_Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ')): 1000 -> 116, per_path={'HLT_Ele23_Ele12_CaloIdL_TrackIdL_IsoVL_DZ': 29, 'HLT_Ele27_WPTight_Gsf': 57, 'HLT_IsoMu24': 52, 'HLT_Mu17_TrkIsoVVL_Mu8_TrkIsoVVL_DZ': 35, 'HLT_Mu17_TrkIsoVVL_TkMu8_TrkIsoVVL_DZ': 36, 'HLT_Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL_DZ': 5, 'HLT_Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ': 3}
+[MC] population=matched4: n_after_gate=103, n_exclusive=103, n_vetoed_by_each_higher_dataset={}
+{
+  "dataset_label": "MC",
+  "population": "matched4",
+  "n_read": 1000,
+  "n_after_gate": 103,
+  "n_exclusive": 103,
+  "n_signature_writes_inclusive": 262,
+  "n_signature_writes_exclusive": 262,
+  "elapsed_sec": 29.1
+}
+[MC] wrote /var/tmp/pbs.5821977[5].pbs/sv_5821977[5].pbs/out/dataset_shard_inclusive.sqlite, /var/tmp/pbs.5821977[5].pbs/sv_5821977[5].pbs/out/dataset_shard_exclusive.sqlite, and job_metadata.json under /var/tmp/pbs.5821977[5].pbs/sv_5821977[5].pbs/out (29.1s elapsed)
+/storage/agrp/berkom/atlas-utilization/work/scale_variations_20261217/test/runs_sv/record74292/job_2:
+total 9
+drwx------ 2 berkom watlas   4096 Dec 17 18:38 .
+drwx------ 3 berkom watlas   4096 Dec 17 18:38 ..
+-rw------- 1 berkom watlas 376832 Dec 17 18:38 dataset_shard_rare4_inclusive.sqlite
+-rw------- 1 berkom watlas 131746 Dec 17 18:38 job_metadata.json
+
+/var/tmp/pbs.5821977[5].pbs/sv_5821977[5].pbs/out:
+total 1516
+drwx------ 2 berkom watlas   4096 Dec 17 18:38 .
+drwx------ 5 berkom watlas   4096 Dec 17 18:38 ..
+-rw------- 1 berkom watlas  86016 Dec 17 18:38 dataset_shard_exclusive.sqlite
+-rw------- 1 berkom watlas 376832 Dec 17 18:38 dataset_shard_inclusive.sqlite
+-rw------- 1 berkom watlas  57344 Dec 17 18:38 dataset_shard_nonjet4_exclusive.sqlite
+-rw------- 1 berkom watlas 184320 Dec 17 18:38 dataset_shard_nonjet4_inclusive.sqlite
+-rw------- 1 berkom watlas  86016 Dec 17 18:38 dataset_shard_rare4_exclusive.sqlite
+-rw------- 1 berkom watlas 376832 Dec 17 18:38 dataset_shard_rare4_inclusive.sqlite
+-rw------- 1 berkom watlas  57344 Dec 17 18:38 dataset_shard_top4_exclusive.sqlite
+-rw------- 1 berkom watlas 184320 Dec 17 18:38 dataset_shard_top4_inclusive.sqlite
+-rw------- 1 berkom watlas 131746 Dec 17 18:38 job_metadata.json
