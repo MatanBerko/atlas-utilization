@@ -1,0 +1,52 @@
+start 2026-12-17 18:05:38 host wn049 job 5821912.pbs
+files before: 135176
+trainshapes_sig: 149,730 histograms {np.str_('MC'): 50017, np.str_('combination'): 71324, np.str_('function'): 28389}
+trainshapes_bkg: 149,730 histograms {np.str_('MC'): 50017, np.str_('combination'): 71324, np.str_('function'): 28389}
+heldout_sig: 150,150 histograms {np.str_('held-out MC'): 150150}
+heldout_bkg: 150,150 histograms {np.str_('held-out MC'): 150150}
+--- cut 0%
+function     n=  28389 dZ -0.255/0.915  FA 0.173% (49)  AUC 0.867/0.908  pos±1 78.4%
+MC           n=  50017 dZ -0.231/0.839  FA 0.142% (71)  AUC 0.881/0.916  pos±1 81.4%
+held-out MC  n= 150150 dZ -0.211/0.905  FA 0.748% (1123)  AUC 0.871/0.913  pos±1 79.6%
+combination  n=  71324 dZ -0.211/0.934  FA 0.359% (256)  AUC 0.868/0.910  pos±1 78.7%
+all          n= 299880 dZ -0.218/0.903  FA 0.500% (1499)  AUC 0.872/0.912  pos±1 79.6%
+--- cut 10%
+function     n=  28389 dZ -0.197/0.771  FA 0.123% (35)  AUC 0.845/0.878  pos±1 79.9%
+MC           n=  50017 dZ -0.144/0.586  FA 0.058% (29)  AUC 0.862/0.887  pos±1 83.8%
+held-out MC  n= 150150 dZ -0.130/0.595  FA 0.120% (180)  AUC 0.859/0.884  pos±1 83.0%
+combination  n=  71324 dZ -0.113/0.676  FA 0.177% (126)  AUC 0.852/0.880  pos±1 81.5%
+all          n= 299880 dZ -0.135/0.632  FA 0.123% (370)  AUC 0.857/0.883  pos±1 82.5%
+--- cut 20%
+function     n=  28389 dZ -0.190/0.743  FA 0.113% (32)  AUC 0.809/0.837  pos±1 80.5%
+MC           n=  50017 dZ -0.129/0.534  FA 0.034% (17)  AUC 0.826/0.846  pos±1 84.6%
+held-out MC  n= 150150 dZ -0.117/0.532  FA 0.031% (47)  AUC 0.824/0.844  pos±1 84.0%
+combination  n=  71324 dZ -0.088/0.633  FA 0.153% (109)  AUC 0.818/0.841  pos±1 82.5%
+all          n= 299880 dZ -0.119/0.581  FA 0.068% (205)  AUC 0.822/0.843  pos±1 83.4%
+--- forms, cut 10%
+cos_quarter          n=  2477 dZ -0.054/0.661  FA 0.121% (3/2477)  AUC 0.850/0.875
+cosh_half            n=  2394 dZ -0.154/0.598  FA 0.042% (1/2394)  AUC 0.850/0.874
+exponential          n=  2845 dZ -0.183/0.793  FA 0.070% (2/2845)  AUC 0.860/0.896
+linear               n=  2519 dZ -0.284/0.946  FA 0.198% (5/2519)  AUC 0.839/0.878
+ln_negative          n=  2367 dZ -0.234/0.817  FA 0.169% (4/2367)  AUC 0.839/0.874
+one_over_x           n=  2525 dZ -0.177/0.702  FA 0.158% (4/2525)  AUC 0.841/0.867
+one_over_x_cubed     n=  2840 dZ -0.305/0.736  FA 0.070% (2/2840)  AUC 0.846/0.882
+one_over_x_squared   n=  2547 dZ -0.247/0.729  FA 0.079% (2/2547)  AUC 0.838/0.871
+one_over_x_to_4th    n=  2556 dZ -0.130/0.774  FA 0.274% (7/2556)  AUC 0.835/0.871
+one_over_x_to_nth    n=  2654 dZ -0.242/0.824  FA 0.038% (1/2654)  AUC 0.844/0.883
+parabola_half        n=  2665 dZ -0.146/0.795  FA 0.150% (4/2665)  AUC 0.856/0.883
+--- forms, cut 20%
+cos_quarter          n=  2477 dZ -0.061/0.649  FA 0.121% (3/2477)  AUC 0.815/0.838
+cosh_half            n=  2394 dZ -0.156/0.560  FA 0.042% (1/2394)  AUC 0.808/0.829
+exponential          n=  2845 dZ -0.143/0.686  FA 0.070% (2/2845)  AUC 0.826/0.856
+linear               n=  2519 dZ -0.275/0.940  FA 0.159% (4/2519)  AUC 0.809/0.843
+ln_negative          n=  2367 dZ -0.228/0.813  FA 0.084% (2/2367)  AUC 0.800/0.831
+one_over_x           n=  2525 dZ -0.184/0.684  FA 0.158% (4/2525)  AUC 0.802/0.828
+one_over_x_cubed     n=  2840 dZ -0.283/0.705  FA 0.070% (2/2840)  AUC 0.810/0.838
+one_over_x_squared   n=  2547 dZ -0.245/0.714  FA 0.079% (2/2547)  AUC 0.802/0.831
+one_over_x_to_4th    n=  2556 dZ -0.127/0.762  FA 0.274% (7/2556)  AUC 0.804/0.835
+one_over_x_to_nth    n=  2654 dZ -0.238/0.789  FA 0.038% (1/2654)  AUC 0.805/0.838
+parabola_half        n=  2665 dZ -0.141/0.769  FA 0.150% (4/2665)  AUC 0.819/0.843
+done; files: ['cut10_a_dzmax_vs_relpos.png', 'cut10_b_dzmax_vs_zlr.png', 'cut10_c_position.png', 'cut10_d_maxz_roc.png', 'cut10_e_function_forms.png', 'cut10_f_function_worst_examples.png', 'cut10_g_where_profiles.png', 'cut20_a_dzmax_vs_relpos.png', 'cut20_b_dzmax_vs_zlr.png', 'cut20_c_position.png', 'cut20_d_maxz_roc.png', 'cut20_e_function_forms.png', 'cut20_f_function_worst_examples.png', 'cut20_g_where_profiles.png', 'job_functions_vs_mc.sh', 'make_functions_vs_mc.py', 'numbers_functions_vs_mc.json']
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:11.11
+	Maximum resident set size (kbytes): 2355004
+exit 0; files after: 135191; end 2026-12-17 18:08:49
