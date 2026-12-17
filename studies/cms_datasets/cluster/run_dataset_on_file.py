@@ -188,6 +188,12 @@ from services.storage.sqlite_shards import SqliteArrayShardWriter  # noqa: E402
 from studies.m0m1j0_cms import selection  # noqa: E402
 from studies.m0m1j0_cms.design_checks.common import fetch_file_list, fetch_file_list_complete  # noqa: E402
 from studies.cms_datasets.cluster.datasets_records import DATASETS, VETO_ORDER  # noqa: E402
+from studies.cms_datasets.common.scale_weights import (  # noqa: E402
+    SCALE_BRANCH,
+    SCALE_SIBLING_BY_VARIATION,
+    SCALE_SUMW_BRANCH,
+    resolve_scale_indices,
+)
 
 DEFAULT_VALIDATED_RUNS_JSON = (
     "data/cms/validated_runs/Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt"
@@ -1517,6 +1523,63 @@ def mc_sibling_arrays(events: ak.Array, mc_event_info: ak.Array,
     }
 
 
+def probe_scale_weights(file_url: str) -> dict:
+    """--scale-weights (cms-scale-variations, 17 Dec 2026): does this file carry
+    LHEScaleWeight, and where is each of the four variations in it?
+
+    Read-only: the branch title (the NanoAOD doc string) and the Runs-tree
+    LHEScaleSumw. The index of every variation comes from the doc string
+    (studies/cms_datasets/common/scale_weights.py), never from a fixed number.
+    A file without the branch, or whose doc string does not name a variation,
+    is "missing" for that variation: no sibling is written for it and the
+    builder falls back to the nominal weight with a warning."""
+    with uproot.open(file_url) as f:
+        tree = f["Events"]
+        info = {"branch": SCALE_BRANCH, "present": SCALE_BRANCH in set(tree.keys())}
+        if info["present"]:
+            info["title"] = tree[SCALE_BRANCH].title
+            n_peek = min(1000, tree.num_entries)
+            lens = ak.num(tree[SCALE_BRANCH].array(entry_stop=n_peek))
+            info["lengths_seen_first_events"] = sorted({int(x) for x in ak.to_numpy(lens)})
+            n_entries = (info["lengths_seen_first_events"][0]
+                         if len(info["lengths_seen_first_events"]) == 1 else None)
+            info.update(resolve_scale_indices(info["title"], n_entries))
+            info["n_entries"] = n_entries
+        else:
+            info["indices"] = {name: None for name in SCALE_SIBLING_BY_VARIATION}
+        runs = f["Runs"]
+        if SCALE_SUMW_BRANCH in set(runs.keys()):
+            vals = runs[SCALE_SUMW_BRANCH].array(library="np")
+            gsw = np.asarray(runs["genEventSumw"].array(library="np"), dtype=np.float64)
+            info["runs_lhe_scale_sumw"] = [[float(x) for x in v] for v in vals]
+            info["runs_gen_event_sumw_per_entry"] = [float(x) for x in gsw]
+        else:
+            info["runs_lhe_scale_sumw"] = None
+    info["variations_available"] = sorted(k for k, v in info["indices"].items() if v is not None)
+    info["variations_missing"] = sorted(k for k, v in info["indices"].items() if v is None)
+    return info
+
+
+def mc_scale_sibling_arrays(events: ak.Array, scale_info: dict) -> dict:
+    """{sibling suffix: LHEScaleWeight[:, index]} for every variation this file
+    carries, aligned to `events`. Every event must hold the full vector (a
+    shorter one is a hard error, never a silent nominal)."""
+    out = {}
+    if not scale_info.get("variations_available"):
+        return out
+    vec = events[SCALE_BRANCH]
+    lens = ak.to_numpy(ak.num(vec))
+    if len(lens) and (lens.min() != lens.max() or lens.min() != scale_info["n_entries"]):
+        raise RuntimeError(
+            f"STOP: {SCALE_BRANCH} has lengths {sorted(set(lens.tolist()))[:10]} in this "
+            f"file, expected {scale_info['n_entries']} everywhere. Refusing to guess.")
+    for name in scale_info["variations_available"]:
+        idx = scale_info["indices"][name]
+        out[SCALE_SIBLING_BY_VARIATION[name]] = np.asarray(
+            ak.to_numpy(vec[:, idx]), dtype=np.float32)
+    return out
+
+
 def mask_mc_siblings(siblings: dict, mask) -> dict:
     """Apply one mask (or index array) to every sibling at once, so no caller
     can mask some siblings and forget another."""
@@ -2146,7 +2209,16 @@ def main():
              "studies/cms_mc_weights_v3/DESIGN.md Part D. WITHOUT this flag "
              "nothing below changes and the data output is unaffected.",
     )
+    p.add_argument(
+        "--scale-weights", action="store_true",
+        help="--is-mc only (cms-scale-variations, 17 Dec 2026): ALSO store the four "
+             "muR/muF scale-variation weights (LHEScaleWeight entries, index read from "
+             "the branch's doc string) as extra per-entry siblings, and record the "
+             "file's LHEScaleSumw. WITHOUT this flag nothing changes.",
+    )
     args = p.parse_args()
+    if args.scale_weights and not args.is_mc:
+        raise ValueError("--scale-weights is only valid together with --is-mc")
 
     # --is-mc preconditions, checked before anything is read.
     if args.is_mc:
@@ -2236,6 +2308,19 @@ def main():
 
     file_url = resolve_file_url(args.record_id, args.file_index, complete=bool(args.is_mc))
     print(f"[{dataset_label}] resolved record {args.record_id} file index {args.file_index} -> {file_url}", flush=True)
+
+    scale_info = None
+    if args.scale_weights:
+        scale_info = probe_scale_weights(file_url)
+        if scale_info["variations_available"]:
+            required_branches = list(required_branches) + [SCALE_BRANCH]
+        if scale_info["variations_missing"]:
+            logger.warning(
+                "--scale-weights: %s has no %s for %s; the builder will use the nominal "
+                "weight for those variations", file_url, SCALE_BRANCH,
+                scale_info["variations_missing"])
+        print(f"[{dataset_label}] scale weights: available={scale_info['variations_available']} "
+              f"indices={scale_info['indices']}", flush=True)
 
     branch_titles = {}
     if delivery_order is not None:
@@ -2459,6 +2544,11 @@ def main():
             # rows by `keep` immediately below, then through every later mask.
             mc_siblings_triggered = mc_sibling_arrays(
                 events_triggered, mc_event_info, acceptances, ele27, singleelectron)
+            if scale_info is not None:
+                # --scale-weights: appended AFTER the five standard siblings, so
+                # those are written exactly as before.
+                mc_siblings_triggered.update(
+                    mc_scale_sibling_arrays(events_triggered, scale_info))
         else:
             keep = acceptances[dataset_label]["accepted"]
             is_exclusive_pretrigger, acceptance_overlap_with_higher, higher4 = (
@@ -2739,13 +2829,18 @@ def main():
             "is_mc": 1,
             "mc_record_id": args.record_id,
             "mc_channel_number": args.record_id,
-            "mc_sibling_suffixes": ",".join(MC_SIBLING_SUFFIXES),
+            "mc_sibling_suffixes": ",".join(
+                MC_SIBLING_SUFFIXES if scale_info is None
+                else tuple(MC_SIBLING_SUFFIXES) + tuple(
+                    SCALE_SIBLING_BY_VARIATION[n] for n in scale_info["variations_available"])),
             "mc_weight_suffix_reserved": MC_WEIGHT_SUFFIX,
             "runs_gen_event_sumw": repr(mc_runs["gen_event_sumw"]),
             "runs_gen_event_count": repr(mc_runs["gen_event_count"]),
             "file_sum_genweight_all_events": repr(file_sum_genweight),
             "file_n_events_all": n_read,
         })
+        if scale_info is not None:
+            common_metadata["mc_scale_weights"] = json.dumps(scale_info, sort_keys=True)
     for writer in (writer_incl, writer_excl):
         for k, v in common_metadata.items():
             writer.set_metadata(k, v)
@@ -3065,6 +3160,8 @@ def main():
         metadata["mc_capped_signatures_rare4"] = (
             rare4_funnel_result.get("capped_signatures", {})
             if rare4_diagnostics is not None else {})
+        if scale_info is not None:
+            metadata["mc_scale_weights"] = scale_info
         metadata["mc_n_sibling_writes_rare4"] = (
             rare4_funnel_result.get("n_mc_sibling_writes", 0)
             if rare4_diagnostics is not None else 0)

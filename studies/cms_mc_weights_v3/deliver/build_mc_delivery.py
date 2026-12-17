@@ -130,6 +130,10 @@ from studies.cms_datasets.cluster.run_dataset_on_file import (  # noqa: E402
     git_commit_hash,
 )
 from studies.cms_datasets.deliver.build_dataset_delivery import roi_key  # noqa: E402
+from studies.cms_datasets.common.scale_weights import (  # noqa: E402
+    SCALE_SIBLING_BY_VARIATION,
+    SCALE_VARIATIONS,
+)
 from studies.m0m1j0_cms.histograms import (  # noqa: E402
     BIN_WIDTH_GEV,
     _convert_to_bumpnet_name,
@@ -388,7 +392,74 @@ def normalisation_factor(record: dict, sigma_w: float) -> float:
     return compute_normalization(metadata, TARGET_LUMINOSITY_FB)
 
 
-def write_mcw_siblings(shard_path: str, norm: float, cap_scales: dict) -> dict:
+VARIATION_NORMALISATIONS = ("rate+shape", "shape-only")
+
+
+def scale_variation_plan(record_id: str, surviving: list, variation: str,
+                         normalisation: str) -> dict:
+    """--weight-variation (cms-scale-variations, 17 Dec 2026): for ONE sample,
+    which sibling carries the variation, and the extra normalisation factor.
+
+    Every surviving file must have been produced with the driver's
+    --scale-weights (its job_metadata.json carries `mc_scale_weights`), else
+    STOP. A sample whose files do not carry the variation falls back to the
+    NOMINAL weight (upstream PR #46's rule) and is reported as missing; a
+    sample where only SOME files carry it is a STOP (it would mix weights).
+
+    normalisation:
+      rate+shape  -- factor 1: the sample keeps the nominal Sigma-w, so the
+                     variation may change the total (PR #46 / ATLAS behaviour:
+                     the per-event weight changes, sumOfWeights stays nominal).
+      shape-only  -- factor 1/r with r = sum_f(LHEScaleSumw_f[i] * genEventSumw_f)
+                     / sum_f genEventSumw_f over the surviving files, i.e. the
+                     sample's total before any selection equals the nominal one.
+    """
+    infos = []
+    for job in surviving:
+        info = job["metadata"].get("mc_scale_weights")
+        if info is None:
+            raise SystemExit(
+                f"STOP: record {record_id} file {job['file_index']}: job_metadata.json has "
+                "no mc_scale_weights -- the shard was not produced with the driver's "
+                "--scale-weights, so it holds no scale-variation siblings.")
+        infos.append((job, info))
+    have = [info["indices"].get(variation) is not None for _job, info in infos]
+    if any(have) and not all(have):
+        raise SystemExit(
+            f"STOP: record {record_id}: {variation} is present in {sum(have)} of "
+            f"{len(have)} files. Refusing to mix varied and nominal weights in one sample.")
+    plan = {"variation": variation, "normalisation": normalisation,
+            "available": all(have),
+            "indices_seen": sorted({info["indices"].get(variation) for _j, info in infos},
+                                   key=lambda x: -1 if x is None else x),
+            "order_kinds_seen": sorted({str(info.get("order_kind")) for _j, info in infos}),
+            "n_entries_seen": sorted({str(info.get("n_entries")) for _j, info in infos}),
+            "sibling": SCALE_SIBLING_BY_VARIATION[variation] if all(have) else None,
+            "factor": 1.0}
+    if not plan["available"]:
+        plan["warning"] = (f"record {record_id}: no {variation} weight in its files; "
+                           "the NOMINAL weight is used")
+        return plan
+    if normalisation == "shape-only":
+        num = den = 0.0
+        for _job, info in infos:
+            idx = info["indices"][variation]
+            sumw = info.get("runs_lhe_scale_sumw")
+            gsw = info.get("runs_gen_event_sumw_per_entry")
+            if not sumw or gsw is None or len(sumw) != len(gsw):
+                raise SystemExit(
+                    f"STOP: record {record_id}: a file has no usable Runs.LHEScaleSumw; "
+                    "shape-only normalisation cannot be computed.")
+            for vec, g in zip(sumw, gsw):
+                num += float(vec[idx]) * g
+                den += g
+        plan["r_total_varied_over_nominal"] = num / den
+        plan["factor"] = den / num
+    return plan
+
+
+def write_mcw_siblings(shard_path: str, norm: float, cap_scales: dict,
+                       scale_sibling: str | None = None) -> dict:
     """D4/D8: compute w_event per entry and write it as the `_mcw` sibling.
 
     One mass chunk and one sibling chunk per signature per file (the funnel
@@ -422,6 +493,16 @@ def write_mcw_siblings(shard_path: str, norm: float, cap_scales: dict) -> dict:
                     f"{shard_path}: signature {sig} alignment lost -- {n_mass} "
                     f"masses, {len(g)} genWeight, {len(p)} L1 prefiring entries.")
             w = g * p * norm
+            if scale_sibling is not None:
+                # --weight-variation: w_var = w_nominal * LHEScaleWeight[i]
+                sc = chunks.get(sig + scale_sibling, [])
+                v = (np.concatenate([np.asarray(a, dtype=np.float64) for a in sc])
+                     if sc else np.zeros(0))
+                if len(v) != n_mass:
+                    raise SystemExit(
+                        f"{shard_path}: signature {sig} has {n_mass} masses but "
+                        f"{len(v)} {scale_sibling} entries. HARD ERROR.")
+                w = w * v
             cap = cap_scales.get(sig)
             if cap is not None:
                 # D8: scale BEFORE the files are merged, so the subsampled
@@ -668,6 +749,12 @@ def build(args) -> dict:
             "output_mode": args.output_mode,
             "min_events_per_fs": args.min_events_per_fs,
             "multiplicity_rule": multiplicity_rule,
+            **({"weight_variation": args.weight_variation,
+                "variation_normalisation": args.variation_normalisation}
+               if getattr(args, "weight_variation", None) else {}),
+            **({"keep_tail": True} if getattr(args, "keep_tail", False) else {}),
+            **({"cuts_from_report": args.cuts_from_report}
+               if getattr(args, "cuts_from_report", None) else {}),
         },
         "constants": {
             "target_luminosity_fb": TARGET_LUMINOSITY_FB,
@@ -712,6 +799,15 @@ def build(args) -> dict:
         campaign = assert_campaign_ok(rid, record)
         sw = sigma_w_for_sample(rid, job_list)
         norm = normalisation_factor(record, sw["sigma_w"])
+        variation = getattr(args, "weight_variation", None)
+        scale_plan = None
+        if variation:
+            scale_plan = scale_variation_plan(
+                rid, sw["surviving"], variation, args.variation_normalisation)
+            norm = norm * scale_plan["factor"]
+            if not scale_plan["available"]:
+                LOGGER.warning(scale_plan["warning"])
+                print("WARNING: " + scale_plan["warning"], flush=True)
 
         sample_scratch = scratch_root / f"record_{rid}"
         sample_scratch.mkdir(parents=True, exist_ok=True)
@@ -724,7 +820,8 @@ def build(args) -> dict:
             weight_stats.append({
                 "file_index": job["file_index"],
                 "capped_signatures": cap_scales,
-                **write_mcw_siblings(str(dest), norm, cap_scales),
+                **write_mcw_siblings(str(dest), norm, cap_scales,
+                                     scale_plan["sibling"] if scale_plan else None),
             })
             scratch_shards.append(str(dest))
         shards_by_record[rid] = scratch_shards
@@ -742,6 +839,7 @@ def build(args) -> dict:
             "per_file_sigma_w": sw["per_file"],
             "normalisation_factor": norm,
             "normalisation_formula": "sigma_eff[pb] * 1000 * k * eps * L_fb / Sigma-w",
+            **({"scale_variation": scale_plan} if scale_plan else {}),
             "weight_write_stats": weight_stats,
             "n_capped_signatures_total": sum(
                 len(ws["capped_signatures"]) for ws in weight_stats),
@@ -829,6 +927,22 @@ def build(args) -> dict:
                        if name in arrays_by_record[rid]]
             cuts_by_name[name] = combined_cuts(
                 [(m, w) for m, w, _im in present], present[0][2], args.peak_on)
+        if getattr(args, "cuts_from_report", None):
+            # cms-scale-variations: apply the cut positions of another build
+            # (the nominal one), so every variation is cut exactly like it.
+            # The cuts found on THIS build's spectra are kept for comparison.
+            given = json.loads(pathlib.Path(args.cuts_from_report).read_text(
+                encoding="utf-8"))["combined_cuts"]
+            missing = sorted(set(names) - set(given))
+            if missing:
+                raise SystemExit(f"STOP: {len(missing)} name(s) have no cut in "
+                                 f"{args.cuts_from_report}: {missing[:5]}")
+            report["combined_cuts_own"] = cuts_by_name
+            report["combined_cuts_own_differ"] = sorted(
+                n for n in names
+                if (cuts_by_name[n]["peak_mass"], cuts_by_name[n]["split_mass"])
+                != (given[n]["peak_mass"], given[n]["split_mass"]))
+            cuts_by_name = {n: given[n] for n in names}
         report["combined_cuts"] = cuts_by_name
         for rid in record_order:
             hists = histograms_from_name_arrays(
@@ -858,6 +972,16 @@ def build(args) -> dict:
                     for name, (v, s, _e, _n) in summed.items()
                 },
             }
+    if getattr(args, "weight_variation", None):
+        missing = sorted((rid for rid, s in report["samples"].items()
+                          if not s["scale_variation"]["available"]), key=int)
+        report["scale_variation_missing_samples"] = [
+            {"record_id": rid, "physics_short": report["samples"][rid]["physics_short"]}
+            for rid in missing]
+        print(f"WARNING: {len(missing)} sample(s) used the NOMINAL weight for "
+              f"{args.weight_variation} (no such weight in their files): "
+              + ", ".join(f"{r} {report['samples'][r]['physics_short']}" for r in missing),
+              flush=True)
     report["outputs"] = {p: {"n_histograms": len(v)} for p, v in written.items()}
     report["readback_assertions"] = {p: v for p, v in written.items()}
 
@@ -963,6 +1087,16 @@ def histograms_from_name_arrays(arrays: dict, diag: dict, args,
     for name, (masses, weights, im_str) in sorted(arrays.items()):
         cuts = None if cuts_by_name is None else cuts_by_name[name]
         pp = postprocess_in_lockstep(masses, weights, im_str, args.peak_on, cuts)
+        if getattr(args, "keep_tail", False) and "main_masses" in pp:
+            # --keep-tail (exclude_outliers = false, the 12-13 Dec 2026 tails
+            # rebuild): the tail after the split joins the main histogram,
+            # exactly as studies/tails_rebuild_20261212/tails_build_mc.py did.
+            pp = dict(pp)
+            pp["n_tail_kept"] = int(pp["outlier_masses"].size)
+            pp["main_masses"] = np.concatenate([pp["main_masses"], pp["outlier_masses"]])
+            pp["main_weights"] = np.concatenate([pp["main_weights"], pp["outlier_weights"]])
+            pp["outlier_masses"] = pp["outlier_masses"][:0]
+            pp["outlier_weights"] = pp["outlier_weights"][:0]
         if "main_masses" not in pp:
             diag["n_dropped_empty"] += 1
             diag["per_histogram"][name] = {**pp, "kept": False}
@@ -1085,6 +1219,25 @@ def main() -> int:
                    help="additional --is-mc run directory, read only; may be given "
                         "more than once. A record present in two directories is a "
                         "hard error. MC expansion, 3 Nov 2026.")
+    p.add_argument("--weight-variation", choices=sorted(SCALE_VARIATIONS), default=None,
+                   help="cms-scale-variations (17 Dec 2026), the CMS counterpart of "
+                        "upstream PR #46's mc_weighting_config.weight_variation: "
+                        "multiply every event weight by this muR/muF variation's "
+                        "LHEScaleWeight entry (shards made with the driver's "
+                        "--scale-weights). Samples without it keep the nominal weight "
+                        "and are listed. Default: none (nominal, unchanged).")
+    p.add_argument("--variation-normalisation", choices=VARIATION_NORMALISATIONS,
+                   default="rate+shape",
+                   help="rate+shape (default): keep the nominal Sigma-w, so the "
+                        "variation may change the total (as PR #46 on ATLAS). "
+                        "shape-only: divide each sample by its LHEScaleSumw[i], so its "
+                        "total before selection equals the nominal one.")
+    p.add_argument("--keep-tail", action="store_true",
+                   help="keep the tail after the first empty bin in the same "
+                        "histogram (the 12-13 Dec 2026 tails-kept setting).")
+    p.add_argument("--cuts-from-report", default=None,
+                   help="apply the combined peak/split cuts stored in this build "
+                        "report (e.g. the nominal build) instead of re-finding them.")
     args = p.parse_args()
     if args.registry:
         global REGISTRY_PATH
