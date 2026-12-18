@@ -130,3 +130,48 @@ the summed file, `per_sample/` (77), the BumpNet cropped file, README and checks
 - During the test set-up I created a code checkout on /storage; it added 2,374 files (count 137,655 > 135,900). I
   removed that clone of mine at once (135,281). All jobs now clone a one-file bundle into node-local disk.
 - Cluster work folder: `work/scale_variations_20261217/` (inspect, test, logs, scripts, bundle).
+
+## 7. Stage 2: full production (17–18 Dec 2026)
+
+Maryna's answers: rate+shape; only the 4 single variations, as 4 separate folders named
+`GEN_muR_20_muF_10`, `GEN_muR_05_muF_10`, `GEN_muR_10_muF_20`, `GEN_muR_10_muF_05`, each with the nominal's
+internal structure and file names (only the base path changes); per-sample + summed + BumpNet files; two
+versions: with the standard peak removal (counterpart: 13 Dec MC) and without (counterpart: 14 Dec MC_nopeakcut).
+The 3 samples without weights keep the nominal weight (warning in the log).
+
+**Code** (commit `e51d938`): builder `--peak-removal on|off` (off = the 14 Dec `nopeakcut_build_mc.py` behaviour);
+`stage2/`: read mapping (96 balanced jobs), `pbs_read.sh` (each file's outputs appended one by one to the job's own tar,
+never deleting anything on /storage), `gate_check.py` (every one of the 1,868 files present once, with weights
+metadata), `pbs_build.sh` (nominal + 4 variations, both peak settings, assemble into the delivery layout, BumpNet
+crop), `checks_stage2.py`, `pbs_post.sh` (checks, SHA256SUMS, packing), `launch_chain.sh` (file guard + whole PBS
+chain with afterok). Regression before launch: builder end-to-end 24/24, peak scope 12/12, mc_weights_v3 47/47.
+Smoke chain (4 files, 5830549–56): ALL PASS.
+
+**Run** (PBS 5830602[] read ×96, 5830603 gate, 5830604–08 builds, 5830609 post), 17 Dec 20:33 → 18 Dec 08:35 UTC:
+all 96 read jobs ok on first try, gate PASS, 5 builds 3.6–4.0 h each, post ALL CHECKS PASS.
+Job-hours (PBS accounting): read 158.8, gate 0.1, builds 19.0, post 0.2 → **178 job-hours** (plan ≤280).
+File count (lfs quota): 135,430 start → 135,472 after smoke → 125,600 after the approved clean-up
+(scratch_20261109 + 3 old checkouts, −9,872) → 125,817 at the end (= the planned maximum +217).
+
+**Checks** (VERIFIED BY RUNNING, `stage2/results/checks.json`, ALL PASS):
+- d: nominal rebuilt with the new code = delivered nominal, every file, every bin/error/statistic (82 files with, 78 without).
+- a/b: each variation × version: same file list, histogram names/count/class/binning/crop as the nominal; 0–10 TeV 10 GeV grid.
+- c: 40062, 71145, 74292 identical to nominal (rebuilt and delivered) in all 8 folders.
+- e: totals with / without peak removal: muR×2 −7.7 % / −7.6 %, muR×0.5 +7.7 % / +7.6 %, muF×2 +1.1 % / +1.4 %,
+  muF×0.5 −1.3 % / −1.7 % (stage 1: muR ~±10 %, muF ~±1 %). Up/down opposite in 98 % of bins (muR and muF);
+  median |bin change| 9.8 % (muR), 8.4–8.8 % (muF). Tables: `per_sample_totals_*.csv`, `summed_histogram_ratios_*.csv`.
+- f: SHA256SUMS per version (332 / 316 files) + a top-level one (651), all verified on the Mac after unpacking.
+- Plots: `stage2/results/plots/` (nominal vs 4 variations with ratio panel, 4 summed histograms per version).
+
+**Flags (anything odd):**
+- ST s-channel (64635): all 4 variations ≈ −50 %. In this sample every alternative weight (scale and all 100 PDF
+  members; `LHEScaleSumw` 0.48–0.52) is stored at ≈0.5 of the central weight: a fault in the sample's weights, not
+  physics. It is 0.04 % of all MC and at most 1.6 % of any summed histogram (>1 % in 8 of 331, all 2-b-jet), so the
+  summed variations there are biased by ≤0.8 % (`results/st_schannel_share_check.txt`). Not corrected; open question.
+- ZJetsToNuNu HT-2500ToInf (74900): muF −13 % / +16 % on a 0.46-event sample; plausible.
+- Build jobs reported 98–112 GB used memory against 64 GB requested (likely node-local file cache counted); PBS did
+  not stop them and all exited 0.
+
+**Delivery:** Mac `~/Desktop/CMS_syst_scale_2026-12-17/` (712 MB: with_peakremoval 355 MB, no_peakremoval 357 MB),
+README.md (copy: `stage2/delivery_README.md`). Not uploaded or sent. Cluster copies:
+`work/scale_variations_20261217/stage2/full/{delivery,checks,builds,read}`.
