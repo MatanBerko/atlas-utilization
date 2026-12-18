@@ -63,3 +63,47 @@ evidence/inputs/background_2d_and_1d.npz --out-dir <new folder> [--bin-width-gev
 ## 7. Next
 Shikma reviews the figures and chooses bin size / mask / background model. The obvious candidate is 100 GeV bins, or a smooth
 background fit in the sparse region. Then the paper version.
+
+---
+
+## 8. Version 2 (18 Dec 2026, Matan's second request)
+v1 files (code, figures, Desktop folder) are unchanged; v2 is new code and new folders only.
+
+**Code.** `make_figures_v2.py` (imports the v1 Z formulas unchanged). Inputs: `evidence/inputs/*.npz` (the v1 50 GeV maps); no new
+cluster read was needed for v2 itself. Runtime 5 s on the Mac.
+- Squares 100 GeV, 0-1500 GeV; main background = adaptive smoothing (method in the module docstring and README "Settings").
+- Smoothing choice (VERIFIED BY RUNNING, prototype tests; not kept as code): uniform Gaussian smoothing, linear 25/50 GeV or
+  log 5-15 %, gave chi2/ndf 180-3,300 on the axes with the second b-jet (the top-quark mu-b endpoint ~153 GeV is smeared).
+  Adaptive (width scaled by the square's own raw MC relative error, none below 20 %, full from 100 %) gave mean chi2/ndf 1.4,
+  with log 10 % chosen over lin 75 GeV (fewer empty squares left: 30/19/13/14/7/23 vs 38/22/12/14/10/17 of 225).
+- Checks (`v2_summary.json` -> smoothing_checks): totals 1.000000 (0-2000), >= 0.9999 (0-1500); chi2/ndf over 100 GeV bins with
+  N_eff >= 10: 0.02-0.42 on 10 of 12 axes, 6.1 (b0b1 y) and 9.6 (b0j0 y), each from one tail bin (pull 6.5 / 9.8) where a
+  neighbouring heavy-weight event is spread in (smoothed > raw; conservative for Z).
+- Window: centre square = the square containing M, or the one just below if M is on an edge; +-1 square. 1D window = same
+  range on one axis, all entries of that 1D histogram (y up to 10 TeV; the smoothed map for 0-2000 GeV + the raw overflow).
+- Result (best pairing (b1, b0) for both masses, by 2D window Z): 103.2 vs best 1D 77.3 (M-500); 40.5 vs 26.2 (M-700).
+  With the raw background in the window: 103.0 and 39.8. Signal in white squares 0-4.6 %.
+
+## 9. Combined plot (Matan's third request)
+**Definition** (`lq2d_combined.py`): per event in 0e_2m_0j_2b / 0e_2m_1j_1b / 0e_2m_2j_0b (objects (A, B) = (b0, b1) /
+(b0, j0) / (j0, j1)), choose P1 = (mu0 A, mu1 B) if |m(mu0,A) - m(mu1,B)| <= |m(mu0,B) - m(mu1,A)|, else P2; fill once.
+Alignment of all four mass arrays checked per signature (4,328 background, 3 per signal mass; 0 mismatches).
+**Runs.** Signal on the Mac (`make_signal_combined.py`, same builder steps as v1). Background: PBS 5836637 (2 min 11 s,
+exit 0) and PBS 5836877 (1 min 25 s, exit 0; adds per-category maps; its combined maps are bit-identical to 5836637's and the
+three category maps sum to them; the signal rerun likewise). Job-hours for v2 + combined: 0.06. Cluster folders (new):
+`scripts_combined/`, `background_combined/`, `scripts_combined_cat/`, `background_combined_cat/`, logs `combined*.out/err`.
+File count 125,858 -> 125,863 -> 125,868 -> 125,878 (VERIFIED BY RUNNING).
+**Checks** (`make_figures_combined.py`, raise on failure): each event once: combined total = sum over categories of the
+single-pairing map totals: rel. diff 0 (M-500), 4.3e-16 (M-700), 4.7e-16 (background). Smoothed total 1.000000 / 0.99999.
+Signal choice counts (raw events, M-500): 2b: P1 6,105 / P2 15,258; 1b1j: 7,033 / 7,253; 2j: 669 / 1,620.
+**Results** (VERIFIED BY RUNNING; tables in README "VERSION 2"):
+| | M-500 window Z (2D / best 1D) | M-700 window Z (2D / best 1D) | signal in window |
+|---|---|---|---|
+| combined, all jet types | 56.6 / 35.4 | 20.8 / 11.1 | 80 % / 71 % of the plot (63 % / 57 % of all selected) |
+| combined, 2 b-jets only | 116.2 / - | 46.9 / - | 84 % / 75 % |
+| best single pairing (b1, b0) | 103.2 / 77.3 | 40.5 / 26.2 | - |
+The combined plot is diluted by the light-jet categories (window background 6,086 vs 125 events at M-500); restricted to 2
+b-jets it is the most significant view.
+
+## 10. Next (v2)
+Shikma chooses: combined (2 b-jets, or >= 1 b-jet) vs best single pairing for the paper; bin size; smoothing width.
