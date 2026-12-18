@@ -81,6 +81,11 @@ def readme(var: str, version: str, report: dict) -> str:
     if var != "nominal":
         lines.append("SAMPLES WITHOUT SCALE WEIGHTS (nominal weight used, identical to the nominal files): "
                      + (", ".join(f"{m['record_id']} {m['physics_short']}" for m in miss) or "none"))
+    for rid, f in sorted((report["options"].get("scale_weight_corrections") or {}).items()):
+        ps = report.get("samples", {}).get(rid, {}).get("physics_short", "")
+        lines.append(f"CORRECTED SAMPLE: {rid} {ps}: its files store every alternative weight (scale and PDF) at ~0.5 of")
+        lines.append(f"the central weight; its varied weight is multiplied by {f!r} = 1 / (mean of its 100 PDF member")
+        lines.append("weights relative to the central weight, which should be 1). See README.md / REPORT.md.")
     lines.append("Made 17-18 Dec 2026, branch feature/cms-scale-variations-20261217 (fork).")
     return "\n".join(lines) + "\n"
 

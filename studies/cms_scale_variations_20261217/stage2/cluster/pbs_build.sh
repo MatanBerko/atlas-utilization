@@ -11,6 +11,9 @@
 #PBS -S /bin/bash
 set -euo pipefail
 RUN=${RUN:?}; S2=${S2:?}; COMMIT=${COMMIT:?}; VAR=${VAR:?}; MODE=${MODE:?}
+# optional (18 Dec ST s-channel fix): READ_DIR = the read tars to use (default $RUN/read, read only);
+# CORR = RID=FACTOR passed as --scale-weight-correction to the 4 variation builds (never to the nominal)
+READ_DIR=${READ_DIR:-$RUN/read}; CORR=${CORR:-}
 A=/storage/agrp/berkom/atlas-utilization/work
 OUTTAR=$RUN/builds/build_$VAR.tar
 T=${TMPDIR:?}/sv2b_${VAR}_${PBS_JOBID//[^A-Za-z0-9]/_}
@@ -21,7 +24,7 @@ test ! -e "$OUTTAR" || { echo "STOP: $OUTTAR exists (never overwritten)"; exit 2
 mkdir -p "$T/home" "$T/in"
 export HOME=$T/home XDG_CACHE_HOME=$T/home/.cache MPLCONFIGDIR=$T/home/.mpl PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLBACKEND=Agg
-git clone -q "$S2/scripts/sv2.bundle" "$T/repo" -b feature/cms-scale-variations-20261217
+git clone -q "${BUNDLE:-$S2/scripts/sv2.bundle}" "$T/repo" -b feature/cms-scale-variations-20261217
 git -C "$T/repo" checkout -q "$COMMIT"
 source /usr/wipp/conda/24.5.0/etc/profile.d/conda.sh
 conda activate /storage/agrp/berkom/atlas-utilization/envs/atlas-pipeline
@@ -35,11 +38,12 @@ CUTS=$A/tails_rebuild_20261212/mc_build/tails_mc_report.json
 cp "$REG" "$CUTS" "$A/tails_rebuild_20261212/data_build/fullrun_bumpnet.root" \
    "$A/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root" \
    "$S2/ref/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv" "$T/in/"
-for t in "$RUN"/read/read_*.tar; do tar -xf "$t" -C "$T"; done
+for t in "$READ_DIR"/read_*.tar; do tar -xf "$t" -C "$T"; done
 echo "unpacked $(find "$T/runs" -name job_metadata.json | wc -l) files, $(du -sh "$T/runs" | cut -f1)"; df -h "$T" | tail -1
 
 EXTRA=()
 [ "$VAR" != nominal ] && EXTRA+=(--weight-variation "$VAR" --variation-normalisation rate+shape)
+[ "$VAR" != nominal ] && [ -n "$CORR" ] && EXTRA+=(--scale-weight-correction "$CORR")
 [ "$MODE" = smoke ] && EXTRA+=(--smoke-test)
 mkdir -p "$T/logs"
 for PR in on off; do

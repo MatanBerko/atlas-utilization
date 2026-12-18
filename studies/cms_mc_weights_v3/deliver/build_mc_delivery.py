@@ -757,6 +757,8 @@ def build(args) -> dict:
                if getattr(args, "cuts_from_report", None) else {}),
             **({"peak_removal": "off"}
                if getattr(args, "peak_removal", "on") == "off" else {}),
+            **({"scale_weight_corrections": dict(args.scale_weight_corrections)}
+               if getattr(args, "scale_weight_corrections", None) else {}),
         },
         "constants": {
             "target_luminosity_fb": TARGET_LUMINOSITY_FB,
@@ -807,6 +809,18 @@ def build(args) -> dict:
             scale_plan = scale_variation_plan(
                 rid, sw["surviving"], variation, args.variation_normalisation)
             norm = norm * scale_plan["factor"]
+            corr = (getattr(args, "scale_weight_corrections", None) or {}).get(rid)
+            if corr is not None:
+                # 18 Dec 2026: a sample whose alternative weights are stored at a common
+                # wrong scale (ST s-channel 64635: ~0.5 of the central weight). A constant
+                # factor on this sample's VARIED weight only; the nominal is never touched.
+                if not scale_plan["available"]:
+                    raise SystemExit(f"STOP: --scale-weight-correction {rid}: the sample "
+                                     f"has no {variation} weight to correct")
+                norm = norm * corr
+                scale_plan["correction_factor"] = corr
+                print(f"[{rid}] scale-weight correction x{corr!r} applied to {variation}",
+                      flush=True)
             if not scale_plan["available"]:
                 LOGGER.warning(scale_plan["warning"])
                 print("WARNING: " + scale_plan["warning"], flush=True)
@@ -990,6 +1004,14 @@ def build(args) -> dict:
               f"{args.weight_variation} (no such weight in their files): "
               + ", ".join(f"{r} {report['samples'][r]['physics_short']}" for r in missing),
               flush=True)
+    corrections = getattr(args, "scale_weight_corrections", None) or {}
+    if corrections:
+        unused = sorted(set(corrections) - set(report["samples"]))
+        report["scale_weight_corrections_applied"] = {
+            rid: f for rid, f in corrections.items() if rid in report["samples"]}
+        if unused and not args.smoke_test:
+            raise SystemExit(f"STOP: --scale-weight-correction for record(s) {unused} "
+                             "that are not in this build")
     report["outputs"] = {p: {"n_histograms": len(v)} for p, v in written.items()}
     report["readback_assertions"] = {p: v for p, v in written.items()}
 
@@ -1250,7 +1272,31 @@ def main() -> int:
                    help="on (default): remove the masses below each name's combined "
                         "peak. off: keep them (the 14 Dec 2026 'nopeakcut' MC); needs "
                         "--peak-scope combined.")
+    p.add_argument("--scale-weight-correction", action="append", default=None,
+                   metavar="RID=FACTOR",
+                   help="18 Dec 2026: multiply sample RID's VARIED weight (only with "
+                        "--weight-variation, rate+shape) by FACTOR, for a sample whose "
+                        "alternative weights are stored at a common wrong scale. May be "
+                        "given more than once. Refused without --weight-variation, so "
+                        "the nominal can never change.")
     args = p.parse_args()
+    corrections = {}
+    for item in args.scale_weight_correction or []:
+        rid, _, val = item.partition("=")
+        try:
+            f = float(val)
+        except ValueError:
+            p.error(f"--scale-weight-correction {item!r}: FACTOR is not a number")
+        if not rid.isdigit() or not (f > 0 and f == f and f != float("inf")):
+            p.error(f"--scale-weight-correction {item!r}: need RID=FACTOR, FACTOR > 0")
+        if rid in corrections:
+            p.error(f"--scale-weight-correction: record {rid} given twice")
+        corrections[rid] = f
+    args.scale_weight_corrections = corrections
+    if corrections and not args.weight_variation:
+        p.error("--scale-weight-correction needs --weight-variation")
+    if corrections and args.variation_normalisation != "rate+shape":
+        p.error("--scale-weight-correction is only defined for rate+shape")
     if args.peak_removal == "off" and args.peak_scope != "combined":
         p.error("--peak-removal off needs --peak-scope combined")
     if args.registry:
