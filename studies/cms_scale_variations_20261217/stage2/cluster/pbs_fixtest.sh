@@ -24,7 +24,7 @@ REG=$A/mcexp_20261103/full/registry/cms_mc_normalisation_v6.json
 CUTS=$A/tails_rebuild_20261212/mc_build/tails_mc_report.json
 cp "$REG" "$CUTS" "$T/in/"
 for t in "$S2"/full/read/read_*.tar; do
-  tar -tf "$t" | grep -q '^runs/record64635/' && tar -xf "$t" -C "$T" --wildcards 'runs/record64635/*'
+  tar -tf "$t" | grep '^runs/record64635/' > /dev/null && tar -xf "$t" -C "$T" --wildcards 'runs/record64635/*'
 done
 echo "unpacked $(find "$T/runs" -name job_metadata.json | wc -l) files of 64635"
 B=studies/cms_mc_weights_v3/deliver/build_mc_delivery.py
@@ -46,21 +46,27 @@ import sys, json, glob, numpy as np, uproot
 old, new, f = uproot.open(sys.argv[1]), uproot.open(sys.argv[2]), float(sys.argv[3])
 ko, kn = set(old.keys(cycle=False)), set(new.keys(cycle=False))
 assert ko == kn and ko, (len(ko), len(kn))
-worst = 0.0
+worst = 0.0; worst_naive = 0.0; wb = None
 for k in ko:
     a, b = old[k], new[k]
     assert np.array_equal(a.axis().edges(), b.axis().edges())
     va, vb = a.values(flow=True), b.values(flow=True)
     sa, sb = a.variances(flow=True), b.variances(flow=True)
-    worst = max(worst, float(np.max(np.abs(vb - f * va) / np.maximum(np.abs(vb), 1e-300))),
-                float(np.max(np.abs(sb - f * f * sa) / np.maximum(np.abs(sb), 1e-300))))
+    # values: scale = max(|v|, sqrt(variance)), robust against bins where positive and negative weights cancel
+    dv = np.abs(vb - f * va) / np.maximum(np.maximum(np.abs(vb), np.sqrt(sb)), 1e-300)
+    ds = np.abs(sb - f * f * sa) / np.maximum(np.abs(sb), 1e-300)
+    naive = np.abs(vb - f * va) / np.maximum(np.abs(vb), 1e-300)
+    if naive.max() > worst_naive:
+        i = int(naive.argmax()); worst_naive = float(naive.max()); wb = (k, i, float(vb[i]), float(np.sqrt(sb[i])))
+    worst = max(worst, float(dv.max()), float(ds.max()))
     assert a.member("fEntries") == b.member("fEntries")
 tot_o = sum(old[k].values().sum() for k in ko); tot_n = sum(new[k].values().sum() for k in ko)
 rep = json.load(open(glob.glob(sys.argv[5] + "/*build_report.json")[0]))
-print(f"histograms {len(ko)}; worst relative deviation from factor scaling {worst:.2e}; total ratio new/old {tot_n/tot_o!r}")
+print(f"histograms {len(ko)}; worst deviation from factor scaling {worst:.2e} (scale max(|v|,sqrt(var))); "
+      f"naive |dv|/|v| worst {worst_naive:.2e} at {wb} (name, bin, value, sqrt(var)); total ratio new/old {tot_n/tot_o!r}")
 print("report options:", rep["options"].get("scale_weight_corrections"), "applied:", rep.get("scale_weight_corrections_applied"),
       "sample plan factor:", rep["samples"]["64635"]["scale_variation"].get("correction_factor"))
-assert worst < 1e-12
+assert worst < 1e-9   # same tolerance as compose_fix.py (RTOL)
 print("FIXTEST PASS")
 PY
 [ $nrc -eq 2 ] && echo "FIXTEST REFUSAL PASS"

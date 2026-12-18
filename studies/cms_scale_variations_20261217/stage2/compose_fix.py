@@ -51,7 +51,13 @@ def rid_of(name: str):
 
 
 def close(a, b, scale) -> bool:
+    """|a - b| <= RTOL x scale per bin. For bin VALUES the caller passes max(|v|, sqrt(variance)): with negative
+    event weights a bin's net value can nearly cancel, and plain |v| would turn harmless rounding into a failure."""
     return bool(np.all(np.abs(a - b) <= RTOL * np.maximum(scale, 1e-300)))
+
+
+def vscale(h: dict):
+    return np.maximum(np.abs(h["v"]), np.sqrt(np.abs(h["s"])))
 
 
 def total(p: Path) -> float:
@@ -100,7 +106,7 @@ def main() -> int:
                     good = False
                     continue
                 if rel == rel64:                                    # g3
-                    g = all(close(hn[k]["v"], f * hp[k]["v"], np.abs(hn[k]["v"])) and
+                    g = all(close(hn[k]["v"], f * hp[k]["v"], vscale(hn[k])) and
                             close(hn[k]["s"], f * f * hp[k]["s"], np.abs(hn[k]["s"])) for k in hn)
                     r["expected_changes"]["g3_per_sample_64635_equals_factor_x_previous"] = g
                 elif rel == summed_rel:                             # g4
@@ -110,7 +116,7 @@ def main() -> int:
                         ds = hn[k]["s"] - hp[k]["s"]
                         ev = (f - 1) * o64[k]["v"] if k in o64 else np.zeros_like(dv)
                         es = (f * f - 1) * o64[k]["s"] if k in o64 else np.zeros_like(ds)
-                        g &= close(dv, ev, np.abs(hn[k]["v"])) and close(ds, es, np.abs(hn[k]["s"]))
+                        g &= close(dv, ev, vscale(hn[k])) and close(ds, es, np.abs(hn[k]["s"]))
                     r["expected_changes"]["g4_summed_change_equals_(f-1)_x_64635"] = bool(g)
                 elif "mc_bumpnet_cropped" in rel:                   # g5
                     zero64 = {k for k in hn if k not in o64 or not np.any(o64[k]["v"])}
