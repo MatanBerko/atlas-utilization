@@ -1,0 +1,211 @@
+{
+ "factor": 1.9997896468949996,
+ "factor_repr": "1.9997896468949996",
+ "record": "64635",
+ "checks": {
+  "g_with_GEN_muR_20_muF_10": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [
+    [
+     "BumpNet/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+     "csv text differs"
+    ],
+    [
+     "MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root.start_masses.csv",
+     "csv text differs"
+    ]
+   ],
+   "expected_changes": {
+    "g5_bumpnet_changed_only_where_64635_contributes": true,
+    "g5_n_histograms_changed": 272,
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 3,
+   "pass": false
+  },
+  "g_with_GEN_muR_05_muF_10": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [
+    [
+     "BumpNet/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+     "csv text differs"
+    ],
+    [
+     "MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root.start_masses.csv",
+     "csv text differs"
+    ]
+   ],
+   "expected_changes": {
+    "g5_bumpnet_changed_only_where_64635_contributes": true,
+    "g5_n_histograms_changed": 272,
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 3,
+   "pass": false
+  },
+  "g_with_GEN_muR_10_muF_20": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [
+    [
+     "BumpNet/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+     "csv text differs"
+    ],
+    [
+     "MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root.start_masses.csv",
+     "csv text differs"
+    ]
+   ],
+   "expected_changes": {
+    "g5_bumpnet_changed_only_where_64635_contributes": true,
+    "g5_n_histograms_changed": 272,
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 3,
+   "pass": false
+  },
+  "g_with_GEN_muR_10_muF_05": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [
+    [
+     "BumpNet/CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv",
+     "csv text differs"
+    ],
+    [
+     "MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root.start_masses.csv",
+     "csv text differs"
+    ]
+   ],
+   "expected_changes": {
+    "g5_bumpnet_changed_only_where_64635_contributes": true,
+    "g5_n_histograms_changed": 272,
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 3,
+   "pass": false
+  },
+  "h_with_64635_totals": {
+   "ratios_after": {
+    "GEN_muR_20_muF_10": 0.9672995388360827,
+    "GEN_muR_05_muF_10": 1.039875759360635,
+    "GEN_muR_10_muF_20": 1.0022964957305056,
+    "GEN_muR_10_muF_05": 0.9959658270698831
+   },
+   "ratios_before": {
+    "GEN_muR_20_muF_10": 0.4837006433841554,
+    "GEN_muR_05_muF_10": 0.5199925707062305,
+    "GEN_muR_10_muF_20": 0.5012009624545938,
+    "GEN_muR_10_muF_05": 0.49803529517031064
+   },
+   "all_within_10pct": true,
+   "up_down_opposite": {
+    "muR": true,
+    "muF": true
+   },
+   "pass": true
+  },
+  "g_without_GEN_muR_20_muF_10": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [],
+   "expected_changes": {
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 2,
+   "pass": true
+  },
+  "g_without_GEN_muR_05_muF_10": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [],
+   "expected_changes": {
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 2,
+   "pass": true
+  },
+  "g_without_GEN_muR_10_muF_20": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [],
+   "expected_changes": {
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 2,
+   "pass": true
+  },
+  "g_without_GEN_muR_10_muF_05": {
+   "only_new": [],
+   "only_prev": [],
+   "unexpected_changes": [],
+   "expected_changes": {
+    "g4_summed_change_equals_(f-1)_x_64635": true,
+    "g3_per_sample_64635_equals_factor_x_previous": true
+   },
+   "n_expected_changes_seen": 2,
+   "pass": true
+  },
+  "h_without_64635_totals": {
+   "ratios_after": {
+    "GEN_muR_20_muF_10": 0.9688001011979718,
+    "GEN_muR_05_muF_10": 1.0380356242191953,
+    "GEN_muR_10_muF_20": 1.0046821169010243,
+    "GEN_muR_10_muF_05": 0.9929541142187672
+   },
+   "ratios_before": {
+    "GEN_muR_20_muF_10": 0.48445100348538817,
+    "GEN_muR_05_muF_10": 0.5190724063557973,
+    "GEN_muR_10_muF_20": 0.5023938985087547,
+    "GEN_muR_10_muF_05": 0.4965292803473055
+   },
+   "all_within_10pct": true,
+   "up_down_opposite": {
+    "muR": true,
+    "muF": true
+   },
+   "pass": true
+  }
+ },
+ "kept_previous_bytes": 612,
+ "replaced_by_new": [
+  "with_peakremoval/GEN_muR_20_muF_10/BumpNet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "with_peakremoval/GEN_muR_20_muF_10/MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_20_muF_10/MC/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_20_muF_10/README.txt",
+  "with_peakremoval/GEN_muR_05_muF_10/BumpNet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "with_peakremoval/GEN_muR_05_muF_10/MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_05_muF_10/MC/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_05_muF_10/README.txt",
+  "with_peakremoval/GEN_muR_10_muF_20/BumpNet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "with_peakremoval/GEN_muR_10_muF_20/MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_10_muF_20/MC/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_10_muF_20/README.txt",
+  "with_peakremoval/GEN_muR_10_muF_05/BumpNet/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+  "with_peakremoval/GEN_muR_10_muF_05/MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_10_muF_05/MC/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+  "with_peakremoval/GEN_muR_10_muF_05/README.txt",
+  "no_peakremoval/GEN_muR_20_muF_10/MC_nopeakcut/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_20_muF_10/MC_nopeakcut/README.txt",
+  "no_peakremoval/GEN_muR_20_muF_10/MC_nopeakcut/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_05_muF_10/MC_nopeakcut/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_05_muF_10/MC_nopeakcut/README.txt",
+  "no_peakremoval/GEN_muR_05_muF_10/MC_nopeakcut/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_10_muF_20/MC_nopeakcut/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_10_muF_20/MC_nopeakcut/README.txt",
+  "no_peakremoval/GEN_muR_10_muF_20/MC_nopeakcut/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_10_muF_05/MC_nopeakcut/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root",
+  "no_peakremoval/GEN_muR_10_muF_05/MC_nopeakcut/README.txt",
+  "no_peakremoval/GEN_muR_10_muF_05/MC_nopeakcut/per_sample/CMS_Run2016GH_MC-ST_s-channel_4f_leptonDecays-amcatnlo-pythia8-rec64635_16p393invfb_build2026-11-29_tailskept2026-12-12_nopeakcut2026-12-14_mc.root"
+ ],
+ "all_pass": false
+}

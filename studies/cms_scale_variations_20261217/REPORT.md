@@ -167,11 +167,67 @@ File count (lfs quota): 135,430 start → 135,472 after smoke → 125,600 after 
 - ST s-channel (64635): all 4 variations ≈ −50 %. In this sample every alternative weight (scale and all 100 PDF
   members; `LHEScaleSumw` 0.48–0.52) is stored at ≈0.5 of the central weight: a fault in the sample's weights, not
   physics. It is 0.04 % of all MC and at most 1.6 % of any summed histogram (>1 % in 8 of 331, all 2-b-jet), so the
-  summed variations there are biased by ≤0.8 % (`results/st_schannel_share_check.txt`). Not corrected; open question.
+  summed variations there are biased by ≤0.8 % (`results/st_schannel_share_check.txt`). Corrected on 18 Dec (section 8).
 - ZJetsToNuNu HT-2500ToInf (74900): muF −13 % / +16 % on a 0.46-event sample; plausible.
 - Build jobs reported 98–112 GB used memory against 64 GB requested (likely node-local file cache counted); PBS did
   not stop them and all exited 0.
 
-**Delivery:** Mac `~/Desktop/CMS_syst_scale_2026-12-17/` (712 MB: with_peakremoval 355 MB, no_peakremoval 357 MB),
-README.md (copy: `stage2/delivery_README.md`). Not uploaded or sent. Cluster copies:
-`work/scale_variations_20261217/stage2/full/{delivery,checks,builds,read}`.
+**Delivery (first draft):** Mac `~/Desktop/CMS_syst_scale_2026-12-17/` (712 MB), never sent; superseded on
+18 Dec by `~/Desktop/CMS_delivary_18_Dec/` (section 8) and removed from the Desktop. Cluster copies of this
+first run: `work/scale_variations_20261217/stage2/full/{delivery,checks,builds,read}`.
+
+## 8. ST s-channel (64635) correction and final delivery (18 Dec 2026)
+
+**The fault (VERIFIED BY RUNNING, all 19 files, 5,471,000 events, read only).** `LHEScaleWeight` has the standard
+9-entry layout; the central entry [4] (muR = muF = 1) is exactly 1.0 in every event, and
+`LHEWeight_originalXWGTUP / genWeight` = 1. All alternative weights are stored at about half of it: the 8 scale
+entries (sample `LHEScaleSumw` 0.481–0.519; per event e.g. [7]/[4] median 0.475, [1]/[4] 0.530) and all 100 PDF
+members (mean 0.50005). So Matan's first proposal (divide by the central entry) would have changed nothing; we
+stopped and asked (18 Dec), and he chose the PDF-based factor.
+
+**The factor (VERIFIED BY RUNNING, `stage2/compute_pdf_factor.py`, `stage2/evidence/pdf_factor_64635.json`).** The
+mean of the 100 PDF member weights should equal the central weight. M = Σ_files Σ_runs genEventSumw ×
+mean(LHEPdfSumw[1..100]) / Σ genEventSumw = 0.5000525938078855 (per file 0.50004–0.50011); factor = 1/M =
+**1.9997896468949996**. Controls (same quantity, one file each): ST_tWll 0.9998, DYJetsToLL M-50 1.0001, TTTT 0.9997
+(ST t-channel 0.957 = its own LHEPdfWeight[0], i.e. the members match its central PDF member).
+
+**The correction (commit `338bee4`).** Builder option `--scale-weight-correction 64635=1.9997896468949996`: multiplies
+this sample's normalisation in the four variation builds only (= its varied per-event weight × factor); refused
+without `--weight-variation`, so the nominal cannot change; recorded in each build report (`options` and the sample's
+`scale_variation.correction_factor`) and in every variation README.txt. Regression tests still pass
+(24/24, 12/12, 47/47; `stage2/evidence/regression_tests_fix64635/`). Cluster test (PBS 5835182, 64635 alone): every
+bin = factor × uncorrected (worst 4.9e-14 on the scale max(|v|, √var); the naive |Δv|/|v| of 2e-10 is a bin whose
+positive and negative weights cancel to 1e-9), and the nominal-with-option call is refused.
+
+**Rerun (builds only, from the full run's read tars, read only).** PBS 5835183–87 (128 GB each; used 92–114 GB),
+post 5835188. Builds 2.0–3.7 h; **13.9 job-hours** in total incl. tests (stage 2 overall: 178 + 14 ≈ 192).
+File count 125,817 → 125,847 (scripts_fix 6 files, logs, tars; plan ≤ +21 for the chain).
+
+**Checks.** Standard checks a–e on the new builds: ALL PASS (`stage2/results_fix64635/checks.json`), nominal
+rebuilt = delivered nominal (d). `compose_fix.py` against the first delivery: on the cluster it failed only because
+it required the start-mass CSV tables to be text-identical; they also hold MC yields above the start
+(`mc_from_common_start`, its error, `mc_own_range`, the data/MC ratios), which must follow the fix (max 0.86 %),
+while every start/end/crop position and data column is identical. Rule corrected (only those 5 columns may differ)
+and the whole check re-run on the Mac on the packed delivery: **FIX CHECKS ALL PASS** (`fix_checks.json`;
+the cluster's version is kept as `fix_checks_cluster_old_csv_rule.json`):
+- g: same 648 files; 612 byte-identical to the first delivery (unchanged content keeps the old bytes); the 36 that
+  differ are exactly the 64635 per-sample file, the summed file, the BumpNet MC cropped file, the two start-mass
+  tables (MC-yield columns only) and README.txt per folder (`files_changed_vs_previous.txt`);
+- 64635 per-sample = factor × before (values), factor² × before (variances), every bin;
+- summed: new − before = (factor − 1) × 64635 contribution in every bin (variances factor² − 1);
+- BumpNet MC cropped: changed only in histograms where 64635 contributes.
+- h: 64635 totals (variation / nominal), before → after:
+
+| | muR×2 | muR×0.5 | muF×2 | muF×0.5 |
+|---|---:|---:|---:|---:|
+| with peak removal | 0.484 → 0.967 | 0.520 → 1.040 | 0.501 → 1.002 | 0.498 → 0.996 |
+| no peak removal | 0.484 → 0.969 | 0.519 → 1.038 | 0.502 → 1.005 | 0.497 → 0.993 |
+
+  next to the other single-top samples (t-channel, tW: muR ≈ 0.946 / 1.054, muF within ~2 %; `st_totals_*.csv`).
+  Remaining flag: only ZJetsToNuNu HT-2500ToInf (muF −13 % / +16 %, 0.46 events).
+- Totals on all MC (with / without): muR×2 −7.7 % / −7.6 %, muR×0.5 +7.8 % / +7.6 %, muF×2 +1.1 % / +1.4 %,
+  muF×0.5 −1.3 % / −1.7 %.
+
+**Delivery:** Mac `~/Desktop/CMS_delivary_18_Dec/` (712 MB; `with_peakremoval/` 355 MB, `no_peakremoval/` 357 MB,
+`README.md`, `SHA256SUMS.txt` of all 651 files), SHA256SUMS verified there (651/651, 332/332, 316/316). README copy:
+`stage2/delivery_README.md`. Not uploaded or sent. Cluster: `work/scale_variations_20261217/stage2/fix64635/`.

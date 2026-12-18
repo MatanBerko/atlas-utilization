@@ -1,0 +1,93 @@
+{
+ "what": "start masses, final MC vs 25 Oct data (report only)",
+ "data_root": "/var/tmp/pbs.5835187.pbs/sv2b_GEN_muR_10_muF_05_5835187_pbs/in/fullrun_bumpnet.root",
+ "mc_root": "/var/tmp/pbs.5835187.pbs/sv2b_GEN_muR_10_muF_05_5835187_pbs/deliv/with_peakremoval/GEN_muR_10_muF_05/MC/CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc.root",
+ "n_mc": 331,
+ "n_data": 313,
+ "n_both": 313,
+ "data_only": [],
+ "n_first_filled_same": 148,
+ "shift_mc_minus_data_gev": {
+  "-170.0": 1,
+  "-120.0": 1,
+  "-50.0": 1,
+  "-40.0": 1,
+  "-30.0": 4,
+  "-20.0": 13,
+  "-10.0": 33,
+  "0.0": 148,
+  "10.0": 76,
+  "20.0": 22,
+  "30.0": 9,
+  "40.0": 2,
+  "50.0": 2
+ },
+ "n_mismatch_by_n_leptons": {
+  "1": {
+   "n_hist": 96,
+   "n_mismatch": 47
+  },
+  "2": {
+   "n_hist": 126,
+   "n_mismatch": 52
+  },
+  "3": {
+   "n_hist": 80,
+   "n_mismatch": 57
+  },
+  "4": {
+   "n_hist": 11,
+   "n_mismatch": 9
+  }
+ },
+ "examples": {
+  "ROI_mass_e0j0_cat_1ex_0mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 90.0,
+   "mc_first_filled_gev": 90.0,
+   "common_start_gev": 90.0,
+   "data_over_mc_own_range": 1.792090638208622,
+   "data_over_mc_from_common_start": 1.7920906382086217
+  },
+  "ROI_mass_e0m0_cat_1ex_1mx_0jx_0bx_width_10.0": {
+   "data_first_filled_gev": 60.0,
+   "mc_first_filled_gev": 60.0,
+   "common_start_gev": 60.0,
+   "data_over_mc_own_range": 1.3306129701742428,
+   "data_over_mc_from_common_start": 1.3306129701742426
+  },
+  "ROI_mass_m0j0_cat_0ex_1mx_1jx_0bx_width_10.0": {
+   "data_first_filled_gev": 70.0,
+   "mc_first_filled_gev": 90.0,
+   "common_start_gev": 90.0,
+   "data_over_mc_own_range": 1.6619062270939255,
+   "data_over_mc_from_common_start": 1.2335157047620924
+  },
+  "ROI_mass_m0j0j1_cat_0ex_1mx_2jx_0bx_width_10.0": {
+   "data_first_filled_gev": 160.0,
+   "mc_first_filled_gev": 170.0,
+   "common_start_gev": 170.0,
+   "data_over_mc_own_range": 1.2033086667035298,
+   "data_over_mc_from_common_start": 1.1231588194354045
+  }
+ }
+}
+Matplotlib is building the font cache; this may take a moment.
+{"a_mc_contents_variances_bit_identical": true, "b_removed_by_cropping": true, "data_cropped_equals_uncropped_window": true, "table_vs_cropped_files": true, "c_integrals_from_common_start": true, "d_structure": true, "e_root_reader": null, "f_plots": ["example_dilepton.png", "example_lepton_jets.png"]}
+b total removed content 0.0 variance 0.0
+c 6.394991195086277e-16 4.621840971719138e-06
+all_pass True
+common start vs 2 Dec: {'start_columns_compared': ('status', 'data_first_filled_gev', 'mc_first_filled_gev', 'shift_mc_minus_data_gev', 'common_start_gev', 'data_cropped_first_edge_gev', 'mc_cropped_first_edge_gev'), 'n_rows_old': 331, 'n_rows_new': 331, 'n_differences': 0, 'n_mc_last_filled_changed': 0, 'n_data_last_filled_changed': 0, 'pass': True} []
+{
+ "var": "GEN_muR_10_muF_05",
+ "steps": {
+  "with_per_sample_files": 77,
+  "start_masses_rc": 0,
+  "bumpnet_rc": 0,
+  "bumpnet_files": [
+   "CMS_Run2016GH_DoubleMuon-SingleMuon-DoubleEG-MuonEG-SingleElectron_16p393invfb_prod2026-10-25_tailskept2026-12-12_data_bumpnet_cropped.root",
+   "CMS_Run2016GH_MC-summedSM-77samples_16p393invfb_build2026-11-29_tailskept2026-12-12_mc_bumpnet_cropped.root",
+   "CMS_Run2016GH_data-prod2026-10-25_MC-build2026-11-29_tailskept2026-12-12_common_start_masses.csv"
+  ],
+  "without_per_sample_files": 77
+ }
+}

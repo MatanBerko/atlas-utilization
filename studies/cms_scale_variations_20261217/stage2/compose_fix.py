@@ -38,6 +38,10 @@ SINGLE_TOP = ("64635", "64659", "64759", "64839", "64895", "64873")
 TOPS = {"with": ("with_peakremoval", "MC"), "without": ("no_peakremoval", "MC_nopeakcut")}
 PAIRS = {"muR": ("GEN_muR_20_muF_10", "GEN_muR_05_muF_10"), "muF": ("GEN_muR_10_muF_20", "GEN_muR_10_muF_05")}
 RTOL = 1e-9
+# start-mass tables (with peak removal) also record the MC yield above each start; those columns follow the summed
+# MC and must change with the fix; every other column (all start/end/crop positions, data columns) must not.
+CSV_MC_YIELD_COLUMNS = {"mc_from_common_start", "mc_stat_error_from_common_start", "data_over_mc_from_common_start",
+                        "mc_own_range", "data_over_mc_own_range"}
 
 
 def files(root: Path) -> dict:
@@ -90,11 +94,26 @@ def main() -> int:
                     res["replaced_by_new"].append(f"{top}/{v}/{rel}")
                     continue
                 if rel.endswith(".csv"):
-                    if fn[rel].read_bytes() != fp[rel].read_bytes():
-                        r["unexpected_changes"].append([rel, "csv text differs"])
+                    if fn[rel].read_bytes() == fp[rel].read_bytes():
+                        shutil.copy2(fp[rel], fn[rel]); res["kept_previous_bytes"] += 1
+                        continue
+                    with open(fn[rel], newline="") as fh:
+                        rn = list(csv.DictReader(fh))
+                    with open(fp[rel], newline="") as fh:
+                        rp = list(csv.DictReader(fh))
+                    same_rows = [x["histogram"] for x in rn] == [x["histogram"] for x in rp] and \
+                        all(list(x) == list(y) for x, y in zip(rn, rp))
+                    changed = sorted({c for x, y in zip(rn, rp) for c in x if x[c] != y[c]}) if same_rows else ["rows"]
+                    bad = [c for c in changed if c not in CSV_MC_YIELD_COLUMNS]
+                    key = "g6_start_mass_tables_only_mc_yield_columns_differ"
+                    r["expected_changes"].setdefault(key, True)
+                    r["expected_changes"][key] &= not bad
+                    r.setdefault("csv_changed_columns", {})[rel] = changed
+                    if bad:
+                        r["unexpected_changes"].append([rel, f"csv columns changed: {bad}"])
                         good = False
                     else:
-                        shutil.copy2(fp[rel], fn[rel]); res["kept_previous_bytes"] += 1
+                        res["replaced_by_new"].append(f"{top}/{v}/{rel}")
                     continue
                 hn, hp = load(fn[rel]), load(fp[rel])
                 c = compare(hn, hp, full=True)
@@ -130,7 +149,7 @@ def main() -> int:
                 if g:
                     res["replaced_by_new"].append(f"{top}/{v}/{rel}")
                 good &= bool(g)
-            n_exp = 3 if ver == "with" else 2
+            n_exp = 4 if ver == "with" else 2   # with: 64635 file, summed, BumpNet MC, start-mass tables
             got = sum(1 for k, x in r["expected_changes"].items() if not k.endswith("changed") and x is True)
             r["n_expected_changes_seen"] = got
             good &= got == n_exp

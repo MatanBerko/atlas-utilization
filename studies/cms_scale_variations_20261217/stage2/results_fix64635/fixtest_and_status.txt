@@ -1,0 +1,35 @@
+unpacked 19 files of 64635
+[64635] scale-weight correction x1.9997896468949996 applied to GEN_muR_20_muF_10
+[64635] ST_s-channel_4f_leptonDecays-amcatnlo-pythia8: sigma_eff=3.3767 pb, Sigma-w=1.943313e+07 over 19 file(s) (0 excluded), norm=5.696294e-03
+nominal with the option: exit 2 (must be 2, refused): build_mc_delivery.py: error: --scale-weight-correction needs --weight-variation
+histograms 200; worst deviation from factor scaling 4.92e-14 (scale max(|v|,sqrt(var))); naive |dv|/|v| worst 2.07e-10 at ('ROI_mass_e0j0j1b0_cat_1ex_0mx_2jx_1bx_width_10.0', 176, 1.2358367142140114e-09, 0.01999168154965871) (name, bin, value, sqrt(var)); total ratio new/old np.float64(1.9997896468950012)
+report options: {'64635': 1.9997896468949996} applied: {'64635': 1.9997896468949996} sample plan factor: 1.9997896468949996
+FIXTEST PASS
+FIXTEST REFUSAL PASS
+-----
+2026-12-18T09:55:02Z fix64635 submitted: builds only from /storage/agrp/berkom/atlas-utilization/work/scale_variations_20261217/stage2/full/read, commit 338bee4eb297766a2fde069c7399770f21a3a704, factor 1.9997896468949996, file count 125826
+2026-12-18T09:55:02Z jobs: builds 5835183.pbs 5835184.pbs 5835185.pbs 5835186.pbs 5835187.pbs, post 5835188.pbs
+2026-12-18T09:55:06Z build GEN_muR_10_muF_20: started on wn016, commit 338bee4
+2026-12-18T09:55:06Z build GEN_muR_10_muF_05: started on wn019, commit 338bee4
+2026-12-18T09:55:13Z build nominal: started on wn048, commit 338bee4
+2026-12-18T09:55:13Z build GEN_muR_20_muF_10: started on wn048, commit 338bee4
+2026-12-18T09:55:13Z build GEN_muR_05_muF_10: started on wn048, commit 338bee4
+2026-12-18T11:09:35Z build nominal: peak removal on done
+2026-12-18T11:11:11Z build GEN_muR_20_muF_10: peak removal on done
+2026-12-18T11:11:21Z build GEN_muR_05_muF_10: peak removal on done
+2026-12-18T11:57:16Z build nominal: peak removal off done
+2026-12-18T11:57:38Z build GEN_muR_10_muF_05: peak removal on done
+2026-12-18T11:57:57Z build nominal: done, 159 ROOT files, 7366 s
+2026-12-18T12:00:01Z build GEN_muR_20_muF_10: peak removal off done
+2026-12-18T12:00:18Z build GEN_muR_05_muF_10: peak removal off done
+2026-12-18T12:00:41Z build GEN_muR_20_muF_10: done, 159 ROOT files, 7530 s
+2026-12-18T12:00:59Z build GEN_muR_05_muF_10: done, 159 ROOT files, 7548 s
+2026-12-18T12:05:08Z build GEN_muR_10_muF_20: peak removal on done
+2026-12-18T13:32:34Z build GEN_muR_10_muF_05: peak removal off done
+2026-12-18T13:33:15Z build GEN_muR_10_muF_05: done, 159 ROOT files, 13092 s
+2026-12-18T13:39:02Z build GEN_muR_10_muF_20: peak removal off done
+2026-12-18T13:39:44Z build GEN_muR_10_muF_20: done, 159 ROOT files, 13481 s
+2026-12-18T13:39:53Z post: started on wn004
+2026-12-18T13:55:59Z post: FIX CHECK FAILED
+2026-12-18T13:55:59Z post: SOME CHECK FAILED (see checks_results.tar); delivery packed anyway for inspection
+2026-12-18T13:55:59Z post: FAILED (exit 1) on wn004
