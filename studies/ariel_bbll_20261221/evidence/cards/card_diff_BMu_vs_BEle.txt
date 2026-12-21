@@ -1,0 +1,40 @@
+##### M500: LQToBMu 42411 vs LQToBEle 42267
+=== customizecards
+=== extramodels
+=== param_card
+=== proc_card
+4,5c4,5
+< generate p p > S3m43 S3m43* , ( S3m43 > mu- b ) , (S3m43* > mu+ b~)
+< output LQToBMu_madgraph_LO_pair-M500 -nojpeg
+\ No newline at end of file
+---
+> generate p p > S3m43 S3m43* , ( S3m43 > e- b ) , (S3m43* > e+ b~)
+> output LQToBEle_madgraph_LO_pair-M500 -nojpeg
+\ No newline at end of file
+=== run_card
+=== runcmsgrid.sh
+=== Hadronizer_parameters.txt
+4c4
+<     args = cms.vstring('/cvmfs/cms.cern.ch/phys_generator/gridpacks/2017/13TeV/madgraph/V5_2.6.5/LQToBMu/LQToBMu_madgraph_LO_pair-M500_slc7_amd64_gcc700_CMSSW_10_6_19_tarball.tar.xz'),
+---
+>     args = cms.vstring('/cvmfs/cms.cern.ch/phys_generator/gridpacks/2017/13TeV/madgraph/V5_2.6.5/LQToBEle/LQToBEle_madgraph_LO_pair-M500_slc7_amd64_gcc700_CMSSW_10_6_19_tarball.tar.xz'),
+##### M700: LQToBMu 42425 vs LQToBEle 42281
+=== customizecards
+=== extramodels
+=== param_card
+=== proc_card
+4,5c4,5
+< generate p p > S3m43 S3m43* , ( S3m43 > mu- b ) , (S3m43* > mu+ b~)
+< output LQToBMu_madgraph_LO_pair-M700 -nojpeg
+\ No newline at end of file
+---
+> generate p p > S3m43 S3m43* , ( S3m43 > e- b ) , (S3m43* > e+ b~)
+> output LQToBEle_madgraph_LO_pair-M700 -nojpeg
+\ No newline at end of file
+=== run_card
+=== runcmsgrid.sh
+=== Hadronizer_parameters.txt
+4c4
+<     args = cms.vstring('/cvmfs/cms.cern.ch/phys_generator/gridpacks/2017/13TeV/madgraph/V5_2.6.5/LQToBMu/LQToBMu_madgraph_LO_pair-M700_slc7_amd64_gcc700_CMSSW_10_6_19_tarball.tar.xz'),
+---
+>     args = cms.vstring('/cvmfs/cms.cern.ch/phys_generator/gridpacks/2017/13TeV/madgraph/V5_2.6.5/LQToBEle/LQToBEle_madgraph_LO_pair-M700_slc7_amd64_gcc700_CMSSW_10_6_19_tarball.tar.xz'),

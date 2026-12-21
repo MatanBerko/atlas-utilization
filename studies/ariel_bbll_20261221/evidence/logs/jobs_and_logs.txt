@@ -1,0 +1,97 @@
+prod 5861197[].pbs
+sums 5861198[].pbs
+build 5861199.pbs
+datamc 5861200.pbs
+bumpnet 5861884.pbs
+Job 5861199.pbs on wn001 at Mon Dec 21 05:59:04 PM IST 2026
+files at start: 126136
+bbll_core.py: OK
+extract_data.py: OK
+extract_mc.py: OK
+extract_signal.py: OK
+pbs_build_signal.sh: OK
+pbs_data_mc.sh: OK
+pbs_event_sums_bbll.sh: OK
+samples_bele.json: OK
+submit_bbll.sh: OK
+wrote /storage/agrp/berkom/ariel_bbll_20261221/build/CMS_2016GH_LQToBEle_M-500_pair_signal_standard_2026-12-21.root -- 194 TH1D histogram(s), all read-back assertions passed
+wrote /storage/agrp/berkom/ariel_bbll_20261221/build/CMS_2016GH_LQToBEle_M-500_pair_signal_nopeakcut_2026-12-21.root -- 194 TH1D histogram(s), all read-back assertions passed
+wrote /storage/agrp/berkom/ariel_bbll_20261221/build/CMS_2016GH_LQToBEle_M-500_pair_signal_build_report.json
+wrote /storage/agrp/berkom/ariel_bbll_20261221/build/CMS_2016GH_LQToBEle_M-700_pair_signal_standard_2026-12-21.root -- 161 TH1D histogram(s), all read-back assertions passed
+wrote /storage/agrp/berkom/ariel_bbll_20261221/build/CMS_2016GH_LQToBEle_M-700_pair_signal_nopeakcut_2026-12-21.root -- 161 TH1D histogram(s), all read-back assertions passed
+wrote /storage/agrp/berkom/ariel_bbll_20261221/build/CMS_2016GH_LQToBEle_M-700_pair_signal_build_report.json
+42267 {"sample": "LQToBEle_M-500_pair", "n_files": 8, "sum_genweight": 66661.11985588074}
+42281 {"sample": "LQToBEle_M-700_pair", "n_files": 1, "sum_genweight": 8426.10225827992}
+42411 {"sample": "LQToBMu_M-500_pair", "n_files": 1, "sum_genweight": 66546.93358337879}
+42425 {"sample": "LQToBMu_M-700_pair", "n_files": 1, "sum_genweight": 8429.591940164566}
+/storage/agrp/berkom/ariel_bbll_20261221/build:
+total 3628
+drwx------  2 berkom watlas   4096 Dec 21 18:01 .
+drwxr-xr-x 13 berkom watlas   4096 Dec 21 18:01 ..
+-rw-------  1 berkom watlas 424502 Dec 21 18:00 CMS_2016GH_LQToBEle_M-500_pair_signal_build_report.json
+-rw-------  1 berkom watlas 783657 Dec 21 17:59 CMS_2016GH_LQToBEle_M-500_pair_signal_nopeakcut_2026-12-21.root
+-rw-------  1 berkom watlas 713586 Dec 21 17:59 CMS_2016GH_LQToBEle_M-500_pair_signal_standard_2026-12-21.root
+-rw-------  1 berkom watlas 351042 Dec 21 18:01 CMS_2016GH_LQToBEle_M-700_pair_signal_build_report.json
+-rw-------  1 berkom watlas 759267 Dec 21 18:00 CMS_2016GH_LQToBEle_M-700_pair_signal_nopeakcut_2026-12-21.root
+-rw-------  1 berkom watlas 662560 Dec 21 18:00 CMS_2016GH_LQToBEle_M-700_pair_signal_standard_2026-12-21.root
+
+/storage/agrp/berkom/ariel_bbll_20261221/signal:
+total 9
+drwx------  2 berkom watlas    4096 Dec 21 18:01 .
+drwxr-xr-x 13 berkom watlas    4096 Dec 21 18:01 ..
+-rw-------  1 berkom watlas 2752455 Dec 21 18:01 signal_events.npz
+-rw-------  1 berkom watlas    3971 Dec 21 18:01 signal_events_report.json
+files at end: 126146
+finished at Mon Dec 21 06:01:14 PM IST 2026
+Job 5861200.pbs on wn019 at Mon Dec 21 05:51:08 PM IST 2026
+/dev/sda2       2.0T   46G  1.9T   3% /
+files at start: 125897
+bbll_core.py: OK
+extract_data.py: OK
+extract_mc.py: OK
+extract_signal.py: OK
+pbs_build_signal.sh: OK
+pbs_data_mc.sh: OK
+pbs_event_sums_bbll.sh: OK
+samples_bele.json: OK
+submit_bbll.sh: OK
+hashed at Mon Dec 21 05:52:40 PM IST 2026
+node-local data copy verified at Mon Dec 21 06:27:16 PM IST 2026
+/dev/sda2       2.0T   54G  1.9T   3% /
+=== 5-dataset delivery, version=rare4 ===
+priority order (highest first): ['DoubleMuon', 'SingleMuon', 'DoubleEG', 'MuonEG', 'SingleElectron']
+width suffix: _width_10.0
+per-histogram minimum entries: 1
+filled-bin cut: NONE
+events per final state: >= 100 (applied once, combined)
+multiplicity rule: upstream40
+DoubleMuon   inclusive: 57 shards
+SingleMuon   exclusive: 152 shards
+DoubleEG     exclusive: 133 shards
+MuonEG       exclusive: 48 shards
+SingleElectron exclusive: 151 shards
+total shards pooled: 541
+
+=== Funnel (the shared post-processing chain) ===
+distinct raw signatures across all 541 shards: 531360
+multiplicity rule upstream40: 270 exact label(s) -> 55 final state(s); 68050 signatures after regrouping
+stage_b(>=100 events per final state)=313 stage_c(post-processed)=313 stage_d(>30 bins, informational)=297
+
+delivered histograms: 313
+
+=== Writing ROOT files ===
+wrote /var/tmp/pbs.5861200.pbs/bbll_dm/data_out/fullrun_bumpnet.root (313 histograms, uncropped)
+wrote /var/tmp/pbs.5861200.pbs/bbll_dm/data_out/fullrun_bumpnet_cropped.root (313 histograms, cropped <- BumpNet uses this one)
+
+wrote /var/tmp/pbs.5861200.pbs/bbll_dm/data_out/README.txt
+{
+}
+
+All mandatory build-time checks PASSED (per-histogram TH1F verification already run inside write_root_file/write_cropped_root_file via verify_written_th1f).
+extract_data: {"ee_bb": {"n_events_identity_checked": 23109, "n_events_identity_nonfinite": 0, "identity_R_min_GeV2": 46.37935309164459, "identity_R_max_GeV2": 53170.500624468084, "n_events_identity_fail": 0, "n_signatures": 282, "n_events_read": 23109, "n_events_kept_union": 23109, "identity_R_median_GeV2": 445.7290870292345, "identity_R_p99_GeV2": 3190.512088984399, "identity_equiv_mass_median_GeV": 10.556148528573697, "identity_pass": true}, "mumu_bb": {"n_events_identity_checked": 31433, "n_events_identity_nonfinite": 0, "identity_R_min_GeV2": 47.21303818252636, "identity_R_max_GeV2": 76563.26316623623, "n_events_identity_fail": 0, "n_signatures": 206, "n_events_read": 31433, "n_events_kept_union": 31433, "identity_R_median_GeV2": 440.8286298394087, "identity_R_p99_GeV2": 3388.9132744819303, "identity_equiv_mass_median_GeV": 10.497959680807131, "identity_pass": true}}
+{
+}
+done 175.7 s
+INPUTS UNCHANGED
+files at end: 126158
+Job 5861200.pbs finished at Mon Dec 21 06:33:00 PM IST 2026

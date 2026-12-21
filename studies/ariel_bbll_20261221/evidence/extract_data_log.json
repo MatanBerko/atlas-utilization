@@ -1,0 +1,52 @@
+{
+ "data_code_pin": "75b399e2dfdacc50affd4e2c78bc865b12f000cc",
+ "builder_args": [
+  "--runs-dir",
+  "/var/tmp/pbs.5861200.pbs/bbll_dm/runs",
+  "--datasets",
+  "DoubleMuon,SingleMuon,DoubleEG,MuonEG,SingleElectron",
+  "--out-dir",
+  "/var/tmp/pbs.5861200.pbs/bbll_dm/data_out",
+  "--out-prefix",
+  "fullrun"
+ ],
+ "builder_rc": null,
+ "z_cut": "on",
+ "peak_removal": "off",
+ "tails": "kept (13 Dec)",
+ "n_split_calls": 313,
+ "n_tail_entries_kept": 19184,
+ "n_peak_calls": 313,
+ "n_load_calls": 1,
+ "n_captured_signatures": 5368,
+ "per_final_state": {
+  "ee_bb": {
+   "n_events_identity_checked": 23109,
+   "n_events_identity_nonfinite": 0,
+   "identity_R_min_GeV2": 46.37935309164459,
+   "identity_R_max_GeV2": 53170.500624468084,
+   "n_events_identity_fail": 0,
+   "n_signatures": 282,
+   "n_events_read": 23109,
+   "n_events_kept_union": 23109,
+   "identity_R_median_GeV2": 445.7290870292345,
+   "identity_R_p99_GeV2": 3190.512088984399,
+   "identity_equiv_mass_median_GeV": 10.556148528573697,
+   "identity_pass": true
+  },
+  "mumu_bb": {
+   "n_events_identity_checked": 31433,
+   "n_events_identity_nonfinite": 0,
+   "identity_R_min_GeV2": 47.21303818252636,
+   "identity_R_max_GeV2": 76563.26316623623,
+   "n_events_identity_fail": 0,
+   "n_signatures": 206,
+   "n_events_read": 31433,
+   "n_events_kept_union": 31433,
+   "identity_R_median_GeV2": 440.8286298394087,
+   "identity_R_p99_GeV2": 3388.9132744819303,
+   "identity_equiv_mass_median_GeV": 10.497959680807131,
+   "identity_pass": true
+  }
+ }
+}

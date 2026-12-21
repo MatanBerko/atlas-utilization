@@ -1,0 +1,141 @@
+{
+ "42267": {
+  "sample": "LQToBEle_M-500_pair",
+  "runs_dir": "/storage/agrp/berkom/ariel_bbll_20261221/runs",
+  "n_files": 8,
+  "sum_genweight_files": [
+   11339.908836841583,
+   35216.542056560516,
+   1258.5959768295288,
+   1256.742464542389,
+   5032.37158203125,
+   3767.202350616455,
+   2499.291323184967,
+   6290.465265274048
+  ],
+  "sum_genweight": 66661.11985588074,
+  "runs_gen_event_sumw": 66661.12004640001,
+  "n_events": 50000,
+  "pruned_final_states": [],
+  "ee_bb": {
+   "n_events_identity_checked": 18381,
+   "n_events_identity_nonfinite": 0,
+   "identity_R_min_GeV2": 108.10509845451452,
+   "identity_R_max_GeV2": 108138.92296345904,
+   "n_events_identity_fail": 0,
+   "n_signatures": 8,
+   "n_events_read": 18381,
+   "n_events_kept_union": 18380,
+   "identity_R_median_GeV2": 2295.02149691456,
+   "identity_R_p99_GeV2": 17041.17964525374,
+   "identity_equiv_mass_median_GeV": 23.95319131616161,
+   "identity_pass": true,
+   "sum_w_unscaled": 23802.325657007765,
+   "n_negative_w": 0
+  },
+  "mumu_bb": {
+   "identity_pass": true,
+   "sum_w_unscaled": 0.0,
+   "n_negative_w": 0
+  }
+ },
+ "42281": {
+  "sample": "LQToBEle_M-700_pair",
+  "runs_dir": "/storage/agrp/berkom/ariel_bbll_20261221/runs",
+  "n_files": 1,
+  "sum_genweight_files": [
+   8426.10225827992
+  ],
+  "sum_genweight": 8426.10225827992,
+  "runs_gen_event_sumw": 8426.10226411,
+  "n_events": 50000,
+  "pruned_final_states": [],
+  "ee_bb": {
+   "n_events_identity_checked": 18659,
+   "n_events_identity_nonfinite": 0,
+   "identity_R_min_GeV2": 123.42253771284595,
+   "identity_R_max_GeV2": 113056.75237431005,
+   "n_events_identity_fail": 0,
+   "n_signatures": 1,
+   "n_events_read": 18659,
+   "n_events_kept_union": 18658,
+   "identity_R_median_GeV2": 3760.6759458617307,
+   "identity_R_p99_GeV2": 31029.948072775704,
+   "identity_equiv_mass_median_GeV": 30.662175175049676,
+   "identity_pass": true,
+   "sum_w_unscaled": 3051.2330495505544,
+   "n_negative_w": 0
+  },
+  "mumu_bb": {
+   "identity_pass": true,
+   "sum_w_unscaled": 0.0,
+   "n_negative_w": 0
+  }
+ },
+ "42411": {
+  "sample": "LQToBMu_M-500_pair",
+  "runs_dir": "/storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/runs",
+  "n_files": 1,
+  "sum_genweight_files": [
+   66546.93358337879
+  ],
+  "sum_genweight": 66546.93358337879,
+  "runs_gen_event_sumw": 66546.93354160001,
+  "n_events": 50000,
+  "pruned_final_states": [],
+  "ee_bb": {
+   "identity_pass": true,
+   "sum_w_unscaled": 0.0,
+   "n_negative_w": 0
+  },
+  "mumu_bb": {
+   "n_events_identity_checked": 21363,
+   "n_events_identity_nonfinite": 0,
+   "identity_R_min_GeV2": 125.36068523768336,
+   "identity_R_max_GeV2": 123363.89364694804,
+   "n_events_identity_fail": 0,
+   "n_signatures": 1,
+   "n_events_read": 21363,
+   "n_events_kept_union": 21363,
+   "identity_R_median_GeV2": 2350.3659501546063,
+   "identity_R_p99_GeV2": 21438.133436489334,
+   "identity_equiv_mass_median_GeV": 24.24028645743799,
+   "identity_pass": true,
+   "sum_w_unscaled": 27313.545081538283,
+   "n_negative_w": 0
+  }
+ },
+ "42425": {
+  "sample": "LQToBMu_M-700_pair",
+  "runs_dir": "/storage/agrp/berkom/atlas-utilization/work/lq_signals_20261212/runs",
+  "n_files": 1,
+  "sum_genweight_files": [
+   8429.591940164566
+  ],
+  "sum_genweight": 8429.591940164566,
+  "runs_gen_event_sumw": 8429.59194385,
+  "n_events": 50000,
+  "pruned_final_states": [],
+  "ee_bb": {
+   "identity_pass": true,
+   "sum_w_unscaled": 0.0,
+   "n_negative_w": 0
+  },
+  "mumu_bb": {
+   "n_events_identity_checked": 22119,
+   "n_events_identity_nonfinite": 0,
+   "identity_R_min_GeV2": 93.07794087671209,
+   "identity_R_max_GeV2": 124570.7988656275,
+   "n_events_identity_fail": 0,
+   "n_signatures": 1,
+   "n_events_read": 22119,
+   "n_events_kept_union": 22119,
+   "identity_R_median_GeV2": 3881.794943819754,
+   "identity_R_p99_GeV2": 26216.37133191995,
+   "identity_equiv_mass_median_GeV": 31.152026193410574,
+   "identity_pass": true,
+   "sum_w_unscaled": 3574.2691615994813,
+   "n_negative_w": 0
+  }
+ }
+}

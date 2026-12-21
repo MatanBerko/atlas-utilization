@@ -1,0 +1,201 @@
+# REPORT: ee+bb and μμ+bb lepton+b-jet histograms for Ariel's LLM study (21 Dec 2026)
+
+**Request.** Matan, 21 Dec 2026. The delivery layout follows his final instruction of the same day: PNG plots of the real
+data only, without and with a leptoquark (LQ).
+
+**Branch and worktree.** Branch `feature/ariel-bbll-20261221` from the fork's master 86043d4, worktree
+`~/Research/atlas-utilization-bbll`.
+
+**Labels.** Every number is **VERIFIED BY RUNNING** unless it is marked BY READING or ESTIMATE.
+
+## 1. Result in plain words
+
+**The LQ search.** BumpNet finds the injected leptoquark at the right mass in every one of the 16 lepton+b-jet
+histograms with an LQ: 2 final states × 2 masses × 4 pairings.
+- **M = 500 GeV.** Clearly found in every histogram (8.7–21.8 σ).
+- **M = 700 GeV.**
+  - **ee+bb:** found in all 4 histograms (5.1–9.1 σ).
+  - **μμ+bb:** found in the 2 crossed-pairing histograms (7.6 and 11.9 σ). The 2 straight-pairing histograms show
+    the LQ but stay below 5 σ (3.6 and 4.6 σ).
+
+**Data alone.** No histogram reaches 5 σ; the largest is 3.7 σ, in μμ+bb, m(μ2, b2), at 125 GeV.
+
+**The 2D maps.** With the LQ, the maps show a clear spot at (M, M) at 500 GeV and a visible one at 700 GeV.
+
+## 2. Inputs and the chain
+
+### Data (`extract_data.py`)
+- **Builder.** The 25 Oct data builder at 75b399e, from a clean checkout, imported and never edited.
+- **Settings.** Z cut on, peak removal off, tails kept. These are the settings of the data used by the 16 Dec
+  LQ-into-data test.
+- **Per-event capture.** Its function `load_chunks_by_signature` was wrapped in memory to keep the per-event arrays
+  of the two final states. The wrapper returns its input unchanged.
+- **The run.** It used a hash-verified node-local copy of `work/fullrun_20261025/data/runs`.
+- **Rebuilt output.** It equals the kept `cms_nocuts_20261215/data_builds/zcut_on_peak_off/fullrun_bumpnet.root` in
+  313 of 313 histograms: same names, edges and contents (`evidence/data_compare.json`).
+- **Captured arrays.** They reproduce the builder's 8 lepton+b-jet histograms exactly.
+
+### MC (`extract_mc.py`)
+- **Source.** The kept 29 Nov scratch (`full/scratch_20261129`), 77 records, read as on 18 Dec: each record is copied
+  to node-local disk and the WAL-mode shards are never opened in place.
+- **Weights.** `_mcw` with the five-flag union, as used for the delivered MC.
+
+### LQToBEle, the new signal
+- **Records.** 42267 (M-500, 8 files, 50,000 events) and 42281 (M-700, 1 file, 50,000 events). Both are the plain
+  `RunIISummer20UL16NanoAODv9` pair samples; the titles were checked live on the portal (`make_samples_bele.py`,
+  `samples_bele.json`).
+- **Production.** The unchanged production script `pbs_mc_pilot.sh` at the background pin 6de9d3e, the same as for
+  LQToBMu on 12 Dec.
+- **Event sums.** The unchanged 12 Dec `lq_event_sums.py`. The json output is named per file, because 42267 has 8
+  files.
+- **Build.** The unchanged 12 Dec `lq_build.py`, standard and nopeakcut.
+- **Per-event extraction** (`extract_signal.py`): the same steps as `lq_build.py`: `write_mcw_siblings(1.0)`,
+  `regroup_shard`, prune at 1.
+
+### LQToBMu
+The 12 Dec production shards of 42411 and 42425, through the same per-event extraction.
+
+### Generator cards (`evidence/cards/`)
+At both masses the LQToBEle cards equal the LQToBMu cards except for the decay line (e instead of μ) and the gridpack
+name. That covers the model NLO_LQ_S3 (scalar S3, charge −4/3), all nine couplings 0.3, the width (0.895 GeV at
+500 GeV, 1.253 GeV at 700 GeV), the run card and the param card. So no STOP was needed (VERIFIED BY RUNNING diff).
+
+### Normalisation
+- **Formula.** σ × BR × 16.393 fb⁻¹ / Σ genWeight, with σ = NNLL-fast-LQ NLO+NNLL (grid_NNPDF31, column 17) and BR = 1.
+  This is the 13 Dec formula.
+
+| sample | record | σ (pb) | Σ genWeight | weight scale | expected events in its 2ℓ2b category |
+|---|---|---|---|---|---|
+| LQToBEle M-500 | 42267 | 0.51467 | 66,661.12 | 0.126565 | 3,012.5 (ee+bb) |
+| LQToBEle M-700 | 42281 | 0.064736 | 8,426.10 | 0.125944 | 384.3 (ee+bb) |
+| LQToBMu M-500 | 42411 | 0.51467 | 66,546.93 | 0.126782 (approved 13 Dec) | 3,462.9 (μμ+bb) |
+| LQToBMu M-700 | 42425 | 0.064736 | 8,429.59 | 0.125892 (approved 13 Dec) | 450.0 (μμ+bb) |
+
+- **Check of the formula.** It reproduces the approved LQToBMu scales to 6 significant digits.
+- **Generator weight.** The mean genWeight / σ is 2.59 and 2.60 for both lepton flavours. So the generator-weight
+  inflation is the same, and the same correction (dividing by Σ genWeight) applies.
+- **No cross-flavour signal.** 0.0 expected LQToBEle events fall in μμ+bb, and 0.0 LQToBMu events in ee+bb, so no
+  cross-flavour injection was needed.
+
+## 3. Method
+
+### Categories
+`2e_0m_0j_2b` (ee+bb) and `0e_2m_0j_2b` (μμ+bb). Under the pipeline's at-most-4-objects rule, light jets never fit
+next to 2 leptons + 2 b-jets. So these categories hold every 2ℓ2b event, and extra light jets are ignored (BY READING
+`multiplicity.py`).
+
+### Event alignment
+Every (lepton, b-jet) mass array of one event category holds one entry per event, in the same order. This was checked
+for every signature:
+- chunk lengths;
+- for MC and LQ, every per-event sibling element by element;
+- for all inputs, the four-object identity Σ m_ij² − m(l1 l2 b1 b2)² = 2 Σ m_i² ≥ 0.
+  - **Result:** 0 failures in 23,109 + 31,433 data events, all MC and all LQ events.
+  - **Data:** median √(R/4) = 10.5 GeV, about the b-jet mass scale.
+
+### Versions
+- **data only:** whole-number counts.
+- **data + LQ:** one pseudo-experiment per final state and mass.
+  - **The draw.** N ~ Poisson(μ), with μ = the expected LQ events in the category. Then N simulated events are drawn
+    with probability ∝ weight.
+  - **Seed:** `default_rng(SeedSequence(20261221, spawn_key=(fs_index, mass)))`, with ee = 0 and μμ = 1.
+  - **Drawn N:** ee 3,071 (M-500) and 399 (M-700); μμ 3,521 and 458.
+  - **Each drawn event** enters each 1D histogram once and the 2D map twice. Every 1D bin is therefore Poisson with
+    the expected mean, as in the 16 Dec per-bin draw. Drawing whole events keeps the 1D and 2D histograms the same
+    pseudo-data.
+- **LQ alone, expected:** computed internally only.
+- **SM MC, expected:** computed internally only.
+
+### Peak removal
+The delivered pictures show the histograms without peak removal, on the full 0–10 TeV grid of 10 GeV bins. A
+per-histogram peak cut cannot be applied to a 2D map consistently. BumpNet still gets the 16 Dec processing: peak
+removal, crop, BumpNet's raw cuts, then a scan that skips the first 10% of bins.
+
+### BumpNet
+- **Network.** `full_20261214`, network 152430741, `best_model.ckpt` (epoch 498), on CPU, called as the 16 Dec
+  wrapper calls it.
+- **Control.** The 8 data-only windows equal BumpNet's own `load_ATLAS(cuts)` of the 13 Dec data: 8/8.
+- **Integrity.** Inputs unchanged (SHA-256); BumpNet code unchanged (md5).
+
+## 4. Checks (`evidence/checks.json`, all_pass = true)
+
+| check | result |
+|---|---|
+| 1. 2D projections = sum of the matching 1D (x: l1b1 + l1b2; y: l2b2 + l2b1), 12 version×state cases | max rel. diff 0 (data, data+LQ), ≤ 1.6e-15 (LQ), ≤ 5.9e-13 (MC, summation order); 0 points above 10 TeV |
+| 2a. data 1D vs the 16 Dec input data (peak off) | 8/8 identical |
+| 2b. data 1D vs the 13 Dec delivered data (peak removal on) | 8/8 identical from the 13 Dec first bin on. Below it: the entries peak removal took out, 6,350–12,401 per histogram |
+| 2c. MC 1D vs the 14 Dec MC nopeakcut | 8/8 bit-identical (contents and Σw²) |
+| 2d. MC 1D vs the 13 Dec MC (peak removal on) | identical from its first bin on, 8/8 |
+| 2e. LQToBMu vs the 13 Dec normalised files; LQToBEle vs today's `lq_build.py` nopeakcut × scale | ≤ 2.5e-16 / 0 |
+| 3. LQ peak near M | LQToBEle: 495 GeV (M-500), 695 GeV (M-700), as LQToBMu (495 / 695). 21–58% of each histogram within ±10% of M (lowest for the second lepton + second b-jet) |
+| 4. (data + LQ) − data | non-negative whole numbers in every bin, 1D and 2D, all 4 cases |
+
+## 5. BumpNet max Z (VERIFIED BY RUNNING; `bumpnet_maxz_table.json`)
+
+Position = the bin centre (GeV) of the highest significance in the scanned bins.
+
+| final state | histogram | data only | data + LQ 500 | data + LQ 700 |
+|---|---|---|---|---|
+| ee+bb | m(e1,b1) | 2.06 @ 725 | 13.83 @ 495 | 5.10 @ 715 |
+| ee+bb | m(e2,b2) | 1.26 @ 375 | 8.74 @ 485 | 5.66 @ 685 |
+| ee+bb | m(e1,b2) | 1.61 @ 305 | 14.87 @ 495 | 7.27 @ 695 |
+| ee+bb | m(e2,b1) | 2.20 @ 185 | 21.83 @ 495 | 9.09 @ 695 |
+| μμ+bb | m(μ1,b1) | 1.55 @ 445 | 12.42 @ 495 | 3.62 @ 705 |
+| μμ+bb | m(μ2,b2) | 3.75 @ 125 | 9.44 @ 475 | 4.59 @ 655 |
+| μμ+bb | m(μ1,b2) | 1.50 @ 505 | 14.60 @ 495 | 7.55 @ 685 |
+| μμ+bb | m(μ2,b1) | 2.32 @ 305 | 19.27 @ 495 | 11.88 @ 695 |
+
+- **Cross-check with 16 Dec:** μμ+bb m(μ2,b1) at M-500 gives 19.3. On 16 Dec the median over 100 pseudo-experiments
+  was 19.9, range 18.1–22.0.
+- **One random sample only:** another seed would move these numbers by roughly ±2 at M-500 (ESTIMATE, from the 16 Dec
+  spread).
+- **The grey "not scanned" band** can show values above 5, for example 5.8 at 125 GeV in ee m(e2,b1) with the 500 GeV LQ.
+  These bins are excluded by the standard rule, as in every earlier scan.
+
+## 6. Cluster
+
+- **Access.** wipp-campus: "No route to host". wipp-home worked.
+- **Work folder.** `/storage/agrp/berkom/ariel_bbll_20261221/` (new): `scripts/`, `runs/`, `audit/`, `event_sums/`,
+  `build/`, `signal/`, `data/`, `mc/`, `bumpnet_in/`, `bumpnet_out/`, `logs/`.
+- **Rules.** Queue N, `#PBS -m n`, io=25. Nothing was written to $HOME, and scratch was on node-local disk. Nothing
+  under /storage/agrp/marybo was touched.
+- **Inputs.** Read only. Data runs hashed before and after, unchanged; MC scratch listing unchanged; BumpNet inputs
+  SHA-256 unchanged.
+
+| job | id | walltime | exit |
+|---|---|---|---|
+| production, 9 files (`pbs_mc_pilot.sh` @ 6de9d3e, unchanged) | 5861197[] | 34.5 min total | 9/9 OK |
+| event sums, 9 files | 5861198[] | 34.9 min total | 9/9 OK |
+| build + signal extraction | 5861199 | 2.2 min | 0 |
+| data + MC extraction | 5861200 | 41.9 min | 0 |
+| BumpNet (CPU) | 5861884 | ~1 min | 0 |
+
+- **Job-hours:** about 1.9 in total. The estimate before submitting was 4–5 (ESTIMATE).
+- **File count** (lfs quota, column 6): 125,878 at the start, 126,158 after the main jobs, 126,171 after BumpNet.
+- **The 18 Dec trap avoided:** no repository checkout was made on /storage. The existing 6de9d3e, f228095 and 75b399e
+  checkouts were used, and they stayed clean.
+
+## 7. Files here
+
+- **Code:** `bbll_core.py`, `extract_data.py`, `extract_mc.py`, `extract_signal.py`, `make_samples_bele.py`,
+  `assemble.py`, `bumpnet_bbll.py`, `make_plots.py`, and `cluster/*.sh`.
+- **Inputs and plots:** `samples_bele.json`; `plots/` = the delivered PNGs; `README.md` = the delivery README.
+- **Evidence:** `evidence/` (checks, info, logs, card diffs).
+- **Kept off git, on the Mac:** the data arrays (npz) are in `~/Research/bbll_raw_20261221/`, under `inputs/`,
+  `assembled/` and `bumpnet_out/`.
+
+**Reproduce the delivery from those arrays:**
+```
+python assemble.py --inputs <inputs> --refs <refs> --out <new>
+python make_plots.py --hists <new>/bbll_histograms.npz --bumpnet-npz … --bumpnet-json … --out <new folder> --table <json>
+```
+
+## 8. Delivery
+- **Folder:** `~/Desktop/BumpNet_CMS2016_bbll_for_Ariel_2026-12-21/`, 30 PNGs + README.md, 3.0 MB.
+- **Zip:** `.zip`, 2,810,554 bytes, SHA-256 `8d8c66d8…4b3481`.
+- **Not sent.**
+
+## 9. Next
+Matan reviews the pictures and sends them to Ariel. Optional follow-ups, Matan's decision:
+- more pseudo-experiments, to give Ariel a range rather than one sample;
+- the same for LQ → s μ / d e (the 17 Dec survey's other good candidates).
