@@ -10,7 +10,13 @@ Per page (one per scanned histogram, 286):
   corner: max Z over the scanned bins and its position (same definition as analyze_search.py).
 Order: by final state (electrons, muons, jets, b-jets), then by mass combination. Cover + table of contents first.
 
-    python plot_all_histograms.py search_predictions.npz per_histogram.csv OUT.pdf
+    python plot_all_histograms.py search_predictions.npz per_histogram.csv OUT.pdf [PNG_DIR]
+
+OUT.pdf '-' skips the PDF. With PNG_DIR (must not exist yet): one 1600x1000 PNG per histogram with the same content,
+in one subfolder per final state ('2e_0mu_1j_1b' = 2 electrons, 0 muons, 1 jet, 1 b-jet), file
+'<subfolder>__mass_e2_b1.png' (object and its rank, 1 = leading; e, mu, j, b), plus INDEX.csv, INDEX.md (sorted by
+max Z, highest first) and README.md (the cover's explanation). INDEX.csv is read back and checked against the scan's
+per_histogram.csv.
 """
 import csv
 import datetime
@@ -27,6 +33,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 import numpy as np  # noqa: E402
 
 NPZ, CSV, OUT = sys.argv[1:4]
+PNG_DIR = sys.argv[4] if len(sys.argv) > 4 else None
 EXCL, MARK20, THR = 0.1, 0.2, 5.0
 INK, INK2, BLUE, ORANGE, GREY = '#191919', '#666666', '#257de0', '#f47230', '#c8c8c8'
 matplotlib.rcParams.update({'pdf.fonttype': 42, 'font.size': 10, 'axes.edgecolor': INK2,
@@ -116,13 +123,10 @@ def footer(fig, page):
              ha='center', fontsize=8, color=INK2)
 
 
-def cover(pdf):
-    fig = plt.figure(figsize=A4)
-    fig.text(0.08, 0.92, 'BumpNet scan of the CMS 2016 open data', fontsize=20, weight='bold', color=INK)
-    fig.text(0.08, 0.895, f'All {N} scanned histograms, one per page  ·  made {datetime.date.today():%d %b %Y}',
-             fontsize=11, color=INK2)
-    body = [
-        ('What is shown',
+def cover_body(what=None):
+    """the cover's explanation, as (heading, text); `what` replaces the first section (used by the PNG README)."""
+    return [
+        ('What is shown', what or
          f'Each page is one mass histogram from the scan of 15 Dec 2026: events with a fixed number of electrons, '
          f'muons, jets and b-jets (jets and b-jets are counted separately), and the invariant mass of some of those '
          f'objects, in 10 GeV bins. Pages are ordered by final state, then by mass combination; the table of '
@@ -156,6 +160,14 @@ def cover(pdf):
          'One network, no ensemble. BumpNet underestimates wide bumps. The Z boson and low-mass resonances are '
          'removed from these histograms. This is a first look, not a publishable result.'),
     ]
+
+
+def cover(pdf):
+    fig = plt.figure(figsize=A4)
+    fig.text(0.08, 0.92, 'BumpNet scan of the CMS 2016 open data', fontsize=20, weight='bold', color=INK)
+    fig.text(0.08, 0.895, f'All {N} scanned histograms, one per page  ·  made {datetime.date.today():%d %b %Y}',
+             fontsize=11, color=INK2)
+    body = cover_body()
     y = 0.86
     import textwrap
     for head, text in body:
@@ -200,13 +212,13 @@ def toc(pdf):
         plt.close(fig)
 
 
-def hist_page(pdf, r):
+def hist_fig(r, figsize=LAND, foot=None):
     i = r['i']
     e = edges[i]
     d, b, z = data[i], mc[i], z_data[i]
     cent = (e[:-1] + e[1:]) / 2
     x10, x20 = e[r['e0']], e[int(math.floor(MARK20 * r['nb']))]
-    fig, (ax, az) = plt.subplots(2, 1, figsize=LAND, sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1], hspace=0.05))
+    fig, (ax, az) = plt.subplots(2, 1, figsize=figsize, sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1], hspace=0.05))
     fig.subplots_adjust(left=0.08, right=0.97, top=0.86, bottom=0.09)
     fig.text(0.08, 0.95, r['fs'], fontsize=16, weight='bold', color=INK)
     fig.text(0.08, 0.912, r['mw'][0].upper() + r['mw'][1:] + '  ·  CMS 2016 data, 16.4 fb⁻¹', fontsize=12, color=INK)
@@ -246,20 +258,109 @@ def hist_page(pdf, r):
     fig.text(0.97, 0.915, f"at {r['pos']:.0f} GeV (scanned bins)", ha='right', fontsize=10, color=INK)
     fig.text(0.97, 0.89, f"window {e[0]:.0f}–{e[-1]:.0f} GeV, {r['nb']} bins", ha='right', fontsize=8.5,
              color=INK2)
-    footer(fig, r['page'])
+    if foot is None:
+        footer(fig, r['page'])
+    else:
+        fig.text(0.5, 0.015, foot, ha='center', fontsize=8, color=INK2)
+    return fig
+
+
+def hist_page(pdf, r):
+    fig = hist_fig(r)
     pdf.savefig(fig)
     plt.close(fig)
 
 
-with PdfPages(OUT) as pdf:
-    cover(pdf)
-    toc(pdf)
-    for r in info:
-        hist_page(pdf, r)
-    md = pdf.infodict()
-    md['Title'] = 'BumpNet scan of CMS 2016 open data: all scanned histograms'
-    md['Subject'] = 'Scan job 5808427 (15 Dec 2026), plotting only'
+if OUT != '-':
+    with PdfPages(OUT) as pdf:
+        cover(pdf)
+        toc(pdf)
+        for r in info:
+            hist_page(pdf, r)
+        md = pdf.infodict()
+        md['Title'] = 'BumpNet scan of CMS 2016 open data: all scanned histograms'
+        md['Subject'] = 'Scan job 5808427 (15 Dec 2026), plotting only'
 
 n_pages = 1 + n_toc + N
 print(f'pages: {n_pages} = 1 cover + {n_toc} contents + {N} histograms; flagged (Z>5): {n_flag}; '
       f'largest {overall["maxz"]:.3f} ({overall["name"]}); second {second["maxz"]:.3f} ({second["name"]})')
+
+# ---- PNG folder: one PNG per histogram, INDEX.csv/.md, README.md
+SHORT = {'e': 'e', 'm': 'mu', 'j': 'j', 'b': 'b'}
+SAFE = re.compile(r'[A-Za-z0-9_-]+')
+
+
+def png_names(r):
+    ne, nm, nj, nbj = r['counts']
+    folder = f'{ne}e_{nm}mu_{nj}j_{nbj}b'
+    mass = '_'.join(f'{SHORT[c]}{d + 1}' for c, d in r['parts'])
+    return folder, f'{folder}__mass_{mass}.png'
+
+
+def md_escape(t):
+    return t.replace('|', '\\|')
+
+
+if PNG_DIR:
+    import os
+    os.makedirs(PNG_DIR)  # refuses an existing folder: never overwrite
+    for r in info:
+        r['folder'], r['file'] = png_names(r)
+        assert SAFE.fullmatch(r['folder']) and SAFE.fullmatch(r['file'][:-4]), r['file']
+    assert len({(r['folder'], r['file']) for r in info}) == N and len({r['file'] for r in info}) == N
+    for r in info:
+        os.makedirs(f"{PNG_DIR}/{r['folder']}", exist_ok=True)
+        fig = hist_fig(r, figsize=(12.8, 8.0), foot=f"BumpNet scan of CMS 2016 open data (15 Dec 2026)  ·  "
+                                                      f"{r['folder']}/{r['file']}")
+        fig.savefig(f"{PNG_DIR}/{r['folder']}/{r['file']}", dpi=125, facecolor='white')
+        plt.close(fig)
+    by_z = sorted(info, key=lambda r: (-r['maxz'], r['sortkey']))
+    cols = ['rank_by_maxZ', 'subfolder', 'file', 'final_state', 'mass', 'histogram_name', 'max_Z', 'max_Z_position_GeV']
+    with open(f'{PNG_DIR}/INDEX.csv', 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for k, r in enumerate(by_z, 1):
+            w.writerow([k, r['folder'], r['file'], r['fs'], r['mw'], r['name'], f"{r['maxz']:.3f}", f"{r['pos']:.0f}"])
+    with open(f'{PNG_DIR}/INDEX.md', 'w') as f:
+        f.write(f'# Index of the {N} histograms, by max BumpNet Z (highest first)\n\n'
+                'Max Z is over the scanned bins (after the first 10%); position = bin centre. '
+                'Click a file name to open the plot.\n\n')
+        f.write('| # | max Z | at (GeV) | final state | mass | file | internal name |\n|---|---|---|---|---|---|---|\n')
+        for k, r in enumerate(by_z, 1):
+            f.write(f"| {k} | {r['maxz']:.2f} | {r['pos']:.0f} | {r['fs']} | {md_escape(r['mw'])} | "
+                    f"[{r['file']}]({r['folder']}/{r['file']}) | `{r['name']}` |\n")
+    what = (f'Each PNG is one mass histogram from the scan of 15 Dec 2026: events with a fixed number of electrons, '
+            f'muons, jets and b-jets (jets and b-jets are counted separately), and the invariant mass of some of those '
+            f'objects, in 10 GeV bins. The same {N} plots are in the PDF '
+            f'BumpNet_CMS2016_realdata_all_histograms_2026-12-21.pdf (one per page, with a cover and contents).')
+    with open(f'{PNG_DIR}/README.md', 'w') as f:
+        f.write(f'# BumpNet scan of the CMS 2016 open data: all {N} scanned histograms as PNG\n\n')
+        for head, text in cover_body(what):
+            f.write(f'## {head}\n\n{text}\n\n')
+        f.write(
+            '## How the folders and files are organised\n\n'
+            f'- **{N} PNG files**, 1600 × 1000 pixels, one per histogram, the same content as the PDF pages.\n'
+            f'- **One subfolder per final state ({len({r["folder"] for r in info})} subfolders)**, named by the number of '
+            'electrons, muons, jets and b-jets, always in that order: `2e_0mu_1j_1b` = 2 electrons, 0 muons, 1 jet, '
+            '1 b-jet.\n'
+            '- **File name** = subfolder name + `__mass_` + the objects in the mass, each with its rank '
+            '(1 = highest momentum): `2e_0mu_1j_1b__mass_e2_b1.png` is the mass of electron 2 and b-jet 1 in that '
+            'final state. Letters: `e` electron, `mu` muon, `j` jet, `b` b-jet.\n'
+            '- **INDEX.csv** and **INDEX.md**: one row per histogram, sorted by max BumpNet Z (highest first), with '
+            'the subfolder, file name, final state and mass in words, internal histogram name, max Z and its mass '
+            'position.\n'
+            '- Each plot shows the internal histogram name in small text under the title.\n\n'
+            'Source: scan job 5808427 (network full_20261214, epoch 498), saved file search_predictions.npz. '
+            'Plotting only; no new BumpNet run. Made with `studies/realdata_plots_20261221/plot_all_histograms.py`.\n')
+    # check: PNG count, and INDEX.csv read back against the scan's saved table
+    pngs = [os.path.join(dp, f) for dp, _, fs in os.walk(PNG_DIR) for f in fs if f.endswith('.png')]
+    rows = list(csv.DictReader(open(f'{PNG_DIR}/INDEX.csv')))
+    bad = [x['histogram_name'] for x in rows
+           if float(x['max_Z']) != float(saved[x['histogram_name']]['data_maxZ'])
+           or float(x['max_Z_position_GeV']) != float(saved[x['histogram_name']]['data_pos_GeV'])]
+    missing = [x['file'] for x in rows if not os.path.isfile(f"{PNG_DIR}/{x['subfolder']}/{x['file']}")]
+    print(f'PNG files: {len(pngs)}; INDEX rows: {len(rows)}; distinct histograms in INDEX: '
+          f'{len({x["histogram_name"] for x in rows})}; INDEX vs saved max Z/position mismatches: {len(bad)}; '
+          f'INDEX files missing: {len(missing)}; subfolders: {len({r["folder"] for r in info})}')
+    for b in bad:
+        print('  MISMATCH', b)

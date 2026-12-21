@@ -25,3 +25,21 @@ Order: by final state (number of electrons, muons, jets, b-jets), then by number
   for all 286: **0 mismatches**;
 - largest 4.684 (`e0m0 1ex_1mx_0jx_0bx`, 145 GeV), second 4.036 (`e1b0 2ex_0mx_1jx_1bx`, 665 GeV); 0 above 5;
 - pages 1, 2, 8, 150, 159, 247 and 293 rendered and read by eye.
+
+## PNG folder (added 21 Dec 2026)
+
+    python plot_all_histograms.py search_predictions.npz ../realdata_search_20261215/results/per_histogram.csv - PNG_DIR
+
+(`-` skips the PDF; PNG_DIR must not exist yet; about 25 s.)
+
+**Output** (not in git): `~/Desktop/BumpNet_CMS2016_realdata_all_histograms_2026-12-21/` (26 MB) and its zip
+`~/Desktop/BumpNet_CMS2016_realdata_all_histograms_2026-12-21.zip` (24.1 MB, SHA-256 `a5f88911…`).
+- 286 PNG, 1600 × 1000 px, white background, the same drawing as the PDF pages (footer shows the file path instead of
+  the page number);
+- 48 subfolders, one per final state, always all four counts: `2e_0mu_1j_1b` = 2 electrons, 0 muons, 1 jet, 1 b-jet;
+- files `<subfolder>__mass_e2_b1.png` (object + rank, 1 = leading; `e`, `mu`, `j`, `b`); only letters, digits, `_`, `-`;
+- `INDEX.csv`, `INDEX.md` (sorted by max Z, highest first) and `README.md` (the cover's explanation + the naming) at the top.
+
+**Checks (VERIFIED BY RUNNING)**: 286 PNG files (also 286 in the zip; `unzip -t` OK), all 1600 × 1000; 286 distinct
+histograms in INDEX.csv, every listed file exists; INDEX.csv read back: max Z and position equal `per_histogram.csv`
+for all 286, **0 mismatches**. Two PNGs viewed by eye.
