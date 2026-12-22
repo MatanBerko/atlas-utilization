@@ -199,3 +199,73 @@ python make_plots.py --hists <new>/bbll_histograms.npz --bumpnet-npz … --bumpn
 Matan reviews the pictures and sends them to Ariel. Optional follow-ups, Matan's decision:
 - more pseudo-experiments, to give Ariel a range rather than one sample;
 - the same for LQ → s μ / d e (the 17 Dec survey's other good candidates).
+
+## 10. Update 22 Dec 2026: 100 pseudo-experiments per case
+
+Matan's request: replace the single LQ draw by 100 draws per case, report the median and the spread of BumpNet's
+max Z, and show a median draw in the plots. Delivery: `~/Desktop/BumpNet_CMS2016_bbll_for_Ariel_2026-12-22/` + zip
+(the 21 Dec folder and zip untouched). Plots also in `plots_100draws/` (yesterday's `plots/` unchanged).
+
+### What was reused, unchanged
+Data 1D histograms, expected LQ signal events and scales (`assembled/`, `inputs/signal_events.npz` of 8d197b8),
+the same BumpNet wrapper `bumpnet_bbll.py` (sha256 6e4e6c43…, identical to 21 Dec), network 152430741 best_model.ckpt,
+the same processing, window, and first-10% exclusion. BumpNet code md5 unchanged (VERIFIED BY RUNNING, job log).
+
+### Draws (`pseudo_100.py`)
+Draw i = yesterday's whole-event draw (assemble.py) with seed `default_rng(SeedSequence(20261222,
+spawn_key=(fs_index, mass, i)))`, i = 0..99, fs_index ee_bb=0, mumu_bb=1. One draw per final state and mass feeds all
+four 1D histograms and the 2D (same pseudo-events). Expected events μ identical to 21 Dec (3,012.55 / 384.28 /
+3,462.87 / 449.97); drawn N median 3,002.5 / 389.5 / 3,463 / 448, ranges 2,871–3,146 / 347–429 / 3,363–3,565 /
+391–503 (VERIFIED BY RUNNING, `evidence/pe100/pe100_draws.json`).
+
+### Windows (Matan's choice, 22 Dec)
+- **B (headline, plot titles):** expected signal peak ± 20 GeV; peak = the 16 Dec best-histogram definition
+  (inject_data.py `expected()`: window on data + expected signal, per-bin Asimov Z with b = data, max over the scanned
+  bins), computed by `expected_peak.py` in the job. Peaks: 475–505 GeV (M500), 635–705 GeV (M700).
+- **A (CSV extra columns):** nominal LQ mass ± 20 GeV (the 16 Dec headline/family definition).
+Max Z in a window = largest BumpNet Z over the scanned bins whose centre is within ±20 GeV.
+
+### Results (VERIFIED BY RUNNING; `results_100draws.csv`)
+| final state | M | hist | peak B | median B | 16–84% | min–max | >5σ in B | >5σ in A | max outside B |
+|---|---|---|---|---|---|---|---|---|---|
+| ee | 500 | e1b1 | 505 | 13.1 | 12.2–13.8 | 10.8–15.2 | 100 | 100 | 0% |
+| ee | 500 | e2b2 | 475 | 9.9 | 8.8–10.9 | 7.6–12.4 | 100 | 100 | 0% |
+| ee | 500 | e1b2 | 495 | 14.4 | 13.5–15.3 | 11.9–17.6 | 100 | 100 | 0% |
+| ee | 500 | e2b1 | 505 | 21.4 | 20.8–22.2 | 18.5–23.8 | 100 | 100 | 0% |
+| ee | 700 | e1b1 | 695 | 5.6 | 4.8–6.4 | 3.6–8.0 | 76 | 76 | 0% |
+| ee | 700 | e2b2 | 695 | 4.3 | 3.1–5.5 | 1.6–7.4 | 24 | 19 | 15% |
+| ee | 700 | e1b2 | 675 | 7.7 | 6.2–8.8 | 4.5–9.5 | 99 | 98 | 15% |
+| ee | 700 | e2b1 | 675 | 10.7 | 9.9–11.5 | 8.6–13.9 | 100 | 100 | 11% |
+| μμ | 500 | μ1b1 | 505 | 12.3 | 11.8–12.9 | 10.0–14.2 | 100 | 100 | 0% |
+| μμ | 500 | μ2b2 | 475 | 8.4 | 7.6–9.5 | 4.9–11.2 | 99 | 99 | 2% |
+| μμ | 500 | μ1b2 | 495 | 14.5 | 13.6–15.6 | 12.2–16.8 | 100 | 100 | 0% |
+| μμ | 500 | μ2b1 | 505 | 19.7 | 18.9–20.5 | 17.6–21.4 | 100 | 100 | 0% |
+| μμ | 700 | μ1b1 | 685 | 5.1 | 3.9–6.0 | 2.6–7.3 | 53 | 53 | 1% |
+| μμ | 700 | μ2b2 | 635 | 3.0 | 2.2–4.0 | 1.2–5.8 | 3 | 18 | 75% |
+| μμ | 700 | μ1b2 | 705 | 7.5 | 6.6–8.6 | 4.3–10.4 | 99 | 99 | 9% |
+| μμ | 700 | μ2b1 | 705 | 10.5 | 9.6–11.4 | 8.2–12.8 | 100 | 100 | 0% |
+
+Data alone (fixed, no randomness): as in §5 (max 3.75 σ, μμ m(μ2,b2) at 125 GeV).
+
+Caveat on window B for μμ M700 m(μ2,b2): its expected-significance peak is 635 GeV, while the signal's own highest
+bin is 665 GeV and BumpNet's largest Z lies outside 615–655 GeV in 75% of draws (mostly 655–700 GeV, where the data
+are sparse). There window B gives median 3.0 σ, window A 3.7 σ and "anywhere" 4.0 σ. ee M700 crossed pairings have
+the same effect, smaller (peak 675 vs signal highest bin 685/695).
+
+### Checks (`evidence/pe100/checks_100draws.json`, all_pass = true; VERIFIED BY RUNNING)
+- expected signal total μ equal to 21 Dec in all 4 cases (exact); median drawn N within 0.4% of μ;
+- data alone: BumpNet Z, background and window bit-identical to 8d197b8, 8/8; data-alone PNGs byte-identical; the
+  job's own control (window and contents = BumpNet's load_ATLAS of the 13 Dec data) 8/8;
+- yesterday's draw rebuilt with yesterday's seed: inputs 16/16 and BumpNet outputs (Z, max Z, position) 16/16
+  bit-identical to 8d197b8;
+- 2D of the shown draws: projections equal that draw's 1D sums exactly (difference 0), no point above 10 TeV;
+- no histogram failed BumpNet's cuts (0 of 1,624); job inputs unchanged (SHA-256).
+
+### Cluster
+Job 5876980 (queue N, CPU, wipp-home; wipp-campus "No route to host"): exit 0, 10.9 min wall (0.18 job-hours),
+40 CPU-minutes. Files: 126,172 before upload → 126,186 after (VERIFIED BY RUNNING, lfs quota).
+
+### Next (22 Dec)
+Matan reviews the 22 Dec folder and sends it to Ariel. Open point for Matan/Ariel: for μμ M700 m(μ2,b2) the window-B
+centre (635 GeV, the 16 Dec expected-significance definition) sits below where BumpNet finds the bump; if Ariel wants
+"the LQ bump where it actually is", the CSV's window-A and "anywhere" columns show the alternatives.

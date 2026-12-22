@@ -7,6 +7,9 @@ Layout (Matan's final instruction, 21 Dec):
 1D: the histogram (10 GeV bins, 0-2000 GeV shown) with BumpNet's per-bin significance underneath.
 2D: both pairings in one map, 50 GeV squares over 0-2000 GeV; a marker at (M, M) in the LQ folders.
 Pipeline index 0/1 = plot label 1/2 (leading / sub-leading in pT).
+22 Dec 2026 (--titles, from analyze_100.py): the LQ plots show one of 100 random draws (the one closest to the
+median window-B max Z; for the 2D the one closest to the medians of all four), with the 100-draw summary in the
+significance-panel title and window B (expected signal peak +-20 GeV) shaded.
 """
 from __future__ import annotations
 
@@ -43,9 +46,15 @@ def sym(fs_key):
     return {"ee_bb": "e", "mumu_bb": "μ"}[fs_key]
 
 
-def version_words(mass):
-    return "Real CMS 2016 data" if mass is None else \
-        f"Real CMS 2016 data + simulated leptoquark, M = {mass} GeV (one random sample)"
+TITLES: dict = {}
+
+
+def version_words(mass, draw=None):
+    if mass is None:
+        return "Real CMS 2016 data"
+    if draw is None:
+        return f"Real CMS 2016 data + simulated leptoquark, M = {mass} GeV (one random sample)"
+    return f"Real CMS 2016 data + simulated leptoquark, M = {mass} GeV\n(shown: random draw no. {draw} of 100, the one closest to the median)"
 
 
 def plot_1d(path, fs_key, version, mass, col, l_rank, b_rank, pairing, H, BN, BJ):
@@ -60,8 +69,9 @@ def plot_1d(path, fs_key, version, mass, col, l_rank, b_rank, pairing, H, BN, BJ
     cent = 0.5 * (EDGES[:-1] + EDGES[1:])
     show = cent < XMAX
     fig, (ax, az) = plt.subplots(2, 1, figsize=(10, 8.6), sharex=True, gridspec_kw={"height_ratios": [2.2, 1.1], "hspace": 0.16})
-    title = f"{f['title']}  |  {version_words(mass)}"
-    fig.suptitle(title, fontsize=14, x=0.08, ha="left", y=0.95)
+    tt = TITLES.get(f"{fs_key}|{mass}|{col}") if mass is not None else None
+    title = f"{f['title']}  |  {version_words(mass, tt['draw'] if tt else None)}"
+    fig.suptitle(title, fontsize=14, x=0.08, ha="left", y=0.97 if tt else 0.95)
     ax.set_title(f"Mass of the {l_rank} {f['word']} + the {b_rank} b-jet:  m({s}{n_l}, b{n_b})   "
                  f"[{pairing} pairing]", fontsize=12.5, loc="left", color=INK2)
     nz = show & (v > 0)
@@ -86,11 +96,18 @@ def plot_1d(path, fs_key, version, mass, col, l_rank, b_rank, pairing, H, BN, BJ
         first = int(np.floor(0.1 * n))
         az.step(x, z, where="post", color=BLUE, lw=2, label="BumpNet significance per bin")
         az.axvspan(0, EDGES[s0 + first], color="#ececec", zorder=0, label="Not scanned (outside BumpNet's window or in its first 10%)")
+        if tt:
+            az.axvspan(tt["peak"] - 20, tt["peak"] + 20, color=ORANGE, alpha=0.15, zorder=0,
+                       label=f"Signal peak ({tt['peak']:.0f} GeV) ± 20 GeV")
         az.axhline(5, color=INK2, ls=":", lw=1.4, label="5 sigma")
         zmax, pos = meta["max_z"], meta["max_z_bin_centre_gev"]
         az.plot([pos], [zmax], "o", ms=9, mfc="none", mec=INK, mew=1.6)
-        az.set_title(f"BumpNet: largest significance in the scanned bins = {zmax:.1f} sigma at {pos:.0f} GeV (circled)",
-                     fontsize=11.5, loc="left", color=INK)
+        line = f"BumpNet: largest significance in the scanned bins = {zmax:.1f} sigma at {pos:.0f} GeV (circled)"
+        if tt:
+            line = (f"Median over 100 draws: {tt['median']:.1f} sigma (range {tt['p16']:.1f}–{tt['p84']:.1f}); "
+                    f">5 sigma at the signal peak ({tt['peak']:.0f} GeV) in {tt['n_gt5']}/100\n"
+                    f"This draw: largest significance in the scanned bins = {zmax:.1f} sigma at {pos:.0f} GeV (circled)")
+        az.set_title(line, fontsize=11.5, loc="left", color=INK)
         top = max(9.5, float(np.nanmax(z)) * 1.6)
         az.set_ylim(min(0.0, float(np.nanmin(z)) * 1.1), top)
     else:
@@ -113,7 +130,10 @@ def plot_2d(path, fs_key, version, mass, H):
     w50 = w.reshape(40, 5, 40, 5).sum(axis=(1, 3))                          # 50 GeV squares
     e = np.arange(0, XMAX + 1, 50)
     fig, ax = plt.subplots(figsize=(9.2, 8))
-    fig.suptitle(f"{f['title']}  |  {version_words(mass)}\nBoth pairings in one map", fontsize=13.5, x=0.06, ha="left", y=0.99)
+    t2 = TITLES.get(f"{fs_key}|{mass}|2D") if mass is not None else None
+    vw = version_words(mass) if t2 is None else \
+        f"Real CMS 2016 data + simulated leptoquark, M = {mass} GeV\n(shown: random draw no. {t2['draw']} of 100, the one closest to the median)"
+    fig.suptitle(f"{f['title']}  |  {vw}\nBoth pairings in one map", fontsize=13.5, x=0.06, ha="left", y=1.02 if t2 else 0.99)
     m = np.ma.masked_where(w50 <= 0, w50)
     pc = ax.pcolormesh(e, e, m.T, cmap="Blues", norm=LogNorm(vmin=1, vmax=max(w50.max(), 2)), shading="flat")
     cb = fig.colorbar(pc, ax=ax, pad=0.02)
@@ -148,7 +168,10 @@ def main() -> int:
     ap.add_argument("--bumpnet-json", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--table", required=True, help="json with the BumpNet max-Z table (outside the delivery)")
+    ap.add_argument("--titles", help="plot_titles.json from analyze_100.py (22 Dec, 100 draws)")
     a = ap.parse_args()
+    if a.titles:
+        TITLES.update(json.loads(Path(a.titles).read_text()))
     H = np.load(a.hists)
     BN = np.load(a.bumpnet_npz)
     BJ = json.loads(Path(a.bumpnet_json).read_text())

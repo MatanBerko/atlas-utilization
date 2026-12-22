@@ -1,0 +1,309 @@
+{
+ "definition": "Window B for the 100-draw study (22 Dec 2026): each histogram's expected signal peak, computed exactly as the\n16 Dec 'best-histogram' definition (../lq_injection_data_20261216/scripts/inject_data.py, expected() with k = 1,\nbfloor = 0; helpers zbin / max_in_used from its lq_common.py):\n  window on data + expected signal with the same processing as bumpnet_bbll.py (rightmost highest bin on, crop,\n  BumpNet's apply_histogram_cuts with the run's raw cuts); per bin Z = sqrt(2[(s+b) ln(1+s/b) - s]) with\n  s = expected signal, b = observed data count (bins with b = 0 skipped); expected peak = bin centre of the maximum\n  over bins [floor(0.1 n), n). Window B = expected peak +-20 GeV (+-2 bins); window A = nominal LQ mass +-20 GeV.\nBumpNet's code is imported read only (apply_histogram_cuts only; no network).\n\n    python expected_peak.py --bumpnet DIR --config RUN.yaml --inputs expected_inputs.npz --out expected_peak.json\n",
+ "cases": {
+  "ee_bb|M500|l0b0": {
+   "name": "ROI_mass_e0b0_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    110.0,
+    1910.0
+   ],
+   "expected_peak_gev": 505.0,
+   "expected_maxZ_asimov_ESTIMATE": 20.89488116238817,
+   "window_B_gev": [
+    485.0,
+    525.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 495.0,
+   "expected_signal_total": 3012.548729246927
+  },
+  "ee_bb|M500|l1b1": {
+   "name": "ROI_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    70.0,
+    1040.0
+   ],
+   "expected_peak_gev": 475.0,
+   "expected_maxZ_asimov_ESTIMATE": 26.10510225637048,
+   "window_B_gev": [
+    455.0,
+    495.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 485.0,
+   "expected_signal_total": 3012.548729246927
+  },
+  "ee_bb|M500|l0b1": {
+   "name": "ROI_mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    110.0,
+    1120.0
+   ],
+   "expected_peak_gev": 495.0,
+   "expected_maxZ_asimov_ESTIMATE": 30.867625027529453,
+   "window_B_gev": [
+    475.0,
+    515.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 495.0,
+   "expected_signal_total": 3012.548729246927
+  },
+  "ee_bb|M500|l1b0": {
+   "name": "ROI_mass_e1b0_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    90.0,
+    1430.0
+   ],
+   "expected_peak_gev": 505.0,
+   "expected_maxZ_asimov_ESTIMATE": 39.631344376689,
+   "window_B_gev": [
+    485.0,
+    525.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 495.0,
+   "expected_signal_total": 3012.548729246927
+  },
+  "ee_bb|M700|l0b0": {
+   "name": "ROI_mass_e0b0_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    110.0,
+    1700.0
+   ],
+   "expected_peak_gev": 695.0,
+   "expected_maxZ_asimov_ESTIMATE": 5.18823607833987,
+   "window_B_gev": [
+    675.0,
+    715.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 705.0,
+   "expected_signal_total": 384.2845767352089
+  },
+  "ee_bb|M700|l1b1": {
+   "name": "ROI_mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    70.0,
+    1570.0
+   ],
+   "expected_peak_gev": 695.0,
+   "expected_maxZ_asimov_ESTIMATE": 4.844573561084694,
+   "window_B_gev": [
+    675.0,
+    715.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 685.0,
+   "expected_signal_total": 384.2845767352088
+  },
+  "ee_bb|M700|l0b1": {
+   "name": "ROI_mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    110.0,
+    1550.0
+   ],
+   "expected_peak_gev": 675.0,
+   "expected_maxZ_asimov_ESTIMATE": 9.165287614914265,
+   "window_B_gev": [
+    655.0,
+    695.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 685.0,
+   "expected_signal_total": 384.2845767352089
+  },
+  "ee_bb|M700|l1b0": {
+   "name": "ROI_mass_e1b0_cat_2ex_0mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    90.0,
+    1430.0
+   ],
+   "expected_peak_gev": 675.0,
+   "expected_maxZ_asimov_ESTIMATE": 10.159519572965259,
+   "window_B_gev": [
+    655.0,
+    695.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 695.0,
+   "expected_signal_total": 384.2845767352089
+  },
+  "mumu_bb|M500|l0b0": {
+   "name": "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    110.0,
+    1870.0
+   ],
+   "expected_peak_gev": 505.0,
+   "expected_maxZ_asimov_ESTIMATE": 20.149296373706015,
+   "window_B_gev": [
+    485.0,
+    525.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 495.0,
+   "expected_signal_total": 3462.865872527586
+  },
+  "mumu_bb|M500|l1b1": {
+   "name": "ROI_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    70.0,
+    1100.0
+   ],
+   "expected_peak_gev": 475.0,
+   "expected_maxZ_asimov_ESTIMATE": 23.438864811899073,
+   "window_B_gev": [
+    455.0,
+    495.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 465.0,
+   "expected_signal_total": 3462.865872527587
+  },
+  "mumu_bb|M500|l0b1": {
+   "name": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    100.0,
+    1080.0
+   ],
+   "expected_peak_gev": 495.0,
+   "expected_maxZ_asimov_ESTIMATE": 31.494989036154045,
+   "window_B_gev": [
+    475.0,
+    515.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 495.0,
+   "expected_signal_total": 3462.8658725275864
+  },
+  "mumu_bb|M500|l1b0": {
+   "name": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    90.0,
+    1200.0
+   ],
+   "expected_peak_gev": 505.0,
+   "expected_maxZ_asimov_ESTIMATE": 41.93408480461584,
+   "window_B_gev": [
+    485.0,
+    525.0
+   ],
+   "window_A_gev": [
+    480.0,
+    520.0
+   ],
+   "signal_highest_bin_gev": 495.0,
+   "expected_signal_total": 3462.865872527587
+  },
+  "mumu_bb|M700|l0b0": {
+   "name": "ROI_mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    110.0,
+    1870.0
+   ],
+   "expected_peak_gev": 685.0,
+   "expected_maxZ_asimov_ESTIMATE": 5.609078204705275,
+   "window_B_gev": [
+    665.0,
+    705.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 705.0,
+   "expected_signal_total": 449.9718932920819
+  },
+  "mumu_bb|M700|l1b1": {
+   "name": "ROI_mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    70.0,
+    1470.0
+   ],
+   "expected_peak_gev": 635.0,
+   "expected_maxZ_asimov_ESTIMATE": 5.333308896906601,
+   "window_B_gev": [
+    615.0,
+    655.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 665.0,
+   "expected_signal_total": 449.9718932920819
+  },
+  "mumu_bb|M700|l0b1": {
+   "name": "ROI_mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    100.0,
+    1020.0
+   ],
+   "expected_peak_gev": 705.0,
+   "expected_maxZ_asimov_ESTIMATE": 9.212908699730688,
+   "window_B_gev": [
+    685.0,
+    725.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 685.0,
+   "expected_signal_total": 449.971893292082
+  },
+  "mumu_bb|M700|l1b0": {
+   "name": "ROI_mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0",
+   "window_gev": [
+    90.0,
+    1480.0
+   ],
+   "expected_peak_gev": 705.0,
+   "expected_maxZ_asimov_ESTIMATE": 10.842297845184017,
+   "window_B_gev": [
+    685.0,
+    725.0
+   ],
+   "window_A_gev": [
+    680.0,
+    720.0
+   ],
+   "signal_highest_bin_gev": 695.0,
+   "expected_signal_total": 449.97189329208186
+  }
+ }
+}
