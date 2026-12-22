@@ -9,7 +9,8 @@ Layout (Matan's final instruction, 21 Dec):
 Pipeline index 0/1 = plot label 1/2 (leading / sub-leading in pT).
 22 Dec 2026 (--titles, from analyze_100.py): the LQ plots show one of 100 random draws (the one closest to the
 median window-B max Z; for the 2D the one closest to the medians of all four), with the 100-draw summary in the
-significance-panel title and window B (expected signal peak +-20 GeV) shaded.
+significance-panel title and the signal region (bins where the expected LQ signal is >= 50% of its highest bin)
+shaded.
 """
 from __future__ import annotations
 
@@ -97,15 +98,16 @@ def plot_1d(path, fs_key, version, mass, col, l_rank, b_rank, pairing, H, BN, BJ
         az.step(x, z, where="post", color=BLUE, lw=2, label="BumpNet significance per bin")
         az.axvspan(0, EDGES[s0 + first], color="#ececec", zorder=0, label="Not scanned (outside BumpNet's window or in its first 10%)")
         if tt:
-            az.axvspan(tt["peak"] - 20, tt["peak"] + 20, color=ORANGE, alpha=0.15, zorder=0,
-                       label=f"Signal peak ({tt['peak']:.0f} GeV) ± 20 GeV")
+            lo, hi = tt["region"]
+            az.axvspan(lo, hi, color=ORANGE, alpha=0.15, zorder=0,
+                       label=f"Signal region ({lo:.0f}–{hi:.0f} GeV)")
         az.axhline(5, color=INK2, ls=":", lw=1.4, label="5 sigma")
         zmax, pos = meta["max_z"], meta["max_z_bin_centre_gev"]
         az.plot([pos], [zmax], "o", ms=9, mfc="none", mec=INK, mew=1.6)
         line = f"BumpNet: largest significance in the scanned bins = {zmax:.1f} sigma at {pos:.0f} GeV (circled)"
         if tt:
             line = (f"Median over 100 draws: {tt['median']:.1f} sigma (range {tt['p16']:.1f}–{tt['p84']:.1f}); "
-                    f">5 sigma at the signal peak ({tt['peak']:.0f} GeV) in {tt['n_gt5']}/100\n"
+                    f">5 sigma at the signal region ({tt['region'][0]:.0f}–{tt['region'][1]:.0f} GeV) in {tt['n_gt5']}/100\n"
                     f"This draw: largest significance in the scanned bins = {zmax:.1f} sigma at {pos:.0f} GeV (circled)")
         az.set_title(line, fontsize=11.5, loc="left", color=INK)
         top = max(9.5, float(np.nanmax(z)) * 1.6)

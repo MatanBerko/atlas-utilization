@@ -7,12 +7,17 @@ signal_events.npz, info.json).
 
 Per case (final state x LQ mass x histogram) and draw i, from BumpNet's per-bin significance Z over the scanned bins
 [floor(0.1 n), n) of the window (exactly as 8d197b8):
-  max Z in window B = largest Z over scanned bins whose centre is within +-20 GeV of the histogram's expected signal
-                      peak (expected_peak.py; the 16 Dec best-histogram definition) -> headline;
-  max Z in window A = the same within +-20 GeV of the nominal LQ mass (the 16 Dec headline/family definition);
+  max Z in the SIGNAL REGION (headline since 22 Dec evening, Matan's fix) = largest Z over scanned bins inside the
+                      signal region: the contiguous run of bins around the highest bin of the expected LQ signal
+                      histogram (the same one per plot as before) in which the expected signal is >= 50% of that
+                      highest bin;
+  max Z in window B (CSV: expected_peak_pm20) = largest Z over scanned bins whose centre is within +-20 GeV of the histogram's expected signal
+                      peak (expected_peak.py; the 16 Dec best-histogram definition) (headline in 975062c);
+  max Z in window A (CSV: nominal_mass_pm20) = the same within +-20 GeV of the nominal LQ mass (the 16 Dec headline/family definition);
   max Z anywhere    = largest Z over all scanned bins (the number on yesterday's plots), and its position.
-Shown draw per 1D plot: the draw whose window-B max Z is closest to the median (ties: lowest draw number).
-Shown draw for the 2D map: the draw minimising sum over the four histograms of |window-B max Z - its median|.
+Shown draw per 1D plot: the draw whose signal-region max Z is closest to the median (ties: lowest draw number).
+Shown draw for the 2D map: the draw minimising sum over the four histograms of |signal-region max Z - its median|.
+With --previous-csv (the 975062c CSV), the change of each median vs the window-B median of 975062c is reported.
 
     python analyze_100.py --raw ~/Research/bbll_raw_20261221 --out DIR --csv results_100draws.csv
 """
@@ -49,6 +54,23 @@ def win_max(x, z, centre):
     return float(np.max(z[m])) if m.any() else float("nan")
 
 
+def signal_region(s):
+    """(first, last) bin index, inclusive: contiguous bins around argmax(s) with s >= 0.5 max(s)."""
+    k = int(np.argmax(s))
+    half = 0.5 * s[k]
+    lo, hi = k, k
+    while lo > 0 and s[lo - 1] >= half:
+        lo -= 1
+    while hi < len(s) - 1 and s[hi + 1] >= half:
+        hi += 1
+    return lo, hi
+
+
+def region_max(x, z, lo_gev, hi_gev):
+    m = (x > lo_gev) & (x < hi_gev)
+    return (float(np.max(z[m])) if m.any() else float("nan")), int(m.sum())
+
+
 def stats(v):
     v = np.asarray(v, float)
     return {"median": float(np.median(v)), "p16": float(np.percentile(v, 16)), "p84": float(np.percentile(v, 84)),
@@ -60,6 +82,7 @@ def main() -> int:
     ap.add_argument("--raw", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--csv", required=True)
+    ap.add_argument("--previous-csv", help="results_100draws.csv of 975062c, for the change of the medians")
     a = ap.parse_args()
     raw, out = Path(a.raw).expanduser(), Path(a.out)
     out.mkdir(parents=True, exist_ok=False)
@@ -108,45 +131,60 @@ def main() -> int:
                 name = C.bumpnet_name(c, fs)
                 ep = EP[f"{fs_key}|M{mass}|{c}"]
                 pk = ep["expected_peak_gev"]
-                zB, zA, zmax, zpos = [], [], [], []
+                s_exp = H[f"{fs_key}|LQ{mass}_signal|1D|{c}|w"]
+                assert np.allclose(s_exp.sum(), ep["expected_signal_total"])
+                slo, shi = signal_region(s_exp)
+                lo_g, hi_g = float(EDGES[slo]), float(EDGES[shi + 1])
+                zS, zB, zA, zmax, zpos, nscan = [], [], [], [], [], []
                 for i in range(NPE):
                     key = f"pe{i:03d}_LQ{mass}@{fs_key}|{name}"
                     assert BJ[key]["pass"], key
                     x, z = scanned(BN, key)
+                    v, ns = region_max(x, z, lo_g, hi_g)
+                    zS.append(v)
+                    nscan.append(ns)
                     zB.append(win_max(x, z, pk))
                     zA.append(win_max(x, z, mass))
                     j = int(np.argmax(z))
                     zmax.append(float(z[j]))
                     zpos.append(float(x[j]))
                     assert zmax[-1] == BJ[key]["max_z"] and zpos[-1] == BJ[key]["max_z_bin_centre_gev"]
-                zB, zA, zpos = np.array(zB), np.array(zA), np.array(zpos)
-                assert np.all(np.isfinite(zB)) and np.all(np.isfinite(zA)), (fs_key, mass, c)
-                zB_all[c] = zB
-                sB, sA = stats(zB), stats(zA)
-                shown = int(np.argmin(np.abs(zB - sB["median"])))
+                zS, zB, zA, zpos = np.array(zS), np.array(zB), np.array(zA), np.array(zpos)
+                assert np.all(np.isfinite(zS)) and np.all(np.isfinite(zB)) and np.all(np.isfinite(zA)), (fs_key, mass, c)
+                # region bins inside the scanned range (a wide region can start inside the unscanned first 10%)
+                checks.setdefault("signal_region_bins_scanned_min_max_of_total", {})[f"{fs_key}|M{mass}|{c}"] = \
+                    [int(min(nscan)), int(max(nscan)), shi - slo + 1]
+                zB_all[c] = zS
+                sS, sB, sA = stats(zS), stats(zB), stats(zA)
+                shown = int(np.argmin(np.abs(zS - sS["median"])))
                 sel_1d[(fs_key, mass, c)] = shown
                 yk = f"yday_LQ{mass}@{fs_key}|{name}"
                 xy, zy = scanned(BN, yk)
                 r = {"final_state": fs_key, "lq_mass_gev": mass,
                      "histogram": PLOTNAME[c].replace("l", "e" if lep == "e" else "mu"),
-                     "version": "data + LQ, 100 random draws", "n_draws": NPE, "signal_peak_gev": pk,
-                     "window_B_gev": f"{pk - TOL:.0f}-{pk + TOL:.0f}",
-                     **{f"maxZ_B_{k}": round(v, 3) for k, v in sB.items()},
-                     "window_A_gev": f"{mass - TOL:.0f}-{mass + TOL:.0f}",
-                     **{f"maxZ_A_{k}": round(v, 3) for k, v in sA.items()},
+                     "version": "data + LQ, 100 random draws", "n_draws": NPE,
+                     "signal_region_gev": f"{lo_g:.0f}-{hi_g:.0f}",
+                     **{f"maxZ_signal_region_{k}": round(v, 3) for k, v in sS.items()},
+                     "expected_peak_gev": pk,
+                     "expected_peak_pm20_gev": f"{pk - TOL:.0f}-{pk + TOL:.0f}",
+                     **{f"maxZ_expected_peak_pm20_{k}": round(v, 3) for k, v in sB.items()},
+                     "nominal_mass_pm20_gev": f"{mass - TOL:.0f}-{mass + TOL:.0f}",
+                     **{f"maxZ_nominal_mass_pm20_{k}": round(v, 3) for k, v in sA.items()},
                      "maxZ_anywhere_median": round(float(np.median(zmax)), 3),
-                     "frac_max_anywhere_outside_B": float(np.mean(np.abs(zpos - pk) > TOL + 1e-6)),
-                     "frac_max_anywhere_outside_A": float(np.mean(np.abs(zpos - mass) > TOL + 1e-6)),
+                     "frac_max_anywhere_outside_signal_region": float(np.mean((zpos < lo_g) | (zpos > hi_g))),
+                     "frac_max_anywhere_outside_expected_peak_pm20": float(np.mean(np.abs(zpos - pk) > TOL + 1e-6)),
+                     "frac_max_anywhere_outside_nominal_mass_pm20": float(np.mean(np.abs(zpos - mass) > TOL + 1e-6)),
+                     "data_alone_maxZ_signal_region": round(region_max(*scanned(BN, f"data_only@{fs_key}|{name}"), lo_g, hi_g)[0], 3),
                      "shown_draw": shown, "shown_seed": f"SeedSequence(20261222, spawn_key=({DR['fs_index'][fs_key]}, {mass}, {shown}))",
-                     "shown_maxZ_B": round(float(zB[shown]), 3),
-                     "single_draw_8d197b8_maxZ_B": round(win_max(xy, zy, pk), 3),
+                     "shown_maxZ_signal_region": round(float(zS[shown]), 3),
+                     "single_draw_8d197b8_maxZ_signal_region": round(region_max(xy, zy, lo_g, hi_g)[0], 3),
                      "single_draw_8d197b8_maxZ_anywhere": round(float(BJ[yk]["max_z"]), 3),
                      "expected_signal_events_in_histogram": round(ep["expected_signal_total"], 2),
                      "signal_highest_bin_gev": ep["signal_highest_bin_gev"]}
                 rows.append(r)
-                titles[(fs_key, mass, c)] = {"median": sB["median"], "p16": sB["p16"], "p84": sB["p84"],
-                                            "n_gt5": int(round(sB["frac_gt5"] * NPE)), "peak": pk, "draw": shown,
-                                            "seed": r["shown_seed"]}
+                titles[(fs_key, mass, c)] = {"median": sS["median"], "p16": sS["p16"], "p84": sS["p84"],
+                                            "n_gt5": int(round(sS["frac_gt5"] * NPE)), "region": [lo_g, hi_g],
+                                            "draw": shown, "seed": r["shown_seed"]}
                 # overrides for the plots: data + the shown draw
                 k_sel = f"pe{shown:03d}_LQ{mass}@{fs_key}|{name}"
                 k_plot = f"data_plus_LQ{mass}@{fs_key}|{name}"
@@ -175,7 +213,7 @@ def main() -> int:
             checks.setdefault("2D_points_dropped_above_10TeV", {})[f"{fs_key}|M{mass}"] = int(p2[2])
             over_h[f"{fs_key}|data_plus_LQ{mass}|2D|w"] = h2
             titles[(fs_key, mass, "2D")] = {"draw": j2, "seed": f"SeedSequence(20261222, spawn_key=({DR['fs_index'][fs_key]}, {mass}, {j2}))",
-                                           "zB": {c: float(zB_all[c][j2]) for c in C.HISTS},
+                                           "z_signal_region": {c: float(zB_all[c][j2]) for c in C.HISTS},
                                            "median": {c: float(med[c]) for c in C.HISTS}}
     # merged plot inputs: yesterday's arrays with the LQ versions replaced by the shown draws
     Hm = {k: H[k] for k in H.files}
@@ -193,6 +231,19 @@ def main() -> int:
                           and DR["checks"]["expected_mu_equal_yesterday"]
                           and max(checks["2D_projection_max_abs_diff"].values()) == 0)
     (out / "checks_100draws.json").write_text(json.dumps(checks, indent=1))
+    if a.previous_csv:
+        prev = {(p["final_state"], p["lq_mass_gev"], p["histogram"]): p for p in csv.DictReader(open(a.previous_csv))}
+        ch = {}
+        for r in rows:
+            p = prev[(r["final_state"], str(r["lq_mass_gev"]), r["histogram"])]
+            if r["n_draws"] == NPE:
+                r["previous_975062c_expected_peak_pm20_median"] = float(p["maxZ_B_median"])
+                r["change_of_median_vs_975062c"] = round(r["maxZ_signal_region_median"] - float(p["maxZ_B_median"]), 3)
+                ch[f"{r['final_state']}|M{r['lq_mass_gev']}|{r['histogram']}"] = r["change_of_median_vs_975062c"]
+            else:
+                ch[f"{r['final_state']}|data|{r['histogram']}"] = round(r["maxZ_anywhere_median"] - float(p["maxZ_anywhere_median"]), 6)
+        checks["change_of_median_vs_975062c"] = ch
+        (out / "checks_100draws.json").write_text(json.dumps(checks, indent=1))
     cols = []
     for r in sorted(rows, key=lambda r: r["n_draws"] != NPE):     # LQ rows first: their column order
         cols += [k for k in r if k not in cols]
@@ -205,12 +256,13 @@ def main() -> int:
     print(json.dumps(checks, indent=1))
     for r in rows:
         if r["n_draws"] == NPE:
-            print(f"{r['final_state']:8s} M{r['lq_mass_gev']} {r['histogram']:5s} pk {r['signal_peak_gev']:.0f} "
-                  f"B med {r['maxZ_B_median']:5.2f} [{r['maxZ_B_p16']:5.2f},{r['maxZ_B_p84']:5.2f}] "
-                  f"min {r['maxZ_B_min']:5.2f} max {r['maxZ_B_max']:5.2f} >5 {r['maxZ_B_frac_gt5']:.2f} | "
-                  f"A med {r['maxZ_A_median']:5.2f} >5 {r['maxZ_A_frac_gt5']:.2f} | any {r['maxZ_anywhere_median']:5.2f} "
-                  f"outB {r['frac_max_anywhere_outside_B']:.2f} | shown {r['shown_draw']} ({r['shown_maxZ_B']:.2f}) "
-                  f"yday B {r['single_draw_8d197b8_maxZ_B']:.2f}")
+            q = "maxZ_signal_region_"
+            print(f"{r['final_state']:8s} M{r['lq_mass_gev']} {r['histogram']:5s} SR {r['signal_region_gev']:9s} "
+                  f"med {r[q + 'median']:5.2f} [{r[q + 'p16']:5.2f},{r[q + 'p84']:5.2f}] min {r[q + 'min']:5.2f} "
+                  f"max {r[q + 'max']:5.2f} >5 {r[q + 'frac_gt5']:.2f} | B {r['maxZ_expected_peak_pm20_median']:5.2f} "
+                  f"A {r['maxZ_nominal_mass_pm20_median']:5.2f} any {r['maxZ_anywhere_median']:5.2f} "
+                  f"outSR {r['frac_max_anywhere_outside_signal_region']:.2f} | shown {r['shown_draw']} "
+                  f"({r['shown_maxZ_signal_region']:.2f}) | change {r.get('change_of_median_vs_975062c', '')}")
         else:
             print(f"{r['final_state']:8s} data  {r['histogram']:5s} fixed {r['maxZ_anywhere_median']:.2f} @ {r['maxZ_anywhere_position_gev']:.0f}")
     return 0 if checks["all_pass"] else 1

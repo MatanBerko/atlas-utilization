@@ -1,0 +1,154 @@
+{
+ "pe100_inputs_and_bumpnet": {
+  "yesterday_draw_inputs_bit_identical": "16/16",
+  "expected_mu_equal_yesterday": true
+ },
+ "data_alone_bit_identical_to_8d197b8": "8/8",
+ "yesterday_draw_bumpnet_bit_identical_to_8d197b8": "16/16",
+ "histograms_failing_bumpnet_cuts": 0,
+ "signal_region_bins_scanned_min_max_of_total": {
+  "ee_bb|M500|l0b0": [
+   6,
+   6,
+   6
+  ],
+  "ee_bb|M500|l1b1": [
+   31,
+   37,
+   37
+  ],
+  "ee_bb|M500|l0b1": [
+   10,
+   10,
+   10
+  ],
+  "ee_bb|M500|l1b0": [
+   6,
+   6,
+   6
+  ],
+  "ee_bb|M700|l0b0": [
+   8,
+   8,
+   8
+  ],
+  "ee_bb|M700|l1b1": [
+   50,
+   51,
+   51
+  ],
+  "ee_bb|M700|l0b1": [
+   12,
+   12,
+   12
+  ],
+  "ee_bb|M700|l1b0": [
+   6,
+   6,
+   6
+  ],
+  "mumu_bb|M500|l0b0": [
+   7,
+   7,
+   7
+  ],
+  "mumu_bb|M500|l1b1": [
+   28,
+   36,
+   38
+  ],
+  "mumu_bb|M500|l0b1": [
+   9,
+   9,
+   9
+  ],
+  "mumu_bb|M500|l1b0": [
+   6,
+   6,
+   6
+  ],
+  "mumu_bb|M700|l0b0": [
+   10,
+   10,
+   10
+  ],
+  "mumu_bb|M700|l1b1": [
+   48,
+   52,
+   52
+  ],
+  "mumu_bb|M700|l0b1": [
+   13,
+   13,
+   13
+  ],
+  "mumu_bb|M700|l1b0": [
+   7,
+   7,
+   7
+  ]
+ },
+ "2D_projection_max_abs_diff": {
+  "ee_bb|M500": 0.0,
+  "ee_bb|M700": 0.0,
+  "mumu_bb|M500": 0.0,
+  "mumu_bb|M700": 0.0
+ },
+ "2D_points_dropped_above_10TeV": {
+  "ee_bb|M500": 0,
+  "ee_bb|M700": 0,
+  "mumu_bb|M500": 0,
+  "mumu_bb|M700": 0
+ },
+ "all_pass": true,
+ "change_of_median_vs_975062c": {
+  "ee_bb|data|e1b1": 0.0,
+  "ee_bb|data|e2b2": 0.0,
+  "ee_bb|data|e1b2": 0.0,
+  "ee_bb|data|e2b1": 0.0,
+  "ee_bb|M500|e1b1": 0.0,
+  "ee_bb|M500|e2b2": 0.0,
+  "ee_bb|M500|e1b2": 0.0,
+  "ee_bb|M500|e2b1": 0.0,
+  "ee_bb|M700|e1b1": 0.0,
+  "ee_bb|M700|e2b2": 0.042,
+  "ee_bb|M700|e1b2": 0.02,
+  "ee_bb|M700|e2b1": 0.013,
+  "mumu_bb|data|mu1b1": 0.0,
+  "mumu_bb|data|mu2b2": 0.0,
+  "mumu_bb|data|mu1b2": 0.0,
+  "mumu_bb|data|mu2b1": 0.0,
+  "mumu_bb|M500|mu1b1": 0.0,
+  "mumu_bb|M500|mu2b2": 0.0,
+  "mumu_bb|M500|mu1b2": 0.0,
+  "mumu_bb|M500|mu2b1": 0.0,
+  "mumu_bb|M700|mu1b1": 0.0,
+  "mumu_bb|M700|mu2b2": 0.922,
+  "mumu_bb|M700|mu1b2": 0.028,
+  "mumu_bb|M700|mu2b1": 0.0
+ }
+}
+ee_bb    data  e1b1  fixed 2.06 @ 725
+ee_bb    data  e2b2  fixed 1.26 @ 375
+ee_bb    data  e1b2  fixed 1.61 @ 305
+ee_bb    data  e2b1  fixed 2.20 @ 185
+ee_bb    M500 e1b1  SR 460-520   med 13.12 [12.20,13.84] min 10.84 max 15.17 >5 1.00 | B 13.12 A 13.12 any 13.12 outSR 0.00 | shown 10 (13.13) | change 0.0
+ee_bb    M500 e2b2  SR 150-520   med  9.85 [ 8.80,10.94] min  7.63 max 12.44 >5 1.00 | B  9.85 A  9.85 any  9.85 outSR 0.00 | shown 20 (9.84) | change 0.0
+ee_bb    M500 e1b2  SR 420-520   med 14.35 [13.50,15.31] min 11.86 max 17.59 >5 1.00 | B 14.35 A 14.35 any 14.35 outSR 0.00 | shown 55 (14.39) | change 0.0
+ee_bb    M500 e2b1  SR 460-520   med 21.39 [20.80,22.16] min 18.53 max 23.82 >5 1.00 | B 21.39 A 21.39 any 21.39 outSR 0.00 | shown 11 (21.40) | change 0.0
+ee_bb    M700 e1b1  SR 650-730   med  5.61 [ 4.85, 6.41] min  3.59 max  8.01 >5 0.76 | B  5.61 A  5.61 any  5.61 outSR 0.00 | shown 48 (5.58) | change 0.0
+ee_bb    M700 e2b2  SR 210-720   med  4.31 [ 3.19, 5.55] min  1.72 max  7.36 >5 0.24 | B  4.26 A  4.10 any  4.31 outSR 0.01 | shown 20 (4.30) | change 0.042
+ee_bb    M700 e1b2  SR 600-720   med  7.69 [ 6.24, 8.78] min  4.53 max  9.51 >5 0.99 | B  7.67 A  7.54 any  7.69 outSR 0.00 | shown 55 (7.68) | change 0.02
+ee_bb    M700 e2b1  SR 660-720   med 10.71 [ 9.91,11.53] min  8.67 max 13.90 >5 1.00 | B 10.70 A 10.71 any 10.71 outSR 0.00 | shown 69 (10.71) | change 0.013
+mumu_bb  data  mu1b1 fixed 1.55 @ 445
+mumu_bb  data  mu2b2 fixed 3.75 @ 125
+mumu_bb  data  mu1b2 fixed 1.50 @ 505
+mumu_bb  data  mu2b1 fixed 2.32 @ 305
+mumu_bb  M500 mu1b1 SR 460-530   med 12.28 [11.78,12.91] min 10.03 max 14.17 >5 1.00 | B 12.28 A 12.28 any 12.28 outSR 0.00 | shown 42 (12.28) | change 0.0
+mumu_bb  M500 mu2b2 SR 140-520   med  8.38 [ 7.57, 9.50] min  4.89 max 11.24 >5 0.99 | B  8.38 A  8.27 any  8.38 outSR 0.00 | shown 74 (8.36) | change 0.0
+mumu_bb  M500 mu1b2 SR 430-520   med 14.45 [13.63,15.56] min 12.18 max 16.83 >5 1.00 | B 14.45 A 14.45 any 14.45 outSR 0.00 | shown 53 (14.46) | change 0.0
+mumu_bb  M500 mu2b1 SR 460-520   med 19.71 [18.86,20.51] min 17.56 max 21.41 >5 1.00 | B 19.71 A 19.71 any 19.71 outSR 0.00 | shown 2 (19.72) | change 0.0
+mumu_bb  M700 mu1b1 SR 640-740   med  5.09 [ 3.88, 6.04] min  2.65 max  7.34 >5 0.53 | B  5.09 A  5.09 any  5.09 outSR 0.01 | shown 38 (5.12) | change 0.0
+mumu_bb  M700 mu2b2 SR 200-720   med  3.95 [ 3.25, 5.27] min  2.10 max  7.41 >5 0.21 | B  3.03 A  3.69 any  3.95 outSR 0.04 | shown 46 (3.94) | change 0.922
+mumu_bb  M700 mu1b2 SR 600-730   med  7.54 [ 6.62, 8.58] min  4.32 max 10.41 >5 0.99 | B  7.51 A  7.51 any  7.54 outSR 0.00 | shown 0 (7.56) | change 0.028
+mumu_bb  M700 mu2b1 SR 650-720   med 10.52 [ 9.59,11.38] min  8.15 max 12.82 >5 1.00 | B 10.52 A 10.52 any 10.52 outSR 0.00 | shown 73 (10.54) | change 0.0

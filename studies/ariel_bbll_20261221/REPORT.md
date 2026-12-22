@@ -269,3 +269,47 @@ Job 5876980 (queue N, CPU, wipp-home; wipp-campus "No route to host"): exit 0, 1
 Matan reviews the 22 Dec folder and sends it to Ariel. Open point for Matan/Ariel: for μμ M700 m(μ2,b2) the window-B
 centre (635 GeV, the 16 Dec expected-significance definition) sits below where BumpNet finds the bump; if Ariel wants
 "the LQ bump where it actually is", the CSV's window-A and "anywhere" columns show the alternatives.
+
+## 11. Fix 22 Dec evening: signal region as the main window
+
+Matan's fix: window B (expected peak ±20 GeV) missed the broad signal in μμ M700 m(μ2,b2) (title 3.0 σ at 635 GeV,
+while the LQ bump is at ~695 GeV). New main window, the **signal region**: the contiguous bins around the highest bin of
+the expected LQ signal histogram (same one per plot) where the expected signal is ≥ 50% of that bin; max Z = largest
+BumpNet Z over the scanned bins inside it. Recomputed from the saved 100 predictions per case of job 5876980
+(`pe100_outputs.npz`, sha256 6f0f6cde…): no BumpNet rerun, no new draws, no cluster. Window A and B kept in the CSV as
+`nominal_mass_pm20` and `expected_peak_pm20`. Shown draws re-chosen by the new median.
+
+Results (VERIFIED BY RUNNING; `results_100draws.csv`, `evidence/pe100/analysis_stdout.txt`):
+
+| final state | M | plot | signal region [GeV] | median | 16–84% | min–max | >5σ | change of median vs 975062c |
+|---|---|---|---|---|---|---|---|---|
+| ee | 500 | e1b1 | 460–520 | 13.1 | 12.2–13.8 | 10.8–15.2 | 100/100 | +0.00 |
+| ee | 500 | e2b2 | 150–520 | 9.9 | 8.8–10.9 | 7.6–12.4 | 100/100 | +0.00 |
+| ee | 500 | e1b2 | 420–520 | 14.4 | 13.5–15.3 | 11.9–17.6 | 100/100 | +0.00 |
+| ee | 500 | e2b1 | 460–520 | 21.4 | 20.8–22.2 | 18.5–23.8 | 100/100 | +0.00 |
+| ee | 700 | e1b1 | 650–730 | 5.6 | 4.8–6.4 | 3.6–8.0 | 76/100 | +0.00 |
+| ee | 700 | e2b2 | 210–720 | 4.3 | 3.2–5.6 | 1.7–7.4 | 24/100 | +0.04 |
+| ee | 700 | e1b2 | 600–720 | 7.7 | 6.2–8.8 | 4.5–9.5 | 99/100 | +0.02 |
+| ee | 700 | e2b1 | 660–720 | 10.7 | 9.9–11.5 | 8.7–13.9 | 100/100 | +0.01 |
+| μμ | 500 | μ1b1 | 460–530 | 12.3 | 11.8–12.9 | 10.0–14.2 | 100/100 | +0.00 |
+| μμ | 500 | μ2b2 | 140–520 | 8.4 | 7.6–9.5 | 4.9–11.2 | 99/100 | +0.00 |
+| μμ | 500 | μ1b2 | 430–520 | 14.5 | 13.6–15.6 | 12.2–16.8 | 100/100 | +0.00 |
+| μμ | 500 | μ2b1 | 460–520 | 19.7 | 18.9–20.5 | 17.6–21.4 | 100/100 | +0.00 |
+| μμ | 700 | μ1b1 | 640–740 | 5.1 | 3.9–6.0 | 2.6–7.3 | 53/100 | +0.00 |
+| μμ | 700 | μ2b2 | 200–720 | 3.9 | 3.2–5.3 | 2.1–7.4 | 21/100 | +0.92 |
+| μμ | 700 | μ1b2 | 600–730 | 7.5 | 6.6–8.6 | 4.3–10.4 | 99/100 | +0.03 |
+| μμ | 700 | μ2b1 | 650–720 | 10.5 | 9.6–11.4 | 8.2–12.8 | 100/100 | +0.00 |
+
+Notes (VERIFIED BY RUNNING):
+- The four "lepton 2 + b-jet 2" plots have very wide regions (140–520 to 210–720 GeV): their expected signal is a low
+  plateau. Even so, the largest Z inside the region lies within 100 GeV of the LQ mass in every draw, and with data
+  alone the region's max Z is at most 2.6 σ (`data_alone_maxZ_signal_region`). The low end of these wide regions is
+  sometimes in BumpNet's unscanned first 10%; only scanned bins count (`signal_region_bins_scanned_min_max_of_total`
+  in `evidence/pe100/checks_100draws.json`).
+- Largest change of a median vs 975062c: μμ M700 m(μ2,b2) +0.92 σ (3.03 → 3.95); all others ≤ 0.04 σ; all eight
+  LQ500 medians unchanged (0.00); data alone unchanged (0), data-alone PNGs byte-identical to 21 Dec.
+- All earlier checks re-run and pass (all_pass = true).
+- Delivery rebuilt: ~/Desktop/BumpNet_CMS2016_bbll_for_Ariel_2026-12-22/ + zip (3,123,090 bytes, sha256 08f97a1d…);
+  21 Dec folder and zip untouched.
+
+Next: Matan reviews and sends the 22 Dec folder to Ariel.

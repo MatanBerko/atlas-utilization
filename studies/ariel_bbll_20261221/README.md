@@ -43,28 +43,33 @@ How many events land in each bin is random, just as it would be in a real experi
 or unlucky, so we repeated it 100 times with different random seeds and ran BumpNet on each. The data part stays the
 same real data every time; only the added leptoquark events change.
 
-**Why the median is shown.** Every leptoquark picture shows one of the 100 draws: the one whose BumpNet significance at
-the signal peak is closest to the median, which is the middle value of the 100. It is a typical draw, not a lucky or
+**Why the median is shown.** Every leptoquark picture shows one of the 100 draws: the one whose BumpNet significance in
+the signal region is closest to the median, which is the middle value of the 100. It is a typical draw, not a lucky or
 an unlucky one. Its draw number is in the picture title. The 2D map shows the draw that is closest to the median in all
 four 1D pictures together, so its number can differ from the 1D pictures'.
 
 **How to read the numbers.** The title of each significance panel says, for example, "Median over 100 draws: 7.5 sigma
-(range 6.6–8.6); >5 sigma at the signal peak (705 GeV) in 99/100". The median is the typical significance. The range
+(range 6.6–8.6); >5 sigma at the signal region (600–730 GeV) in 99/100". The median is the typical significance. The range
 holds the middle 68 of the 100 draws (from the 16th to the 84th value): it shows how much the result moves from one
 draw to another. The last part counts how many of the 100 draws reached more than 5 sigma there. The data-alone
 pictures have no random part, so their values are fixed and the same as before.
 
-**Where we look.** We take BumpNet's largest significance within ±20 GeV of a "signal peak":
+**Where we look.** We take BumpNet's largest significance in the scanned bins inside a window:
 
-- **Window B (used in the titles and in the main CSV columns):** ±20 GeV around the place where this plot's added
-  leptoquark signal is expected to stand out most above the data. Because of the b-jet energy measurement, this is
-  sometimes below the leptoquark mass. The orange band in the significance panel marks it.
-- **Window A (extra columns `maxZ_A_...` in the CSV):** ±20 GeV around the leptoquark mass itself (480–520 or
-  680–720 GeV). The headline numbers of our 16 December study used this window.
+- **Signal region (used in the titles and in the main CSV columns):** all bins where the added leptoquark signal is
+  expected to be at least half as high as at its own maximum, as one connected range. We use it because the signal can
+  be broad and shifted below the leptoquark mass by the b-jet energy measurement. For the "lepton 2 + b-jet 2" plots it
+  is very wide (e.g. 200–720 GeV), but BumpNet's highest point inside it is always near the leptoquark mass. The orange
+  band in the significance panel marks it.
+- **`nominal_mass_pm20` (extra CSV columns):** ±20 GeV around the leptoquark mass itself (480–520 or 680–720 GeV); the
+  headline numbers of our 16 December study used this window.
+- **`expected_peak_pm20` (extra CSV columns):** ±20 GeV around the single point where the added signal is expected to
+  stand out most above the data; this narrow box can miss a broad signal.
 
-Columns of `results_100draws.csv`: `maxZ_B_median`, `maxZ_B_p16`, `maxZ_B_p84`, `maxZ_B_min`, `maxZ_B_max` are the
-median, the 68% range and the lowest and highest of BumpNet's largest significance in window B; `maxZ_B_frac_gt5` is
-the share of the 100 draws above 5 sigma there; the `maxZ_A_...` columns are the same for window A.
-`maxZ_anywhere_median` is the median of the largest significance anywhere in the scanned range (the number circled
-in the pictures). `frac_max_anywhere_outside_B` (or `_A`) is how often that largest value lies outside the window.
-`shown_draw` and `shown_seed` identify the draw shown in the picture. The data-alone rows hold the fixed value.
+Columns of `results_100draws.csv`: `signal_region_gev` is the region; `maxZ_signal_region_median`, `_p16`, `_p84`,
+`_min`, `_max` are the median, the 68% range and the lowest and highest of BumpNet's largest significance in it;
+`maxZ_signal_region_frac_gt5` is the share of the 100 draws above 5 sigma there. The `maxZ_nominal_mass_pm20_...` and
+`maxZ_expected_peak_pm20_...` columns are the same for the two other windows. `maxZ_anywhere_median` is the median of
+the largest significance anywhere in the scanned range. The `frac_max_anywhere_outside_...` columns say how often that
+largest value lies outside each window. `shown_draw` and `shown_seed` identify the draw in the picture, and
+`data_alone_maxZ_signal_region` is the value with no leptoquark added. The data-alone rows hold the fixed value.
