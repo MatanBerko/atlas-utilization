@@ -1,0 +1,105 @@
+{
+ "data_alone_bit_identical_to_16Dec": {
+  "1_emubb|e0b0": false,
+  "1_emubb|e0b1": false,
+  "1_emubb|m0b0": false,
+  "1_emubb|m0b1": false,
+  "2_mumubj|m0b0": false,
+  "2_mumubj|m1b0": false,
+  "2_mumubj|m0j0": false,
+  "2_mumubj|m1j0": false,
+  "3_mumujj|m0j0": false,
+  "3_mumujj|m0j1": false,
+  "3_mumujj|m1j0": false,
+  "3_mumujj|m1j1": false,
+  "5_mumub|m0b0": false,
+  "5_mumub|m1b0": false,
+  "6_mumubb|m0m1": false,
+  "6_mumubb|b0b1": false,
+  "6_mumubb|m0m1b0b1": false
+ },
+ "draws_failing_bumpnet_cuts": {
+  "1_emubb|e0b0|M500": 0,
+  "1_emubb|e0b1|M500": 0,
+  "1_emubb|m0b0|M500": 0,
+  "1_emubb|m0b1|M500": 0,
+  "2_mumubj|m0b0|M500": 0,
+  "2_mumubj|m0b0|M700": 0,
+  "2_mumubj|m1b0|M500": 0,
+  "2_mumubj|m1b0|M700": 0,
+  "2_mumubj|m0j0|M500": 0,
+  "2_mumubj|m0j0|M700": 0,
+  "2_mumubj|m1j0|M500": 0,
+  "2_mumubj|m1j0|M700": 0,
+  "3_mumujj|m0j0|M500": 0,
+  "3_mumujj|m0j0|M700": 0,
+  "3_mumujj|m0j1|M500": 0,
+  "3_mumujj|m0j1|M700": 0,
+  "3_mumujj|m1j0|M500": 0,
+  "3_mumujj|m1j0|M700": 0,
+  "3_mumujj|m1j1|M500": 0,
+  "3_mumujj|m1j1|M700": 0,
+  "5_mumub|m0b0|M500": 0,
+  "5_mumub|m0b0|M700": 0,
+  "5_mumub|m1b0|M500": 0,
+  "5_mumub|m1b0|M700": 0,
+  "6_mumubb|m0m1|M500": 0,
+  "6_mumubb|m0m1|M700": 0,
+  "6_mumubb|b0b1|M500": 0,
+  "6_mumubb|b0b1|M700": 0,
+  "6_mumubb|m0m1b0b1|M500": 0,
+  "6_mumubb|m0m1b0b1|M700": 0
+ },
+ "all_data_alone_identical": false
+}
+1_emubb     m(e, b1)             data alone 2.20 @ 205
+1_emubb     m(e, b1)             M500 N     2.25 SR 430-440    med   0.26 [0.25,0.26] >5 0.00 data-alone in SR 0.257
+1_emubb     m(e, b2)             data alone 2.33 @ 545
+1_emubb     m(e, b2)             signal region outside the scanned bins in every draw
+1_emubb     m(μ, b1)             data alone 3.18 @ 335
+1_emubb     m(μ, b1)             M500 N     2.25 SR 480-500    med   0.06 [0.02,0.17] >5 0.00 data-alone in SR 0.045
+1_emubb     m(μ, b2)             data alone 2.07 @ 515
+1_emubb     m(μ, b2)             signal region outside the scanned bins in every draw
+2_mumubj    m(μ1, b)             data alone 3.13 @ 765
+2_mumubj    m(μ1, b)             M500 N  2298.71 SR 440-530    med   9.62 [8.70,10.21] >5 1.00 data-alone in SR 1.026
+2_mumubj    m(μ1, b)             M700 N   293.08 SR 630-730    med   1.58 [1.26,1.92] >5 0.00 data-alone in SR 0.472
+2_mumubj    m(μ2, b)             data alone 1.74 @ 615
+2_mumubj    m(μ2, b)             M500 N  2298.71 SR 450-520    med  11.93 [11.21,12.60] >5 1.00 data-alone in SR 0.891
+2_mumubj    m(μ2, b)             M700 N   293.08 SR 630-720    med   2.57 [2.00,3.24] >5 0.00 data-alone in SR 0.393
+2_mumubj    m(μ1, j)             data alone 1.94 @ 555
+2_mumubj    m(μ1, j)             M500 N  2298.71 SR 400-520    med   5.26 [4.71,5.74] >5 0.66 data-alone in SR 0.756
+2_mumubj    m(μ1, j)             M700 N   293.08 SR 610-730    med   0.89 [0.66,1.24] >5 0.00 data-alone in SR 0.144
+2_mumubj    m(μ2, j)             data alone 1.74 @ 355
+2_mumubj    m(μ2, j)             M500 N  2298.71 SR 420-520    med   9.56 [8.70,10.33] >5 1.00 data-alone in SR 0.536
+2_mumubj    m(μ2, j)             M700 N   293.08 SR 630-720    med   4.58 [3.60,5.30] >5 0.30 data-alone in SR 1.661
+3_mumujj    m(μ1, j1)            data alone 2.03 @ 1745
+3_mumujj    m(μ1, j1)            M500 N   365.81 SR 450-520    med   1.03 [0.96,1.15] >5 0.00 data-alone in SR 0.862
+3_mumujj    m(μ1, j1)            M700 N    46.47 SR 630-730    med   0.69 [0.64,0.76] >5 0.00 data-alone in SR 0.677
+3_mumujj    m(μ1, j2)            data alone 1.71 @ 1065
+3_mumujj    m(μ1, j2)            M500 N   365.81 SR 410-520    med   1.56 [1.41,1.68] >5 0.00 data-alone in SR 1.47
+3_mumujj    m(μ1, j2)            M700 N    46.47 SR 590-720    med   1.48 [1.41,1.56] >5 0.00 data-alone in SR 1.463
+3_mumujj    m(μ2, j1)            data alone 2.77 @ 925
+3_mumujj    m(μ2, j1)            M500 N   365.81 SR 450-520    med   0.55 [0.34,0.70] >5 0.00 data-alone in SR -0.4
+3_mumujj    m(μ2, j1)            M700 N    46.47 SR 660-720    med   1.95 [1.81,2.09] >5 0.00 data-alone in SR 1.794
+3_mumujj    m(μ2, j2)            data alone 2.04 @ 635
+3_mumujj    m(μ2, j2)            M500 N   365.81 SR 140-510    med   1.57 [1.53,1.61] >5 0.00 data-alone in SR 1.601
+3_mumujj    m(μ2, j2)            M700 N    46.47 SR 190-720    med   2.02 [1.90,2.14] >5 0.00 data-alone in SR 2.04
+5_mumub     m(μ1, b)             data alone 1.97 @ 335
+5_mumub     m(μ1, b)             M500 N   118.48 SR 450-520    med   1.81 [1.58,2.02] >5 0.00 data-alone in SR 1.397
+5_mumub     m(μ1, b)             M700 N    10.18 SR 660-720    med   1.10 [0.99,1.25] >5 0.00 data-alone in SR 1.044
+5_mumub     m(μ2, b)             data alone 1.96 @ 525
+5_mumub     m(μ2, b)             M500 N   118.48 SR 450-520    med   1.94 [1.57,2.60] >5 0.00 data-alone in SR 1.36
+5_mumub     m(μ2, b)             M700 N    10.18 SR 650-720    med   1.00 [0.77,1.27] >5 0.00 data-alone in SR 0.948
+6_mumubb    m(μ1, μ2)            data alone 1.99 @ 685
+6_mumubb    m(μ1, μ2)            M500 N  3332.74 SR 160-650    med   1.88 [1.41,2.55] >5 0.00 data-alone in SR 1.325
+6_mumubb    m(μ1, μ2)            M700 N   441.88 SR 210-860    med   1.81 [1.48,2.35] >5 0.00 data-alone in SR 1.99
+6_mumubb    m(b1, b2)            data alone 2.88 @ 215
+6_mumubb    m(b1, b2)            M500 N  3462.87 SR 110-530    med   2.19 [1.61,2.68] >5 0.00 data-alone in SR 2.883
+6_mumubb    m(b1, b2)            M700 N   449.97 SR 140-730    med   2.04 [1.86,2.21] >5 0.00 data-alone in SR 2.883
+6_mumubb    m(μ1, μ2, b1, b2)    data alone 2.98 @ 985
+6_mumubb    m(μ1, μ2, b1, b2)    M500 N  3462.87 SR 940-1240   med   2.89 [2.20,3.47] >5 0.00 data-alone in SR 2.982
+6_mumubb    m(μ1, μ2, b1, b2)    M700 N   449.97 SR 1320-1730  med   2.22 [1.81,2.80] >5 0.00 data-alone in SR 2.225
+4_mumubbjj  m(μ1, b1, j1, j2)    data alone 1.70 @ 775
+4_mumubbjj  m(μ1, b2, j1, j2)    data alone 2.01 @ 1405
+4_mumubbjj  m(μ2, b1, j1, j2)    data alone 3.73 @ 1075
+4_mumubbjj  m(μ2, b2, j1, j2)    data alone 2.02 @ 1405

@@ -1,0 +1,15 @@
+files at start: 126211
+bumpnet_bbll.py: OK
+extract_item4.py: OK
+bn_env: host=wn189 scratch=/var/tmp/pbs.5906763.pbs/bn_5906763.pbs python=Python 3.13.11
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+> Successfully loaded 289 histograms from /var/tmp/pbs.5906763.pbs/bn_5906763.pbs/fs_item4/in/data13.root
+data_alone@4_mumubbjj|item4_m0j0j1b0 {"pass": true, "window_gev": [400.0, 2320.0], "n_bins": 192, "first_bin_used_gev": 590.0, "max_z": 1.699434757232666, "max_z_bin_centre_gev": 775.0}
+data_alone@4_mumubbjj|item4_m0j0j1b1 {"pass": true, "window_gev": [330.0, 2030.0], "n_bins": 170, "first_bin_used_gev": 500.0, "max_z": 2.0061068534851074, "max_z_bin_centre_gev": 1405.0}
+data_alone@4_mumubbjj|item4_m1j0j1b0 {"pass": true, "window_gev": [310.0, 1990.0], "n_bins": 168, "first_bin_used_gev": 470.0, "max_z": 3.7295737266540527, "max_z_bin_centre_gev": 1075.0}
+data_alone@4_mumubbjj|item4_m1j0j1b1 {"pass": true, "window_gev": [240.0, 1990.0], "n_bins": 175, "first_bin_used_gev": 410.0, "max_z": 2.0166831016540527, "max_z_bin_centre_gev": 1405.0}
+done; control histograms equal: 0
+inputs unchanged (SHA-256)
+BumpNet code unchanged (md5)
+files at end: 126216
+Job 5906763.pbs finished OK at Thu Dec 24 04:47:11 PM IST 2026

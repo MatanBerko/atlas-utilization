@@ -1,0 +1,66 @@
+{
+ "seed_rule": "default_rng(SeedSequence(20261224, spawn_key=(hist_index, mass))).poisson(s, size=(100, 1000)), hist_index = 100 + position",
+ "validation": {
+  "data_equal": true,
+  "LQ500_max_rel_diff": 1.859173993157163e-15,
+  "LQ700_max_rel_diff": 1.150634870321883e-15
+ },
+ "hists": [
+  {
+   "hist_index": 100,
+   "item": "4_mumubbjj",
+   "category": "0e_2m_2j_2b (cap 6)",
+   "im": "m0j0j1b0",
+   "stem": "1D_mu1_b1_jj",
+   "label": "m(\u03bc1, b1, j1, j2)",
+   "name": "item4_m0j0j1b0",
+   "data_total": 5491.0,
+   "expected_LQ500": 1385.436434297237,
+   "injected_LQ500": false,
+   "expected_LQ700": 200.9109463130146,
+   "injected_LQ700": false
+  },
+  {
+   "hist_index": 101,
+   "item": "4_mumubbjj",
+   "category": "0e_2m_2j_2b (cap 6)",
+   "im": "m0j0j1b1",
+   "stem": "1D_mu1_b2_jj",
+   "label": "m(\u03bc1, b2, j1, j2)",
+   "name": "item4_m0j0j1b1",
+   "data_total": 5491.0,
+   "expected_LQ500": 1385.436434297237,
+   "injected_LQ500": false,
+   "expected_LQ700": 200.9109463130146,
+   "injected_LQ700": false
+  },
+  {
+   "hist_index": 102,
+   "item": "4_mumubbjj",
+   "category": "0e_2m_2j_2b (cap 6)",
+   "im": "m1j0j1b0",
+   "stem": "1D_mu2_b1_jj",
+   "label": "m(\u03bc2, b1, j1, j2)",
+   "name": "item4_m1j0j1b0",
+   "data_total": 5491.0,
+   "expected_LQ500": 1385.4364342972367,
+   "injected_LQ500": false,
+   "expected_LQ700": 200.91094631301462,
+   "injected_LQ700": false
+  },
+  {
+   "hist_index": 103,
+   "item": "4_mumubbjj",
+   "category": "0e_2m_2j_2b (cap 6)",
+   "im": "m1j0j1b1",
+   "stem": "1D_mu2_b2_jj",
+   "label": "m(\u03bc2, b2, j1, j2)",
+   "name": "item4_m1j0j1b1",
+   "data_total": 5491.0,
+   "expected_LQ500": 1385.436434297237,
+   "injected_LQ500": false,
+   "expected_LQ700": 200.91094631301462,
+   "injected_LQ700": false
+  }
+ ]
+}

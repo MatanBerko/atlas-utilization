@@ -1,0 +1,203 @@
+{
+ "definition": "Item 4 of Ariel's list (24 Dec 2026): m(mu, b, j, j) in events with 2 muons + 2 b-jets + >= 2 light jets.\n\nThe pipeline keeps at most 4 objects per event (upstream40): such events are delivered in 0e_2m_0j_2b and their jets\nare dropped. But the per-file production shards (25 Oct data, 12 Dec LQ) store EXACT labels before that regrouping,\nwith every 4-object combination, among them m0j0j1b0 = m(mu1, j1, j2, b1) etc. (j0, j1 = the two leading jets).\nThis script reads them; nothing is produced anew, no shard is modified (node-local copies only).\n\nCategory for item 4 = the pipeline's own capping rule with 6 slots instead of 4\n(limit_particles_in_fs(label, 6)): exact labels 0e_2m_<k>j_2b with k >= 2, i.e. 2 muons + exactly 2 b-jets +\n>= 2 light jets, the two leading light jets used. No Z cut (one muon per mass), 10 TeV cap, 10 GeV grid.\n\nDATA: the 25 Oct builder's pooling (75b399e gather_shard_paths, version rare4, five datasets, DoubleMuon inclusive +\n      the others exclusive), read directly (no regrouping).\nLQ:   LQToBMu 42411 / 42425 production shards: copy, build_mc_delivery.write_mcw_siblings(copy, 1.0) (as lq_build.py /\n      ../ariel_bbll_20261221/extract_signal.py), MC union mask on _mcraw_acc, weight _mcw (not normalised here).\nVALIDATION (same reader): m0b0 summed over ALL exact labels 0e_2m_<k>j_2b (k >= 0) is the delivered mumu+bb\n      m(mu1, b1): data must equal the zcut_on_peak_off histogram bin for bin, LQ x scale the 13 Dec histogram (Mac).\n\n    python extract_item4.py --repo75 R75 --repolq LQR --data-runs LOCAL_COPY --lq-runs LQRUNS --work DIR --out DIR\n",
+ "data": {
+  "n_shards": 541,
+  "labels": {
+   "0e_2m_0j_2b": {
+    "n_read": 16338,
+    "n_kept": 16338,
+    "sum_w": 16338.0
+   },
+   "0e_2m_1j_2b": {
+    "n_read": 9604,
+    "n_kept": 9604,
+    "sum_w": 9604.0
+   },
+   "0e_2m_2j_2b": {
+    "n_read": 3713,
+    "n_kept": 3713,
+    "sum_w": 3713.0
+   },
+   "0e_2m_3j_2b": {
+    "n_read": 1258,
+    "n_kept": 1258,
+    "sum_w": 1258.0
+   },
+   "0e_2m_4j_2b": {
+    "n_read": 376,
+    "n_kept": 376,
+    "sum_w": 376.0
+   },
+   "0e_2m_5j_2b": {
+    "n_read": 105,
+    "n_kept": 105,
+    "sum_w": 105.0
+   },
+   "0e_2m_6j_2b": {
+    "n_read": 29,
+    "n_kept": 29,
+    "sum_w": 29.0
+   },
+   "0e_2m_7j_2b": {
+    "n_read": 8,
+    "n_kept": 8,
+    "sum_w": 8.0
+   },
+   "0e_2m_8j_2b": {
+    "n_read": 2,
+    "n_kept": 2,
+    "sum_w": 2.0
+   }
+  },
+  "n_entries": {
+   "validation_m0b0_all_k": 31433,
+   "m0j0j1b0": 5491,
+   "m0j0j1b1": 5491,
+   "m1j0j1b0": 5491,
+   "m1j0j1b1": 5491
+  }
+ },
+ "LQ500": {
+  "record": "42411",
+  "n_files": 1,
+  "sum_genweight": 66546.93358337879,
+  "labels": {
+   "0e_2m_0j_2b": {
+    "n_read": 5892,
+    "n_kept": 5892,
+    "sum_w": 7575.294514161167
+   },
+   "0e_2m_10j_2b": {
+    "n_read": 1,
+    "n_kept": 1,
+    "sum_w": 1.304840300469543
+   },
+   "0e_2m_1j_2b": {
+    "n_read": 6877,
+    "n_kept": 6877,
+    "sum_w": 8810.544471107636
+   },
+   "0e_2m_2j_2b": {
+    "n_read": 4646,
+    "n_kept": 4646,
+    "sum_w": 5926.0905371011095
+   },
+   "0e_2m_3j_2b": {
+    "n_read": 2362,
+    "n_kept": 2362,
+    "sum_w": 2997.690326282426
+   },
+   "0e_2m_4j_2b": {
+    "n_read": 1022,
+    "n_kept": 1022,
+    "sum_w": 1294.5056733609622
+   },
+   "0e_2m_5j_2b": {
+    "n_read": 383,
+    "n_kept": 383,
+    "sum_w": 482.75090821507104
+   },
+   "0e_2m_6j_2b": {
+    "n_read": 142,
+    "n_kept": 142,
+    "sum_w": 177.86427480107864
+   },
+   "0e_2m_7j_2b": {
+    "n_read": 30,
+    "n_kept": 30,
+    "sum_w": 38.234403884955015
+   },
+   "0e_2m_8j_2b": {
+    "n_read": 6,
+    "n_kept": 6,
+    "sum_w": 7.3247648680057935
+   },
+   "0e_2m_9j_2b": {
+    "n_read": 2,
+    "n_kept": 2,
+    "sum_w": 1.9403674553992118
+   }
+  },
+  "n_entries": {
+   "validation_m0b0_all_k": 21363,
+   "m0j0j1b0": 8594,
+   "m0j0j1b1": 8594,
+   "m1j0j1b0": 8594,
+   "m1j0j1b1": 8594
+  }
+ },
+ "LQ700": {
+  "record": "42425",
+  "n_files": 1,
+  "sum_genweight": 8429.591940164566,
+  "labels": {
+   "0e_2m_0j_2b": {
+    "n_read": 5391,
+    "n_kept": 5391,
+    "sum_w": 878.8054438657957
+   },
+   "0e_2m_10j_2b": {
+    "n_read": 2,
+    "n_kept": 2,
+    "sum_w": 0.31557564068961597
+   },
+   "0e_2m_11j_2b": {
+    "n_read": 1,
+    "n_kept": 1,
+    "sum_w": 0.16630247610210347
+   },
+   "0e_2m_1j_2b": {
+    "n_read": 6787,
+    "n_kept": 6787,
+    "sum_w": 1099.5644841603478
+   },
+   "0e_2m_2j_2b": {
+    "n_read": 4951,
+    "n_kept": 4951,
+    "sum_w": 798.1216279101717
+   },
+   "0e_2m_3j_2b": {
+    "n_read": 2859,
+    "n_kept": 2859,
+    "sum_w": 458.57524980151254
+   },
+   "0e_2m_4j_2b": {
+    "n_read": 1343,
+    "n_kept": 1343,
+    "sum_w": 214.94243881243966
+   },
+   "0e_2m_5j_2b": {
+    "n_read": 500,
+    "n_kept": 500,
+    "sum_w": 78.7999074684663
+   },
+   "0e_2m_6j_2b": {
+    "n_read": 189,
+    "n_kept": 189,
+    "sum_w": 29.86983241044349
+   },
+   "0e_2m_7j_2b": {
+    "n_read": 70,
+    "n_kept": 70,
+    "sum_w": 11.047961522005167
+   },
+   "0e_2m_8j_2b": {
+    "n_read": 17,
+    "n_kept": 17,
+    "sum_w": 2.639213859022389
+   },
+   "0e_2m_9j_2b": {
+    "n_read": 9,
+    "n_kept": 9,
+    "sum_w": 1.421123672484521
+   }
+  },
+  "n_entries": {
+   "validation_m0b0_all_k": 22119,
+   "m0j0j1b0": 9941,
+   "m0j0j1b1": 9941,
+   "m1j0j1b0": 9941,
+   "m1j0j1b1": 9941
+  }
+ }
+}
