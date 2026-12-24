@@ -8,26 +8,31 @@ the other final states are the real data, to check whether a signal is present.*
 
 What was injected: only a simulated leptoquark that decays to a **b-quark and a muon** (pair production, mass 500 or
 700 GeV, at the standard theory rate: about 8,400 produced pairs at 500 GeV and 1,060 at 700 GeV in this data set).
-It was injected only in the final states with two muons and b-jets (μμbb and μμb). The leptoquark that decays to a
+It was injected only in the final states with two muons and b-jets (`mumu_bb` and `mumu_b`). The leptoquark that decays to a
 b-quark and an electron, used in an earlier version, is not used here.
 
 ## Folders
 
-- `1_corrected_bbll_test/`
-  - `mumu_bb/`: 2 muons + 2 b-jets, the lepton + b-jet masses: data alone, and data + the bμ leptoquark at 500 and
-    700 GeV (the same pictures as on 22 December).
-  - `ee_bb/1_data_only/`: 2 electrons + 2 b-jets, data alone (22 December pictures).
-  - `lq_bmu_counts_by_final_state.csv`: where the bμ leptoquark events would land (for reference only, see below).
-- `2_new_final_states/`: one folder per final state; each has `data_alone/`. Only `5_mumub` and `6_mumubb` also have
-  `data_plus_LQbmu500/` and `data_plus_LQbmu700/`.
-  - `1_emubb`: 1 electron + 1 muon + 2 b-jets: m(e, b1), m(e, b2), m(μ, b1), m(μ, b2)
-  - `2_mumubj`: 2 muons + 1 b-jet + 1 ordinary jet: m(μ1, b), m(μ2, b), m(μ1, j), m(μ2, j)
-  - `3_mumujj`: 2 muons + 2 ordinary jets (no b-jet): m(μ1, j1), m(μ1, j2), m(μ2, j1), m(μ2, j2)
-  - `4_mumubbjj`: 2 muons + 2 b-jets + at least 2 ordinary jets: m(μ1, b1, j1, j2), m(μ1, b2, j1, j2),
-    m(μ2, b1, j1, j2), m(μ2, b2, j1, j2)
-  - `5_mumub`: 2 muons + 1 b-jet: m(μ1, b), m(μ2, b)
-  - `6_mumubb`: 2 muons + 2 b-jets: m(μ1, μ2), m(b1, b2), m(μ1, μ2, b1, b2)
-- `results.csv`: one row per picture (explained at the end).
+One folder per final state. Each has `data_alone/`; only `mumu_bb/` and `mumu_b/` also have `data_plus_LQbmu500/`
+and `data_plus_LQbmu700/` (the bμ leptoquark added at 500 or 700 GeV).
+
+- `ee_bb/`: 2 electrons + 2 b-jets: m(e1, b1), m(e2, b2), m(e1, b2), m(e2, b1) (`1D_l1b1` ... `1D_l2b1`, l = e) and
+  the 2D map of both pairings (`2D_both_pairings`). Data alone.
+- `emu_bb/`: 1 electron + 1 muon + 2 b-jets: m(e, b1), m(e, b2), m(μ, b1), m(μ, b2). Data alone.
+- `mumu_bb/`: 2 muons + 2 b-jets, all its pictures together: m(μ1, b1), m(μ2, b2), m(μ1, b2), m(μ2, b1)
+  (`1D_l1b1` ... `1D_l2b1`, l = μ), the 2D map of both pairings (`2D_both_pairings`), and m(μ1, μ2) (`1D_mumu`),
+  m(b1, b2) (`1D_bb`), m(μ1, μ2, b1, b2) (`1D_mumubb`). Data alone and data + leptoquark.
+- `mumu_bj/`: 2 muons + 1 b-jet + 1 ordinary jet: m(μ1, b), m(μ2, b), m(μ1, j), m(μ2, j). Data alone.
+- `mumu_jj/`: 2 muons + 2 ordinary jets (no b-jet): m(μ1, j1), m(μ1, j2), m(μ2, j1), m(μ2, j2). Data alone.
+- `mumu_bbjj/`: 2 muons + 2 b-jets + at least 2 ordinary jets: m(μ1, b1, j1, j2), m(μ1, b2, j1, j2),
+  m(μ2, b1, j1, j2), m(μ2, b2, j1, j2). Data alone.
+- `mumu_b/`: 2 muons + 1 b-jet: m(μ1, b), m(μ2, b). Data alone and data + leptoquark.
+- `results.csv`: one row per 1D picture (explained at the end).
+- `lq_bmu_counts_by_final_state.csv`: where the bμ leptoquark events would land (for reference only, see below).
+
+The `ee_bb/` and the four μ + b-jet and 2D pictures in `mumu_bb/` are the 22 December pictures. In `mumu_bb/` the
+leptoquark pictures with μ + b-jet masses and the 2D map show whole-event random draws (22 December); the m(μ1, μ2),
+m(b1, b2) and m(μ1, μ2, b1, b2) pictures show their own random draws.
 
 "1" is the object with the higher transverse momentum, "2" the other one. The electric charge is not used.
 
@@ -38,16 +43,17 @@ pipeline keeps at most 4 objects per event: leptons and b-jets first, ordinary j
 So "2 muons + 2 b-jets" also holds events with extra ordinary jets, and "2 muons + 1 b-jet + 1 jet" also holds events
 with more jets. Histogram names in the pipeline:
 
-| folder | pipeline final state | histograms (pipeline names, ROI_mass_<x>_cat_<final state>_width_10.0) |
+| folder | pipeline final state | histograms (pipeline names, ROI_mass_<x>_cat_<final state>_width_10.0) -> picture |
 |---|---|---|
-| 1_emubb | 1ex_1mx_0jx_2bx | e0b0, e0b1, m0b0, m0b1 |
-| 2_mumubj | 0ex_2mx_1jx_1bx | m0b0, m1b0, m0j0, m1j0 |
-| 3_mumujj | 0ex_2mx_2jx_0bx | m0j0, m0j1, m1j0, m1j1 |
-| 4_mumubbjj | not a pipeline final state (see below) | m0j0j1b0, m0j0j1b1, m1j0j1b0, m1j0j1b1 |
-| 5_mumub | 0ex_2mx_0jx_1bx | m0b0, m1b0 |
-| 6_mumubb | 0ex_2mx_0jx_2bx | m0m1, b0b1, m0m1b0b1 |
+| ee_bb | 2ex_0mx_0jx_2bx | e0b0, e1b1, e0b1, e1b0 -> 1D_l1b1, 1D_l2b2, 1D_l1b2, 1D_l2b1 |
+| emu_bb | 1ex_1mx_0jx_2bx | e0b0, e0b1, m0b0, m0b1 -> 1D_e_b1, 1D_e_b2, 1D_mu_b1, 1D_mu_b2 |
+| mumu_bb | 0ex_2mx_0jx_2bx | m0b0, m1b1, m0b1, m1b0 -> 1D_l1b1, 1D_l2b2, 1D_l1b2, 1D_l2b1; m0m1, b0b1, m0m1b0b1 -> 1D_mumu, 1D_bb, 1D_mumubb |
+| mumu_bj | 0ex_2mx_1jx_1bx | m0b0, m1b0, m0j0, m1j0 -> 1D_mu1_b, 1D_mu2_b, 1D_mu1_j, 1D_mu2_j |
+| mumu_jj | 0ex_2mx_2jx_0bx | m0j0, m0j1, m1j0, m1j1 -> 1D_mu1_j1, 1D_mu1_j2, 1D_mu2_j1, 1D_mu2_j2 |
+| mumu_bbjj | not a pipeline final state (see below) | m0j0j1b0, m0j0j1b1, m1j0j1b0, m1j0j1b1 -> 1D_mu1_b1_jj, 1D_mu1_b2_jj, 1D_mu2_b1_jj, 1D_mu2_b2_jj |
+| mumu_b | 0ex_2mx_0jx_1bx | m0b0, m1b0 -> 1D_mu1_b, 1D_mu2_b |
 
-**Item 4 (2 muons + 2 b-jets + 2 jets).** Because of the 4-object rule this is not one of the pipeline's final
+**`mumu_bbjj` (Ariel's item 4: 2 muons + 2 b-jets + 2 jets).** Because of the 4-object rule this is not one of the pipeline's final
 states. But the stored per-file results of the data production still hold these masses for events with 2 muons, 2
 b-jets and at least 2 ordinary jets (the two leading ordinary jets are used). We read them from those stored results;
 no new production was needed. The same reading reproduces the delivered 2-muon + 2-b-jet histogram exactly.
@@ -63,7 +69,7 @@ leptoquark events expected in the data set.
 | final state | 500 GeV: expected events (share) | 700 GeV: expected events (share) |
 |---|---|---|
 | 2 muons + 2 b-jets | 3,463 (41%) | 450 (42%) |
-| ... of which with at least 2 more ordinary jets (item 4) | 1,385 (16%) | 201 (19%) |
+| ... of which with at least 2 more ordinary jets (`mumu_bbjj`) | 1,385 (16%) | 201 (19%) |
 | 2 muons + 1 b-jet + 1 jet | 2,299 (27%) | 293 (28%) |
 | 2 muons + 2 jets, no b-jet | 366 (4.3%) | 46 (4.4%) |
 | 2 muons + 1 b-jet | 118 (1.4%) | 10 (1.0%) |

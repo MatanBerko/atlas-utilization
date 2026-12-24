@@ -104,3 +104,13 @@ not_delivered/); evidence/ (checks, job logs, BumpNet output json, item-4 report
 
 ## 8. Next
 Matan reviews and sends the 24 Dec folder to Ariel.
+
+## 9. Repackaged delivery (24 Dec, later): one folder per final state
+Matan's request: no new physics. `repackage_delivery.py` builds `~/Desktop/BumpNet_CMS2016_for_Ariel_2026-12-24/`
+as ee_bb/, emu_bb/, mumu_bb/, mumu_bj/, mumu_jj/, mumu_bbjj/, mumu_b/ (+ README.md, results.csv,
+lq_bmu_counts_by_final_state.csv), copying every picture from the git tree of 7634eb5 (`git show`), never regenerated.
+mumu_bb/ holds the 22 Dec μ + b-jet and 2D pictures together with m(μμ), m(bb), m(μμbb). Checks (VERIFIED BY RUNNING,
+`evidence/repackage_log.json`): 51 pictures as before, all byte-identical to their 7634eb5 git sources and to the
+7634eb5 delivery files; results.csv 47 rows as before, only plot paths and the item column changed, all paths exist;
+no not_delivered/ and no LQ→be pictures. The 7634eb5 delivery table is kept as `results_delivered_7634eb5.csv`; the new
+one as `results.csv`. Zip: 4,715,490 bytes, sha256 1a221a36…. 21 and 22 Dec folders and zips untouched.
