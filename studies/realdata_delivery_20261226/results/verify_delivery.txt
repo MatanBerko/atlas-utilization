@@ -1,0 +1,12 @@
+PASS  plots 289 = scanned 289 = INDEX rows 289
+PASS  INDEX names and files are exactly the scanned set and the plots
+PASS  all plots 1600 x 1000
+PASS  every INDEX value recomputed from the run output (0 differ)
+PASS  INDEX sorted, ranks 1..N
+PASS  INDEX.md rows match INDEX.csv
+PASS  highest_local_excesses: 17 plots with max Z >= 3, matching index
+PASS  copies byte-identical to the originals
+PASS  copy names carry rank and Z
+PASS  per-bin table: 49085 rows, 0 differ
+PASS  not_scanned.csv = the run's list (24)
+ALL PASSED

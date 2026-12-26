@@ -1,0 +1,49 @@
+files at start: 126223
+predict_data_only.py: OK
+pbs_data_only.sh: OK
+bn_env: host=wn003 scratch=/var/tmp/pbs.5929435.pbs/bn_5929435.pbs python=Python 3.13.11
+== inputs before
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml: OK
+== BumpNet code before
+ml_scripts/predict.py: OK
+ml_scripts/dataset.py: OK
+ml_scripts/models/Znet3.py: OK
+utilities/data_loading.py: OK
+node-local copies identical
+== predict_data_only.py
+> Successfully loaded 289 histograms from /var/tmp/pbs.5929435.pbs/bn_5929435.pbs/rd/in/data.root
+> Successfully loaded 313 histograms from /var/tmp/pbs.5929435.pbs/bn_5929435.pbs/rd/in/data.root
+{
+ "ckpt": "/var/tmp/pbs.5929435.pbs/bn_5929435.pbs/rd/in/best_model.ckpt",
+ "data": "/var/tmp/pbs.5929435.pbs/bn_5929435.pbs/rd/in/data.root",
+ "simulation_used": false,
+ "torch": "2.11.0",
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "anscombe": 1.0,
+ "epoch": 498,
+ "n_histograms_in_file": 313,
+ "n_scanned": 289,
+ "n_failed": 24,
+ "failures_by_reason": {
+  "flat_first_last_drop_less_than_10": 1,
+  "less_than_100_events": 7,
+  "less_than_25_bins_after_event_cut": 16
+ }
+}
+raw_cuts: {'min_num_bins': 25, 'min_total_events': 100, 'min_num_events': 1.0, 'min_first_last_drop': 10, 'skipped_bins': 0.0}
+== inputs after
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml: OK
+== BumpNet code after
+ml_scripts/predict.py: OK
+ml_scripts/dataset.py: OK
+ml_scripts/models/Znet3.py: OK
+utilities/data_loading.py: OK
+9410d70eff85f6a6958f25c36ff05d3970969f81b2321fe834b3fc4cf14fbc16  data_only_predictions.npz
+483327dfad13c2613aea57044ea31ea9ac22ca1a51a8f5069ea5a758291beb14  not_scanned_raw.csv
+files at end: 126229
+Job 5929435.pbs finished OK at Sat Dec 26 08:32:05 PM IST 2026, 153 s

@@ -1,0 +1,26 @@
+PASS  15 Dec file SHA-256
+PASS  histograms in file = 313 (is 313)
+PASS  scanned = 289 (is 289)
+PASS  failed list + scanned = 313, no overlap (24 failed)
+PASS  scanned = the 286 of 15 Dec + the 3 expected ones
+PASS  network epoch 498, no simulation
+PASS  185 starts unmoved, 101 moved (are 185, 101)
+PASS  unmoved: identical edges and counts (0 differ)
+PASS  unmoved: max |dZ| over all bins = 0.00e+00 < 1e-3
+PASS  moved: only difference in the inputs is 1-5 extra bins on the left (0 violate)
+
+moved histograms: 101; |change of max Z| largest 0.580, median 0.000, > 0.1 in 2, > 0.5 in 2; position changed in 4
+   ['mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0', 1, 3647, 2.011, 195.0, 2.591, 195.0, 0.58, False, 190.0, 180.0, 0.58]
+   ['mass_e1b0_cat_2ex_1mx_0jx_1bx_width_10.0', 2, 70, 1.034, 145.0, 1.57, 135.0, 0.535, True, 140.0, 120.0, 0.249]
+   ['mass_e0m1_cat_1ex_2mx_0jx_0bx_width_10.0', 1, 196, 0.769, 185.0, 0.674, 185.0, -0.094, False, 150.0, 150.0, 0.238]
+   ['mass_e0e1_cat_3ex_0mx_0jx_0bx_width_10.0', 1, 62, 1.346, 245.0, 1.256, 245.0, -0.089, False, 220.0, 210.0, 0.214]
+   ['mass_e0m0j0j1_cat_1ex_1mx_2jx_0bx_width_10.0', 2, 1478, 2.789, 755.0, 2.83, 745.0, 0.041, True, 750.0, 730.0, 0.0]
+   ['mass_e0m0b0_cat_1ex_2mx_0jx_1bx_width_10.0', 1, 24, 1.644, 365.0, 1.611, 365.0, -0.033, False, 320.0, 310.0, 0.243]
+   ['mass_e0e1_cat_3ex_0mx_1jx_0bx_width_10.0', 4, 118, 1.225, 275.0, 1.208, 435.0, -0.017, True, 240.0, 210.0, 0.389]
+   ['mass_e0j0_cat_3ex_0mx_1jx_0bx_width_10.0', 2, 98, 1.298, 335.0, 1.314, 335.0, 0.016, False, 270.0, 260.0, 0.125]
+max Z >= 3 (20% excluded): old 17, new 17; gained []; lost []
+max Z >= 4 (20% excluded): old 1, new 1; gained []; lost []
+max Z >= 5 (20% excluded): old 0, new 0; gained []; lost []
+the 3 new: {'mass_e0e1e2_cat_3ex_0mx_0jx_1bx_width_10.0': (1.8042025566101074, 385.0), 'mass_e0m0b0_cat_2ex_1mx_0jx_1bx_width_10.0': (1.2874336242675781, 705.0), 'mass_e0m1_cat_1ex_2mx_0jx_1bx_width_10.0': (0.9489560127258301, 215.0)}
+
+ALL CHECKS PASSED

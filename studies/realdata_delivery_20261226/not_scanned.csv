@@ -1,0 +1,25 @@
+histogram,final_state,mass,reason,bumpnet_reason,n_events,n_bins_in_file,n_bins_to_last_bin_above_1_event
+mass_m0m1_cat_0ex_3mx_0jx_1bx_width_10.0,3 muons + 1 b-jet,mass of muon 1 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,115,91,22
+mass_m0m1_cat_1ex_2mx_0jx_0bx_width_10.0,1 electron + 2 muons,mass of muon 1 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,104,80,21
+mass_m0m1_cat_1ex_2mx_0jx_1bx_width_10.0,1 electron + 2 muons + 1 b-jet,mass of muon 1 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,95,43,20
+mass_m0m1_cat_1ex_2mx_1jx_0bx_width_10.0,1 electron + 2 muons + 1 jet,mass of muon 1 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,94,36,24
+mass_e0e1_cat_2ex_1mx_0jx_0bx_width_10.0,2 electrons + 1 muon,mass of electron 1 and electron 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,136,34,23
+mass_e0e1_cat_2ex_1mx_0jx_1bx_width_10.0,2 electrons + 1 muon + 1 b-jet,mass of electron 1 and electron 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,64,45,20
+mass_e1m0_cat_2ex_1mx_0jx_1bx_width_10.0,2 electrons + 1 muon + 1 b-jet,mass of electron 2 and muon 1,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,207,49,23
+mass_m0b0_cat_2ex_1mx_0jx_1bx_width_10.0,2 electrons + 1 muon + 1 b-jet,mass of muon 1 and b-jet 1,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,212,50,24
+mass_e0e1_cat_2ex_1mx_1jx_0bx_width_10.0,2 electrons + 1 muon + 1 jet,mass of electron 1 and electron 2,fewer than 100 events,less_than_100_events,80,33,30
+mass_e0e1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,mass of electron 1 and electron 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,4,3,1
+mass_e0m0_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,mass of electron 1 and muon 1,fewer than 100 events,less_than_100_events,75,64,26
+mass_e0m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,mass of electron 1 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,71,28,12
+mass_e1m0_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,mass of electron 2 and muon 1,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,86,60,14
+mass_e1m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,mass of electron 2 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,75,13,9
+mass_m0m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,mass of muon 1 and muon 2,fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,3,12,1
+mass_e0e1m0_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,"mass of electron 1, electron 2 and muon 1",fewer than 100 events,less_than_100_events,85,85,35
+mass_e0e1m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,"mass of electron 1, electron 2 and muon 2",fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,99,27,14
+mass_e0m0m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,"mass of electron 1, muon 1 and muon 2",fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,54,58,23
+mass_e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,"mass of electron 2, muon 1 and muon 2",fewer than 25 bins up to the last bin with more than 1 event,less_than_25_bins_after_event_cut,68,54,18
+mass_e0e1m0m1_cat_2ex_2mx_0jx_0bx_width_10.0,2 electrons + 2 muons,"mass of electron 1, electron 2, muon 1 and muon 2",too flat: the first bin is less than 10 events above the last bin,flat_first_last_drop_less_than_10,105,85,30
+mass_e0e1_cat_3ex_0mx_0jx_1bx_width_10.0,3 electrons + 1 b-jet,mass of electron 1 and electron 2,fewer than 100 events,less_than_100_events,66,96,30
+mass_e0b0_cat_3ex_0mx_0jx_1bx_width_10.0,3 electrons + 1 b-jet,mass of electron 1 and b-jet 1,fewer than 100 events,less_than_100_events,102,85,44
+mass_e0e1b0_cat_3ex_0mx_0jx_1bx_width_10.0,3 electrons + 1 b-jet,"mass of electron 1, electron 2 and b-jet 1",fewer than 100 events,less_than_100_events,86,105,45
+mass_e0e1e2b0_cat_3ex_0mx_0jx_1bx_width_10.0,3 electrons + 1 b-jet,"mass of electron 1, electron 2, electron 3 and b-jet 1",fewer than 100 events,less_than_100_events,83,144,62
