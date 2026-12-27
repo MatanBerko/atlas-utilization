@@ -1,0 +1,73 @@
+files at start: 126346
+lq_common.py: OK
+control_data.py: OK
+hh_net.py: OK
+data_alone.py: OK
+inject_hh.py: OK
+pbs_inject_hh.sh: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_standard_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_standard_2026-12-27.root: OK
+bn_env: host=wn045 scratch=/var/tmp/pbs.5948212.pbs/bn_5948212.pbs python=Python 3.13.11
+== inputs before
+/storage/agrp/berkom/cms_nocuts_20261215/data_builds/zcut_on_peak_off/fullrun_bumpnet.root: OK
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml: OK
+ml_scripts/predict.py: OK
+ml_scripts/dataset.py: OK
+ml_scripts/models/Znet3.py: OK
+utilities/data_loading.py: OK
+== 1 control
+{
+ "source": "/var/tmp/pbs.5948212.pbs/bn_5948212.pbs/hh/in/data.root",
+ "reference": "/var/tmp/pbs.5948212.pbs/bn_5948212.pbs/hh/in/data13.root",
+ "n_source": 313,
+ "n_reference": 313,
+ "names_equal": true,
+ "source_grid_0_10TeV_1000x10GeV": true,
+ "source_classes": [
+  "TH1F"
+ ],
+ "source_all_integer_nonneg": true,
+ "identical_window_and_contents": 313,
+ "n_different": 0,
+ "PASS": true
+}
+first differences: []
+== 2 data alone, direct
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 37 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 36 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 37 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 36 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 35 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 35 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 35 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 38 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone: 13 s
+== 3 injection
+{"mass": 500, "n_expected_main": 0, "scale_k": 0.0, "npe": 5, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 289, "batch_vs_single_max_dz": 0.0, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 0.0, "excluded_fraction": 0.2, "seconds": 5.3, "cpu_seconds": 5.2, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0", "CONTROL": {"histograms": 289, "max_abs_dz_vs_direct": 0.0, "PASS": true}}
+{"mass": 500, "n_expected_main": 100, "scale_k": 0.9186698953516153, "npe": 5, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 291, "batch_vs_single_max_dz": 0.0, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 1240.596252379391, "excluded_fraction": 0.2, "seconds": 7.8, "cpu_seconds": 7.8, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 0, "scale_k": 0.0, "npe": 5, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 289, "batch_vs_single_max_dz": 0.0, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 0.0, "excluded_fraction": 0.2, "seconds": 5.3, "cpu_seconds": 5.3, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0", "CONTROL": {"histograms": 289, "max_abs_dz_vs_direct": 0.0, "PASS": true}}
+{"mass": 800, "n_expected_main": 100, "scale_k": 12.95171638437828, "npe": 5, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 306, "batch_vs_single_max_dz": 0.0, "peak_start_moved": 1, "expected_total_signal_entries_all_hists": 1504.9872281262203, "excluded_fraction": 0.2, "seconds": 8.0, "cpu_seconds": 7.9, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+injection: 11 s
+== inputs after
+/storage/agrp/berkom/cms_nocuts_20261215/data_builds/zcut_on_peak_off/fullrun_bumpnet.root: OK
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml: OK
+ml_scripts/predict.py: OK
+ml_scripts/dataset.py: OK
+ml_scripts/models/Znet3.py: OK
+utilities/data_loading.py: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_standard_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_standard_2026-12-27.root: OK
+files at end: 126354
+Job 5948212.pbs MODE=smoke finished OK at Sun Dec 27 08:58:11 PM IST 2026, 34 s

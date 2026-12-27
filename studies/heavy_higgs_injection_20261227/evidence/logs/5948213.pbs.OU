@@ -1,0 +1,91 @@
+files at start: 126355
+lq_common.py: OK
+control_data.py: OK
+hh_net.py: OK
+data_alone.py: OK
+inject_hh.py: OK
+pbs_inject_hh.sh: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_standard_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_standard_2026-12-27.root: OK
+bn_env: host=wn045 scratch=/var/tmp/pbs.5948213.pbs/bn_5948213.pbs python=Python 3.13.11
+== inputs before
+/storage/agrp/berkom/cms_nocuts_20261215/data_builds/zcut_on_peak_off/fullrun_bumpnet.root: OK
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml: OK
+ml_scripts/predict.py: OK
+ml_scripts/dataset.py: OK
+ml_scripts/models/Znet3.py: OK
+utilities/data_loading.py: OK
+== 1 control
+{
+ "source": "/var/tmp/pbs.5948213.pbs/bn_5948213.pbs/hh/in/data.root",
+ "reference": "/var/tmp/pbs.5948213.pbs/bn_5948213.pbs/hh/in/data13.root",
+ "n_source": 313,
+ "n_reference": 313,
+ "names_equal": true,
+ "source_grid_0_10TeV_1000x10GeV": true,
+ "source_classes": [
+  "TH1F"
+ ],
+ "source_all_integer_nonneg": true,
+ "identical_window_and_contents": 313,
+ "n_different": 0,
+ "PASS": true
+}
+first differences: []
+== 2 data alone, direct
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 37 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 36 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 37 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 36 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 35 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 35 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 35 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone, direct: 289 windows equal to load_ATLAS; predicted here 38 {'epoch': 498, 'anscombe': 1.0, 'torch': '2.11.0'}
+data alone: 6 s
+== 3 injection
+{"mass": 500, "n_expected_main": 0, "scale_k": 0.0, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 289, "batch_vs_single_max_dz": 0.0, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 0.0, "excluded_fraction": 0.2, "seconds": 10.4, "cpu_seconds": 9.3, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0", "CONTROL": {"histograms": 289, "max_abs_dz_vs_direct": 0.0, "PASS": true}}
+{"mass": 500, "n_expected_main": 100, "scale_k": 0.9186698953516153, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 4897, "batch_vs_single_max_dz": 3.337860107421875e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 1240.596252379391, "excluded_fraction": 0.2, "seconds": 457.4, "cpu_seconds": 352.9, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 10, "scale_k": 0.09186698953516152, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 2581, "batch_vs_single_max_dz": 4.482269287109375e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 124.05962523793909, "excluded_fraction": 0.2, "seconds": 250.2, "cpu_seconds": 199.0, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 150, "scale_k": 1.378004843027423, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 5212, "batch_vs_single_max_dz": 3.814697265625e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 1860.8943785690865, "excluded_fraction": 0.2, "seconds": 458.4, "cpu_seconds": 387.4, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 200, "scale_k": 1.8373397907032305, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 5563, "batch_vs_single_max_dz": 3.814697265625e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 2481.192504758782, "excluded_fraction": 0.2, "seconds": 417.9, "cpu_seconds": 415.1, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 20, "scale_k": 0.18373397907032304, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 3180, "batch_vs_single_max_dz": 3.0517578125e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 248.11925047587818, "excluded_fraction": 0.2, "seconds": 335.5, "cpu_seconds": 241.4, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 300, "scale_k": 2.756009686054846, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 6081, "batch_vs_single_max_dz": 3.5762786865234375e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 3721.788757138173, "excluded_fraction": 0.2, "seconds": 424.1, "cpu_seconds": 421.3, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 30, "scale_k": 0.2756009686054846, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 3599, "batch_vs_single_max_dz": 6.103515625e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 372.1788757138173, "excluded_fraction": 0.2, "seconds": 269.1, "cpu_seconds": 267.3, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 50, "scale_k": 0.4593349476758076, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 4183, "batch_vs_single_max_dz": 4.38690185546875e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 620.2981261896955, "excluded_fraction": 0.2, "seconds": 325.7, "cpu_seconds": 322.8, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 5, "scale_k": 0.04593349476758076, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 2034, "batch_vs_single_max_dz": 5.14984130859375e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 62.029812618969544, "excluded_fraction": 0.2, "seconds": 166.8, "cpu_seconds": 163.4, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 500, "n_expected_main": 75, "scale_k": 0.6890024215137115, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 110, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 4591, "batch_vs_single_max_dz": 4.482269287109375e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 930.4471892845432, "excluded_fraction": 0.2, "seconds": 377.1, "cpu_seconds": 347.9, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 0, "scale_k": 0.0, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 289, "batch_vs_single_max_dz": 0.0, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 0.0, "excluded_fraction": 0.2, "seconds": 15.2, "cpu_seconds": 9.2, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0", "CONTROL": {"histograms": 289, "max_abs_dz_vs_direct": 0.0, "PASS": true}}
+{"mass": 800, "n_expected_main": 100, "scale_k": 12.95171638437828, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 5127, "batch_vs_single_max_dz": 3.2901763916015625e-05, "peak_start_moved": 14, "expected_total_signal_entries_all_hists": 1504.9872281262203, "excluded_fraction": 0.2, "seconds": 393.5, "cpu_seconds": 386.3, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 10, "scale_k": 1.295171638437828, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 2796, "batch_vs_single_max_dz": 6.771087646484375e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 150.49872281262205, "excluded_fraction": 0.2, "seconds": 224.1, "cpu_seconds": 222.6, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 150, "scale_k": 19.42757457656742, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 5570, "batch_vs_single_max_dz": 4.1961669921875e-05, "peak_start_moved": 20, "expected_total_signal_entries_all_hists": 2257.480842189331, "excluded_fraction": 0.2, "seconds": 425.6, "cpu_seconds": 422.6, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 200, "scale_k": 25.90343276875656, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 5928, "batch_vs_single_max_dz": 4.673004150390625e-05, "peak_start_moved": 20, "expected_total_signal_entries_all_hists": 3009.9744562524406, "excluded_fraction": 0.2, "seconds": 447.0, "cpu_seconds": 443.9, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 20, "scale_k": 2.590343276875656, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 3527, "batch_vs_single_max_dz": 4.1484832763671875e-05, "peak_start_moved": 6, "expected_total_signal_entries_all_hists": 300.9974456252441, "excluded_fraction": 0.2, "seconds": 284.0, "cpu_seconds": 281.9, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 300, "scale_k": 38.85514915313484, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 6390, "batch_vs_single_max_dz": 4.1961669921875e-05, "peak_start_moved": 27, "expected_total_signal_entries_all_hists": 4514.961684378662, "excluded_fraction": 0.2, "seconds": 446.7, "cpu_seconds": 443.8, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 30, "scale_k": 3.885514915313484, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 3978, "batch_vs_single_max_dz": 4.57763671875e-05, "peak_start_moved": 2, "expected_total_signal_entries_all_hists": 451.4961684378661, "excluded_fraction": 0.2, "seconds": 315.3, "cpu_seconds": 313.0, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 50, "scale_k": 6.47585819218914, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 4491, "batch_vs_single_max_dz": 3.719329833984375e-05, "peak_start_moved": 4, "expected_total_signal_entries_all_hists": 752.4936140631102, "excluded_fraction": 0.2, "seconds": 456.2, "cpu_seconds": 344.9, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 5, "scale_k": 0.647585819218914, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 2291, "batch_vs_single_max_dz": 4.9591064453125e-05, "peak_start_moved": 0, "expected_total_signal_entries_all_hists": 75.24936140631102, "excluded_fraction": 0.2, "seconds": 180.8, "cpu_seconds": 177.6, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+{"mass": 800, "n_expected_main": 75, "scale_k": 9.71378728828371, "npe": 100, "entropy": 20261227, "main": "ROI_mass_m0m1_cat_0ex_2mx_0jx_0bx_width_10.0", "n_signal_hists": 105, "signal_names_not_in_data": {}, "negative_signal_bins_set_to_0": 0, "rows_predicted": 4831, "batch_vs_single_max_dz": 9.441375732421875e-05, "peak_start_moved": 8, "expected_total_signal_entries_all_hists": 1128.7404210946654, "excluded_fraction": 0.2, "seconds": 367.4, "cpu_seconds": 365.0, "epoch": 498, "anscombe": 1.0, "torch": "2.11.0"}
+injection: 532 s
+== inputs after
+/storage/agrp/berkom/cms_nocuts_20261215/data_builds/zcut_on_peak_off/fullrun_bumpnet.root: OK
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/ours/configs/cms_full_20261214.yaml: OK
+ml_scripts/predict.py: OK
+ml_scripts/dataset.py: OK
+ml_scripts/models/Znet3.py: OK
+utilities/data_loading.py: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal_standard_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_build_report.json: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_nopeakcut_2026-12-27.root: OK
+CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal_standard_2026-12-27.root: OK
+files at end: 126381
+Job 5948213.pbs MODE=full finished OK at Sun Dec 27 09:07:44 PM IST 2026, 558 s
