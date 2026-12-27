@@ -1,0 +1,40 @@
+{
+  "source": "https://opendata.cern.ch/api/records/<id>",
+  "records": {
+    "43165": {
+      "sample": "MSSMGluGluToAToMuMu_MA-500_Tanb-10",
+      "mass_gev": 500,
+      "title": "/MSSMGluGluToAToMuMu_MA-500_Tanb-10_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v2/NANOAODSIM",
+      "n_events_portal": 4600,
+      "n_files_portal": 2,
+      "out_stem": "CMS_2016GH_MSSMGluGluToAToMuMu_MA-500_Tanb-10_signal",
+      "files": [
+        {
+          "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/MSSMGluGluToAToMuMu_MA-500_Tanb-10_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2430000/7DADF240-B57D-4640-BB7E-65B8AA8C40E9.root",
+          "size": 6455508,
+          "checksum": "adler32:ef6c6fb8"
+        },
+        {
+          "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/MSSMGluGluToAToMuMu_MA-500_Tanb-10_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/40000/F8D13B9A-4C0C-3E4D-BBAF-D678983C9E2A.root",
+          "size": 7409578,
+          "checksum": "adler32:54653e29"
+        }
+      ]
+    },
+    "43225": {
+      "sample": "MSSMGluGluToAToMuMu_MA-800_Tanb-10",
+      "mass_gev": 800,
+      "title": "/MSSMGluGluToAToMuMu_MA-800_Tanb-10_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v2/NANOAODSIM",
+      "n_events_portal": 4600,
+      "n_files_portal": 1,
+      "out_stem": "CMS_2016GH_MSSMGluGluToAToMuMu_MA-800_Tanb-10_signal",
+      "files": [
+        {
+          "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/MSSMGluGluToAToMuMu_MA-800_Tanb-10_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/50000/30054FA1-1494-8147-B6B0-E4E6AFDEF6FF.root",
+          "size": 11084757,
+          "checksum": "adler32:4f5ded73"
+        }
+      ]
+    }
+  }
+}
