@@ -62,7 +62,7 @@ def make(folder, k, fs, pim, mp, dim, md, pw, dw, pn, dn, bw, data, mc, A, B):
     axs[0].set_ylabel(f"daughter mass: {dl} [GeV]")
     axs[0].legend(loc="upper left", frameon=False)
     fig.colorbar(mesh, ax=axs, extend="min", label=f"events per {bw} x {bw} GeV", pad=0.01)
-    fig.suptitle(f"Pair {k}: {mp} GeV → {md} GeV, final state {pretty_fs(fs)}", x=0.01, ha="left", fontsize=13)
+    fig.suptitle(f"Pair {k}: parent {mp} GeV to daughter {md} GeV, final state {pretty_fs(fs)}", x=0.01, ha="left", fontsize=13)
     fig.savefig(folder / f"pair_{k}_2D.png", dpi=150)
     plt.close(fig)
 
@@ -95,6 +95,6 @@ def make(folder, k, fs, pim, mp, dim, md, pw, dw, pn, dn, bw, data, mc, A, B):
         ax.legend(loc="upper left", frameon=False, fontsize=8.5)
         ax.text(0.98, 0.97, f"in the box: {int(r['observed'])} observed\n{r['expected']:.1f} ± {r['expected_unc']:.1f} expected",
                 transform=ax.transAxes, ha="right", va="top", fontsize=9.5)
-    fig.suptitle(f"Pair {k}: {mp} GeV → {md} GeV, final state {pretty_fs(fs)}", x=0.01, ha="left", fontsize=13)
+    fig.suptitle(f"Pair {k}: parent {mp} GeV to daughter {md} GeV, final state {pretty_fs(fs)}", x=0.01, ha="left", fontsize=13)
     fig.savefig(folder / f"pair_{k}_tests_A_B.png", dpi=150)
     plt.close(fig)
