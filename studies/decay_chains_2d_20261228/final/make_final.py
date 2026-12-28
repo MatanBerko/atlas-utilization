@@ -1,6 +1,6 @@
 #!/usr/bin/env python
-"""Final style of the decay-chain plots (28 Dec 2026), titles as in ../../realdata_delivery_20261226. Plotting only:
-the numbers are recomputed from the event table with ../background.py and must equal ../results/results.csv (test A).
+"""Final style of the decay-chain plots (28 Dec 2026), titles as in ../../realdata_delivery_20261226. Plotting only,
+data only (the version with the background estimate is commit e4827b0). Event counts must equal ../results/results.csv.
     python make_final.py <data_events.npz> <new delivery folder>"""
 import csv
 import hashlib
@@ -18,14 +18,13 @@ from matplotlib.colors import LinearSegmentedColormap, LogNorm  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import background as B  # noqa: E402
 import chains as C  # noqa: E402
 
-INK, INK2 = "#191919", "#666666"
+INK = "#191919"
 CMAP = LinearSegmentedColormap.from_list("b", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 OBJ = {"e": "electron", "m": "muon", "j": "jet", "b": "b-jet"}
 LUMI = "CMS 2016 data, 16.4 fb⁻¹"
-FORBIDDEN = ("parent", "daughter", "real data")
+FORBIDDEN = ("parent", "daughter", "real data", "expected background")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": INK})
 
 
@@ -36,11 +35,6 @@ def mass(im, mu="μ"):
 def state(fs):
     n = [(int(t[:-1]), OBJ[t[-1]]) for t in fs.split("_")]
     return " + ".join(f"{k} {o}{'s' if k > 1 else ''}" for k, o in n if k)
-
-
-def exp(e, u):
-    r = lambda v: int(round(v, 2) + 0.5)  # noqa: E731  (half up)
-    return f"{r(e)} ± {r(u)}" if e >= 100 else f"{e:.1f} ± {u:.1f}"
 
 
 def figure(fs, line2, bottom, right, line3=None):
@@ -67,26 +61,21 @@ def plot_2d(path, fs, sim, sm, pim, pm, x, y):
     plt.close(fig)
 
 
-def plot_sel(path, fs, sim, pim, sw, pw, x, y):
+def plot_sel(path, fs, sim, pim, sw, x, y):
     e = np.arange(0, sw[1] + 100, 50.0)
-    r = B.estimate(x, y, np.ones(len(x)), sw, C.neighbours(sw), pw, e)
     h = np.histogram(y[(x >= sw[0]) & (x < sw[1])], e)[0]
-    assert h.sum() == r["n_window"]
-    fig, ax = figure(fs, f"{LUMI}  ·  selection: {sw[0]} < {mass(sim)} < {sw[1]} GeV", 0.165, 0.97)
-    line = ax.stairs(r["curve"], e, color=INK2, lw=2.3, ls=(0, (4, 2)))
+    fig, ax = figure(fs, f"{LUMI}  ·  selection: {sw[0]} < {mass(sim)} < {sw[1]} GeV", 0.09, 0.97)
     c, ok = 0.5 * (e[1:] + e[:-1]), h > 0
-    data = ax.errorbar(c[ok], h[ok], np.sqrt(h[ok]), fmt="o", ms=6, color=INK, lw=1.4)
+    ax.errorbar(c[ok], h[ok], np.sqrt(h[ok]), fmt="o", ms=6, color=INK, lw=1.4)
     ax.set_xlabel(f"{mass(pim)} [GeV]", fontsize=14)
     ax.set_ylabel("events / 50 GeV", fontsize=14)
     ax.set_xlim(0, e[-1])
-    ax.set_ylim(0, 1.08 * max((h + np.sqrt(h)).max(), r["curve"].max()))
+    ax.set_ylim(0, 1.08 * (h + np.sqrt(h)).max())
     ax.grid(axis="y", color="#ececec", lw=0.6)
     ax.set_axisbelow(True)
-    fig.legend([data, line], ["data", "expected background (from events just below and above the selection)"],
-               loc="lower center", bbox_to_anchor=(0.5275, 0.015), ncol=2, frameon=False, fontsize=11.5, columnspacing=1.8)
     fig.savefig(path, dpi=130, facecolor="white")
     plt.close(fig)
-    return r
+    return int(h.sum())
 
 
 def main():
@@ -104,21 +93,18 @@ def main():
         folder = dst / f"candidate_{cand}"
         folder.mkdir(exist_ok=True)
         plot_2d(folder / f"pair_{k}_2D.png", fs, sim, sm, pim, pm, x, y)
-        r = plot_sel(folder / f"pair_{k}_selection.png", fs, sim, pim, sw, pw, x, y)
-        o, e, u = int(r["observed"]), r["expected"], r["expected_unc"]
-        z = B.significance(o, e, u)
+        n = plot_sel(folder / f"pair_{k}_selection.png", fs, sim, pim, sw, x, y)
+        o = int(((x >= sw[0]) & (x < sw[1]) & (y >= pw[0]) & (y < pw[1])).sum())
         row = {"pair": k, "final_state": state(fs), "selected_mass": mass(sim, "mu"), "selected_mass_bump_gev": sm,
                "plotted_mass": mass(pim, "mu"), "plotted_mass_bump_gev": pm, "selected_range_gev": f"{sw[0]}-{sw[1]}",
-               "counted_range_gev": f"{pw[0]}-{pw[1]}", "observed": o, "expected": round(e, 2), "uncertainty": round(u, 2),
-               "difference": round(o - e, 2), "significance": round(z, 2)}
-        for a, b in (("observed", "observed"), ("expected", "expected_A"), ("uncertainty", "unc_A"), ("difference", "difference_A"),
-                     ("significance", "significance_A"), ("selected_range_gev", "parent_window"), ("counted_range_gev", "daughter_window"),
-                     ("selected_mass_bump_gev", "parent_gev"), ("plotted_mass_bump_gev", "daughter_gev")):
-            if str(row[a]) != full[k][b]:
-                raise SystemExit(f"STOP: pair {k} {a}: {row[a]} != {full[k][b]}")
+               "counted_range_gev": f"{pw[0]}-{pw[1]}", "observed": o}
+        for a, b in ((o, "observed"), (n, "n_events_window_A"), (row["selected_range_gev"], "parent_window"),
+                     (row["counted_range_gev"], "daughter_window"), (sm, "parent_gev"), (pm, "daughter_gev")):
+            if str(a) != full[k][b]:
+                raise SystemExit(f"STOP: pair {k} {b}: {a} != {full[k][b]}")
         rows.append(row)
-        table.append(f"| {k} | {row['selected_mass']} {sw[0]}-{sw[1]} | {row['plotted_mass']} {pw[0]}-{pw[1]} | {o} | {exp(e, u)} | {z:+.1f} |")
-    print("all", len(rows), "pairs equal test A in results/results.csv")
+        table.append(f"| {k} | {row['selected_mass']} {sw[0]}-{sw[1]} | {row['plotted_mass']} | {pm} | {n} |")
+    print("all", len(rows), "pairs: events after the selection and in the counted range equal results/results.csv")
     with open(dst / "results.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, rows[0].keys())
         w.writeheader()

@@ -1,33 +1,26 @@
 # Mass correlations in CMS 2016 data (28 December 2026)
 
-**Question.** Could two bumps in our data come from one decay chain, a heavy particle decaying to a lighter one? If so,
-the same events fill both bumps: events in the heavier bump should also pile up at the lighter mass.
+**Question.** Could two bumps found by BumpNet come from one decay chain, a heavy particle decaying to a lighter one? If
+so, the same events fill both bumps: events in the heavier bump should also pile up at the lighter mass.
 
-**Selection.** Keep only events with the heavier mass within ±10% of its bump (pair 1: 1000-1200 GeV), then look at the
-lighter mass.
+**Selection.** Keep only events with the heavier mass within ±10% of its bump (edges rounded to 10 GeV; pair 1: 1000-1200
+GeV), then look at the lighter mass.
 
-**How to read the plots**
-- Dashed line: The expected background. In the events just below and just above the selected range, we measure what
-  share falls at each value of lighter mass / heavier mass, average the two, and apply it to the selected events. The
-  scale is set by the selected events outside the counted range.
-- Bins: 50 GeV wide, wider than the 10 GeV of the original histograms because few events remain at these masses, and
-  still at least three times narrower than the range in which events are counted.
+**What the plots show**
+- `pair_X_2D.png`: all events of the final state, one mass against the other; the colour is the number of events per bin.
+- `pair_X_selection.png`: the lighter mass of the selected events, in 50 GeV bins, with √N error bars.
 
-| pair | selected mass and range (GeV) | plotted mass and counted range (GeV) | observed | expected | significance |
-|---|---|---|---|---|---|
+| pair | selected mass and range (GeV) | plotted mass | BumpNet excess in the plotted mass (GeV) | events after the selection |
+|---|---|---|---|---|
 TABLE
 
-Observed and expected are the numbers of events within ±10% of the lower bump mass (edges rounded to 10 GeV), fixed
-before looking at the result.
+**Notes**
+- The selection itself shapes the plotted mass: the lighter mass cannot be larger than the selected one, so a broad hump
+  below the selected range is expected without any new particle.
+- No background estimate is shown. A first rough estimate from the neighbouring mass ranges showed no significant excess;
+  it is not part of this delivery.
+- By eye there is no clear narrow peak at the BumpNet masses and no blob in the 2D plots. Some selections leave few events.
 
-**Conclusion.** No pair shows a blob: the observed numbers agree with the expected ones. The opposite direction (select
-the lighter mass, look at the heavier one) was also checked and also showed no blob.
-
-**Keep in mind**
-- The selection itself makes a hump in the plotted mass. The same hump is in the dashed line, so only data clearly
-  above the line would count.
-- Significance is in standard deviations and is local. Ten pairs were tested, chosen because they already looked high.
-
-**Files.** `pair_X_2D.png`: the two masses against each other. `pair_X_selection.png`: the lighter mass after the
-selection. `results.csv`: the numbers. The number after an object is its momentum rank (b1 = highest-momentum b-jet).
-Data: CMS Open Data 2016, runs G and H, 16.4 fb⁻¹.
+In `results.csv`, `observed` is the number of selected events within ±10% of the lower bump mass (`counted_range_gev`).
+The number after an object is its momentum rank (b1 = highest-momentum b-jet). Data: CMS Open Data 2016, runs G and H,
+16.4 fb⁻¹.
