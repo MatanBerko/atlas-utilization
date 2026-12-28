@@ -24,6 +24,8 @@ INK = "#191919"
 CMAP = LinearSegmentedColormap.from_list("b", ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 OBJ = {"e": "electron", "m": "muon", "j": "jet", "b": "b-jet"}
 LUMI = "CMS 2016 data, 16.4 fb⁻¹"
+# bin widths in GeV (selection plot, 2D plot): pair 1 has enough events for finer bins
+BINS, BINS_DEFAULT = {"1": (10, 20)}, (50, 50)
 FORBIDDEN = ("parent", "daughter", "real data", "expected background")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": INK})
 
@@ -47,28 +49,31 @@ def figure(fs, line2, bottom, right, line3=None):
     return fig, fig.add_axes([0.085, bottom, right - 0.085, top - bottom])
 
 
-def plot_2d(path, fs, sim, sm, pim, pm, x, y):
-    ex, ey = np.arange(0, 1.8 * sm + 50, 50.0), np.arange(0, 1.8 * pm + 50, 50.0)
+def plot_2d(path, fs, sim, sm, pim, pm, x, y, bw=50):
+    xmax, ymax = (np.arange(0, 1.8 * m + 50, 50.0)[-1] for m in (sm, pm))     # axis ranges do not depend on the bin width
+    ex, ey = (np.arange(0, np.ceil(v / bw) * bw + bw / 2, float(bw)) for v in (xmax, ymax))   # last bin may pass the axis end
     h = np.histogram2d(x, y, bins=(ex, ey))[0]
     fig, ax = figure(fs, LUMI, 0.09, 0.86,
                      f"BumpNet excesses: {mass(sim)} = {sm} GeV, {mass(pim)} = {pm} GeV")
     m = ax.pcolormesh(ex, ey, np.where(h > 0, h, np.nan).T, cmap=CMAP, norm=LogNorm(1, max(h.max(), 10)))
     ax.set_xlabel(f"{mass(sim)} [GeV]", fontsize=14)
     ax.set_ylabel(f"{mass(pim)} [GeV]", fontsize=14)
+    ax.set_xlim(0, xmax)
+    ax.set_ylim(0, ymax)
     cax = fig.add_axes([0.88, 0.09, 0.022, 0.755])
-    fig.colorbar(m, cax=cax).set_label("events per bin (50 x 50 GeV)", fontsize=13)
+    fig.colorbar(m, cax=cax).set_label(f"events per bin ({bw} x {bw} GeV)", fontsize=13)
     fig.savefig(path, dpi=130, facecolor="white")
     plt.close(fig)
 
 
-def plot_sel(path, fs, sim, pim, sw, x, y):
-    e = np.arange(0, sw[1] + 100, 50.0)
+def plot_sel(path, fs, sim, pim, sw, x, y, bw=50):
+    e = np.arange(0, np.arange(0, sw[1] + 100, 50)[-1] + bw / 2, float(bw))
     h = np.histogram(y[(x >= sw[0]) & (x < sw[1])], e)[0]
     fig, ax = figure(fs, f"{LUMI}  ·  selection: {sw[0]} < {mass(sim)} < {sw[1]} GeV", 0.09, 0.97)
     c, ok = 0.5 * (e[1:] + e[:-1]), h > 0
-    ax.errorbar(c[ok], h[ok], np.sqrt(h[ok]), fmt="o", ms=6, color=INK, lw=1.4)
+    ax.errorbar(c[ok], h[ok], np.sqrt(h[ok]), fmt="o", ms=6 if bw == 50 else 3.2, color=INK, lw=1.4 if bw == 50 else 0.8)
     ax.set_xlabel(f"{mass(pim)} [GeV]", fontsize=14)
-    ax.set_ylabel("events / 50 GeV", fontsize=14)
+    ax.set_ylabel(f"events / {bw} GeV", fontsize=14)
     ax.set_xlim(0, e[-1])
     ax.set_ylim(0, 1.08 * (h + np.sqrt(h)).max())
     ax.grid(axis="y", color="#ececec", lw=0.6)
@@ -92,8 +97,9 @@ def main():
         sw, pw = C.window(sm, k, "parent"), C.window(pm, k, "daughter")
         folder = dst / f"candidate_{cand}"
         folder.mkdir(exist_ok=True)
-        plot_2d(folder / f"pair_{k}_2D.png", fs, sim, sm, pim, pm, x, y)
-        n = plot_sel(folder / f"pair_{k}_selection.png", fs, sim, pim, sw, x, y)
+        b1, b2 = BINS.get(k, BINS_DEFAULT)
+        plot_2d(folder / f"pair_{k}_2D.png", fs, sim, sm, pim, pm, x, y, b2)
+        n = plot_sel(folder / f"pair_{k}_selection.png", fs, sim, pim, sw, x, y, b1)
         o = int(((x >= sw[0]) & (x < sw[1]) & (y >= pw[0]) & (y < pw[1])).sum())
         row = {"pair": k, "final_state": state(fs), "selected_mass": mass(sim, "mu"), "selected_mass_bump_gev": sm,
                "plotted_mass": mass(pim, "mu"), "plotted_mass_bump_gev": pm, "selected_range_gev": f"{sw[0]}-{sw[1]}",

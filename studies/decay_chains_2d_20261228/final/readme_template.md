@@ -8,7 +8,10 @@ GeV), then look at the lighter mass.
 
 **What the plots show**
 - `pair_X_2D.png`: all events of the final state, one mass against the other; the colour is the number of events per bin.
-- `pair_X_selection.png`: the lighter mass of the selected events, in 50 GeV bins, with √N error bars.
+- `pair_X_selection.png`: the lighter mass of the selected events, with √N error bars.
+
+Bin width: for pair 1, 10 GeV in the selection plot (as in the BumpNet histograms) and 20 x 20 GeV in the 2D plot. The
+other pairs have fewer events and use 50 GeV.
 
 | pair | selected mass and range (GeV) | plotted mass | BumpNet excess in the plotted mass (GeV) | events after the selection |
 |---|---|---|---|---|
