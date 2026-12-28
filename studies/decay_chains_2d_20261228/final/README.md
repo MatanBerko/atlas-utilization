@@ -7,13 +7,13 @@ the same events fill both bumps: events in the heavier bump should also pile up 
 lighter mass.
 
 **How to read the plots**
-- Dashed line: what we expect without a new particle, taken from events in the selected-mass ranges just below and just
-  above (their distribution of lighter mass / heavier mass, averaged and scaled to the selected events outside the band).
-- Band: ±10% around the bump mass (edges rounded to 10 GeV), fixed before looking at the result.
+- Dashed line: The expected background. In the events just below and just above the selected range, we measure what
+  share falls at each value of lighter mass / heavier mass, average the two, and apply it to the selected events. The
+  scale is set by the selected events outside the counted range.
 - Bins: 50 GeV wide, wider than the 10 GeV of the original histograms because few events remain at these masses, and
-  still at least three times narrower than the band.
+  still at least three times narrower than the range in which events are counted.
 
-| pair | selected mass and range (GeV) | plotted mass and band (GeV) | observed in band | expected | significance |
+| pair | selected mass and range (GeV) | plotted mass and counted range (GeV) | observed | expected | significance |
 |---|---|---|---|---|---|
 | 1 | m(mu1, j1, b1) 1000-1200 | m(j1, b1) 770-940 | 783 | 840 ± 35 | -1.3 |
 | 2a | m(e1, mu1, j1, b1) 1580-1930 | m(e1, j1, b1) 1110-1360 | 16 | 9.0 ± 3.1 | +1.6 |
@@ -25,6 +25,9 @@ lighter mass.
 | 4b | m(e1, j2, b1) 1660-2030 | m(e1, b1) 1310-1600 | 71 | 78.7 ± 10.0 | -0.6 |
 | 4c | m(e1, j1, j2, b1) 2340-2850 | m(e1, b1) 1310-1600 | 30 | 32.0 ± 5.6 | -0.3 |
 | 5 | m(e1, j1, j2, j3) 2380-2910 | m(e1, j2) 1320-1610 | 140 | 146 ± 13 | -0.3 |
+
+Observed and expected are the numbers of events within ±10% of the lower bump mass (edges rounded to 10 GeV), fixed
+before looking at the result.
 
 **Conclusion.** No pair shows a blob: the observed numbers agree with the expected ones. The opposite direction (select
 the lighter mass, look at the heavier one) was also checked and also showed no blob.
