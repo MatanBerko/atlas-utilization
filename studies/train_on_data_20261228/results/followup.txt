@@ -1,0 +1,20 @@
+smoothing noise / signal: median 0.0001, max 0.0210
+Z3w1 background < 10 per bin n 13 median kept 0.12 (range 0.04..0.89)
+Z3w1 10-100 n 14 median kept 0.13 (range 0.05..0.46)
+Z3w1 >= 100 n 12 median kept 0.12 (range 0.08..0.32)
+Z3w1 kept > 0.5: 1 of 39 | signal events in window 5-113, median 31 | Z with matching width: median 3.0
+Z5w1 background < 10 per bin n 13 median kept 0.12 (range 0.03..0.80)
+Z5w1 10-100 n 14 median kept 0.12 (range 0.05..0.50)
+Z5w1 >= 100 n 12 median kept 0.12 (range 0.07..0.33)
+Z5w1 kept > 0.5: 2 of 39 | signal events in window 12-180, median 57 | Z with matching width: median 5.0
+Z3w3 background < 10 per bin n 10 median kept 0.47 (range 0.13..1.54)
+Z3w3 10-100 n 12 median kept 0.41 (range 0.16..0.98)
+Z3w3 >= 100 n 14 median kept 0.38 (range 0.20..0.97)
+Z3w3 kept > 0.5: 12 of 36 | signal events in window 17-220, median 82 | Z with matching width: median 3.9
+Z5w3 background < 10 per bin n 10 median kept 0.48 (range 0.12..1.24)
+Z5w3 10-100 n 12 median kept 0.41 (range 0.16..1.01)
+Z5w3 >= 100 n 14 median kept 0.38 (range 0.19..0.98)
+Z5w3 kept > 0.5: 13 of 36 | signal events in window 34-378, median 142 | Z with matching width: median 6.4
+problems [('mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0', 'window not inside both curves', 'Z3w3'), ('mass_e0e1e2_cat_3ex_0mx_0jx_0bx_width_10.0', 'window not inside both curves', 'Z5w3'), ('mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0', 'window not inside both curves', 'Z3w3'), ('mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0', 'window not inside both curves', 'Z5w3'), ('mass_e1j0_cat_2ex_0mx_1jx_0bx_width_10.0', 'window not inside both curves', 'Z3w3'), ('mass_e1j0_cat_2ex_0mx_1jx_0bx_width_10.0', 'window not inside both curves', 'Z5w3'), ('mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0', 'fit with signal failed: less_than_25_bins_after_background_cut', 'Z3w1'), ('mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0', 'fit with signal failed: less_than_25_bins_after_background_cut', 'Z5w1'), ('mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0', 'fit with signal failed: less_than_25_bins_after_background_cut', 'Z5w3'), ('mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0', 'fit without signal failed: less_than_25_bins_after_background_cut', 'Z3w3')]
+36 leftover MC spikes in training ranges, 33 histograms; curve/spike: median 0.21 max 0.48; curve/mean of neighbours: median 1.25, 16-84% 0.98-1.69
+step 2: Z against curve 2.6-3.8, median 3.12; 26 Dec median 3.18; >=3: 13
