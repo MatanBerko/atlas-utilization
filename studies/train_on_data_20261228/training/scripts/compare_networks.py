@@ -7,6 +7,7 @@ import csv, json, os, sys
 import numpy as np
 
 CUT, ZMIN, NEAR, NBOOT, SEED, MIN_BUMPS = 0.2, 2.0, 2, 10000, 2026, 20
+CONTROL = -0.05     # trained minus held out for a network that never saw data (rehearsal, 29 Dec; README section 3)
 
 
 def load(p):
@@ -100,7 +101,8 @@ for key, lab in (('change', 'new Z - old Z, same bin'), ('change_near', f'highes
         say(f"  {lab}, {g:<8}: {q['median']:+.3f} +- {q['error']:.3f} ({q['error_histograms']:.3f}); {q['n_bumps']} bumps in {q['n_histograms']} histograms; 16-84% {q['p16']:+.2f} to {q['p84']:+.2f}; mean old Z {q['mean_old_Z']:.2f}")
     d = B['trained'] - B['held out']; D = num[key]['trained']['median'] - num[key]['held out']['median']
     lo, hi = np.nanpercentile(d, [2.5, 97.5]); few = min(num[key][g]['n_bumps'] for g in ('trained', 'held out')) < MIN_BUMPS
-    verdict = ('too few bumps to conclude' if few else 'trained ones drop more: sign of absorption' if hi < 0
+    verdict = ('too few bumps to conclude' if few else 'trained ones drop more, beyond the control: sign of absorption' if hi < CONTROL
+               else 'trained ones drop more, but not clearly more than for the control network: no conclusion' if hi < 0
                else 'trained ones drop LESS' if lo > 0 else 'no difference seen; the numbers do not allow a conclusion below the size of this interval')
     num[key]['difference'] = dict(value=D, error=half(d), interval95=[float(lo), float(hi)], verdict=verdict)
     say(f'  trained minus held out: {D:+.3f} +- {half(d):.3f}, 95% interval {lo:+.3f} to {hi:+.3f} -> {verdict}')

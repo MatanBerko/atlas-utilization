@@ -29,7 +29,11 @@ prediction of the four test sets; 4 `job4_results.sh`. Before them: `MODE=prep` 
 - **Result:** median change per group. **68% error:** half the 16-84% range of 10,000 resamplings of whole final states (seed 2026),
   because histograms of one final state share events. The error from resampling histograms is given for information.
 - **Main number:** median(trained) - median(held out), same bin, with its 95% interval from the same resamplings.
-  - Interval entirely below 0: the trained ones drop more, a sign that training on data absorbs bumps.
+  - Interval entirely below **-0.05**: the trained ones drop more, a sign that training on data absorbs bumps.
+  - Interval below 0 but reaching above -0.05: no conclusion. Reason (rule made stricter after the rehearsal, before the training):
+    the rehearsal compared the old network with the small test network of 14 Dec, which was trained on simulation only, so nothing
+    can have been absorbed. It still gave -0.047 +- 0.023 (95%: -0.099 to +0.005) in the same bin and -0.052 +- 0.019 (-0.102 to
+    -0.011) within +-2 bins. Differences of this size appear without any training on data. It is one control network only.
   - Interval contains 0: no difference seen; we then only say how large a difference could have been missed.
   - Fewer than 20 bumps in a group: too small to conclude.
 - **Known limits.** (a) Bumps are chosen with the old network, so the new Z is expected to be lower in both groups; only the

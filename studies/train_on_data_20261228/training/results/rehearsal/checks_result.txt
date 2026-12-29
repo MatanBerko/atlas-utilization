@@ -1,0 +1,72 @@
+CHECKS of the generated samples (training on data), 2026-12-29 17:12:24: 56 checks, 6 FAILED -> FAILED: training must NOT start (3 s)
+
+[PASS] C4 lists: committed lists equal the run's hold-out folders (212 training-pool, 71 held-out names)
+[PASS] C4 lists: disjoint, and together exactly the 283 accepted shapes
+[PASS] C4 lists: 71 of 283 held out = 25.1% (round(25%))
+[PASS] C0 smoothing: 283 accepted shapes (283), same names as stage 1
+[PASS] C0 smoothing: bin contents and edges identical to stage 1: True; largest relative difference of the curves 0.0e+00; 283 of 283 curves bit-identical
+[PASS] C0 smoothing: all bin contents are whole numbers: True; strictly falling curves: 283
+[PASS] C0 functions: 110 function shapes (110 on 14 Dec)
+[PASS] C4 lists: 110 function shapes, none named like a held-out shape
+       input shapes for training: 212 CMS data + 110 functions = 322 (65.8% data); held-out: 71 CMS data
+       Hold-out guarantee from the code (in addition to the data checks below): generate.py builds every histogram, and every combination partner, only from the shapes in the folders given as --input_paths (_combine_shapes picks partners among the loaded "shapes"); the workflow gives training/validation/"trainshapes" tests only holdout/train_pool/NOSYS + functions, and function.py takes its dynamic range from train_pool only.
+[PASS] C1 train: 28,980 histograms (requested 30,000, -3.40%); all arrays and the provenance 28,980 long
+[PASS] C2 train: share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.54; signal-shape sum > 0 in 100.0000%
+       train mix: pure CMS data 9,737 (33.6%), pure function 5,517 (19.0%), combination data+data 7,910 (27.3%), combination function+function 1,551 (5.4%), combination data+function 4,265 (14.7%); source shape data 65.8%, combined 47.4%
+[PASS] C3 train: source data share 65.8% (60-72%), combined 47.4% (30-55%), all 3 combination kinds present
+[PASS] C4 train: held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0
+[PASS] C4 train: non-combined backgrounds bit-identical to their source shape: 15,254 of 15,254; combined backgrounds with the source shape's length: 13,726 of 13,726 (identical to the source shape itself, i.e. w = 1 in effect: 0)
+[PASS] C5 train: bins per histogram 28-390 (median 146); all >= 25; every length is one of the 201 input-shape lengths (28-390)
+[FAIL] C6 train: 10 piece seeds in merge order == lists/generation_seeds.txt [train]
+[PASS] C7 train: histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0
+       train: true max Z (first 10% of bins ignored) median 5.18, > 5 in 51.7%; 1 s
+[PASS] C1 val: 2,898 histograms (requested 3,000, -3.40%); all arrays and the provenance 2,898 long
+[PASS] C2 val: share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.50; signal-shape sum > 0 in 100.0000%
+       val mix: pure CMS data 956 (33.0%), pure function 552 (19.0%), combination data+data 818 (28.2%), combination function+function 146 (5.0%), combination data+function 426 (14.7%); source shape data 65.8%, combined 48.0%
+[PASS] C3 val: source data share 65.8% (60-72%), combined 48.0% (30-55%), all 3 combination kinds present
+[PASS] C4 val: held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0
+[PASS] C4 val: non-combined backgrounds bit-identical to their source shape: 1,508 of 1,508; combined backgrounds with the source shape's length: 1,390 of 1,390 (identical to the source shape itself, i.e. w = 1 in effect: 0)
+[PASS] C5 val: bins per histogram 28-390 (median 146); all >= 25; every length is one of the 201 input-shape lengths (28-390)
+[FAIL] C6 val: 1 piece seeds in merge order == lists/generation_seeds.txt [val]
+[PASS] C7 val: histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0
+       val: true max Z (first 10% of bins ignored) median 5.17, > 5 in 51.6%; 0 s
+[PASS] C1 test_trainshapes_sig: 2,898 histograms (requested 3,000, -3.40%); all arrays and the provenance 2,898 long
+[PASS] C2 test_trainshapes_sig: share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.61; signal-shape sum > 0 in 100.0000%
+       test_trainshapes_sig mix: pure CMS data 945 (32.6%), pure function 563 (19.4%), combination data+data 816 (28.2%), combination function+function 160 (5.5%), combination data+function 414 (14.3%); source shape data 65.8%, combined 48.0%
+[PASS] C3 test_trainshapes_sig: source data share 65.8% (60-72%), combined 48.0% (30-55%), all 3 combination kinds present
+[PASS] C4 test_trainshapes_sig: held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0
+[PASS] C4 test_trainshapes_sig: non-combined backgrounds bit-identical to their source shape: 1,508 of 1,508; combined backgrounds with the source shape's length: 1,390 of 1,390 (identical to the source shape itself, i.e. w = 1 in effect: 0)
+[PASS] C5 test_trainshapes_sig: bins per histogram 28-390 (median 146); all >= 25; every length is one of the 201 input-shape lengths (28-390)
+[FAIL] C6 test_trainshapes_sig: 1 piece seeds in merge order == lists/generation_seeds.txt [test]
+[PASS] C7 test_trainshapes_sig: histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0
+       test_trainshapes_sig: true max Z (first 10% of bins ignored) median 5.18, > 5 in 51.9%; 0 s
+[PASS] C1 test_trainshapes_nosig: 2,898 histograms (requested 3,000, -3.40%); all arrays and the provenance 2,898 long
+[PASS] C2 test_trainshapes_nosig: share with injected signal (mu > 0): 0.0000% (expected 0%); median injected Z 5.61; signal-shape sum > 0 in 0.0000%
+       test_trainshapes_nosig mix: pure CMS data 945 (32.6%), pure function 563 (19.4%), combination data+data 816 (28.2%), combination function+function 160 (5.5%), combination data+function 414 (14.3%); source shape data 65.8%, combined 48.0%
+[PASS] C3 test_trainshapes_nosig: source data share 65.8% (60-72%), combined 48.0% (30-55%), all 3 combination kinds present
+[PASS] C4 test_trainshapes_nosig: held-out names as source shape: 0, as combination partner: 0; names not in training pool or functions: 0
+[PASS] C4 test_trainshapes_nosig: non-combined backgrounds bit-identical to their source shape: 1,508 of 1,508; combined backgrounds with the source shape's length: 1,390 of 1,390 (identical to the source shape itself, i.e. w = 1 in effect: 0)
+[PASS] C5 test_trainshapes_nosig: bins per histogram 28-390 (median 146); all >= 25; every length is one of the 201 input-shape lengths (28-390)
+[FAIL] C6 test_trainshapes_nosig: 1 piece seeds in merge order == lists/generation_seeds.txt [test]
+[PASS] C7 test_trainshapes_nosig: histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0
+       test_trainshapes_nosig: true max Z (first 10% of bins ignored) median 2.37, > 5 in 0.0%; 0 s
+[PASS] C1 test_heldout_sig: 2,982 histograms (requested 3,000, -0.60%); all arrays and the provenance 2,982 long
+[PASS] C2 test_heldout_sig: share with injected signal (mu > 0): 100.0000% (expected 100%); median injected Z 5.63; signal-shape sum > 0 in 100.0000%
+       test_heldout_sig mix: pure CMS data 2,982 (100.0%), pure function 0 (0.0%), combination data+data 0 (0.0%), combination function+function 0 (0.0%), combination data+function 0 (0.0%); source shape data 100.0%, combined 0.0%
+[PASS] C3 test_heldout_sig: held-out set: source data share 100.0% (100%), combined 0.0% (0%)
+[PASS] C4 test_heldout_sig: source shapes not held-out: 0; combined: 0
+[PASS] C4 test_heldout_sig: non-combined backgrounds bit-identical to their source shape: 2,982 of 2,982; combined backgrounds with the source shape's length: 0 of 0 (identical to the source shape itself, i.e. w = 1 in effect: 0)
+[PASS] C5 test_heldout_sig: bins per histogram 30-355 (median 117); all >= 25; every length is one of the 65 input-shape lengths (30-355)
+[FAIL] C6 test_heldout_sig: 1 piece seeds in merge order == lists/generation_seeds.txt [test]
+[PASS] C7 test_heldout_sig: histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0
+       test_heldout_sig: true max Z (first 10% of bins ignored) median 5.14, > 5 in 51.2%; 0 s
+[PASS] C1 test_heldout_nosig: 2,982 histograms (requested 3,000, -0.60%); all arrays and the provenance 2,982 long
+[PASS] C2 test_heldout_nosig: share with injected signal (mu > 0): 0.0000% (expected 0%); median injected Z 5.63; signal-shape sum > 0 in 0.0000%
+       test_heldout_nosig mix: pure CMS data 2,982 (100.0%), pure function 0 (0.0%), combination data+data 0 (0.0%), combination function+function 0 (0.0%), combination data+function 0 (0.0%); source shape data 100.0%, combined 0.0%
+[PASS] C3 test_heldout_nosig: held-out set: source data share 100.0% (100%), combined 0.0% (0%)
+[PASS] C4 test_heldout_nosig: source shapes not held-out: 0; combined: 0
+[PASS] C4 test_heldout_nosig: non-combined backgrounds bit-identical to their source shape: 2,982 of 2,982; combined backgrounds with the source shape's length: 0 of 0 (identical to the source shape itself, i.e. w = 1 in effect: 0)
+[PASS] C5 test_heldout_nosig: bins per histogram 30-355 (median 117); all >= 25; every length is one of the 65 input-shape lengths (30-355)
+[FAIL] C6 test_heldout_nosig: 1 piece seeds in merge order == lists/generation_seeds.txt [test]
+[PASS] C7 test_heldout_nosig: histograms with NaN/inf bin content: 0, NaN/inf true Z: 0, negative bin content: 0
+       test_heldout_nosig: true max Z (first 10% of bins ignored) median 2.30, > 5 in 0.0%; 0 s

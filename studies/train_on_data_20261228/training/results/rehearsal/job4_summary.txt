@@ -1,0 +1,47 @@
+Bumps: local maxima with old Z >= 2.0 outside the first 20% of bins. Median change with 68% error (final states resampled; in brackets: histograms resampled)
+  new Z - old Z, same bin, trained : -0.090 +- 0.013 (0.010); 198 bumps in 106 histograms; 16-84% -0.29 to +0.12; mean old Z 2.42
+  new Z - old Z, same bin, held out: -0.043 +- 0.017 (0.018); 64 bumps in 41 histograms; 16-84% -0.28 to +0.12; mean old Z 2.37
+  trained minus held out: -0.047 +- 0.023, 95% interval -0.099 to +0.005 -> no difference seen; the numbers do not allow a conclusion below the size of this interval
+  highest new Z within +-2 bins - old Z, trained : -0.089 +- 0.013 (0.011); 198 bumps in 106 histograms; 16-84% -0.29 to +0.12; mean old Z 2.42
+  highest new Z within +-2 bins - old Z, held out: -0.037 +- 0.014 (0.015); 64 bumps in 41 histograms; 16-84% -0.28 to +0.12; mean old Z 2.37
+  trained minus held out: -0.052 +- 0.019, 95% interval -0.102 to -0.011 -> trained ones drop more: sign of absorption
+  (not used: 0 bumps in histograms whose data could not be smoothed)
+
+Excesses of 26 Dec (max Z >= 3): 17
+  rank=1  histogram=mass_e1b0_cat_2ex_0mx_1jx_1bx_width_10.0  group=trained  mass_GeV=665.0  old_Z=4.04  new_Z=3.42  new_Z_near=3.42  new_max_Z=3.42  new_max_mass_GeV=665.0
+  rank=2  histogram=mass_e0j0j1j2_cat_1ex_0mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2645.0  old_Z=3.79  new_Z=3.65  new_Z_near=3.65  new_max_Z=3.65  new_max_mass_GeV=2645.0
+  rank=3  histogram=mass_e0b0_cat_1ex_0mx_2jx_1bx_width_10.0  group=trained  mass_GeV=1455.0  old_Z=3.73  new_Z=3.88  new_Z_near=3.88  new_max_Z=3.88  new_max_mass_GeV=1455.0
+  rank=4  histogram=mass_j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=855.0  old_Z=3.72  new_Z=3.58  new_Z_near=3.58  new_max_Z=3.58  new_max_mass_GeV=855.0
+  rank=5  histogram=mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  group=trained  mass_GeV=635.0  old_Z=3.57  new_Z=3.44  new_Z_near=3.44  new_max_Z=3.44  new_max_mass_GeV=635.0
+  rank=6  histogram=mass_e0j0_cat_1ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=925.0  old_Z=3.5  new_Z=3.23  new_Z_near=3.23  new_max_Z=3.23  new_max_mass_GeV=925.0
+  rank=7  histogram=mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0  group=trained  mass_GeV=1405.0  old_Z=3.38  new_Z=3.13  new_Z_near=3.13  new_max_Z=3.13  new_max_mass_GeV=1405.0
+  rank=8  histogram=mass_e0e1b1_cat_2ex_0mx_0jx_2bx_width_10.0  group=trained  mass_GeV=365.0  old_Z=3.23  new_Z=2.82  new_Z_near=2.82  new_max_Z=2.82  new_max_mass_GeV=365.0
+  rank=9  histogram=mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0  group=trained  mass_GeV=335.0  old_Z=3.18  new_Z=3.32  new_Z_near=3.32  new_max_Z=3.32  new_max_mass_GeV=335.0
+  rank=10  histogram=mass_j0j1j2_cat_0ex_1mx_3jx_0bx_width_10.0  group=held out  mass_GeV=1405.0  old_Z=3.18  new_Z=2.75  new_Z_near=2.75  new_max_Z=2.75  new_max_mass_GeV=1405.0
+  rank=11  histogram=mass_j0j1_cat_0ex_1mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2485.0  old_Z=3.16  new_Z=3.15  new_Z_near=3.15  new_max_Z=3.15  new_max_mass_GeV=2485.0
+  rank=12  histogram=mass_j0b0_cat_1ex_0mx_1jx_1bx_width_10.0  group=trained  mass_GeV=1985.0  old_Z=3.15  new_Z=2.95  new_Z_near=2.95  new_max_Z=2.95  new_max_mass_GeV=1985.0
+  rank=13  histogram=mass_e1j0_cat_2ex_0mx_1jx_1bx_width_10.0  group=held out  mass_GeV=535.0  old_Z=3.15  new_Z=3.01  new_Z_near=3.15  new_max_Z=3.15  new_max_mass_GeV=525.0
+  rank=14  histogram=mass_m0j0b1_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=735.0  old_Z=3.14  new_Z=3.77  new_Z_near=3.89  new_max_Z=3.89  new_max_mass_GeV=725.0
+  rank=15  histogram=mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0  group=held out  mass_GeV=765.0  old_Z=3.13  new_Z=2.9  new_Z_near=2.96  new_max_Z=2.96  new_max_mass_GeV=755.0
+  rank=16  histogram=mass_m0j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1105.0  old_Z=3.11  new_Z=2.74  new_Z_near=2.74  new_max_Z=3.05  new_max_mass_GeV=1725.0
+  rank=17  histogram=mass_e0m0j0b0_cat_1ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=1755.0  old_Z=3.05  new_Z=2.67  new_Z_near=2.67  new_max_Z=2.67  new_max_mass_GeV=1755.0
+
+Places with new Z >= 3: 16, of which not 3 sigma with the old network: 4
+  histogram=mass_m0j0b1_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=725.0  new_Z=3.89  old_Z=3.14  old_Z_near=3.14  already_3_sigma_with_old_network=yes
+  histogram=mass_e0b0_cat_1ex_0mx_2jx_1bx_width_10.0  group=trained  mass_GeV=1455.0  new_Z=3.88  old_Z=3.73  old_Z_near=3.73  already_3_sigma_with_old_network=yes
+  histogram=mass_e0j0j1j2_cat_1ex_0mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2645.0  new_Z=3.65  old_Z=3.79  old_Z_near=3.79  already_3_sigma_with_old_network=yes
+  histogram=mass_j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=855.0  new_Z=3.58  old_Z=3.72  old_Z_near=3.72  already_3_sigma_with_old_network=yes
+  histogram=mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  group=trained  mass_GeV=635.0  new_Z=3.44  old_Z=3.57  old_Z_near=3.57  already_3_sigma_with_old_network=yes
+  histogram=mass_e1b0_cat_2ex_0mx_1jx_1bx_width_10.0  group=trained  mass_GeV=665.0  new_Z=3.42  old_Z=4.04  old_Z_near=4.04  already_3_sigma_with_old_network=yes
+  histogram=mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0  group=trained  mass_GeV=335.0  new_Z=3.32  old_Z=3.18  old_Z_near=3.18  already_3_sigma_with_old_network=yes
+  histogram=mass_e0j0_cat_1ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=925.0  new_Z=3.23  old_Z=3.5  old_Z_near=3.5  already_3_sigma_with_old_network=yes
+  histogram=mass_j0j1_cat_1ex_0mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2815.0  new_Z=3.18  old_Z=2.84  old_Z_near=2.84  already_3_sigma_with_old_network=no
+  histogram=mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0  group=trained  mass_GeV=815.0  new_Z=3.18  old_Z=2.57  old_Z_near=2.57  already_3_sigma_with_old_network=no
+  histogram=mass_e1j0_cat_2ex_0mx_1jx_1bx_width_10.0  group=held out  mass_GeV=525.0  new_Z=3.15  old_Z=3.06  old_Z_near=3.15  already_3_sigma_with_old_network=yes
+  histogram=mass_j0j1_cat_0ex_1mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2485.0  new_Z=3.15  old_Z=3.16  old_Z_near=3.16  already_3_sigma_with_old_network=yes
+  histogram=mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0  group=trained  mass_GeV=1405.0  new_Z=3.13  old_Z=3.38  old_Z_near=3.38  already_3_sigma_with_old_network=yes
+  histogram=mass_m0j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1725.0  new_Z=3.05  old_Z=3.0  old_Z_near=3.0  already_3_sigma_with_old_network=yes
+  histogram=mass_j0b1_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1315.0  new_Z=3.02  old_Z=2.88  old_Z_near=2.88  already_3_sigma_with_old_network=no
+  histogram=mass_m1j0_cat_0ex_2mx_2jx_0bx_width_10.0  group=held out  mass_GeV=925.0  new_Z=3.02  old_Z=2.77  old_Z_near=2.77  already_3_sigma_with_old_network=no
+
+Histograms by group: {'trained': 212, 'held out': 71, 'not smoothed': 6} | with max Z above 3/4/5: {'old': {'3': 17, '4': 1, '5': 0}, 'new': {'3': 16, '4': 0, '5': 0}}
