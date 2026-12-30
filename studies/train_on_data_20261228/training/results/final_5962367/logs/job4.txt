@@ -1,0 +1,266 @@
+job 4 start 2026-12-30 04:11:08 host wn023 job 5962367
+files in /storage/agrp/berkom: 126937 (this job may start up to 135000)
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+BumpNet code, data file and our scripts: as expected
+===== A. evaluation 04:11:09
+--- new_cut10
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+trained on smoothed CMS 2016 data, first 0.1 of bins excluded
+
+== trainshapes_sig (with signal, train shapes, n = 149,730)
+   all          n= 149,730  dZmax mean -0.089 median -0.075 68%-width 0.429 std 0.522 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.0%
+   MC           n=  50,164  dZmax mean -0.091 median -0.086 68%-width 0.387 std 0.433 | position: median +0.0 bins, 68% 1.0, within +-1 bin 84.5%
+   combination  n=  70,935  dZmax mean -0.060 median -0.045 68%-width 0.446 std 0.539 | position: median +0.0 bins, 68% 1.0, within +-1 bin 82.5%
+   function     n=  28,631  dZmax mean -0.160 median -0.127 68%-width 0.460 std 0.610 | position: median +0.0 bins, 68% 1.0, within +-1 bin 81.7%
+== trainshapes_bkg (no signal, train shapes, n = 149,730)
+   all          n= 149,730  false alarms (pred max Z > 5): 0.0447% (67); true max Z > 5: 0.0053%
+   MC           n=  50,164  false alarms (pred max Z > 5): 0.0199% (10); true max Z > 5: 0.0000%
+   combination  n=  70,935  false alarms (pred max Z > 5): 0.0634% (45); true max Z > 5: 0.0099%
+   function     n=  28,631  false alarms (pred max Z > 5): 0.0419% (12); true max Z > 5: 0.0035%
+== heldout_sig (with signal, heldout shapes, n = 150,165)
+   all          n= 150,165  dZmax mean -0.053 median -0.057 68%-width 0.416 std 0.500 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.7%
+   MC           n= 150,165  dZmax mean -0.053 median -0.057 68%-width 0.416 std 0.500 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.7%
+== heldout_bkg (no signal, heldout shapes, n = 150,165)
+   all          n= 150,165  false alarms (pred max Z > 5): 0.1525% (229); true max Z > 5: 0.0027%
+   MC           n= 150,165  false alarms (pred max Z > 5): 0.1525% (229); true max Z > 5: 0.0027%
+ROC heldout /all         : AUC from predicted max Z 0.8637 (true max Z, reference: 0.8823); 150,165 signal vs 150,165 no-signal histograms
+ROC heldout /MC          : AUC from predicted max Z 0.8637 (true max Z, reference: 0.8823); 150,165 signal vs 150,165 no-signal histograms
+ROC train   /all         : AUC from predicted max Z 0.8617 (true max Z, reference: 0.8793); 149,730 signal vs 149,730 no-signal histograms
+ROC train   /MC          : AUC from predicted max Z 0.8709 (true max Z, reference: 0.8847); 50,164 signal vs 50,164 no-signal histograms
+ROC train   /combination : AUC from predicted max Z 0.8586 (true max Z, reference: 0.8774); 70,935 signal vs 70,935 no-signal histograms
+ROC train   /function    : AUC from predicted max Z 0.8531 (true max Z, reference: 0.8751); 28,631 signal vs 28,631 no-signal histograms
+--- new_cut20
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+trained on smoothed CMS 2016 data, first 0.2 of bins excluded
+
+== trainshapes_sig (with signal, train shapes, n = 149,730)
+   all          n= 149,730  dZmax mean -0.074 median -0.065 68%-width 0.400 std 0.483 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.8%
+   MC           n=  50,164  dZmax mean -0.079 median -0.077 68%-width 0.357 std 0.383 | position: median +0.0 bins, 68% 1.0, within +-1 bin 85.4%
+   combination  n=  70,935  dZmax mean -0.037 median -0.031 68%-width 0.415 std 0.496 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.4%
+   function     n=  28,631  dZmax mean -0.157 median -0.128 68%-width 0.438 std 0.587 | position: median +0.0 bins, 68% 1.0, within +-1 bin 82.3%
+== trainshapes_bkg (no signal, train shapes, n = 149,730)
+   all          n= 149,730  false alarms (pred max Z > 5): 0.0334% (50); true max Z > 5: 0.0040%
+   MC           n=  50,164  false alarms (pred max Z > 5): 0.0120% (6); true max Z > 5: 0.0000%
+   combination  n=  70,935  false alarms (pred max Z > 5): 0.0493% (35); true max Z > 5: 0.0070%
+   function     n=  28,631  false alarms (pred max Z > 5): 0.0314% (9); true max Z > 5: 0.0035%
+== heldout_sig (with signal, heldout shapes, n = 150,165)
+   all          n= 150,165  dZmax mean -0.049 median -0.049 68%-width 0.383 std 0.438 | position: median +0.0 bins, 68% 1.0, within +-1 bin 84.9%
+   MC           n= 150,165  dZmax mean -0.049 median -0.049 68%-width 0.383 std 0.438 | position: median +0.0 bins, 68% 1.0, within +-1 bin 84.9%
+== heldout_bkg (no signal, heldout shapes, n = 150,165)
+   all          n= 150,165  false alarms (pred max Z > 5): 0.0133% (20); true max Z > 5: 0.0027%
+   MC           n= 150,165  false alarms (pred max Z > 5): 0.0133% (20); true max Z > 5: 0.0027%
+ROC heldout /all         : AUC from predicted max Z 0.8295 (true max Z, reference: 0.8430); 150,165 signal vs 150,165 no-signal histograms
+ROC heldout /MC          : AUC from predicted max Z 0.8295 (true max Z, reference: 0.8430); 150,165 signal vs 150,165 no-signal histograms
+ROC train   /all         : AUC from predicted max Z 0.8263 (true max Z, reference: 0.8404); 149,730 signal vs 149,730 no-signal histograms
+ROC train   /MC          : AUC from predicted max Z 0.8344 (true max Z, reference: 0.8452); 50,164 signal vs 50,164 no-signal histograms
+ROC train   /combination : AUC from predicted max Z 0.8247 (true max Z, reference: 0.8393); 70,935 signal vs 70,935 no-signal histograms
+ROC train   /function    : AUC from predicted max Z 0.8160 (true max Z, reference: 0.8352); 28,631 signal vs 28,631 no-signal histograms
+--- old_cut10
+trained on smoothed MC (14 Dec), first 0.1 of bins excluded
+
+== trainshapes_sig (with signal, train shapes, n = 149,730)
+   all          n= 149,730  dZmax mean -0.139 median -0.129 68%-width 0.569 std 0.668 | position: median +0.0 bins, 68% 1.0, within +-1 bin 82.0%
+   MC           n=  50,017  dZmax mean -0.144 median -0.142 68%-width 0.528 std 0.586 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.8%
+   combination  n=  71,324  dZmax mean -0.113 median -0.106 68%-width 0.581 std 0.676 | position: median +0.0 bins, 68% 1.0, within +-1 bin 81.5%
+   function     n=  28,389  dZmax mean -0.197 median -0.165 68%-width 0.614 std 0.771 | position: median +0.0 bins, 68% 1.0, within +-1 bin 79.9%
+== trainshapes_bkg (no signal, train shapes, n = 149,730)
+   all          n= 149,730  false alarms (pred max Z > 5): 0.1269% (190); true max Z > 5: 0.0047%
+   MC           n=  50,017  false alarms (pred max Z > 5): 0.0580% (29); true max Z > 5: 0.0000%
+   combination  n=  71,324  false alarms (pred max Z > 5): 0.1767% (126); true max Z > 5: 0.0070%
+   function     n=  28,389  false alarms (pred max Z > 5): 0.1233% (35); true max Z > 5: 0.0070%
+== heldout_sig (with signal, heldout shapes, n = 150,150)
+   all          n= 150,150  dZmax mean -0.130 median -0.130 68%-width 0.533 std 0.595 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.0%
+   MC           n= 150,150  dZmax mean -0.130 median -0.130 68%-width 0.533 std 0.595 | position: median +0.0 bins, 68% 1.0, within +-1 bin 83.0%
+== heldout_bkg (no signal, heldout shapes, n = 150,150)
+   all          n= 150,150  false alarms (pred max Z > 5): 0.1199% (180); true max Z > 5: 0.0047%
+   MC           n= 150,150  false alarms (pred max Z > 5): 0.1199% (180); true max Z > 5: 0.0047%
+ROC heldout /all         : AUC from predicted max Z 0.8588 (true max Z, reference: 0.8839); 150,150 signal vs 150,150 no-signal histograms
+ROC heldout /MC          : AUC from predicted max Z 0.8588 (true max Z, reference: 0.8839); 150,150 signal vs 150,150 no-signal histograms
+ROC train   /all         : AUC from predicted max Z 0.8541 (true max Z, reference: 0.8820); 149,730 signal vs 149,730 no-signal histograms
+ROC train   /MC          : AUC from predicted max Z 0.8625 (true max Z, reference: 0.8874); 50,017 signal vs 50,017 no-signal histograms
+ROC train   /combination : AUC from predicted max Z 0.8516 (true max Z, reference: 0.8800); 71,324 signal vs 71,324 no-signal histograms
+ROC train   /function    : AUC from predicted max Z 0.8451 (true max Z, reference: 0.8780); 28,389 signal vs 28,389 no-signal histograms
+--- old_cut20
+trained on smoothed MC (14 Dec), first 0.2 of bins excluded
+
+== trainshapes_sig (with signal, train shapes, n = 149,730)
+   all          n= 149,730  dZmax mean -0.121 median -0.116 68%-width 0.536 std 0.626 | position: median +0.0 bins, 68% 1.0, within +-1 bin 82.8%
+   MC           n=  50,017  dZmax mean -0.129 median -0.128 68%-width 0.494 std 0.534 | position: median +0.0 bins, 68% 1.0, within +-1 bin 84.6%
+   combination  n=  71,324  dZmax mean -0.088 median -0.089 68%-width 0.547 std 0.633 | position: median +0.0 bins, 68% 1.0, within +-1 bin 82.5%
+   function     n=  28,389  dZmax mean -0.190 median -0.166 68%-width 0.586 std 0.743 | position: median +0.0 bins, 68% 1.0, within +-1 bin 80.5%
+== trainshapes_bkg (no signal, train shapes, n = 149,730)
+   all          n= 149,730  false alarms (pred max Z > 5): 0.1055% (158); true max Z > 5: 0.0047%
+   MC           n=  50,017  false alarms (pred max Z > 5): 0.0340% (17); true max Z > 5: 0.0000%
+   combination  n=  71,324  false alarms (pred max Z > 5): 0.1528% (109); true max Z > 5: 0.0070%
+   function     n=  28,389  false alarms (pred max Z > 5): 0.1127% (32); true max Z > 5: 0.0070%
+== heldout_sig (with signal, heldout shapes, n = 150,150)
+   all          n= 150,150  dZmax mean -0.117 median -0.119 68%-width 0.496 std 0.532 | position: median +0.0 bins, 68% 1.0, within +-1 bin 84.0%
+   MC           n= 150,150  dZmax mean -0.117 median -0.119 68%-width 0.496 std 0.532 | position: median +0.0 bins, 68% 1.0, within +-1 bin 84.0%
+== heldout_bkg (no signal, heldout shapes, n = 150,150)
+   all          n= 150,150  false alarms (pred max Z > 5): 0.0313% (47); true max Z > 5: 0.0040%
+   MC           n= 150,150  false alarms (pred max Z > 5): 0.0313% (47); true max Z > 5: 0.0040%
+ROC heldout /all         : AUC from predicted max Z 0.8242 (true max Z, reference: 0.8439); 150,150 signal vs 150,150 no-signal histograms
+ROC heldout /MC          : AUC from predicted max Z 0.8242 (true max Z, reference: 0.8439); 150,150 signal vs 150,150 no-signal histograms
+ROC train   /all         : AUC from predicted max Z 0.8191 (true max Z, reference: 0.8421); 149,730 signal vs 149,730 no-signal histograms
+ROC train   /MC          : AUC from predicted max Z 0.8262 (true max Z, reference: 0.8462); 50,017 signal vs 50,017 no-signal histograms
+ROC train   /combination : AUC from predicted max Z 0.8181 (true max Z, reference: 0.8413); 71,324 signal vs 71,324 no-signal histograms
+ROC train   /function    : AUC from predicted max Z 0.8089 (true max Z, reference: 0.8375); 28,389 signal vs 28,389 no-signal histograms
+/storage/agrp/berkom/bumpnet/work/data_training_20261229/ours/scripts/plot_training_curve.py:48: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout(); fig.savefig(f'{a.out}/training_curve.png', dpi=110)
+{
+ "epochs_with_train_loss": 500,
+ "epochs_with_val_loss": 500,
+ "last_epoch": 499,
+ "best_epoch": 498,
+ "best_val_loss": 0.21591098606586456,
+ "train_loss_at_best": 0.2152821272611618,
+ "val_loss_first_epoch": 1.979469656944275,
+ "train_loss_first_epoch": 2.6612308025360107,
+ "val_loss_last_epoch": 0.21592742204666138,
+ "train_loss_last_epoch": 0.21527862548828125,
+ "val_loss_at": {
+  "0": 1.979469656944275,
+  "9": 1.0321662425994873,
+  "49": 0.31586167216300964,
+  "99": 0.28404897451400757,
+  "199": 0.2950749695301056,
+  "299": 0.25500038266181946,
+  "399": 0.2239939421415329,
+  "499": 0.21592742204666138
+ },
+ "train_loss_at": {
+  "0": 2.6612308025360107,
+  "9": 1.062452793121338,
+  "49": 0.3167749047279358,
+  "99": 0.30321991443634033,
+  "199": 0.274061381816864,
+  "299": 0.24832792580127716,
+  "399": 0.22447913885116577,
+  "499": 0.21527862548828125
+ },
+ "epochs_since_best_at_end": 1,
+ "reference_val_avg_loss_best": {
+  "epoch": 498,
+  "value": 0.20947538316249847
+ }
+}
+14 Dec network: the evaluation of 15 Dec is reproduced exactly
+===== B. BumpNet's standard plots 04:11:40
+===== summary of exit codes
+mergeBN_generated_heldout_0.0 0
+mergeBN_generated_heldout_1.0 0
+mergeBN_generated_trainshapes_0.0 0
+mergeBN_generated_trainshapes_1.0 0
+mergeBN_raw_accepted_NOSYS 0
+plot_generated_heldout 0
+plot_generated_trainshapes 0
+plot_raw_accepted_NOSYS 0
+predict_raw_accepted_NOSYS 0
+validate_mergeBN_generated_heldout 0
+validate_mergeBN_generated_trainshapes 0
+files written:
+===== C. data scan 04:33:57
+bn_env: host=wn023 scratch=/var/tmp/pbs.5962367.pbs/bn_5962367_scan python=Python 3.13.11
+/var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/old.ckpt: OK
+7ec0ab537b2c249153b52eae279e15553ef6a6f23cf1996fe83772a2bab201f2  /var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/new.ckpt
+> Successfully loaded 289 histograms from /var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/data.root
+> Successfully loaded 313 histograms from /var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/data.root
+{
+ "ckpt": "/var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/old.ckpt",
+ "data": "/var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/data.root",
+ "simulation_used": false,
+ "torch": "2.11.0",
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "anscombe": 1.0,
+ "epoch": 498,
+ "n_histograms_in_file": 313,
+ "n_scanned": 289,
+ "n_failed": 24,
+ "failures_by_reason": {
+  "flat_first_last_drop_less_than_10": 1,
+  "less_than_100_events": 7,
+  "less_than_25_bins_after_event_cut": 16
+ }
+}
+raw_cuts: {'min_num_bins': 25, 'min_total_events': 100, 'min_num_events': 1.0, 'min_first_last_drop': 10, 'skipped_bins': 0.0}
+26 Dec predictions: 289 histograms, same input; largest difference in Z 0.0e+00; 289 bit-identical -> REPRODUCED
+> Successfully loaded 289 histograms from /var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/data.root
+> Successfully loaded 313 histograms from /var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/data.root
+{
+ "ckpt": "/var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/new.ckpt",
+ "data": "/var/tmp/pbs.5962367.pbs/bn_5962367_scan/in/data.root",
+ "simulation_used": false,
+ "torch": "2.11.0",
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "anscombe": 1.0,
+ "epoch": 498,
+ "n_histograms_in_file": 313,
+ "n_scanned": 289,
+ "n_failed": 24,
+ "failures_by_reason": {
+  "flat_first_last_drop_less_than_10": 1,
+  "less_than_100_events": 7,
+  "less_than_25_bins_after_event_cut": 16
+ }
+}
+raw_cuts: {'min_num_bins': 25, 'min_total_events': 100, 'min_num_events': 1.0, 'min_first_last_drop': 10, 'skipped_bins': 0.0}
+Bumps: local maxima with old Z >= 2.0 outside the first 20% of bins. Median change with 68% error (final states resampled; in brackets: histograms resampled)
+  new Z - old Z, same bin, trained : -0.028 +- 0.015 (0.015); 198 bumps in 106 histograms; 16-84% -0.34 to +0.23; mean old Z 2.42
+  new Z - old Z, same bin, held out: -0.076 +- 0.007 (0.007); 64 bumps in 41 histograms; 16-84% -0.33 to +0.29; mean old Z 2.37
+  trained minus held out: +0.048 +- 0.019, 95% interval -0.001 to +0.096 -> no difference seen; the numbers do not allow a conclusion below the size of this interval
+  highest new Z within +-2 bins - old Z, trained : -0.014 +- 0.012 (0.012); 198 bumps in 106 histograms; 16-84% -0.34 to +0.23; mean old Z 2.42
+  highest new Z within +-2 bins - old Z, held out: -0.076 +- 0.009 (0.009); 64 bumps in 41 histograms; 16-84% -0.33 to +0.29; mean old Z 2.37
+  trained minus held out: +0.061 +- 0.021, 95% interval -0.006 to +0.105 -> no difference seen; the numbers do not allow a conclusion below the size of this interval
+  (not used: 0 bumps in histograms whose data could not be smoothed)
+
+Excesses of 26 Dec (max Z >= 3): 17
+  rank=1  histogram=mass_e1b0_cat_2ex_0mx_1jx_1bx_width_10.0  group=trained  mass_GeV=665.0  old_Z=4.04  new_Z=3.41  new_Z_near=3.41  new_max_Z=3.41  new_max_mass_GeV=665.0
+  rank=2  histogram=mass_e0j0j1j2_cat_1ex_0mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2645.0  old_Z=3.79  new_Z=3.69  new_Z_near=3.69  new_max_Z=3.69  new_max_mass_GeV=2645.0
+  rank=3  histogram=mass_e0b0_cat_1ex_0mx_2jx_1bx_width_10.0  group=trained  mass_GeV=1455.0  old_Z=3.73  new_Z=3.67  new_Z_near=3.67  new_max_Z=3.67  new_max_mass_GeV=1455.0
+  rank=4  histogram=mass_j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=855.0  old_Z=3.72  new_Z=3.84  new_Z_near=3.84  new_max_Z=3.84  new_max_mass_GeV=855.0
+  rank=5  histogram=mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  group=trained  mass_GeV=635.0  old_Z=3.57  new_Z=3.48  new_Z_near=3.48  new_max_Z=3.48  new_max_mass_GeV=635.0
+  rank=6  histogram=mass_e0j0_cat_1ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=925.0  old_Z=3.5  new_Z=3.09  new_Z_near=3.09  new_max_Z=3.09  new_max_mass_GeV=925.0
+  rank=7  histogram=mass_b0b1_cat_0ex_1mx_0jx_3bx_width_10.0  group=trained  mass_GeV=1405.0  old_Z=3.38  new_Z=2.83  new_Z_near=2.83  new_max_Z=2.83  new_max_mass_GeV=1405.0
+  rank=8  histogram=mass_e0e1b1_cat_2ex_0mx_0jx_2bx_width_10.0  group=trained  mass_GeV=365.0  old_Z=3.23  new_Z=3.29  new_Z_near=3.29  new_max_Z=3.29  new_max_mass_GeV=365.0
+  rank=9  histogram=mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0  group=trained  mass_GeV=335.0  old_Z=3.18  new_Z=2.95  new_Z_near=2.95  new_max_Z=2.95  new_max_mass_GeV=335.0
+  rank=10  histogram=mass_j0j1j2_cat_0ex_1mx_3jx_0bx_width_10.0  group=held out  mass_GeV=1405.0  old_Z=3.18  new_Z=2.73  new_Z_near=2.73  new_max_Z=2.73  new_max_mass_GeV=1405.0
+  rank=11  histogram=mass_j0j1_cat_0ex_1mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2485.0  old_Z=3.16  new_Z=3.07  new_Z_near=3.07  new_max_Z=3.07  new_max_mass_GeV=2485.0
+  rank=12  histogram=mass_j0b0_cat_1ex_0mx_1jx_1bx_width_10.0  group=trained  mass_GeV=1985.0  old_Z=3.15  new_Z=2.78  new_Z_near=2.78  new_max_Z=2.82  new_max_mass_GeV=1175.0
+  rank=13  histogram=mass_e1j0_cat_2ex_0mx_1jx_1bx_width_10.0  group=held out  mass_GeV=535.0  old_Z=3.15  new_Z=3.04  new_Z_near=3.04  new_max_Z=3.04  new_max_mass_GeV=535.0
+  rank=14  histogram=mass_m0j0b1_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=735.0  old_Z=3.14  new_Z=3.6  new_Z_near=3.6  new_max_Z=3.6  new_max_mass_GeV=735.0
+  rank=15  histogram=mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0  group=held out  mass_GeV=765.0  old_Z=3.13  new_Z=2.99  new_Z_near=3.0  new_max_Z=3.0  new_max_mass_GeV=755.0
+  rank=16  histogram=mass_m0j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1105.0  old_Z=3.11  new_Z=2.62  new_Z_near=2.62  new_max_Z=3.28  new_max_mass_GeV=1725.0
+  rank=17  histogram=mass_e0m0j0b0_cat_1ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=1755.0  old_Z=3.05  new_Z=2.6  new_Z_near=2.6  new_max_Z=2.6  new_max_mass_GeV=1755.0
+
+Places with new Z >= 3: 23, of which not 3 sigma with the old network: 11
+  histogram=mass_j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=855.0  new_Z=3.84  old_Z=3.72  old_Z_near=3.72  already_3_sigma_with_old_network=yes
+  histogram=mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0  group=trained  mass_GeV=195.0  new_Z=3.74  old_Z=2.59  old_Z_near=2.59  already_3_sigma_with_old_network=no
+  histogram=mass_e0j0j1j2_cat_1ex_0mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2645.0  new_Z=3.69  old_Z=3.79  old_Z_near=3.79  already_3_sigma_with_old_network=yes
+  histogram=mass_e1j0_cat_2ex_0mx_1jx_0bx_width_10.0  group=held out  mass_GeV=335.0  new_Z=3.69  old_Z=1.76  old_Z_near=1.76  already_3_sigma_with_old_network=no
+  histogram=mass_e0b0_cat_1ex_0mx_2jx_1bx_width_10.0  group=trained  mass_GeV=1455.0  new_Z=3.67  old_Z=3.73  old_Z_near=3.73  already_3_sigma_with_old_network=yes
+  histogram=mass_m0j0b1_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=735.0  new_Z=3.6  old_Z=3.14  old_Z_near=3.14  already_3_sigma_with_old_network=yes
+  histogram=mass_e0b0_cat_1ex_0mx_1jx_2bx_width_10.0  group=trained  mass_GeV=635.0  new_Z=3.48  old_Z=3.57  old_Z_near=3.57  already_3_sigma_with_old_network=yes
+  histogram=mass_e1b0_cat_2ex_0mx_1jx_1bx_width_10.0  group=trained  mass_GeV=665.0  new_Z=3.41  old_Z=4.04  old_Z_near=4.04  already_3_sigma_with_old_network=yes
+  histogram=mass_m0m1j1_cat_0ex_2mx_2jx_0bx_width_10.0  group=trained  mass_GeV=815.0  new_Z=3.37  old_Z=2.57  old_Z_near=2.57  already_3_sigma_with_old_network=no
+  histogram=mass_e0e1b1_cat_2ex_0mx_0jx_2bx_width_10.0  group=trained  mass_GeV=365.0  new_Z=3.29  old_Z=3.23  old_Z_near=3.23  already_3_sigma_with_old_network=yes
+  histogram=mass_e0j0b0_cat_1ex_0mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1085.0  new_Z=3.29  old_Z=2.83  old_Z_near=2.83  already_3_sigma_with_old_network=no
+  histogram=mass_m0j0b0_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1725.0  new_Z=3.28  old_Z=3.0  old_Z_near=3.0  already_3_sigma_with_old_network=yes
+  histogram=mass_m0j0_cat_0ex_1mx_2jx_0bx_width_10.0  group=trained  mass_GeV=1495.0  new_Z=3.25  old_Z=2.85  old_Z_near=2.85  already_3_sigma_with_old_network=no
+  histogram=mass_j0j1_cat_1ex_0mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2815.0  new_Z=3.22  old_Z=2.84  old_Z_near=2.84  already_3_sigma_with_old_network=no
+  histogram=mass_m0j0b0_cat_0ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=1655.0  new_Z=3.22  old_Z=2.77  old_Z_near=2.77  already_3_sigma_with_old_network=no
+  histogram=mass_j0b1_cat_0ex_1mx_1jx_2bx_width_10.0  group=trained  mass_GeV=1315.0  new_Z=3.15  old_Z=2.88  old_Z_near=2.88  already_3_sigma_with_old_network=no
+  histogram=mass_m1j0_cat_0ex_2mx_2jx_0bx_width_10.0  group=held out  mass_GeV=925.0  new_Z=3.11  old_Z=2.77  old_Z_near=2.77  already_3_sigma_with_old_network=no
+  histogram=mass_e0j0_cat_1ex_1mx_1jx_1bx_width_10.0  group=held out  mass_GeV=925.0  new_Z=3.09  old_Z=3.5  old_Z_near=3.5  already_3_sigma_with_old_network=yes
+  histogram=mass_j0j1_cat_0ex_1mx_3jx_0bx_width_10.0  group=trained  mass_GeV=2485.0  new_Z=3.07  old_Z=3.16  old_Z_near=3.16  already_3_sigma_with_old_network=yes
+  histogram=mass_e0b0_cat_1ex_0mx_0jx_2bx_width_10.0  group=trained  mass_GeV=1235.0  new_Z=3.05  old_Z=2.95  old_Z_near=2.95  already_3_sigma_with_old_network=no
+  histogram=mass_e1j0_cat_2ex_0mx_1jx_1bx_width_10.0  group=held out  mass_GeV=535.0  new_Z=3.04  old_Z=3.15  old_Z_near=3.15  already_3_sigma_with_old_network=yes
+  histogram=mass_m0j0_cat_1ex_1mx_1jx_1bx_width_10.0  group=trained  mass_GeV=575.0  new_Z=3.01  old_Z=2.86  old_Z_near=2.86  already_3_sigma_with_old_network=no
+  histogram=mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0  group=held out  mass_GeV=755.0  new_Z=3.0  old_Z=3.07  old_Z_near=3.13  already_3_sigma_with_old_network=yes
+
+Histograms by group: {'trained': 212, 'held out': 71, 'not smoothed': 6} | with max Z above 3/4/5: {'old': {'3': 17, '4': 1, '5': 0}, 'new': {'3': 23, '4': 0, '5': 0}}
+files now: 126970
+job 4 end 2026-12-30 04:34:32, ALL PARTS OK

@@ -1,0 +1,32 @@
+phase 1 (full) start 2026-12-29 17:18:54 host wn046 job 5962364.pbs cores 40
+files in /storage/agrp/berkom: 126536 (this job may start up to 134900)
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+BumpNet code, data file and our scripts: as expected
+bn_env: host=wn046 scratch=/var/tmp/pbs.5962364.pbs/bn_5962364.pbs python=Python 3.13.11
+smk_env (cpu): host=wn046 scratch=/var/tmp/pbs.5962364.pbs/bn_5962364.pbs python=Python 3.13.11 snakemake=9.27.2
+environment ready after 12 s
+config: all settings equal to 14 Dec, only paths differ
+lrwxrwxrwx 1 berkom watlas 106 Dec 29 16:45 /storage/agrp/berkom/bumpnet/work/data_training_20261229/run/rebinned/NOSYS/rebinned.root -> /storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root
+Snakemake output (filtered): /storage/agrp/berkom/bumpnet/work/data_training_20261229/logs/phase1_full_snakemake_5962364.log
+snakemake exit code: 0
+2026-12-29 18:33:41 [Tue Dec 29 18:33:41 2026]
+2026-12-29 18:33:41 Finished jobid: 33 (Rule: merge)
+2026-12-29 18:33:41 82 of 82 steps (100%) done
+2026-12-29 18:33:41 Complete log(s): /storage/agrp/berkom/bumpnet/work/data_training_20261229/.snakemake/log/2026-12-29T171909.580595.snakemake.log
+2026-12-29 18:33:41 Elapsed time: 1:14:31.596858
+	User time (seconds): 129150.33
+	System time (seconds): 553.84
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14:33
+	Maximum resident set size (kbytes): 5714784
+===== provenance, verification of the merged sets, pruning of per-piece folders 2026-12-29 18:33:41
+files before pruning: 127583
+train: VERIFIED identical (1497300 histograms, 50 pieces, 595.1 s)
+val: VERIFIED identical (149730 histograms, 5 pieces, 48.2 s)
+test_trainshapes_sig: VERIFIED identical (149730 histograms, 5 pieces, 58.4 s)
+test_trainshapes_nosig: VERIFIED identical (149730 histograms, 5 pieces, 58.6 s)
+test_heldout_sig: VERIFIED identical (150165 histograms, 5 pieces, 44.7 s)
+test_heldout_nosig: VERIFIED identical (150165 histograms, 5 pieces, 44.8 s)
+pruned the per-piece folders of all 6 sets: 880 entries deleted
+provenance/prune exit code: 0
+files in /storage/agrp/berkom now: 126711
+phase 1 (full) end 2026-12-29 18:47:53

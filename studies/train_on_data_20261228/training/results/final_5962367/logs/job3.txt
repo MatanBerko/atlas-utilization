@@ -1,0 +1,22 @@
+phase 2 start 2026-12-29 18:54:49 host gwn246 job 5962366.pbs cores 8
+files in /storage/agrp/berkom: 126717 (this job may start up to 135000)
+/storage/agrp/berkom/atlas-utilization/work/tails_rebuild_20261212/data_build/fullrun_bumpnet_cropped.root: OK
+BumpNet code, data file and our scripts: as expected
+smk_env (gpu): host=gwn246 scratch=/var/tmp/pbs.5962366.pbs/smk_5962366.pbs python=Python 3.11.9 snakemake=9.27.2
+environment ready after 3 s
+CUDA_VISIBLE_DEVICES from PBS: 'GPU-906655f7-2bf3-2915-b915-6326f7a14434'
+GPU 0: NVIDIA RTX 6000 Ada Generation (UUID: GPU-906655f7-2bf3-2915-b915-6326f7a14434)
+run config /storage/agrp/berkom/bumpnet/work/data_training_20261229/logs/bn_config_phase2_5962366.yaml cuda_visible_devices GPU-906655f7-2bf3-2915-b915-6326f7a14434
+Snakemake output (filtered): /storage/agrp/berkom/bumpnet/work/data_training_20261229/logs/phase2_snakemake_5962366.log
+snakemake exit code: 0
+2026-12-30 04:11:03 [Wed Dec 30 04:11:03 2026]
+2026-12-30 04:11:03 Finished jobid: 75 (Rule: predict_generated)
+2026-12-30 04:11:04 5 of 5 steps (100%) done
+2026-12-30 04:11:04 Complete log(s): /storage/agrp/berkom/bumpnet/work/data_training_20261229/.snakemake/log/2026-12-29T185453.447453.snakemake.log
+2026-12-30 04:11:04 Elapsed time: 9:16:10.933843
+	User time (seconds): 44116.83
+	System time (seconds): 2893.41
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:16:12
+	Maximum resident set size (kbytes): 13605752
+files in /storage/agrp/berkom now: 126936
+phase 2 end 2026-12-30 04:11:04
