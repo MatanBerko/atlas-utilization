@@ -1,0 +1,96 @@
+start 2026-12-30 21:46:51 host wn010 job 6009185.pbs; files before: 126975
+find_outliers.py: OK
+job_outliers.sh: OK
+('new', 'trainshapes') {'n': 149730, 'mean': -0.074, 'std': 0.4833, 'min': -9.251, 'max': 3.495, 'outside_plus_minus_5': 86}
+('new', 'heldout') {'n': 150165, 'mean': -0.0495, 'std': 0.4384, 'min': -3.326, 'max': 2.5408, 'outside_plus_minus_5': 0}
+('old', 'trainshapes') {'n': 149730, 'mean': -0.1212, 'std': 0.6264, 'min': -10.7275, 'max': 4.6183, 'outside_plus_minus_5': 111}
+('old', 'heldout') {'n': 150150, 'mean': -0.1168, 'std': 0.5324, 'min': -4.0912, 'max': 3.1025, 'outside_plus_minus_5': 0}
+new type                     ALL                                          n=299895 | last 5%: n=16092 >3  218 (1.3547%) >4  137 | elsewhere: n=283803 >3   9 (0.0032%) >4   1
+new type                     function                                     n= 28631 | last 5%: n= 1616 >3  125 (7.7351%) >4   73 | elsewhere: n= 27015 >3   0 (0.0%) >4   0
+new type                     combination, host function                   n= 22519 | last 5%: n= 1261 >3   84 (6.6614%) >4   61 | elsewhere: n= 21258 >3   4 (0.0188%) >4   1
+new type                     combination, host data + function            n=  7399 | last 5%: n=  409 >3    9 (2.2005%) >4    3 | elsewhere: n=  6990 >3   0 (0.0%) >4   0
+new type                     data + data                                  n= 41017 | last 5%: n= 2214 >3    0 (0.0%) >4    0 | elsewhere: n= 38803 >3   0 (0.0%) >4   0
+new type                     data shape                                   n= 50164 | last 5%: n= 2643 >3    0 (0.0%) >4    0 | elsewhere: n= 47521 >3   0 (0.0%) >4   0
+new type                     held-out data shape                          n=150165 | last 5%: n= 7949 >3    0 (0.0%) >4    0 | elsewhere: n=142216 >3   5 (0.0035%) >4   0
+new type                     combination with a function (sum of the two) n= 29918 | last 5%: n= 1670 >3   93 (5.5689%) >4   64 | elsewhere: n= 28248 >3   4 (0.0142%) >4   1
+new background               cliff at the end                             n= 34669 | last 5%: n= 1970 >3  189 (9.5939%) >4  124 | elsewhere: n= 32699 >3   3 (0.0092%) >4   1
+new background               no cliff at the end                          n=265226 | last 5%: n=14122 >3   29 (0.2054%) >4   13 | elsewhere: n=251104 >3   6 (0.0024%) >4   0
+new form, pure function      cos_quarter                                  n=  2488 | last 5%: n=  124 >3    4 (3.2258%) >4    4 | elsewhere: n=  2364 >3   0 (0.0%) >4   0
+new form, pure function      cosh_half                                    n=  2419 | last 5%: n=  140 >3    0 (0.0%) >4    0 | elsewhere: n=  2279 >3   0 (0.0%) >4   0
+new form, pure function      exponential                                  n=  2833 | last 5%: n=  153 >3    0 (0.0%) >4    0 | elsewhere: n=  2680 >3   0 (0.0%) >4   0
+new form, pure function      linear                                       n=  2547 | last 5%: n=  148 >3   17 (11.4865%) >4   10 | elsewhere: n=  2399 >3   0 (0.0%) >4   0
+new form, pure function      ln_negative                                  n=  2379 | last 5%: n=  146 >3   12 (8.2192%) >4   11 | elsewhere: n=  2233 >3   0 (0.0%) >4   0
+new form, pure function      one_over_x                                   n=  2589 | last 5%: n=  146 >3   13 (8.9041%) >4    7 | elsewhere: n=  2443 >3   0 (0.0%) >4   0
+new form, pure function      one_over_x_cubed                             n=  2909 | last 5%: n=  150 >3    9 (6.0%) >4    3 | elsewhere: n=  2759 >3   0 (0.0%) >4   0
+new form, pure function      one_over_x_squared                           n=  2549 | last 5%: n=  153 >3   23 (15.0327%) >4   15 | elsewhere: n=  2396 >3   0 (0.0%) >4   0
+new form, pure function      one_over_x_to_4th                            n=  2554 | last 5%: n=  161 >3   13 (8.0745%) >4    7 | elsewhere: n=  2393 >3   0 (0.0%) >4   0
+new form, pure function      one_over_x_to_nth                            n=  2662 | last 5%: n=  152 >3   17 (11.1842%) >4    8 | elsewhere: n=  2510 >3   0 (0.0%) >4   0
+new form, pure function      parabola_half                                n=  2702 | last 5%: n=  143 >3   17 (11.8881%) >4    8 | elsewhere: n=  2559 >3   0 (0.0%) >4   0
+new form, combination host   cos_quarter                                  n=  2162 | last 5%: n=  101 >3    3 (2.9703%) >4    2 | elsewhere: n=  2061 >3   0 (0.0%) >4   0
+new form, combination host   cosh_half                                    n=  2231 | last 5%: n=  130 >3    2 (1.5385%) >4    1 | elsewhere: n=  2101 >3   0 (0.0%) >4   0
+new form, combination host   exponential                                  n=  1817 | last 5%: n=   94 >3    0 (0.0%) >4    0 | elsewhere: n=  1723 >3   0 (0.0%) >4   0
+new form, combination host   linear                                       n=  2103 | last 5%: n=  124 >3    8 (6.4516%) >4    5 | elsewhere: n=  1979 >3   0 (0.0%) >4   0
+new form, combination host   ln_negative                                  n=  2271 | last 5%: n=  140 >3   10 (7.1429%) >4    8 | elsewhere: n=  2131 >3   0 (0.0%) >4   0
+new form, combination host   one_over_x                                   n=  2061 | last 5%: n=  110 >3   11 (10.0%) >4   11 | elsewhere: n=  1951 >3   0 (0.0%) >4   0
+new form, combination host   one_over_x_cubed                             n=  1741 | last 5%: n=  102 >3   11 (10.7843%) >4    7 | elsewhere: n=  1639 >3   0 (0.0%) >4   0
+new form, combination host   one_over_x_squared                           n=  2101 | last 5%: n=  113 >3   12 (10.6195%) >4    7 | elsewhere: n=  1988 >3   2 (0.1006%) >4   0
+new form, combination host   one_over_x_to_4th                            n=  2096 | last 5%: n=  132 >3    6 (4.5455%) >4    5 | elsewhere: n=  1964 >3   0 (0.0%) >4   0
+new form, combination host   one_over_x_to_nth                            n=  1988 | last 5%: n=  114 >3   12 (10.5263%) >4    9 | elsewhere: n=  1874 >3   1 (0.0534%) >4   1
+new form, combination host   parabola_half                                n=  1948 | last 5%: n=  101 >3    9 (8.9109%) >4    6 | elsewhere: n=  1847 >3   1 (0.0541%) >4   0
+old type                     ALL                                          n=299880 | last 5%: n=16106 >3  261 (1.6205%) >4  160 | elsewhere: n=283774 >3 102 (0.0359%) >4  37
+old type                     function                                     n= 28389 | last 5%: n= 1498 >3  132 (8.8117%) >4   82 | elsewhere: n= 26891 >3  55 (0.2045%) >4  27
+old type                     combination, host function                   n= 22761 | last 5%: n= 1286 >3  107 (8.3204%) >4   74 | elsewhere: n= 21475 >3  27 (0.1257%) >4   9
+old type                     combination, host data + function            n=  7713 | last 5%: n=  428 >3    7 (1.6355%) >4    3 | elsewhere: n=  7285 >3   0 (0.0%) >4   0
+old type                     data + data                                  n= 40850 | last 5%: n= 2235 >3    6 (0.2685%) >4    0 | elsewhere: n= 38615 >3   9 (0.0233%) >4   1
+old type                     data shape                                   n= 50017 | last 5%: n= 2605 >3    3 (0.1152%) >4    0 | elsewhere: n= 47412 >3   6 (0.0127%) >4   0
+old type                     held-out data shape                          n=150150 | last 5%: n= 8054 >3    6 (0.0745%) >4    1 | elsewhere: n=142096 >3   5 (0.0035%) >4   0
+old type                     combination with a function (sum of the two) n= 30474 | last 5%: n= 1714 >3  114 (6.6511%) >4   77 | elsewhere: n= 28760 >3  27 (0.0939%) >4   9
+old background               cliff at the end                             n= 34036 | last 5%: n= 1818 >3  210 (11.5512%) >4  140 | elsewhere: n= 32218 >3  69 (0.2142%) >4  35
+old background               no cliff at the end                          n=265844 | last 5%: n=14288 >3   51 (0.3569%) >4   20 | elsewhere: n=251556 >3  33 (0.0131%) >4   2
+old form, pure function      cos_quarter                                  n=  2477 | last 5%: n=  115 >3    6 (5.2174%) >4    3 | elsewhere: n=  2362 >3   0 (0.0%) >4   0
+old form, pure function      cosh_half                                    n=  2394 | last 5%: n=  139 >3    0 (0.0%) >4    0 | elsewhere: n=  2255 >3   0 (0.0%) >4   0
+old form, pure function      exponential                                  n=  2845 | last 5%: n=  150 >3    0 (0.0%) >4    0 | elsewhere: n=  2695 >3   6 (0.2226%) >4   0
+old form, pure function      linear                                       n=  2519 | last 5%: n=  135 >3   13 (9.6296%) >4   10 | elsewhere: n=  2384 >3  31 (1.3003%) >4  24
+old form, pure function      ln_negative                                  n=  2367 | last 5%: n=  138 >3   16 (11.5942%) >4   15 | elsewhere: n=  2229 >3   7 (0.314%) >4   3
+old form, pure function      one_over_x                                   n=  2525 | last 5%: n=  134 >3   14 (10.4478%) >4    6 | elsewhere: n=  2391 >3   1 (0.0418%) >4   0
+old form, pure function      one_over_x_cubed                             n=  2840 | last 5%: n=  133 >3   11 (8.2707%) >4    5 | elsewhere: n=  2707 >3   4 (0.1478%) >4   0
+old form, pure function      one_over_x_squared                           n=  2547 | last 5%: n=  139 >3   18 (12.9496%) >4   11 | elsewhere: n=  2408 >3   2 (0.0831%) >4   0
+old form, pure function      one_over_x_to_4th                            n=  2556 | last 5%: n=  152 >3   14 (9.2105%) >4    9 | elsewhere: n=  2404 >3   1 (0.0416%) >4   0
+old form, pure function      one_over_x_to_nth                            n=  2654 | last 5%: n=  129 >3   19 (14.7287%) >4   12 | elsewhere: n=  2525 >3   3 (0.1188%) >4   0
+old form, pure function      parabola_half                                n=  2665 | last 5%: n=  134 >3   21 (15.6716%) >4   11 | elsewhere: n=  2531 >3   0 (0.0%) >4   0
+old form, combination host   cos_quarter                                  n=  2173 | last 5%: n=  120 >3   10 (8.3333%) >4    4 | elsewhere: n=  2053 >3   2 (0.0974%) >4   0
+old form, combination host   cosh_half                                    n=  2256 | last 5%: n=  132 >3    0 (0.0%) >4    0 | elsewhere: n=  2124 >3   1 (0.0471%) >4   0
+old form, combination host   exponential                                  n=  1805 | last 5%: n=  104 >3    3 (2.8846%) >4    3 | elsewhere: n=  1701 >3   3 (0.1764%) >4   2
+old form, combination host   linear                                       n=  2131 | last 5%: n=  132 >3   13 (9.8485%) >4   11 | elsewhere: n=  1999 >3   0 (0.0%) >4   0
+old form, combination host   ln_negative                                  n=  2283 | last 5%: n=  150 >3   18 (12.0%) >4   14 | elsewhere: n=  2133 >3   0 (0.0%) >4   0
+old form, combination host   one_over_x                                   n=  2125 | last 5%: n=  108 >3   14 (12.963%) >4   11 | elsewhere: n=  2017 >3   3 (0.1487%) >4   0
+old form, combination host   one_over_x_cubed                             n=  1810 | last 5%: n=  106 >3   11 (10.3774%) >4    7 | elsewhere: n=  1704 >3   2 (0.1174%) >4   0
+old form, combination host   one_over_x_squared                           n=  2103 | last 5%: n=  108 >3   10 (9.2593%) >4    8 | elsewhere: n=  1995 >3   3 (0.1504%) >4   1
+old form, combination host   one_over_x_to_4th                            n=  2094 | last 5%: n=  127 >3    9 (7.0866%) >4    3 | elsewhere: n=  1967 >3   2 (0.1017%) >4   1
+old form, combination host   one_over_x_to_nth                            n=  1996 | last 5%: n=  110 >3   12 (10.9091%) >4   10 | elsewhere: n=  1886 >3   7 (0.3712%) >4   4
+old form, combination host   parabola_half                                n=  1985 | last 5%: n=   89 >3    7 (7.8652%) >4    3 | elsewhere: n=  1896 >3   4 (0.211%) >4   1
+new {'outliers': 227, 'explained': 189, 'negative': np.int64(223), 'above4': np.int64(138), 'above4_explained': np.int64(124)}
+  explained: 0/16/50/84/100% of {'steepness_last5': [2.06, 11.22, 187.21, 5556.37, 22534.83], 'background_at_true_bin': [1.0, 1.0, 123.47, 2865.34, 45215.94], 'bumpnet_background_at_true_bin': [-11042.21, -11042.2, -11042.17, -11042.15, -11042.11], 'ratio_into_true_bin': [1.07, 1.58, 2.26, 959.84, 22534.83], 'true_Z': [2.59, 6.2, 7.64, 9.82, 12.08], 'bumpnet_Z': [1.33, 2.06, 2.57, 4.05, 8.02]}
+  true peak: bins from the end {0: 86, 1: 67, 2: 32, 3: 3, 4: 0, 5: 0, 6: 0, 7: 0}
+  NOT explained:
+  true peak in the last 5 bins, cliff: 1253 histograms, outliers >3: 188; mean -1.132 std 1.951
+  true peak in the last 5 bins, no cliff: 16875 histograms, outliers >3: 29; mean -0.145 std 0.474
+    cliff, true peak 0 bins from the end: 248, outliers 86
+    cliff, true peak 1 bins from the end: 171, outliers 67
+    cliff, true peak 2 bins from the end: 280, outliers 32
+    cliff, true peak 3 bins from the end: 262, outliers 3
+    cliff, true peak 4 bins from the end: 292, outliers 0
+old {'outliers': 363, 'explained': 221, 'negative': np.int64(337), 'above4': np.int64(197), 'above4_explained': np.int64(146)}
+  explained: 0/16/50/84/100% of {'steepness_last5': [2.0, 6.17, 66.82, 1911.51, 15082.81], 'background_at_true_bin': [1.0, 1.0, 98.37, 3819.25, 974095.43], 'bumpnet_background_at_true_bin': [-7384.44, -7384.41, -7384.41, -7384.4, -7384.39], 'ratio_into_true_bin': [1.01, 1.51, 2.07, 151.21, 4605.16], 'true_Z': [1.12, 5.73, 7.58, 9.51, 12.86], 'bumpnet_Z': [1.14, 1.87, 2.45, 3.97, 8.41]}
+  true peak: bins from the end {0: 95, 1: 63, 2: 40, 3: 10, 4: 10, 5: 0, 6: 0, 7: 0}
+  NOT explained:
+  true peak in the last 5 bins, cliff: 1363 histograms, outliers >3: 218; mean -1.231 std 1.977
+  true peak in the last 5 bins, no cliff: 17989 histograms, outliers >3: 63; mean -0.184 std 0.700
+    cliff, true peak 0 bins from the end: 280, outliers 95
+    cliff, true peak 1 bins from the end: 181, outliers 63
+    cliff, true peak 2 bins from the end: 303, outliers 40
+    cliff, true peak 3 bins from the end: 275, outliers 10
+    cliff, true peak 4 bins from the end: 324, outliers 10
+{"data curves": {"n": 283, "p0": 1.0119783199908567, "p50": 1.0442938248682259, "p99": 1.1546061711260307, "p100": 1.1845506067061242}, "functions": {"n": 110, "p0": 1.00137216368406, "p50": 244.26507578089831, "p99": 17024.91383695674, "p100": 22534.82613669338}, "outliers explained": {"n": 189, "p0": 2.058, "p50": 187.211, "p99": 22534.826, "p100": 22534.826}}
+ALL DONE ['1_reproduced_plot.png', '2_by_type_new_network.png', '3_six_worst_outliers.png', '4_by_type_old_network.png', '5_steepness_data_vs_outliers.png', 'all_outliers.csv', 'numbers.json', 'table_outliers.csv']
+exit 0; files after: 126984; end 2026-12-30 21:58:24

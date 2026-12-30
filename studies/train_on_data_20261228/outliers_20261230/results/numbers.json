@@ -1,0 +1,72 @@
+{
+ "definitions": "Where the outliers of dZmax = Zmax(BumpNet) - Zmax(true) come from. Definitions: README.md. Inputs read-only.\nUsage: python find_outliers.py --new RUN --old RUN --cfg CONFIG --out DIR     (RUN = .../run of a training)\nReading code and definitions as in ../../bumpnet_full_run_20261214/functions_vs_mc/make_functions_vs_mc.py.\n",
+ "new_trainshapes": {
+  "n": 149730,
+  "mean": -0.07401734232342215,
+  "std": 0.48334966203697977,
+  "min": -9.250978934721797,
+  "max": 3.495006432632397,
+  "outside_plus_minus_5": 86
+ },
+ "new_heldout": {
+  "n": 150165,
+  "mean": -0.04946716327911067,
+  "std": 0.43836117332812025,
+  "min": -3.3260313226155755,
+  "max": 2.5407749922238825,
+  "outside_plus_minus_5": 0
+ },
+ "old_trainshapes": {
+  "n": 149730,
+  "mean": -0.12119081410746006,
+  "std": 0.6263574660242326,
+  "min": -10.727469355570484,
+  "max": 4.618287731608709,
+  "outside_plus_minus_5": 111
+ },
+ "old_heldout": {
+  "n": 150150,
+  "mean": -0.11675603025293393,
+  "std": 0.5324383859033948,
+  "min": -4.091234301990074,
+  "max": 3.1025499875969453,
+  "outside_plus_minus_5": 0
+ },
+ "new_explained": {
+  "outliers": 227,
+  "explained": 189,
+  "negative": 223,
+  "above4": 138,
+  "above4_explained": 124
+ },
+ "old_explained": {
+  "outliers": 363,
+  "explained": 221,
+  "negative": 337,
+  "above4": 197,
+  "above4_explained": 146
+ },
+ "steepness": {
+  "data curves": {
+   "n": 283,
+   "p0": 1.0119783199908567,
+   "p50": 1.0442938248682259,
+   "p99": 1.1546061711260307,
+   "p100": 1.1845506067061242
+  },
+  "functions": {
+   "n": 110,
+   "p0": 1.00137216368406,
+   "p50": 244.26507578089831,
+   "p99": 17024.91383695674,
+   "p100": 22534.82613669338
+  },
+  "outliers explained": {
+   "n": 189,
+   "p0": 2.058,
+   "p50": 187.211,
+   "p99": 22534.826,
+   "p100": 22534.826
+  }
+ }
+}
