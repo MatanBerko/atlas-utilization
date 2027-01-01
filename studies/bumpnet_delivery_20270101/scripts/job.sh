@@ -25,15 +25,17 @@ X
 echo "networks (DATA, then MC) and data file:"; cat $TMPDIR/sums; sha256sum -c $TMPDIR/sums || { echo "STOP: unexpected input"; exit 7; }
 W=$TMPDIR/dlv; mkdir -p $W/home; trap 'rm -rf "$W"' EXIT; cd $W
 export HOME=$W/home XDG_CACHE_HOME=$W/home/.cache XDG_CONFIG_HOME=$W/home/.config MPLCONFIGDIR=$W/home/.mpl PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1 MPLBACKEND=Agg
+quiet() { tr '\r' '\n' | grep -v -E '[0-9]+/[0-9]+ \[[0-9:]+<|it/s\]$|^$'; }
+echo "== part 1 (ROOT environment, as in the scan of 30 Dec)"
+( set +u; source /storage/agrp/berkom/bumpnet/ours/scripts/bn_env.sh; set -u; set -o pipefail; cd $W; export OMP_NUM_THREADS=$CPU
+python $DLV_S/predict_data_only.py --bumpnet $DLV_BN --config $DLV_D/ours/configs/cms_data_20261229.yaml --ckpt $DLV_D/run/BumpNetModel_152430741/best_model.ckpt --data $DATA --out $W/data_scan.npz --failed $W/not_scanned.csv 2>&1 | quiet | grep -v blacklist || exit 10
+python $DLV_S/check_data_scan.py $W/data_scan.npz $DLV_D/results/final_5962367/scan/new.npz || exit 11
+) || exit $?
 set +u; source /usr/wipp/conda/24.5.0u/etc/profile.d/conda.sh; conda activate common; set -u
 export LD_LIBRARY_PATH=${LD_LIBRARY_PATH:-}:/usr/local/conda/24.5.0u/envs/common/lib
-quiet() { tr '\r' '\n' | grep -v -E '[0-9]+/[0-9]+ \[[0-9:]+<|it/s\]$|^$'; }
 CFG=$DLV_M/ours/configs/cms_full_20261214.yaml; CK=$DLV_M/run/BumpNetModel_152430741/best_model.ckpt
 export OMP_NUM_THREADS=$CPU MKL_NUM_THREADS=$CPU OPENBLAS_NUM_THREADS=$CPU
 set -o pipefail
-echo "== part 1"
-python $DLV_S/predict_data_only.py --bumpnet $DLV_BN --config $DLV_D/ours/configs/cms_data_20261229.yaml --ckpt $DLV_D/run/BumpNetModel_152430741/best_model.ckpt --data $DATA --out $W/data_scan.npz --failed $W/not_scanned.csv 2>&1 | quiet | grep -v blacklist || exit 10
-python $DLV_S/check_data_scan.py $W/data_scan.npz $DLV_D/results/final_5962367/scan/new.npz || exit 11
 echo "== pseudo-experiments"; python $DLV_S/make_pes.py $W || exit 12
 python $DLV_BN/ml_scripts/predict.py --config $CFG --input_dirs $W/pe --output_dirs $W/pred --checkpoint_path $CK 2>&1 | quiet | tail -5 || exit 13
 echo "== control: 2000 saved test histograms of the MC network through the same call"
