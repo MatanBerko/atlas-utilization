@@ -1,0 +1,164 @@
+===== an
+/storage/agrp/berkom/bumpnet/work/performance_20270101/ours/scripts/analyse.py:6: UserWarning: A NumPy version >=1.23.5 and <2.3.0 is required for this version of SciPy (detected version 2.3.3)
+  from scipy.stats import kstest, poisson, chi2 as chi2d, rankdata, spearmanr
+CHECK 1 data_sig
+    histograms 149990
+    repeated histograms inside the set 0
+    fluctuations, all bins (KS) {'n': 20139470, 'D': 0.00012, 'p': 0.9352949243280454}
+    fluctuations: mean and spread of the pulls [9e-05, 1.00013]
+    fluctuations, per piece p [0.0198, 0.6769, 0.6742, 0.8016, 0.0233]
+    signal strength Z 1-10 (KS) {'n': 149990, 'D': 0.002322, 'p': 0.3932105408335732}
+    signal position (KS) {'n': 149990, 'D': 0.002163, 'p': 0.4833377405628154}
+    position inside the bin (KS) {'n': 146631, 'D': 0.00218, 'p': 0.4882415905564653}
+    true Z at the injected bin minus wanted Z: mean, spread [-0.0177, 1.1235]
+    correlation between pieces [0.00092, -0.00078, 0.00037, -0.00018]
+    correlation of neighbouring copies 0.00023
+    correlation: one over root of the bins of a piece 0.0005
+CHECK 1 data_nosig
+    histograms 149990
+    repeated histograms inside the set 0
+    fluctuations, all bins (KS) {'n': 20139470, 'D': 0.000221, 'p': 0.28077845773558996}
+    fluctuations: mean and spread of the pulls [-0.00018, 1.00006]
+    fluctuations, per piece p [0.1256, 0.3559, 0.7841, 0.3355, 0.0123]
+    signal strength Z 1-10 (KS) {'n': 149990, 'D': 0.003637, 'p': 0.03769225990682201}
+    signal position (KS) {'n': 149990, 'D': 0.00189, 'p': 0.656679824383692}
+    position inside the bin (KS) {'n': 146737, 'D': 0.001952, 'p': 0.6305351646865296}
+    correlation between pieces [-0.00021, 0.00032, 0.00068, -0.00068]
+    correlation of neighbouring copies 0.00049
+    correlation: one over root of the bins of a piece 0.0005
+CHECK 1 mc_sig
+    histograms 149460
+    repeated histograms inside the set 0
+    fluctuations, all bins (KS) {'n': 18845740, 'D': 0.000313, 'p': 0.04922294743853528}
+    fluctuations: mean and spread of the pulls [0.00031, 1.00015]
+    fluctuations, per piece p [0.9154, 0.8265, 0.1798, 0.1417, 0.0832]
+    signal strength Z 1-10 (KS) {'n': 149460, 'D': 0.001505, 'p': 0.8868514658542996}
+    signal position (KS) {'n': 149460, 'D': 0.002848, 'p': 0.1765803300581794}
+    position inside the bin (KS) {'n': 145809, 'D': 0.001937, 'p': 0.6439799204195433}
+    true Z at the injected bin minus wanted Z: mean, spread [-0.0226, 1.1166]
+    correlation between pieces [0.00028, -0.00065, -0.00105, -0.00014]
+    correlation of neighbouring copies 0.00122
+    correlation: one over root of the bins of a piece 0.00052
+CHECK 1 mc_nosig
+    histograms 149460
+    repeated histograms inside the set 0
+    fluctuations, all bins (KS) {'n': 18845740, 'D': 0.000233, 'p': 0.25707328147069874}
+    fluctuations: mean and spread of the pulls [0.00013, 1.00016]
+    fluctuations, per piece p [0.4818, 0.2224, 0.7024, 0.6934, 0.5815]
+    signal strength Z 1-10 (KS) {'n': 149460, 'D': 0.002181, 'p': 0.4750267673125177}
+    signal position (KS) {'n': 149460, 'D': 0.002627, 'p': 0.2531209082399406}
+    position inside the bin (KS) {'n': 145761, 'D': 0.001473, 'p': 0.9093309878450372}
+    correlation between pieces [0.00014, 0.00017, -0.00056, 0.00046]
+    correlation of neighbouring copies 0.00081
+    correlation: one over root of the bins of a piece 0.00052
+CHECK 1 old_sig
+    histograms 150165
+    repeated histograms inside the set 0
+    fluctuations, all bins (KS) {'n': 20640285, 'D': 0.000237, 'p': 0.19840339402359086}
+    fluctuations: mean and spread of the pulls [-0.00041, 0.99999]
+    fluctuations, per piece p [0.0655, 0.2168, 0.0216, 0.6014, 0.8646]
+    signal strength Z 1-10 (KS) {'n': 150165, 'D': 0.001486, 'p': 0.8938820369930952}
+    signal position (KS) {'n': 150165, 'D': 0.002057, 'p': 0.5482149187555664}
+    position inside the bin (KS) {'n': 146931, 'D': 0.002012, 'p': 0.5906478891674536}
+    true Z at the injected bin minus wanted Z: mean, spread [-0.027, 1.1161]
+    correlation between pieces [-0.00028, 0.0001, -0.00041, -0.00034]
+    correlation of neighbouring copies -0.00064
+    correlation: one over root of the bins of a piece 0.00049
+CHECK 1 old_nosig
+    histograms 150165
+    repeated histograms inside the set 0
+    fluctuations, all bins (KS) {'n': 20640285, 'D': 0.000253, 'p': 0.1421878587794937}
+    fluctuations: mean and spread of the pulls [-0.00034, 0.99997]
+    fluctuations, per piece p [0.195, 0.2688, 0.0524, 0.7226, 0.7703]
+    signal strength Z 1-10 (KS) {'n': 150165, 'D': 0.001486, 'p': 0.8938820369930952}
+    signal position (KS) {'n': 150165, 'D': 0.002057, 'p': 0.5482149187555664}
+    position inside the bin (KS) {'n': 146931, 'D': 0.002012, 'p': 0.5906478891674536}
+    correlation between pieces [-0.00038, 0.00052, -0.00078, -7e-05]
+    correlation of neighbouring copies -0.00048
+    correlation: one over root of the bins of a piece 0.00049
+repeated between the six sets: 107
+correlation with / without signal: old held-out, same seeds 0.9016
+correlation with / without signal: new, different seeds -0.0003
+A {'network': 'data', 'group': 'all', 'shapes': 283, 'with_signal': 149990, 'no_signal': 149990, 'mean': -0.07049, 'spread': 0.39774, 'width68': 0.36383, 'lowest': -3.32634, 'highest': 2.36913, 'auc': 0.83254, 'auc_ideal': 0.84446, 'false_alarms': 16, 'false_alarms_pct': 0.01067, 'ideal_above5': 3, 'out3': 1, 'out4': 0, 'last5pct_n': 7842, 'out3_last5pct': 0, 'nosig_out3': 0, 'mean_err': 0.00524, 'spread_err': 0.00678, 'auc_err': 0.00114}
+A {'network': 'data', 'group': 'used in training', 'shapes': 212, 'with_signal': 112360, 'no_signal': 112360, 'mean': -0.07756, 'spread': 0.38318, 'width68': 0.35669, 'lowest': -2.39109, 'highest': 2.24112, 'auc': 0.83321, 'auc_ideal': 0.8448, 'false_alarms': 11, 'false_alarms_pct': 0.00979, 'ideal_above5': 2, 'out3': 0, 'out4': 0, 'last5pct_n': 5813, 'out3_last5pct': 0, 'nosig_out3': 0, 'mean_err': 0.00464, 'spread_err': 0.00445, 'auc_err': 0.00139}
+A {'network': 'data', 'group': 'held out', 'shapes': 71, 'with_signal': 37630, 'no_signal': 37630, 'mean': -0.04936, 'spread': 0.43767, 'width68': 0.38508, 'lowest': -3.32634, 'highest': 2.36913, 'auc': 0.8306, 'auc_ideal': 0.84346, 'false_alarms': 5, 'false_alarms_pct': 0.01329, 'ideal_above5': 1, 'out3': 1, 'out4': 0, 'last5pct_n': 2029, 'out3_last5pct': 0, 'nosig_out3': 0, 'mean_err': 0.01323, 'spread_err': 0.02098, 'auc_err': 0.00204}
+A {'network': 'mc', 'group': 'all', 'shapes': 282, 'with_signal': 149460, 'no_signal': 149460, 'mean': -0.12543, 'spread': 0.53267, 'width68': 0.49477, 'lowest': -4.1628, 'highest': 3.82219, 'auc': 0.82635, 'auc_ideal': 0.8463, 'false_alarms': 56, 'false_alarms_pct': 0.03747, 'ideal_above5': 5, 'out3': 19, 'out4': 2, 'last5pct_n': 8017, 'out3_last5pct': 3, 'nosig_out3': 2, 'mean_err': 0.00452, 'spread_err': 0.00614, 'auc_err': 0.00105}
+A {'network': 'mc', 'group': 'used in training', 'shapes': 212, 'with_signal': 112360, 'no_signal': 112360, 'mean': -0.12893, 'spread': 0.53333, 'width68': 0.49613, 'lowest': -4.1628, 'highest': 3.82219, 'auc': 0.82671, 'auc_ideal': 0.84673, 'false_alarms': 42, 'false_alarms_pct': 0.03738, 'ideal_above5': 4, 'out3': 13, 'out4': 2, 'last5pct_n': 5999, 'out3_last5pct': 2, 'nosig_out3': 1, 'mean_err': 0.00584, 'spread_err': 0.00786, 'auc_err': 0.00129}
+A {'network': 'mc', 'group': 'held out', 'shapes': 70, 'with_signal': 37100, 'no_signal': 37100, 'mean': -0.11482, 'spread': 0.53056, 'width68': 0.49078, 'lowest': -3.91351, 'highest': 3.17583, 'auc': 0.82528, 'auc_ideal': 0.84503, 'false_alarms': 14, 'false_alarms_pct': 0.03774, 'ideal_above5': 1, 'out3': 6, 'out4': 0, 'last5pct_n': 2018, 'out3_last5pct': 1, 'nosig_out3': 1, 'mean_err': 0.01058, 'spread_err': 0.01368, 'auc_err': 0.00176}
+OUTLIERS > 3: 22
+   {'network': 'data', 'set': 'with signal', 'shape': np.str_('mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0'), 'group': 'held out', 'bins': 49, 'true_bin': 12, 'position': np.float64(0.245), 'true_Z': np.float64(10.78), 'bumpnet_Z': np.float64(7.45), 'difference': np.float64(-3.33)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0'), 'group': 'used in training', 'bins': 25, 'true_bin': 22, 'position': np.float64(0.88), 'true_Z': np.float64(5.86), 'bumpnet_Z': np.float64(1.93), 'difference': np.float64(-3.93)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0'), 'group': 'used in training', 'bins': 25, 'true_bin': 22, 'position': np.float64(0.88), 'true_Z': np.float64(5.01), 'bumpnet_Z': np.float64(1.92), 'difference': np.float64(-3.09)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e1m0_cat_2ex_1mx_1jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 27, 'true_bin': 25, 'position': np.float64(0.926), 'true_Z': np.float64(5.93), 'bumpnet_Z': np.float64(2.72), 'difference': np.float64(-3.22)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0b0_cat_1ex_1mx_0jx_1bx_width_10.0'), 'group': 'held out', 'bins': 59, 'true_bin': 17, 'position': np.float64(0.288), 'true_Z': np.float64(2.01), 'bumpnet_Z': np.float64(5.19), 'difference': np.float64(3.18)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0m0_cat_1ex_2mx_1jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 43, 'true_bin': 39, 'position': np.float64(0.907), 'true_Z': np.float64(6.62), 'bumpnet_Z': np.float64(3.5), 'difference': np.float64(-3.12)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e1m0_cat_2ex_1mx_1jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 27, 'true_bin': 25, 'position': np.float64(0.926), 'true_Z': np.float64(5.48), 'bumpnet_Z': np.float64(1.32), 'difference': np.float64(-4.16)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 32, 'true_bin': 30, 'position': np.float64(0.938), 'true_Z': np.float64(4.99), 'bumpnet_Z': np.float64(0.97), 'difference': np.float64(-4.02)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 40, 'true_bin': 35, 'position': np.float64(0.875), 'true_Z': np.float64(6.59), 'bumpnet_Z': np.float64(9.82), 'difference': np.float64(3.23)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0m1_cat_1ex_2mx_0jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 28, 'true_bin': 24, 'position': np.float64(0.857), 'true_Z': np.float64(4.99), 'bumpnet_Z': np.float64(1.6), 'difference': np.float64(-3.39)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m0m1_cat_0ex_3mx_1jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 32, 'true_bin': 29, 'position': np.float64(0.906), 'true_Z': np.float64(5.29), 'bumpnet_Z': np.float64(2.06), 'difference': np.float64(-3.23)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0'), 'group': 'used in training', 'bins': 43, 'true_bin': 9, 'position': np.float64(0.209), 'true_Z': np.float64(1.38), 'bumpnet_Z': np.float64(4.46), 'difference': np.float64(3.08)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0m0_cat_2ex_1mx_0jx_1bx_width_10.0'), 'group': 'used in training', 'bins': 25, 'true_bin': 24, 'position': np.float64(0.96), 'true_Z': np.float64(6.76), 'bumpnet_Z': np.float64(3.45), 'difference': np.float64(-3.31)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0'), 'group': 'held out', 'bins': 44, 'true_bin': 41, 'position': np.float64(0.932), 'true_Z': np.float64(9.87), 'bumpnet_Z': np.float64(5.96), 'difference': np.float64(-3.91)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0'), 'group': 'held out', 'bins': 44, 'true_bin': 42, 'position': np.float64(0.955), 'true_Z': np.float64(4.37), 'bumpnet_Z': np.float64(0.99), 'difference': np.float64(-3.38)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0'), 'group': 'held out', 'bins': 29, 'true_bin': 18, 'position': np.float64(0.621), 'true_Z': np.float64(6.99), 'bumpnet_Z': np.float64(3.96), 'difference': np.float64(-3.03)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m1j0_cat_0ex_3mx_1jx_0bx_width_10.0'), 'group': 'held out', 'bins': 40, 'true_bin': 37, 'position': np.float64(0.925), 'true_Z': np.float64(10.35), 'bumpnet_Z': np.float64(7.22), 'difference': np.float64(-3.14)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e0b0_cat_1ex_1mx_0jx_1bx_width_10.0'), 'group': 'held out', 'bins': 59, 'true_bin': 11, 'position': np.float64(0.186), 'true_Z': np.float64(6.74), 'bumpnet_Z': np.float64(3.46), 'difference': np.float64(-3.29)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_e1m0_cat_2ex_1mx_1jx_0bx_width_10.0'), 'group': 'used in training', 'bins': 27, 'true_bin': 23, 'position': np.float64(0.852), 'true_Z': np.float64(11.55), 'bumpnet_Z': np.float64(7.85), 'difference': np.float64(-3.7)}
+   {'network': 'mc', 'set': 'with signal', 'shape': np.str_('mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0'), 'group': 'used in training', 'bins': 43, 'true_bin': 42, 'position': np.float64(0.977), 'true_Z': np.float64(1.38), 'bumpnet_Z': np.float64(5.2), 'difference': np.float64(3.82)}
+   {'network': 'mc', 'set': 'no signal', 'shape': np.str_('mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0'), 'group': 'used in training', 'bins': 43, 'true_bin': 8, 'position': np.float64(0.186), 'true_Z': np.float64(1.92), 'bumpnet_Z': np.float64(4.96), 'difference': np.float64(3.04)}
+   {'network': 'mc', 'set': 'no signal', 'shape': np.str_('mass_m1j0_cat_0ex_2mx_1jx_0bx_width_10.0'), 'group': 'held out', 'bins': 104, 'true_bin': 21, 'position': np.float64(0.202), 'true_Z': np.float64(2.72), 'bumpnet_Z': np.float64(5.93), 'difference': np.float64(3.21)}
+B measures {
+ "old, all": {
+  "stripes": 0.09322635596121395,
+  "wave": 0.07061707469696063,
+  "width_wave": 0.06507357117837356,
+  "outline": 0.4505277485070863
+ },
+ "old, thinned": {
+  "stripes": 0.08028162464494666,
+  "wave": 0.07052182084212275,
+  "width_wave": 0.07067694716793145,
+  "outline": 0.39405350765694647
+ },
+ "new": {
+  "stripes": 0.09292365856979465,
+  "wave": 0.06822740270851538,
+  "width_wave": 0.06488871206000567,
+  "outline": 0.40020460479628
+ }
+}
+B old vs new {"stripes_chi2": 71.89834701949435, "stripes_ndf": 78, "stripes_p": 0.6729639253851597, "stripes_r": 0.8786804603090135, "wave_chi2": 25.070522968147298, "wave_ndf": 20, "wave_p": 0.1987463830432761, "wave_r": 0.9870305187092933, "width_r": 0.9948817810241848}
+B geometry {"r_with_old": 0.8749026546124388, "expected_stripes": 0.0835700612644387, "stripes_even_positions": 0.08370132380324732, "left_over": 0.8978289770123651, "other_measures_even": {"stripes": 0.08370132380324732, "wave": 0.06950612502351353, "width_wave": 0.06666510555715795, "outline": 0.2626262613757784}}
+B5 curves held out {'waviness': [0.0, 0.0963, 0.1869, 0.4223, 0.4686], 'steepest': [0.0468, 0.1334, 0.2113, 0.4821, 0.608], 'chi2_per_bin': [0.3747, 1.0752, 1.7343, 9.5229, 75.9456], 'p_chi2': [0.0, 0.258, 0.7124, 0.9669, 1.0], 'pull_correlation': [-0.3796, 0.0277, 0.1566, 0.3194, 0.4009], 'largest_pull': [1.6141, 3.1654, 5.5966, 22.5072, 113.7589], 'max_bin': [0.0, 0.0, 0.0, 0.0, 0.0], 'rise': 0, 'p_chi2 < 0.001': 14, 'wavy': 0}
+B5 curves used in training {'waviness': [0.0, 0.1105, 0.2269, 0.4281, 0.6074], 'steepest': [0.0425, 0.1209, 0.2008, 0.3109, 0.6343], 'chi2_per_bin': [0.41, 1.0979, 1.5234, 5.6424, 229.0476], 'p_chi2': [0.0, 0.2432, 0.6735, 0.9701, 1.0], 'pull_correlation': [-0.2614, 0.0113, 0.169, 0.43, 0.6885], 'largest_pull': [1.7624, 3.2106, 4.7944, 15.9617, 131.5481], 'max_bin': [0.0, 0.0, 0.0, 0.0, 0.0], 'rise': 0, 'p_chi2 < 0.001': 31, 'wavy': 3}
+B5 flagged: [('e0b0 / 1ex_0mx_0jx_1bx', False, 'chi2', 0.115, 0.0), ('e0b0 / 1ex_0mx_1jx_2bx', False, 'chi2', 0.2, 0.0), ('e0b0 / 1ex_0mx_2jx_1bx', False, 'chi2', 0.276, 0.0), ('e0b1 / 1ex_0mx_0jx_2bx', False, 'wavy', 0.607, 0.996), ('e0b1 / 1ex_0mx_1jx_2bx', True, 'chi2', 0.42, 0.0), ('e0b1 / 1ex_1mx_0jx_2bx', True, 'chi2', 0.469, 0.0005), ('e0e1j0 / 2ex_0mx_1jx_0bx', True, 'chi2', 0.061, 0.0), ('e0j0 / 1ex_0mx_1jx_0bx', True, 'chi2', 0.163, 0.0), ('e0j0 / 1ex_0mx_2jx_0bx', False, 'chi2', 0.055, 0.0), ('e0j0 / 1ex_1mx_1jx_1bx', True, 'chi2', 0.155, 0.0005), ('e0j0 / 2ex_0mx_1jx_0bx', False, 'chi2', 0.124, 0.0), ('e0j0 / 2ex_1mx_1jx_0bx', False, 'chi2', 0.074, 0.0), ('e0j0j1 / 1ex_0mx_2jx_0bx', True, 'chi2', 0.089, 0.0), ('e0j1 / 1ex_0mx_2jx_0bx', True, 'chi2', 0.266, 0.0), ('e0j1 / 1ex_0mx_3jx_0bx', False, 'chi2', 0.035, 0.0), ('e0m0 / 1ex_1mx_0jx_0bx', False, 'chi2', 0.181, 0.0), ('e1b0 / 2ex_0mx_1jx_1bx', False, 'chi2', 0.33, 0.0), ('e1j0 / 2ex_0mx_1jx_0bx', True, 'chi2', 0.197, 0.0), ('j0b0 / 0ex_1mx_2jx_1bx', False, 'chi2', 0.162, 0.0), ('j0b0 / 1ex_0mx_1jx_1bx', False, 'chi2', 0.222, 0.0), ('j0b0 / 1ex_0mx_1jx_2bx', False, 'chi2', 0.106, 0.0), ('j0b0 / 1ex_0mx_2jx_1bx', False, 'chi2', 0.154, 0.0), ('j0b1 / 0ex_1mx_1jx_2bx', False, 'chi2', 0.334, 0.0), ('j0b1 / 1ex_0mx_1jx_2bx', False, 'chi2', 0.31, 0.0), ('j0j1 / 0ex_1mx_2jx_0bx', True, 'chi2', 0.15, 0.0), ('j0j1 / 0ex_1mx_2jx_1bx', True, 'chi2', 0.0, 0.0), ('j0j1 / 1ex_0mx_2jx_0bx', False, 'chi2', 0.133, 0.0), ('j0j1 / 1ex_0mx_2jx_1bx', True, 'chi2', 0.001, 0.0), ('m0b0 / 0ex_1mx_0jx_1bx', True, 'chi2', 0.253, 0.0), ('m0b0 / 0ex_1mx_1jx_1bx', False, 'chi2', 0.295, 0.0005), ('m0b0 / 0ex_1mx_1jx_2bx', False, 'chi2', 0.38, 0.0), ('m0b0 / 0ex_1mx_2jx_1bx', False, 'chi2', 0.356, 0.0), ('m0b0 / 0ex_2mx_0jx_2bx', False, 'chi2', 0.143, 0.0005), ('m0b1 / 0ex_1mx_0jx_2bx', False, 'chi2', 0.349, 0.0), ('m0b1 / 0ex_1mx_1jx_2bx', False, 'chi2 wavy', 0.488, 0.0), ('m0b1 / 1ex_1mx_0jx_2bx', False, 'chi2 wavy', 0.482, 0.0), ('m0j0 / 0ex_1mx_1jx_0bx', False, 'chi2', 0.375, 0.0), ('m0j0 / 0ex_1mx_1jx_1bx', True, 'chi2', 0.265, 0.0), ('m0j0 / 0ex_1mx_3jx_0bx', True, 'chi2', 0.091, 0.0), ('m0j0 / 0ex_2mx_1jx_0bx', False, 'chi2', 0.123, 0.0), ('m0j0j1 / 0ex_1mx_2jx_0bx', False, 'chi2', 0.101, 0.0), ('m0j1 / 0ex_1mx_2jx_0bx', False, 'chi2', 0.272, 0.0), ('m0j1 / 0ex_1mx_3jx_0bx', False, 'chi2', 0.162, 0.0), ('m0m1j0 / 0ex_2mx_1jx_0bx', False, 'chi2', 0.057, 0.0), ('m0m1j1 / 0ex_2mx_2jx_0bx', False, 'chi2', 0.208, 0.0005), ('m1j0 / 0ex_2mx_1jx_0bx', False, 'chi2', 0.212, 0.0)]
+B3 the 12 worst:
+   {'shape': 'mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0', 'bins': 49, 'events': 16737, 'old_histograms': 2115, 'old_mean': np.float64(-0.5171), 'old_spread': np.float64(0.8782), 'old_rms': 1.0191, 'new_mean': np.float64(-0.4938), 'new_spread': np.float64(0.8496), 'new_rms': 0.9827, 'share_of_entries_beyond_1p5_pct': np.float64(37.22), 'stripes_change_when_left_out_pct': 3.79, 'wave_change_when_left_out_pct': 0.96, 'width_wave_change_when_left_out_pct': -16.65, 'outline_change_when_left_out_pct': -26.78, 'steepest': 0.2699, 'waviness': 0.2731, 'chi2_per_bin': 0.994, 'p_chi2': 0.4585, 'curve_flag': '', 'rank': 1}
+   {'shape': 'mass_m0m1_cat_0ex_3mx_0jx_0bx_width_10.0', 'bins': 43, 'events': 1838, 'old_histograms': 2115, 'old_mean': np.float64(0.1891), 'old_spread': np.float64(0.869), 'old_rms': 0.8894, 'new_mean': np.float64(0.2006), 'new_spread': np.float64(0.8614), 'new_rms': 0.8844, 'share_of_entries_beyond_1p5_pct': np.float64(17.08), 'stripes_change_when_left_out_pct': 0.07, 'wave_change_when_left_out_pct': -7.46, 'width_wave_change_when_left_out_pct': 2.18, 'outline_change_when_left_out_pct': -14.9, 'steepest': 0.2701, 'waviness': 0.3164, 'chi2_per_bin': 1.026, 'p_chi2': 0.4185, 'curve_flag': '', 'rank': 2}
+   {'shape': 'mass_m0m1m2_cat_0ex_3mx_0jx_0bx_width_10.0', 'bins': 51, 'events': 7317, 'old_histograms': 2115, 'old_mean': np.float64(0.1145), 'old_spread': np.float64(0.7936), 'old_rms': 0.8018, 'new_mean': np.float64(0.0906), 'new_spread': np.float64(0.7798), 'new_rms': 0.785, 'share_of_entries_beyond_1p5_pct': np.float64(12.54), 'stripes_change_when_left_out_pct': 0.6, 'wave_change_when_left_out_pct': -7.66, 'width_wave_change_when_left_out_pct': -0.61, 'outline_change_when_left_out_pct': 7.43, 'steepest': 0.4561, 'waviness': 0.0715, 'chi2_per_bin': 0.949, 'p_chi2': 0.567, 'curve_flag': '', 'rank': 3}
+   {'shape': 'mass_m0b0_cat_1ex_2mx_0jx_1bx_width_10.0', 'bins': 35, 'events': 316, 'old_histograms': 2115, 'old_mean': np.float64(-0.5919), 'old_spread': np.float64(0.3944), 'old_rms': 0.7112, 'new_mean': np.float64(-0.5794), 'new_spread': np.float64(0.4014), 'new_rms': 0.7048, 'share_of_entries_beyond_1p5_pct': np.float64(4.94), 'stripes_change_when_left_out_pct': -3.39, 'wave_change_when_left_out_pct': 1.72, 'width_wave_change_when_left_out_pct': -5.01, 'outline_change_when_left_out_pct': 1.67, 'steepest': 0.1334, 'waviness': 0.1146, 'chi2_per_bin': 0.375, 'p_chi2': 1.0, 'curve_flag': '', 'rank': 4}
+   {'shape': 'mass_m0b0_cat_0ex_3mx_0jx_1bx_width_10.0', 'bins': 30, 'events': 255, 'old_histograms': 2115, 'old_mean': np.float64(0.2078), 'old_spread': np.float64(0.5936), 'old_rms': 0.6289, 'new_mean': np.float64(0.2281), 'new_spread': np.float64(0.5946), 'new_rms': 0.6368, 'share_of_entries_beyond_1p5_pct': np.float64(2.57), 'stripes_change_when_left_out_pct': -10.41, 'wave_change_when_left_out_pct': 2.21, 'width_wave_change_when_left_out_pct': -5.6, 'outline_change_when_left_out_pct': -0.51, 'steepest': 0.1225, 'waviness': 0.0446, 'chi2_per_bin': 1.847, 'p_chi2': 0.006, 'curve_flag': '', 'rank': 5}
+   {'shape': 'mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0', 'bins': 57, 'events': 24671, 'old_histograms': 2115, 'old_mean': np.float64(0.0867), 'old_spread': np.float64(0.5763), 'old_rms': 0.5828, 'new_mean': np.float64(0.0964), 'new_spread': np.float64(0.564), 'new_rms': 0.5722, 'share_of_entries_beyond_1p5_pct': np.float64(2.96), 'stripes_change_when_left_out_pct': 3.94, 'wave_change_when_left_out_pct': -2.98, 'width_wave_change_when_left_out_pct': 1.22, 'outline_change_when_left_out_pct': 1.64, 'steepest': 0.327, 'waviness': 0.4686, 'chi2_per_bin': 1.634, 'p_chi2': 0.0005, 'curve_flag': 'chi2', 'rank': 6}
+   {'shape': 'mass_e1m0b0_cat_2ex_1mx_0jx_1bx_width_10.0', 'bins': 31, 'events': 247, 'old_histograms': 2115, 'old_mean': np.float64(0.1385), 'old_spread': np.float64(0.5638), 'old_rms': 0.5806, 'new_mean': np.float64(0.1494), 'new_spread': np.float64(0.6037), 'new_rms': 0.6219, 'share_of_entries_beyond_1p5_pct': np.float64(1.18), 'stripes_change_when_left_out_pct': -1.97, 'wave_change_when_left_out_pct': 1.8, 'width_wave_change_when_left_out_pct': -2.92, 'outline_change_when_left_out_pct': 1.3, 'steepest': 0.1221, 'waviness': 0.0716, 'chi2_per_bin': 0.53, 'p_chi2': 0.9815, 'curve_flag': '', 'rank': 7}
+   {'shape': 'mass_e0m0_cat_2ex_1mx_1jx_0bx_width_10.0', 'bins': 36, 'events': 718, 'old_histograms': 2115, 'old_mean': np.float64(0.1302), 'old_spread': np.float64(0.5236), 'old_rms': 0.5395, 'new_mean': np.float64(0.1245), 'new_spread': np.float64(0.5118), 'new_rms': 0.5267, 'share_of_entries_beyond_1p5_pct': np.float64(1.48), 'stripes_change_when_left_out_pct': -0.16, 'wave_change_when_left_out_pct': -3.03, 'width_wave_change_when_left_out_pct': 0.39, 'outline_change_when_left_out_pct': 0.87, 'steepest': 0.1596, 'waviness': 0.1209, 'chi2_per_bin': 1.312, 'p_chi2': 0.1065, 'curve_flag': '', 'rank': 8}
+   {'shape': 'mass_m0m1_cat_0ex_2mx_2jx_0bx_width_10.0', 'bins': 81, 'events': 18415, 'old_histograms': 2115, 'old_mean': np.float64(-0.0559), 'old_spread': np.float64(0.5289), 'old_rms': 0.5318, 'new_mean': np.float64(-0.0318), 'new_spread': np.float64(0.5431), 'new_rms': 0.5441, 'share_of_entries_beyond_1p5_pct': np.float64(2.37), 'stripes_change_when_left_out_pct': 0.25, 'wave_change_when_left_out_pct': -3.97, 'width_wave_change_when_left_out_pct': -2.16, 'outline_change_when_left_out_pct': 0.35, 'steepest': 0.3982, 'waviness': 0.0108, 'chi2_per_bin': 1.45, 'p_chi2': 0.0095, 'curve_flag': '', 'rank': 9}
+   {'shape': 'mass_e1j0_cat_3ex_0mx_1jx_0bx_width_10.0', 'bins': 42, 'events': 668, 'old_histograms': 2115, 'old_mean': np.float64(0.066), 'old_spread': np.float64(0.5267), 'old_rms': 0.5308, 'new_mean': np.float64(0.0876), 'new_spread': np.float64(0.5209), 'new_rms': 0.5283, 'share_of_entries_beyond_1p5_pct': np.float64(1.28), 'stripes_change_when_left_out_pct': 1.08, 'wave_change_when_left_out_pct': -0.16, 'width_wave_change_when_left_out_pct': -0.73, 'outline_change_when_left_out_pct': 0.4, 'steepest': 0.1122, 'waviness': 0.0347, 'chi2_per_bin': 1.069, 'p_chi2': 0.357, 'curve_flag': '', 'rank': 10}
+   {'shape': 'mass_m0b0_cat_0ex_1mx_0jx_1bx_width_10.0', 'bins': 146, 'events': 1831265, 'old_histograms': 2115, 'old_mean': np.float64(-0.0903), 'old_spread': np.float64(0.5153), 'old_rms': 0.5232, 'new_mean': np.float64(-0.0764), 'new_spread': np.float64(0.541), 'new_rms': 0.5464, 'share_of_entries_beyond_1p5_pct': np.float64(1.18), 'stripes_change_when_left_out_pct': 0.74, 'wave_change_when_left_out_pct': -3.3, 'width_wave_change_when_left_out_pct': -0.93, 'outline_change_when_left_out_pct': 0.47, 'steepest': 0.2283, 'waviness': 0.2531, 'chi2_per_bin': 5.837, 'p_chi2': 0.0, 'curve_flag': 'chi2', 'rank': 11}
+   {'shape': 'mass_e0j0_cat_3ex_0mx_1jx_0bx_width_10.0', 'bins': 50, 'events': 646, 'old_histograms': 2115, 'old_mean': np.float64(-0.0801), 'old_spread': np.float64(0.5108), 'old_rms': 0.517, 'new_mean': np.float64(-0.1338), 'new_spread': np.float64(0.514), 'new_rms': 0.5311, 'share_of_entries_beyond_1p5_pct': np.float64(1.58), 'stripes_change_when_left_out_pct': -3.73, 'wave_change_when_left_out_pct': 2.6, 'width_wave_change_when_left_out_pct': -0.6, 'outline_change_when_left_out_pct': -2.58, 'steepest': 0.0876, 'waviness': 0.0629, 'chi2_per_bin': 1.161, 'p_chi2': 0.205, 'curve_flag': '', 'rank': 12}
+  largest drop of stripes [('m0b0 / 0ex_3mx_0jx_1bx', 30, -10.41), ('e0j0 / 3ex_0mx_1jx_0bx', 50, -3.73), ('m0b0 / 1ex_2mx_0jx_1bx', 35, -3.39), ('m0b0 / 0ex_1mx_0jx_3bx', 110, -2.52)]
+  largest drop of wave [('m0m1m2 / 0ex_3mx_0jx_0bx', 51, -7.66), ('m0m1 / 0ex_3mx_0jx_0bx', 43, -7.46), ('m0m1 / 0ex_2mx_2jx_0bx', 81, -3.97), ('m0b0 / 0ex_1mx_0jx_1bx', 146, -3.3)]
+  largest drop of width_wave [('e1b1 / 2ex_0mx_0jx_2bx', 49, -16.65), ('m0b0 / 0ex_3mx_0jx_1bx', 30, -5.6), ('m0b0 / 1ex_2mx_0jx_1bx', 35, -5.01), ('e1m0b0 / 2ex_1mx_0jx_1bx', 31, -2.92)]
+  largest drop of outline [('e1b1 / 2ex_0mx_0jx_2bx', 49, -26.78), ('m0m1 / 0ex_3mx_0jx_0bx', 43, -14.9), ('e0j0 / 3ex_0mx_1jx_0bx', 50, -2.58), ('e0e1b0 / 2ex_1mx_0jx_1bx', 37, -1.93)]
+{'old_new_shape_mean_r': 0.9832170758566336, 'old_new_shape_spread_r': 0.9934670009678794, 'what_goes_with_rms (Spearman, held out)': {'bins': [-0.8664, 0.0], 'events': [-0.6403, 0.0], 'steepest': [0.5382, 0.0], 'waviness': [0.1645, 0.1705], 'chi2_per_bin': [-0.099, 0.4114]}, 'what_goes_with_rms (Spearman, all 283)': {'bins': [-0.8175, 0.0], 'events': [-0.6099, 0.0], 'steepest': [0.5593, 0.0], 'waviness': [0.2336, 0.0001], 'chi2_per_bin': [-0.1402, 0.0183]}}
+B3 old, all without e1b1 {'stripes': 0.09676100549136304, 'wave': 0.07129582383358403, 'width_wave': 0.054235667638183896, 'outline': 0.32989827235974833} mean -0.0428 spread 0.4251
+B3 new without e1b1 {'stripes': 0.09883279148686752, 'wave': 0.06884153385073778, 'width_wave': 0.056418615893541815, 'outline': 0.35105015460267625} mean -0.043 spread 0.4256
+B3 old, all without the 5 worst {'stripes': 0.08223522811615819, 'wave': 0.06230753708086767, 'width_wave': 0.04683115294513866, 'outline': 0.2186943892181334} mean -0.0442 spread 0.3953
+B3 new without the 5 worst {'stripes': 0.08649783617149966, 'wave': 0.06029010310627034, 'width_wave': 0.04896731789698168, 'outline': 0.25757648881882045} mean -0.0447 spread 0.3965
+B4 stripes {"median": 0.09827094199091659, "central95": [0.07233393004612487, 0.12228918397931723], "first_three": [0.10956434294113242, 0.10959810659622224, 0.08055695501447839], "held_out": 0.09292365856979465, "share_of_draws_at_least_as_high": 0.615, "without_e1b1": 0.09883279148686752, "excess_removed_by_e1b1": 1.1050719499422106, "excess_removed_by_5": -1.2016984872940888}
+B4 wave {"median": 0.031644243414253495, "central95": [0.018137613105194232, 0.046337436636572485], "first_three": [0.019381819010354257, 0.03675849595609559, 0.03309888133978255], "held_out": 0.06822740270851538, "share_of_draws_at_least_as_high": 0.0, "without_e1b1": 0.06884153385073778, "excess_removed_by_e1b1": -0.016787263704661277, "excess_removed_by_5": 0.21696594157984644}
+B4 width_wave {"median": 0.03672808113942, "central95": [0.028275374724323732, 0.043399479716371224], "first_three": [0.027079692585163448, 0.03530814803637952, 0.03704026266227374], "held_out": 0.06488871206000567, "share_of_draws_at_least_as_high": 0.0, "without_e1b1": 0.056418615893541815, "excess_removed_by_e1b1": 0.30077792611784626, "excess_removed_by_5": 0.5653777505171346}
+B4 outline {"median": 0.24047712416389966, "central95": [0.20234190515155592, 0.29015554202803573], "first_three": [0.28090997532732687, 0.25310049831559134, 0.2360764407013513], "held_out": 0.40020460479628, "share_of_draws_at_least_as_high": 0.0, "without_e1b1": 0.35105015460267625, "excess_removed_by_e1b1": 0.3077394697455652, "excess_removed_by_5": 0.8929466326819759}
+B4 all 212 {'stripes': 0.07957140710864348, 'wave': 0.02971887041547216, 'width_wave': 0.035595206473321664, 'outline': 0.2492363005985277}
+ALL DONE
+exit codes: standard plots data 0, mc 0, analysis 0; files after: 127151; end 2027-01-01 16:56:01

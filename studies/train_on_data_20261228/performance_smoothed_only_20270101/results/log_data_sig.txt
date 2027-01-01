@@ -1,0 +1,41 @@
+start 2027-01-01 16:28:14 host wn171 job 6018308.pbs out /storage/agrp/berkom/bumpnet/work/performance_20270101; files before: 127060
+/storage/agrp/berkom/bumpnet/work/data_training_20261229/run/BumpNetModel_152430741/best_model.ckpt: OK
+/storage/agrp/berkom/bumpnet/work/full_20261214/run/BumpNetModel_152430741/best_model.ckpt: OK
+bn_env: host=wn171 scratch=/var/tmp/pbs.6018308.pbs/bn_6018308.pbs python=Python 3.13.11
+== piece seed 896923710 16:28:17
+Loaded total of 283 background histograms
+Repeated each histogram 106 times for a total of 29998 background histograms
+Sample generation finished
+== piece seed 899880952 16:31:59
+Loaded total of 283 background histograms
+Repeated each histogram 106 times for a total of 29998 background histograms
+Sample generation finished
+== piece seed 841682555 16:35:41
+Loaded total of 283 background histograms
+Repeated each histogram 106 times for a total of 29998 background histograms
+Sample generation finished
+== piece seed 860897913 16:39:19
+Loaded total of 283 background histograms
+Repeated each histogram 106 times for a total of 29998 background histograms
+Sample generation finished
+== piece seed 576390054 16:43:01
+Loaded total of 283 background histograms
+Repeated each histogram 106 times for a total of 29998 background histograms
+Sample generation finished
+>>>>> Finished splitting samples step.
+VERIFIED 149990 histograms = 5 pieces, 283 shapes, 530-530 per shape; backgrounds bit-identical to the smoothed shapes; no function, no combination
+copied to /storage/agrp/berkom/bumpnet/work/performance_20270101/sets/data_sig, checksums equal 16:47:19
+>>>>> Starting evaluating BumpNet step...
+checkpoint loaded from - /storage/agrp/berkom/bumpnet/work/data_training_20261229/run/BumpNetModel_152430741/best_model.ckpt 
+running prediction on -
+/var/tmp/pbs.6018308.pbs/perf_data_sig/merged
+predictions saved at - /storage/agrp/berkom/bumpnet/work/performance_20270101/predictions/data_sig 
+Loading data from /var/tmp/pbs.6018308.pbs/perf_data_sig/merged ...
+number of histograms 149990
+/usr/wipp/conda/24.5.0u/envs/common/lib/python3.11/site-packages/torch/utils/data/sampler.py:77: UserWarning: `data_source` argument is not used and will be removed in 2.2.0.You may still have custom implementation that utilizes it.
+  warnings.warn(
+done
+>>>>> Finished evaluating BumpNet step.
+control: largest change against the saved old prediction 9.3e-06
+predictions: 149990 all finite, lengths equal
+exit 0; files after: 127136; end 2027-01-01 16:49:28
