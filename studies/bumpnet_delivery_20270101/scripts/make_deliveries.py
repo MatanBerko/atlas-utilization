@@ -74,7 +74,7 @@ def main_delivery():
         wcsv(f'{O}/INDEX.csv', rows); wcsv(f'{O}/Z_values_per_bin.csv', perbin)
         summary.append(dict(part=folder, histograms=len(rows), **{f'Z_at_least_{t}': sum(float(r['max_Z']) >= t for r in rows) for t in (3, 4, 5)}, highest_Z=rows[0]['max_Z'], highest_Z_position_GeV=rows[0]['position_GeV'], highest_Z_histogram=rows[0]['histogram_name'],
                             **{f'Z_LR_at_least_{t}': '' if s == 'd' else sum(float(r['max_Z_LR']) >= t for r in rows) for t in (3, 4, 5)}))
-        H2 = [(r, f"{r['rank']:02d}_Z{float(r['max_Z']):.2f}_{os.path.basename(r['file'])}") for r in rows if float(r['max_Z']) >= thr]; os.makedirs(f'{O}/{top}'); x = [(f"{O}/{r['file']}", f'{O}/{top}/{f}') for r, f in H2]
+        H2 = [(r, f"{r['rank']:02d}_Z{float(r['max_Z']) + 1e-6:.2f}_{os.path.basename(r['file'])}") for r in rows if float(r['max_Z']) >= thr]; os.makedirs(f'{O}/{top}'); x = [(f"{O}/{r['file']}", f'{O}/{top}/{f}') for r, f in H2]
         if not H2: open(f'{O}/{top}/NONE.txt', 'w').write(f'No histogram has a highest Z of {thr} or more.\n')
         jobs.append(x)
     copies = [c for j in jobs if isinstance(j, list) for c in j]; drawall([j for j in jobs if isinstance(j, tuple)]); [shutil.copyfile(a, b) for a, b in copies]
@@ -105,7 +105,7 @@ def ariel():
             for s in (0, 1, 2):
                 if (s, n) not in T: continue
                 x = T[s, n]; v, i, l, c = stats100(x, s > 0); j = x['pe'][i]; d, z = F(CO[j]), F(ZB[j]); m, k = zmax(z, c); assert abs(m - v[i]) < 1e-9; pc = np.percentile(v, [16, 50, 84]); w = ESIG.get((MASS.get(s), n))
-                p = f"{fs}/{f}__MC{'' if s == 0 else f'_plus_LQ{MASS[s]}'}.png"; kw = dict(b=x['b'], zlr=np.nan_to_num(F(ZL[j])), label=lab, single_plain=True, circle=k, head=(f'Z = {m:.2f} at {x["e"][k] + 5:.0f} GeV', f'100 pseudo-experiments: median {pc[1]:.2f}, 16–84%: {pc[0]:.2f} to {pc[2]:.2f}, Z ≥ 5 in {(v >= 5).sum()}'))
+                p = f"{fs}/{f}__MC{'' if s == 0 else f'_plus_LQ{MASS[s]}'}.png"; kw = dict(b=x['b'], zlr=np.nan_to_num(F(ZL[j])), label=lab, single_plain=True, circle=k, head=(f'Z = {m:.2f} at {x["e"][k] + 5:.0f} GeV', f'median {pc[1]:.2f} ({pc[0]:.2f} to {pc[2]:.2f}), Z ≥ 5: {(v >= 5).sum()} of 100'))
                 if s: kw.update(sig=x['g'], lq=MASS[s])
                 jobs.append(((f'{ARI}/{p}', n, x['e'], d, z, SUB[s]), kw))
                 rows.append({**base, 'sample': 'MC' if s == 0 else 'MC + LQ', 'LQ_mass_GeV': MASS.get(s, ''), 'position_GeV': int(x['e'][k] + 5), 'Z': f'{m:.2f}', 'median_Z': f'{pc[1]:.2f}', 'Z_16pct': f'{pc[0]:.2f}', 'Z_84pct': f'{pc[2]:.2f}', 'N_of_100_with_Z_5_or_more': int((v >= 5).sum()), 'expected_peak_GeV': '' if c is None else int(x['e'][c] + 5),
@@ -118,7 +118,7 @@ def check():
     from dlib import CHECK
     os.makedirs(CHK); x = T[9, CHECK]; e = x['e']; v, i, l, c = stats100(x, True); j = x['pe'][i]; pz, pl = np.percentile(v, [16, 50, 84]), np.percentile(l, [16, 50, 84])
     full = T[2, CHECK]; a = {m: np.percentile([zmax(F(Z[q]))[0] for q in x['pe']], [16, 50, 84]) for m, Z in (('bn', ZB), ('lr', ZL))}; at = lambda y, g: float(y[int((g - e[0]) // 10)]); rg = lambda p: f'{p[1]:.2f} ({p[0]:.2f} to {p[2]:.2f})'
-    draw_check(f'{CHK}/comparison_plot.png', e, F(CO[j]), F(ZB[j]), np.nan_to_num(F(ZL[j])), x['b'], x['g'], c, '2 muons + 1 jet + 1 b-jet: m(μ2, b1)', f'template Z_LR = {x["zt"][c]:.2f} (half lumi)', f'Smoothed CMS MC + LQ (700 GeV), Poisson fluctuated, half luminosity (8.2 fb⁻¹)  ·  pseudo-experiment closest to the median of 100')
+    draw_check(f'{CHK}/comparison_plot.png', e, F(CO[j]), F(ZB[j]), np.nan_to_num(F(ZL[j])), x['b'], x['g'], c, '2 muons + 1 jet + 1 b-jet: m(μ2, b1)', f'template Z_LR = {x["zt"][c]:.2f} (half lumi)', f'Smoothed CMS MC + LQ (700 GeV), Poisson fluctuated, 8.2 fb⁻¹ (half)  ·  the one of 100 closest to the median')
     rows = [('Z_LR of the unfluctuated template, 1-bin Gaussian hypothesis', '5.58 (printed)', f"{x['zt'][c]:.2f}"), ('Z_LR of the unfluctuated template, true LQ shape as hypothesis', '5.58 (printed)', f"{x['ztrue']:.2f}"), ('True signal bin [GeV]', '695 (printed)', f'{e[c] + 5:.0f}'),
             ('Smooth background per bin at 75 GeV', 'about 3,400 (by eye)', f"{at(x['b'], 75):,.0f}"), ('Smooth background per bin at 695 GeV', 'about 4 (by eye)', f"{at(x['b'], 695):.2f}"), ('Background + LQ per bin at 695 GeV', 'about 10-11 (by eye)', f"{at(x['b'] + x['g'], 695):.2f}"),
             ('Highest Z_LR in a PE, within 2 bins of the peak: median (16-84%)', 'about 7 (one PE, by eye)', rg(pl)), ('Highest BumpNet Z in a PE, within 2 bins of the peak: median (16-84%)', 'about 6 (one PE, by eye)', rg(pz)),

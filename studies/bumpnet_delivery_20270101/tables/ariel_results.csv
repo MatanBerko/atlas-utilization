@@ -1,0 +1,93 @@
+final_state,mass,sample,LQ_mass_GeV,position_GeV,Z,median_Z,Z_16pct,Z_84pct,N_of_100_with_Z_5_or_more,expected_peak_GeV,LQ_events_expected,LQ_fraction_outside_window,network,file,histogram_name
+ee_bb,"m(e1, b1)",data,,725,1.90,,,,,,,,DATA,ee_bb/mass_e1_b1__data.png,mass_e0b0_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e1, b1)",MC,,695,2.07,2.06,1.68,2.67,0,,,,MC,ee_bb/mass_e1_b1__MC.png,mass_e0b0_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e2, b2)",data,,225,1.11,,,,,,,,DATA,ee_bb/mass_e2_b2__data.png,mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e2, b2)",MC,,375,1.66,1.65,1.31,2.19,0,,,,MC,ee_bb/mass_e2_b2__MC.png,mass_e1b1_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e1, b2)",data,,305,1.52,,,,,,,,DATA,ee_bb/mass_e1_b2__data.png,mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e1, b2)",MC,,595,1.90,1.89,1.48,2.43,0,,,,MC,ee_bb/mass_e1_b2__MC.png,mass_e0b1_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e2, b1)",data,,415,1.69,,,,,,,,DATA,ee_bb/mass_e2_b1__data.png,mass_e1b0_cat_2ex_0mx_0jx_2bx_width_10.0
+ee_bb,"m(e2, b1)",MC,,285,1.90,1.89,1.38,2.54,0,,,,MC,ee_bb/mass_e2_b1__MC.png,mass_e1b0_cat_2ex_0mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b1)",data,,945,1.51,,,,,,,,DATA,emu_bb/mass_e_b1__data.png,mass_e0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b1)",MC,,725,1.92,1.92,1.58,2.42,0,,,,MC,emu_bb/mass_e_b1__MC.png,mass_e0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b1)",MC + LQ,500,785,0.70,0.70,0.01,1.50,0,785,2.25,0.141,MC,emu_bb/mass_e_b1__MC_plus_LQ500.png,mass_e0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b1)",MC + LQ,700,675,0.72,0.72,0.21,1.40,0,675,0.264,0.000,MC,emu_bb/mass_e_b1__MC_plus_LQ700.png,mass_e0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b2)",data,,315,2.35,,,,,,,,DATA,emu_bb/mass_e_b2__data.png,mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b2)",MC,,255,1.72,1.72,1.36,2.20,0,,,,MC,emu_bb/mass_e_b2__MC.png,mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b2)",MC + LQ,500,655,0.27,0.27,-0.22,1.19,0,675,2.25,0.069,MC,emu_bb/mass_e_b2__MC_plus_LQ500.png,mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(e, b2)",MC + LQ,700,615,0.34,0.32,-0.31,0.99,0,595,0.264,0.000,MC,emu_bb/mass_e_b2__MC_plus_LQ700.png,mass_e0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b1)",data,,335,2.95,,,,,,,,DATA,emu_bb/mass_mu_b1__data.png,mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b1)",MC,,445,1.95,1.94,1.55,2.54,0,,,,MC,emu_bb/mass_mu_b1__MC.png,mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b1)",MC + LQ,500,505,0.93,0.93,0.29,1.46,0,485,2.25,0.135,MC,emu_bb/mass_mu_b1__MC_plus_LQ500.png,mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b1)",MC + LQ,700,665,0.73,0.73,0.21,1.56,0,655,0.264,0.156,MC,emu_bb/mass_mu_b1__MC_plus_LQ700.png,mass_m0b0_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b2)",data,,515,2.30,,,,,,,,DATA,emu_bb/mass_mu_b2__data.png,mass_m0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b2)",MC,,285,1.79,1.80,1.28,2.36,0,,,,MC,emu_bb/mass_mu_b2__MC.png,mass_m0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b2)",MC + LQ,500,415,0.90,0.90,0.31,1.48,0,435,2.25,0.000,MC,emu_bb/mass_mu_b2__MC_plus_LQ500.png,mass_m0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+emu_bb,"m(μ, b2)",MC + LQ,700,525,0.38,0.39,-0.14,0.94,0,515,0.264,0.080,MC,emu_bb/mass_mu_b2__MC_plus_LQ700.png,mass_m0b1_cat_1ex_1mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b1)",data,,445,1.54,,,,,,,,DATA,mumu_bb/mass_mu1_b1__data.png,mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b1)",MC,,405,2.03,2.03,1.68,2.58,0,,,,MC,mumu_bb/mass_mu1_b1__MC.png,mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b1)",MC + LQ,500,495,12.87,12.86,12.12,13.70,100,495,3.46e+03,0.103,MC,mumu_bb/mass_mu1_b1__MC_plus_LQ500.png,mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b1)",MC + LQ,700,685,5.13,5.13,3.77,6.04,54,695,450,0.246,MC,mumu_bb/mass_mu1_b1__MC_plus_LQ700.png,mass_m0b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b2)",data,,195,3.74,,,,,,,,DATA,mumu_bb/mass_mu2_b2__data.png,mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b2)",MC,,425,1.79,1.78,1.24,2.17,0,,,,MC,mumu_bb/mass_mu2_b2__MC.png,mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b2)",MC + LQ,500,465,4.94,4.95,3.76,6.29,49,475,3.46e+03,0.126,MC,mumu_bb/mass_mu2_b2__MC_plus_LQ500.png,mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b2)",MC + LQ,700,505,0.64,0.64,0.12,1.34,0,495,450,0.463,MC,mumu_bb/mass_mu2_b2__MC_plus_LQ700.png,mass_m1b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b2)",data,,505,1.77,,,,,,,,DATA,mumu_bb/mass_mu1_b2__data.png,mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b2)",MC,,655,1.77,1.77,1.37,2.29,0,,,,MC,mumu_bb/mass_mu1_b2__MC.png,mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b2)",MC + LQ,500,485,14.26,14.26,13.30,15.19,100,485,3.46e+03,0.030,MC,mumu_bb/mass_mu1_b2__MC_plus_LQ500.png,mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, b2)",MC + LQ,700,695,4.20,4.21,3.04,6.42,40,675,450,0.213,MC,mumu_bb/mass_mu1_b2__MC_plus_LQ700.png,mass_m0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b1)",data,,305,1.95,,,,,,,,DATA,mumu_bb/mass_mu2_b1__data.png,mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b1)",MC,,305,1.88,1.89,1.45,2.79,0,,,,MC,mumu_bb/mass_mu2_b1__MC.png,mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b1)",MC + LQ,500,495,20.12,20.13,19.52,21.11,100,495,3.46e+03,0.038,MC,mumu_bb/mass_mu2_b1__MC_plus_LQ500.png,mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ2, b1)",MC + LQ,700,625,4.56,4.55,3.03,6.28,38,645,450,0.522,MC,mumu_bb/mass_mu2_b1__MC_plus_LQ700.png,mass_m1b0_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2)",data,,685,2.05,,,,,,,,DATA,mumu_bb/mass_mu1_mu2__data.png,mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2)",MC,,245,1.83,1.83,1.41,2.37,0,,,,MC,mumu_bb/mass_mu1_mu2__MC.png,mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2)",MC + LQ,500,625,1.20,1.19,0.54,1.85,0,625,3.33e+03,0.194,MC,mumu_bb/mass_mu1_mu2__MC_plus_LQ500.png,mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2)",MC + LQ,700,695,1.16,1.18,0.66,1.86,0,675,442,0.398,MC,mumu_bb/mass_mu1_mu2__MC_plus_LQ700.png,mass_m0m1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(b1, b2)",data,,375,1.79,,,,,,,,DATA,mumu_bb/mass_b1_b2__data.png,mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(b1, b2)",MC,,1065,1.95,1.95,1.65,2.46,0,,,,MC,mumu_bb/mass_b1_b2__MC.png,mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(b1, b2)",MC + LQ,500,575,1.31,1.29,0.43,1.85,0,575,3.46e+03,0.059,MC,mumu_bb/mass_b1_b2__MC_plus_LQ500.png,mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(b1, b2)",MC + LQ,700,815,0.73,0.75,0.10,1.60,0,835,450,0.105,MC,mumu_bb/mass_b1_b2__MC_plus_LQ700.png,mass_b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2, b1, b2)",data,,985,2.40,,,,,,,,DATA,mumu_bb/mass_mu1_mu2_b1_b2__data.png,mass_m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2, b1, b2)",MC,,785,2.10,2.10,1.75,2.62,0,,,,MC,mumu_bb/mass_mu1_mu2_b1_b2__MC.png,mass_m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2, b1, b2)",MC + LQ,500,1105,2.00,2.01,1.38,2.95,1,1085,3.46e+03,0.247,MC,mumu_bb/mass_mu1_mu2_b1_b2__MC_plus_LQ500.png,mass_m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bb,"m(μ1, μ2, b1, b2)",MC + LQ,700,1365,2.28,2.29,1.53,4.62,11,1345,450,0.806,MC,mumu_bb/mass_mu1_mu2_b1_b2__MC_plus_LQ700.png,mass_m0m1b0b1_cat_0ex_2mx_0jx_2bx_width_10.0
+mumu_bj,"m(μ1, b)",data,,755,3.00,,,,,,,,DATA,mumu_bj/mass_mu1_b__data.png,mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, b)",MC,,525,2.12,2.13,1.82,2.65,0,,,,MC,mumu_bj/mass_mu1_b__MC.png,mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, b)",MC + LQ,500,495,9.09,9.17,8.26,10.45,100,495,2.3e+03,0.011,MC,mumu_bj/mass_mu1_b__MC_plus_LQ500.png,mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, b)",MC + LQ,700,685,2.42,2.43,1.67,3.54,1,685,293,0.028,MC,mumu_bj/mass_mu1_b__MC_plus_LQ700.png,mass_m0b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, b)",data,,615,1.57,,,,,,,,DATA,mumu_bj/mass_mu2_b__data.png,mass_m1b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, b)",MC,,665,1.90,1.89,1.57,2.29,0,,,,MC,mumu_bj/mass_mu2_b__MC.png,mass_m1b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, b)",MC + LQ,500,495,12.92,12.89,12.11,13.61,100,495,2.3e+03,0.007,MC,mumu_bj/mass_mu2_b__MC_plus_LQ500.png,mass_m1b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, b)",MC + LQ,700,715,4.36,4.37,3.22,5.68,32,695,293,0.015,MC,mumu_bj/mass_mu2_b__MC_plus_LQ700.png,mass_m1b0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, j)",data,,555,2.40,,,,,,,,DATA,mumu_bj/mass_mu1_j__data.png,mass_m0j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, j)",MC,,555,2.20,2.20,1.88,2.89,0,,,,MC,mumu_bj/mass_mu1_j__MC.png,mass_m0j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, j)",MC + LQ,500,495,5.93,5.94,4.73,6.99,80,485,2.3e+03,0.021,MC,mumu_bj/mass_mu1_j__MC_plus_LQ500.png,mass_m0j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ1, j)",MC + LQ,700,675,1.88,1.87,1.20,2.52,1,685,293,0.049,MC,mumu_bj/mass_mu1_j__MC_plus_LQ700.png,mass_m0j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, j)",data,,695,1.93,,,,,,,,DATA,mumu_bj/mass_mu2_j__data.png,mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, j)",MC,,835,2.09,2.09,1.65,2.56,0,,,,MC,mumu_bj/mass_mu2_j__MC.png,mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, j)",MC + LQ,500,495,10.08,10.06,9.05,10.87,100,495,2.3e+03,0.021,MC,mumu_bj/mass_mu2_j__MC_plus_LQ500.png,mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_bj,"m(μ2, j)",MC + LQ,700,675,3.69,3.72,2.52,4.76,8,685,293,0.037,MC,mumu_bj/mass_mu2_j__MC_plus_LQ700.png,mass_m1j0_cat_0ex_2mx_1jx_1bx_width_10.0
+mumu_jj,"m(μ1, j1)",data,,2035,2.12,,,,,,,,DATA,mumu_jj/mass_mu1_j1__data.png,mass_m0j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j1)",MC,,1685,2.20,2.19,1.88,2.87,0,,,,MC,mumu_jj/mass_mu1_j1__MC.png,mass_m0j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j1)",MC + LQ,500,515,1.07,1.07,0.45,1.63,0,495,366,0.006,MC,mumu_jj/mass_mu1_j1__MC_plus_LQ500.png,mass_m0j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j1)",MC + LQ,700,695,0.85,0.84,0.15,1.47,0,695,46.5,0.021,MC,mumu_jj/mass_mu1_j1__MC_plus_LQ700.png,mass_m0j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j2)",data,,1395,1.80,,,,,,,,DATA,mumu_jj/mass_mu1_j2__data.png,mass_m0j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j2)",MC,,415,2.17,2.15,1.86,2.63,0,,,,MC,mumu_jj/mass_mu1_j2__MC.png,mass_m0j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j2)",MC + LQ,500,485,1.25,1.25,0.61,1.88,0,485,366,0.009,MC,mumu_jj/mass_mu1_j2__MC_plus_LQ500.png,mass_m0j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ1, j2)",MC + LQ,700,655,0.93,0.92,0.19,1.51,0,675,46.5,0.008,MC,mumu_jj/mass_mu1_j2__MC_plus_LQ700.png,mass_m0j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j1)",data,,925,3.11,,,,,,,,DATA,mumu_jj/mass_mu2_j1__data.png,mass_m1j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j1)",MC,,1375,2.23,2.23,1.70,2.66,0,,,,MC,mumu_jj/mass_mu2_j1__MC.png,mass_m1j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j1)",MC + LQ,500,485,1.77,1.77,1.13,2.36,0,495,366,0.005,MC,mumu_jj/mass_mu2_j1__MC_plus_LQ500.png,mass_m1j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j1)",MC + LQ,700,675,1.32,1.30,0.62,1.94,0,685,46.5,0.007,MC,mumu_jj/mass_mu2_j1__MC_plus_LQ700.png,mass_m1j0_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j2)",data,,635,2.00,,,,,,,,DATA,mumu_jj/mass_mu2_j2__data.png,mass_m1j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j2)",MC,,395,2.00,2.00,1.58,2.56,0,,,,MC,mumu_jj/mass_mu2_j2__MC.png,mass_m1j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j2)",MC + LQ,500,485,1.05,1.04,0.44,1.82,0,475,366,0.012,MC,mumu_jj/mass_mu2_j2__MC_plus_LQ500.png,mass_m1j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_jj,"m(μ2, j2)",MC + LQ,700,685,0.81,0.81,0.12,1.44,0,675,46.5,0.019,MC,mumu_jj/mass_mu2_j2__MC_plus_LQ700.png,mass_m1j1_cat_0ex_2mx_2jx_0bx_width_10.0
+mumu_b,"m(μ1, b)",data,,935,1.44,,,,,,,,DATA,mumu_b/mass_mu1_b__data.png,mass_m0b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ1, b)",MC,,975,1.91,1.91,1.52,2.33,0,,,,MC,mumu_b/mass_mu1_b__MC.png,mass_m0b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ1, b)",MC + LQ,500,495,1.17,1.17,0.60,1.77,0,485,118,0.073,MC,mumu_b/mass_mu1_b__MC_plus_LQ500.png,mass_m0b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ1, b)",MC + LQ,700,665,0.57,0.57,0.00,1.20,0,685,10.2,0.284,MC,mumu_b/mass_mu1_b__MC_plus_LQ700.png,mass_m0b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ2, b)",data,,525,1.54,,,,,,,,DATA,mumu_b/mass_mu2_b__data.png,mass_m1b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ2, b)",MC,,195,1.71,1.72,1.36,2.27,0,,,,MC,mumu_b/mass_mu2_b__MC.png,mass_m1b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ2, b)",MC + LQ,500,495,1.91,1.91,1.33,3.10,0,495,118,0.046,MC,mumu_b/mass_mu2_b__MC_plus_LQ500.png,mass_m1b0_cat_0ex_2mx_0jx_1bx_width_10.0
+mumu_b,"m(μ2, b)",MC + LQ,700,645,0.44,0.44,-0.17,1.11,0,665,10.2,0.472,MC,mumu_b/mass_mu2_b__MC_plus_LQ700.png,mass_m1b0_cat_0ex_2mx_0jx_1bx_width_10.0
