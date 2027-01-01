@@ -9,13 +9,13 @@
 # One test set: generate 5 pieces, merge, verify, predict.  qsub -v SET=data_sig[,OUT=..,N=..,SEEDS=..]
 # The pieces stay in the job's own scratch space, so /storage only gets the merged, verified set.
 set -u; source /storage/agrp/berkom/bumpnet/work/performance_20270101/ours/scripts/common.sh
-N=${N:-30000}; SEEDS=${SEEDS:-seeds.txt}; R=$(run_of $SET); CPU=${NCPUS:-20}
+N=${N:-30000}; SEEDS=${SEEDS:-seeds.txt}; PERF_R=$(run_of $SET); CPU=${NCPUS:-20}
 case $SET in *_nosig) PWS=0.0;; *_sig) PWS=1.0;; *) exit 2;; esac
-W=${TMPDIR:?}/perf_$SET; mkdir -p $W/pieces; trap 'rm -rf "$W"' EXIT
-mkdir -p $OUT/sets $OUT/predictions; [ ! -e $OUT/sets/$SET ] || { echo "STOP: $OUT/sets/$SET exists"; exit 5; }
+PERF_W=${TMPDIR:?}/perf_$SET; mkdir -p $PERF_W/pieces; trap 'rm -rf "$PERF_W"' EXIT
+mkdir -p $PERF_OUT/sets $PERF_OUT/predictions; [ ! -e $PERF_OUT/sets/$SET ] || { echo "STOP: $PERF_OUT/sets/$SET exists"; exit 5; }
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-( set +u; source /storage/agrp/berkom/bumpnet/ours/scripts/bn_env.sh; set -u; export PYTHONUNBUFFERED=1; cd $W
-  python - $(cfg_of $SET) $W/config.yaml $CPU <<'PY' || exit 1
+( set +u; source /storage/agrp/berkom/bumpnet/ours/scripts/bn_env.sh; set -u; export PYTHONUNBUFFERED=1; cd $PERF_W
+  python - $(cfg_of $SET) $PERF_W/config.yaml $CPU <<'PY' || exit 1
 import sys, yaml
 c = yaml.safe_load(open(sys.argv[1])); g = c['generate']
 assert not g['shape_combination']['enabled'] and not g['amplitude_augmentation']['enabled'] and not c['merge']['shuffle']
@@ -23,30 +23,30 @@ assert g['z_range'] == [1, 10] and g['edge'] == [0, 1] and g['injected_signal'] 
 g['pool'] = int(sys.argv[3]); yaml.safe_dump(c, open(sys.argv[2], 'w'), sort_keys=False)      # only the number of processes differs from the run's config
 PY
   D=""
-  for s in $(awk -v k=$SET '$1==k{print $2}' $BASE/ours/lists/$SEEDS); do
-    echo "== piece seed $s $(date +%T)"; D="$D $W/pieces/seed_$s"
-    python $B/sample_generation/generate.py --config $W/config.yaml --input_paths $R/smoothed/NOSYS --output_dir $W/pieces/seed_$s \
-      --percent_with_signal $PWS --number_of_samples $N --seed $s > $W/gen.txt 2>&1 || { tail -30 $W/gen.txt; exit 1; }
-    quiet < $W/gen.txt | grep -E "Loaded total|Repeated|skipped|finished"
-    [ ! -e $W/pieces/seed_$s/shape_partner.npy ] || { echo "combination found"; exit 1; }
+  for s in $(awk -v k=$SET '$1==k{print $2}' $PERF_BASE/ours/lists/$SEEDS); do
+    echo "== piece seed $s $(date +%T)"; D="$D $PERF_W/pieces/seed_$s"
+    python $PERF_BN/sample_generation/generate.py --config $PERF_W/config.yaml --input_paths $PERF_R/smoothed/NOSYS --output_dir $PERF_W/pieces/seed_$s \
+      --percent_with_signal $PWS --number_of_samples $N --seed $s > $PERF_W/gen.txt 2>&1 || { tail -30 $PERF_W/gen.txt; exit 1; }
+    quiet < $PERF_W/gen.txt | grep -E "Loaded total|Repeated|skipped|finished"
+    [ ! -e $PERF_W/pieces/seed_$s/shape_partner.npy ] || { echo "combination found"; exit 1; }
   done
-  python $B/sample_generation/merge.py --config $W/config.yaml --input_paths $D --output_dir $W/merged | tail -1 || exit 1
-  python $BASE/ours/scripts/verify_merged.py $W/merged $R/smoothed/NOSYS $D || exit 1
+  python $PERF_BN/sample_generation/merge.py --config $PERF_W/config.yaml --input_paths $D --output_dir $PERF_W/merged | tail -1 || exit 1
+  python $PERF_BASE/ours/scripts/verify_merged.py $PERF_W/merged $PERF_R/smoothed/NOSYS $D || exit 1
 ) || { echo "STOP: generation failed"; exit 10; }
-cp -r $W/merged $OUT/sets/$SET && (cd $W/merged && sha256sum *) | (cd $OUT/sets/$SET && sha256sum --quiet -c -) || { echo "STOP: copy differs"; exit 11; }
-echo "copied to $OUT/sets/$SET, checksums equal $(date +%T)"
-export OMP_NUM_THREADS=$((CPU-4)) MKL_NUM_THREADS=$((CPU-4)); common_env; cd $W
-python $B/ml_scripts/predict.py --config $W/config.yaml --input_dirs $W/merged --output_dirs $OUT/predictions/$SET --checkpoint_path $R/BumpNetModel_152430741/best_model.ckpt 2>&1 | quiet | grep -v '^$'
+cp -r $PERF_W/merged $PERF_OUT/sets/$SET && (cd $PERF_W/merged && sha256sum *) | (cd $PERF_OUT/sets/$SET && sha256sum --quiet -c -) || { echo "STOP: copy differs"; exit 11; }
+echo "copied to $PERF_OUT/sets/$SET, checksums equal $(date +%T)"
+export OMP_NUM_THREADS=$((CPU-4)) MKL_NUM_THREADS=$((CPU-4)); common_env; cd $PERF_W
+python $PERF_BN/ml_scripts/predict.py --config $PERF_W/config.yaml --input_dirs $PERF_W/merged --output_dirs $PERF_OUT/predictions/$SET --checkpoint_path $PERF_R/BumpNetModel_152430741/best_model.ckpt 2>&1 | quiet | grep -v '^$'
 rc=${PIPESTATUS[0]}
 # control: 2000 histograms of the old held-out set through the same steps must give the saved prediction
-python - $R $W/ctl <<'PY'
+python - $PERF_R $PERF_W/ctl <<'PY'
 import os, sys, numpy as np
 o = sys.argv[2]; os.makedirs(o)
 for k in ('bin_content', 'bin_edges', 'names', 'background', 'true_z', 'signal_shape', 'wanted_z_and_mu'):
     np.save(f'{o}/{k}.npy', np.load(f'{sys.argv[1]}/merged/test/heldout/percent_with_signal_1.0/{k}.npy', allow_pickle=True)[::75][:2000])
 PY
-python $B/ml_scripts/predict.py --config $W/config.yaml --input_dirs $W/ctl --output_dirs $W/ctlp --checkpoint_path $R/BumpNetModel_152430741/best_model.ckpt > $W/ctl.txt 2>&1 || { tail $W/ctl.txt; rc=1; }
-python - $R $W/ctlp $OUT/predictions/$SET $OUT/sets/$SET <<'PY' || rc=1
+python $PERF_BN/ml_scripts/predict.py --config $PERF_W/config.yaml --input_dirs $PERF_W/ctl --output_dirs $PERF_W/ctlp --checkpoint_path $PERF_R/BumpNetModel_152430741/best_model.ckpt > $PERF_W/ctl.txt 2>&1 || { tail $PERF_W/ctl.txt; rc=1; }
+python - $PERF_R $PERF_W/ctlp $PERF_OUT/predictions/$SET $PERF_OUT/sets/$SET <<'PY' || rc=1
 import sys, numpy as np
 L = lambda f: np.load(f, allow_pickle=True); R, c, p, s = sys.argv[1:]
 a, b = L(f'{c}/pred_z.npy'), L(f'{R}/prediction_152430741/test/heldout/percent_with_signal_1.0/pred_z.npy')[::75][:2000]
