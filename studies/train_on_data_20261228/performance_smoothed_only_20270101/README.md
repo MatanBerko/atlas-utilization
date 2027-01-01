@@ -41,3 +41,9 @@ Panel = `DeltaZmax_vs_bin_ratio_signal.png`: difference against position (bin of
    neighbouring pulls). *Bad smoothing if p < 0.001, or if waviness is above the 99% point of the training curves.* All 71 are also looked at by eye.
 
 What is not covered: whether another network trained in the same way would give the same waves (no training here).
+
+## Added later (after the rehearsal at 2% size, before the full new sets were seen)
+The rules above are unchanged. The rehearsal showed (1) the stripes measure is dominated by the first used column, a pile-up of signals just below the 20% edge;
+(2) 107 repeats between sets; (3) a wave larger than in all 200 draws. `scripts/extra_checks.py` therefore adds, as explanation and not as a fixed test:
+repeats by pair of sets; stripes without the end columns (0.22-0.98); the wave of held-out against other shapes for the MC network too, on its own shapes and on the DATA shapes
+(prediction only; that network has seen none of them); draws of training shapes with the same bin numbers; data against curve inside the used range; the step near 0.8.
